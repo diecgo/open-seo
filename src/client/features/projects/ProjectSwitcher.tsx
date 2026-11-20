@@ -3,7 +3,12 @@ import { projectsQueryOptions } from "@/client/features/projects/projectQueries"
 import { Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { findLast } from "remeda";
-import { FoldersIcon, GearSixIcon, PlusIcon } from "@phosphor-icons/react";
+import {
+  FoldersIcon,
+  GearSixIcon,
+  PlusIcon,
+  RadarIcon,
+} from "@phosphor-icons/react";
 import { setLastProjectId } from "@/client/lib/active-project";
 import { CreateProjectModal } from "@/client/features/projects/CreateProjectModal";
 import {
@@ -220,6 +225,19 @@ export function ProjectSwitcher({
                   >
                     <FoldersIcon aria-hidden />
                     Manage projects
+                  </Link>
+                ) : null}
+                {canManageProjects ? (
+                  <Link
+                    to="/radar"
+                    className={cn(btnClass("quiet"), "o-switcher-action")}
+                    onClick={() => {
+                      setOpen(false);
+                      onCloseDrawer?.();
+                    }}
+                  >
+                    <RadarIcon aria-hidden />
+                    Radar de ventas
                   </Link>
                 ) : null}
               </div>
