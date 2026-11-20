@@ -116,6 +116,7 @@ export function HistoryMatrix({
               previousPosition: from.position,
               rankingUrl: null,
               serpFeatures: [],
+              competitors: [],
               checkedAt: to.checkedAt,
             })}
             title={`${from.position ?? `Not in top ${depth}`} on ${shortDate(from.checkedAt)}, ${to.position ?? `not in top ${depth}`} on ${shortDate(to.checkedAt)}`}

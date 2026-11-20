@@ -16,7 +16,13 @@ import type {
 } from "@/types/schemas/rank-tracking";
 import type { RankTrackingDetailSearch } from "@/types/schemas/rank-tracking-search";
 import { FEATURE_SHORT_LABELS } from "../RankTrackingTableParts";
-import { ChangeValue, PositionValue, RankingUrl, SerpTags } from "./cells";
+import {
+  ChangeValue,
+  CompetitorPositions,
+  PositionValue,
+  RankingUrl,
+  SerpTags,
+} from "./cells";
 import type { Device } from "./positions";
 
 export type SortField = NonNullable<RankTrackingDetailSearch["sort"]>;
@@ -105,6 +111,7 @@ export function KeywordTable({
     row[device].serpFeatures.some((feature) => feature in FEATURE_SHORT_LABELS),
   );
   const local = Boolean(config.locationName);
+  const anyCompetitors = rows.some((row) => row[device].competitors.length > 0);
 
   const columns: GridColumn<RankTrackingRow>[] = [
     {
@@ -178,6 +185,24 @@ export function KeywordTable({
         <RankingUrl url={row[device].rankingUrl} domain={config.domain} />
       ),
     },
+    ...(anyCompetitors
+      ? [
+          {
+            id: "competitors",
+            header: "Competitors",
+            width: "minmax(180px, 0.9fr)",
+            hideBelow: 860,
+            help: "Where the project's competitors rank on the same Google results page",
+            cell: (row: RankTrackingRow) => (
+              <CompetitorPositions
+                competitors={row[device].competitors}
+                depth={depth}
+                checkedAt={row[device].checkedAt}
+              />
+            ),
+          },
+        ]
+      : []),
     {
       id: "volume",
       header: local ? "Local volume" : "Volume",

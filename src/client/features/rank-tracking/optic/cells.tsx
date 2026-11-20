@@ -133,6 +133,44 @@ export function MoveBadge({ move, title }: { move: Movement; title?: string }) {
 }
 
 /** The ranking page as a path on the tracked domain. */
+/** Each project competitor's position on the same results page. */
+export function CompetitorPositions({
+  competitors,
+  depth,
+  checkedAt,
+}: {
+  competitors: RankTrackingDeviceResult["competitors"];
+  depth: number;
+  checkedAt: string | null;
+}) {
+  if (competitors.length === 0) return <span className="o-nil">–</span>;
+  return (
+    <span className="flex flex-col gap-1">
+      {competitors.map((c) => (
+        <span
+          key={c.domain}
+          className="flex items-center justify-between gap-2"
+        >
+          <span className="max-w-32 truncate" title={c.url ?? c.domain}>
+            {c.domain}
+          </span>
+          <PositionValue
+            depth={depth}
+            result={{
+              position: c.position,
+              previousPosition: c.previousPosition,
+              rankingUrl: c.url,
+              serpFeatures: [],
+              competitors: [],
+              checkedAt,
+            }}
+          />
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function RankingUrl({
   url,
   domain,

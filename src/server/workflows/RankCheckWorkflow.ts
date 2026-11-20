@@ -13,6 +13,7 @@ import {
 import { RankTrackingRepository } from "@/server/features/rank-tracking/repositories/RankTrackingRepository";
 import { failRunIfActive } from "@/server/features/rank-tracking/services/rankCheckRunGuards";
 import {
+  loadCompetitorDomains,
   runQueuedCheck,
   SINGLE_ATTEMPT_STEP_CONFIG,
 } from "@/server/workflows/rankCheckPaths";
@@ -63,6 +64,8 @@ interface RankCheckParams {
 async function prepareRankCheckKeywords(input: {
   runId: string;
   configId: string;
+  projectId: string;
+  domain: string;
   billingCustomer: BillingCustomerContext;
   devices: RankCheckParams["devices"];
   serpDepth: number;
@@ -134,6 +137,7 @@ async function prepareRankCheckKeywords(input: {
       id: kw.id,
       keyword: kw.keyword,
     })),
+    competitorDomains: await loadCompetitorDomains(input),
     readsEndAt: Date.now() + READ_WINDOW_MS,
   };
 }
@@ -378,6 +382,8 @@ export class RankCheckWorkflow extends WorkflowEntrypoint<
           prepareRankCheckKeywords({
             runId,
             configId,
+            projectId,
+            domain,
             billingCustomer,
             devices,
             serpDepth,
@@ -401,6 +407,7 @@ export class RankCheckWorkflow extends WorkflowEntrypoint<
           devices,
           serpDepth,
           domain,
+          competitorDomains: prepareResult.competitorDomains ?? [], // none in a replayed older prepare
           locationCode,
           languageCode,
           locationName,
