@@ -1,18 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/client/components/ui/button";
-import { getSearchPerformanceReport } from "@/serverFunctions/searchPerformance";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { TabsTrigger } from "@/client/components/ui/tabs";
 import { DataTableTabs } from "@/client/components/table/DataTableToolbar";
 import { QueryError } from "@/client/components/QueryState";
 import { GoogleConnectionCard } from "@/client/features/integrations/GoogleConnectionCard";
+import { dashboardGscReportOptions } from "@/client/features/search-performance/searchPerformanceQueries";
 import {
   getDashboardEmergingQueries,
   getDashboardKeywords,
 } from "@/serverFunctions/dashboard";
 import { DashboardKeywordTable } from "./DashboardKeywordTable";
 import { Freshness } from "./siteTabParts";
+import { groupPageOpportunities } from "@/shared/groupPageOpportunities";
 
 const SOURCES = ["new", "top", "striking"] as const;
 type Source = (typeof SOURCES)[number];
@@ -34,6 +35,7 @@ export function DashboardKeywords({
   siteUrl: string | null;
 }) {
   const [source, setSource] = useState<Source>("new");
+  const [groupByPage, setGroupByPage] = useState(true);
   const emerging = useQuery({
     queryKey: ["dashboardEmergingQueries", projectId, siteUrl],
     queryFn: () => getDashboardEmergingQueries({ data: { projectId } }),
@@ -49,13 +51,8 @@ export function DashboardKeywords({
     retry: false,
   });
   const striking = useQuery({
-    queryKey: ["dashboardGscReport", projectId, siteUrl, "last_28_days"],
-    queryFn: () =>
-      getSearchPerformanceReport({
-        data: { projectId, dateRange: "last_28_days" },
-      }),
+    ...dashboardGscReportOptions(projectId, siteUrl),
     enabled: connected && source === "striking",
-    staleTime: 10 * 60_000,
   });
   if (!connected)
     return (
@@ -70,7 +67,11 @@ export function DashboardKeywords({
     source === "striking"
       ? striking.data && {
           connected: striking.data.connected,
-          rows: striking.data.connected ? striking.data.strikingDistance : [],
+          rows: striking.data.connected
+            ? groupByPage
+              ? groupPageOpportunities(striking.data.strikingDistance)
+              : striking.data.strikingDistance
+            : [],
         }
       : cached?.value;
   if (result && !result.connected)
@@ -80,9 +81,12 @@ export function DashboardKeywords({
 
   return (
     <DashboardKeywordTable
-      resetKey={source}
+      resetKey={
+        source === "striking" && groupByPage ? "striking-by-page" : source
+      }
       rows={result?.rows ?? []}
       showPages={source === "striking"}
+      groupByPage={source === "striking" && groupByPage}
       sortBy={source === "top" ? "clicks" : "impressions"}
       isLoading={query.isPending}
       error={
@@ -118,23 +122,39 @@ export function DashboardKeywords({
             if (next) setSource(next);
           }}
           actions={
-            <Button
-              variant="outline"
-              size="sm"
-              nativeButton={false}
-              render={
-                <Link
-                  to="/p/$projectId/search-performance"
-                  params={{ projectId }}
-                />
-              }
-            >
-              Ver Search Console completo →
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {source === "striking" && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={groupByPage ? "secondary" : "outline"}
+                  aria-pressed={groupByPage}
+                  onClick={() => setGroupByPage((grouped) => !grouped)}
+                >
+                  Agrupar por URL
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                size="sm"
+                nativeButton={false}
+                render={
+                  <Link
+                    to="/p/$projectId/search-performance"
+                    params={{ projectId }}
+                  />
+                }
+              >
+                Ver Search Console completo →
+              </Button>
+            </div>
           }
           description={
             <>
               {DESCRIPTIONS[source]}
+              {source === "striking" && groupByPage
+                ? " Las métricas se calculan con las consultas de cada página que cumplen ese criterio."
+                : null}
               {cached ? <Freshness {...cached} /> : null}
             </>
           }

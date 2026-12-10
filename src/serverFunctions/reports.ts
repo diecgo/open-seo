@@ -5,9 +5,12 @@ import { AuthRepository } from "@/server/auth/repositories/AuthRepository";
 import { ReportService } from "@/server/features/reports/services/ReportService";
 import { ReportTemplateService } from "@/server/features/reports/services/ReportTemplateService";
 import { requireProjectContext } from "@/serverFunctions/middleware";
+import { AppError } from "@/server/lib/errors";
+import { reportTextDocument } from "@/server/features/reports/reportTextDocument";
 import {
   REPORT_APP_LIST_LIMIT,
   REPORT_DEFAULT_LIST_LIMIT,
+  REPORT_MAX_TITLE_CHARS,
   type ReportMetadata,
 } from "@/types/schemas/reports";
 
@@ -27,6 +30,46 @@ const reportRefSchema = z.object({
   projectId: z.string().min(1),
   reportId: z.string().min(1),
 });
+
+// Drafts contain editable plain text, never client-supplied HTML.
+export const saveWeeklyReviewDraft = createServerFn({ method: "POST" })
+  .middleware(requireProjectContext)
+  .validator(
+    z.object({
+      projectId: z.string().min(1),
+      title: z.string().trim().min(1).max(REPORT_MAX_TITLE_CHARS),
+      body: z.string().trim().min(1).max(60_000),
+      templateId: z.string().min(1).optional(),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    if (data.templateId) {
+      await ReportTemplateService.getReportTemplate(
+        context.projectId,
+        data.templateId,
+      );
+    }
+
+    const html = reportTextDocument(data.title, data.body);
+    try {
+      const { reportId } = await ReportService.saveReport({
+        projectId: context.projectId,
+        organizationId: context.organizationId,
+        title: data.title,
+        summary: "Borrador de revisión SEO preparado desde Search Console.",
+        html,
+        templateId: data.templateId,
+        createdBy: "OpenSEO app",
+        createdByUserId: context.userId,
+      });
+      return { ok: true as const, reportId };
+    } catch (error) {
+      if (error instanceof AppError && error.code === "VALIDATION_ERROR") {
+        return { ok: false as const, message: error.message };
+      }
+      throw error;
+    }
+  });
 
 /**
  * `summary` is dropped on the way out: it is written for agents, the app never

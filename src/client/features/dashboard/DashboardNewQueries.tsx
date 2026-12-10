@@ -15,6 +15,7 @@ import {
   TableCell,
 } from "@/client/components/ui/table";
 import { getDashboardEmergingQueries } from "@/serverFunctions/dashboard";
+import { DashboardOpportunities } from "./DashboardOpportunities";
 import { Freshness, DashboardInfo } from "./siteTabParts";
 import { cardTableClass, moreDetailsClass } from "./cardParts";
 
@@ -40,14 +41,17 @@ export function DashboardNewQueries({
       query={query}
       errorFallback="No se han podido cargar las palabras clave nuevas"
     >
-      {(data) =>
-        !data.value.connected ? (
-          <GoogleConnectionCard
-            provider="gsc"
-            projectId={projectId}
-            prominent
-          />
-        ) : (
+      {(data) => {
+        if (!data.value.connected) {
+          return (
+            <GoogleConnectionCard
+              provider="gsc"
+              projectId={projectId}
+              prominent
+            />
+          );
+        }
+        const newQueriesCard = (
           <CardShell
             title="Palabras clave nuevas"
             icon={<Tag className="size-5" />}
@@ -130,8 +134,17 @@ export function DashboardNewQueries({
               />
             )}
           </CardShell>
-        )
-      }
+        );
+        return data.value.rows.length === 0 ? (
+          <DashboardOpportunities
+            projectId={projectId}
+            siteUrl={siteUrl}
+            fallback={newQueriesCard}
+          />
+        ) : (
+          newQueriesCard
+        );
+      }}
     </QueryState>
   );
 }

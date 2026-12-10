@@ -372,6 +372,13 @@
       "when": 1795167621164,
       "tag": "0052_rank_competitor_positions",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1796928444937,
+      "tag": "0053_weekly_seo_review",
+      "breakpoints": true
     }
   ]
 }

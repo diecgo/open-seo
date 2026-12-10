@@ -136,19 +136,40 @@ export function buildDimensionColumns(
 }
 
 const strikingHelper = createColumnHelper<StrikingRow>();
+const wideStrikingMetric = {
+  headerClassName: "hidden text-right @3xl:table-cell",
+  cellClassName: "hidden text-right tabular-nums @3xl:table-cell",
+};
 
 export function buildStrikingColumns(
   anchorRef: MutableRefObject<SelectionAnchor | null>,
 ): ColumnDef<StrikingRow>[] {
   return [
-    makeSelectionColumn<StrikingRow>(anchorRef),
+    makeSelectionColumn<StrikingRow>(
+      anchorRef,
+      (row) => `Seleccionar ${row.original.query}`,
+    ),
     strikingHelper.accessor("query", {
       enableSorting: false,
       header: () => "Consulta",
-      cell: ({ getValue }) => (
-        <span className="block max-w-xs truncate" title={getValue()}>
-          {getValue()}
-        </span>
+      cell: ({ row }) => (
+        <div className="grid gap-1">
+          <span
+            className="block break-words @3xl:max-w-56"
+            title={row.original.query}
+          >
+            {row.original.query}
+          </span>
+          <div className="grid gap-1 text-xs text-muted-foreground @3xl:hidden">
+            <span className="tabular-nums">
+              Posición {formatPosition(row.original.position)} ·{" "}
+              {formatCount(row.original.clicks)}{" "}
+              {row.original.clicks === 1 ? "clic" : "clics"} ·{" "}
+              {formatCount(row.original.impressions)} impresiones
+            </span>
+            <StrikingPageLink url={row.original.page} />
+          </div>
+        </div>
       ),
     }),
     strikingHelper.accessor("page", {
@@ -156,38 +177,48 @@ export function buildStrikingColumns(
       header: () => "Página",
       // GSC page keys are canonical http(s) URLs of the verified property;
       // the scheme check is defense-in-depth before rendering an href.
-      cell: ({ getValue }) => (
-        <a
-          href={safeHttpUrl(getValue()) ?? undefined}
-          target="_blank"
-          rel="noreferrer"
-          className="block max-w-sm truncate text-primary underline-offset-4 hover:underline"
-          title={getValue()}
-        >
-          {getValue()}
-        </a>
-      ),
+      cell: ({ getValue }) => <StrikingPageLink url={getValue()} />,
+      meta: {
+        headerClassName: "hidden @3xl:table-cell",
+        cellClassName: "hidden @3xl:table-cell",
+      },
     }),
     strikingHelper.accessor("impressions", {
       header: ({ column }) => (
         <SortableHeader column={column} label="Impresiones" align="right" />
       ),
       cell: ({ getValue }) => formatCount(getValue()),
-      meta: rightAligned,
+      meta: wideStrikingMetric,
     }),
     strikingHelper.accessor("clicks", {
       header: ({ column }) => (
         <SortableHeader column={column} label="Clics" align="right" />
       ),
       cell: ({ getValue }) => formatCount(getValue()),
-      meta: rightAligned,
+      meta: wideStrikingMetric,
     }),
     strikingHelper.accessor("position", {
       header: ({ column }) => (
         <SortableHeader column={column} label="Posición" align="right" />
       ),
       cell: ({ getValue }) => formatPosition(getValue()),
-      meta: rightAligned,
+      meta: wideStrikingMetric,
     }),
   ];
+}
+
+function StrikingPageLink({ url }: { url: string }) {
+  const href = safeHttpUrl(url);
+  if (!href) return <span className="break-all">{url}</span>;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="block break-all text-primary underline-offset-4 hover:underline @3xl:max-w-60"
+      title={url}
+    >
+      {url}
+    </a>
+  );
 }

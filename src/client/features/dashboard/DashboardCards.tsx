@@ -24,8 +24,8 @@ import {
   formatCtr,
   formatPosition,
 } from "@/client/features/search-performance/SearchPerformanceColumns";
-import { getSearchPerformanceReport } from "@/serverFunctions/searchPerformance";
 import { DateRangeSelect } from "@/client/features/search-performance/SearchPerformanceSelects";
+import { dashboardGscReportOptions } from "@/client/features/search-performance/searchPerformanceQueries";
 import {
   cardMetaClass,
   cardTableClass,
@@ -73,11 +73,8 @@ export function GscCard({
   const [dateRange, setDateRange] =
     useState<SearchPerformanceDateRange>("last_28_days");
   const reportQuery = useQuery({
-    queryKey: ["dashboardGscReport", projectId, siteUrl, dateRange],
-    queryFn: () =>
-      getSearchPerformanceReport({ data: { projectId, dateRange } }),
+    ...dashboardGscReportOptions(projectId, siteUrl, dateRange),
     enabled: connected,
-    staleTime: 10 * 60_000,
     placeholderData: keepPreviousData,
   });
   const report = reportQuery.data;

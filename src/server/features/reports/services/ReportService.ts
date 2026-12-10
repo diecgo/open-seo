@@ -36,6 +36,8 @@ type SaveReportParams = {
   /** The project's organization, for the workspace-wide storage ceiling. */
   organizationId: string;
   reportId?: string;
+  /** Stable ID for a scheduled create. Existing documents are never overwritten. */
+  scheduledReportId?: string;
   title: string;
   summary: string;
   html: string;
@@ -108,6 +110,14 @@ async function saveReport(params: SaveReportParams): Promise<{
   // clear the same bar as a create.
   const clash = await ReportRepository.findReportByTitle(projectId, title);
   if (clash && clash.id !== existing?.id) {
+    if (clash.id === params.scheduledReportId) {
+      return {
+        reportId: clash.id,
+        title,
+        created: false,
+        htmlBytes: sizeBytes,
+      };
+    }
     throw new AppError(
       "VALIDATION_ERROR",
       // A same-title save without a reportId is almost always an agent that
@@ -168,9 +178,10 @@ async function saveReport(params: SaveReportParams): Promise<{
     };
   }
 
-  const id = crypto.randomUUID();
-  await ReportRepository.insertReport({
+  const id = params.scheduledReportId ?? crypto.randomUUID();
+  const inserted = await ReportRepository.insertReport({
     id,
+    ...(params.scheduledReportId ? { deduplicate: true } : {}),
     projectId,
     title,
     summary,
@@ -181,7 +192,12 @@ async function saveReport(params: SaveReportParams): Promise<{
     createdByUserId: params.createdByUserId,
     sizeBytes,
   });
-  return { reportId: id, title, created: true, htmlBytes: sizeBytes };
+  return {
+    reportId: id,
+    title,
+    created: inserted,
+    htmlBytes: sizeBytes,
+  };
 }
 
 /** Metadata only, newest update first. `remaining` is the room left under the cap. */

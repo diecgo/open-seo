@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, Loader2, Save } from "lucide-react";
+import { Copy, FileText, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import {
   DataTable,
@@ -13,6 +13,13 @@ import {
 } from "@/client/components/table/TableBulkActionBar";
 import { TablePagination } from "@/client/components/table/TablePagination";
 import { Button } from "@/client/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/client/components/ui/select";
 import {
   buildDimensionColumns,
   buildStrikingColumns,
@@ -28,6 +35,7 @@ import {
 } from "@/types/schemas/search-performance";
 import { saveKeywords } from "@/serverFunctions/keywords";
 import { TrackRankingsMenu } from "./TrackRankingsMenu";
+import { WeeklyReviewDraft } from "./WeeklyReviewDraft";
 
 export type ExportTarget = "csv" | "sheets";
 
@@ -196,9 +204,19 @@ export function useSaveQueriesAsKeywords(
   });
 }
 
+const compactSortOptions = [
+  { value: "impressions:desc", label: "Más impresiones" },
+  { value: "impressions:asc", label: "Menos impresiones" },
+  { value: "clicks:desc", label: "Más clics" },
+  { value: "clicks:asc", label: "Menos clics" },
+  { value: "position:asc", label: "Posición más alta" },
+  { value: "position:desc", label: "Posición más baja" },
+];
+
 export function StrikingDistanceTable({
   projectId,
   rows,
+  range,
   page,
   pageSize,
   onPageChange,
@@ -208,6 +226,7 @@ export function StrikingDistanceTable({
 }: {
   projectId: string;
   rows: Report["strikingDistance"];
+  range: Report["range"];
   page: number;
   pageSize: number;
   onPageChange: (page: number) => void;
@@ -217,6 +236,9 @@ export function StrikingDistanceTable({
 }) {
   const anchorRef = useSelectionAnchor();
   const [rowSelection, setRowSelection] = useState({});
+  const [draftRows, setDraftRows] = useState<Report["strikingDistance"] | null>(
+    null,
+  );
   const columns = useMemo(() => buildStrikingColumns(anchorRef), [anchorRef]);
   const table = useDataTable({
     data: rows,
@@ -234,9 +256,11 @@ export function StrikingDistanceTable({
   });
   const isPastEnd = page > 1 && table.getRowModel().rows.length === 0;
 
-  const selectedQueries = table
+  const selectedRows = table
     .getSelectedRowModel()
-    .rows.map((row) => row.original.query);
+    .rows.map((row) => row.original);
+  const selectedQueries = selectedRows.map((row) => row.query);
+  const [sort] = table.getState().sorting;
 
   const copyKeywords = async () => {
     try {
@@ -258,11 +282,52 @@ export function StrikingDistanceTable({
 
   return (
     <>
-      <div className="p-4">
+      <div className="@container p-4">
         <p className="mb-3 text-sm text-muted-foreground">
-          Consultas en las posiciones 5 a 20, ordenadas por impresiones. Mejora
-          la página indicada para subirlas a los primeros resultados.
+          Consultas en las posiciones 5 a 20. Mejora la página indicada para
+          subirlas a los primeros resultados.
         </p>
+        {rows.length ? (
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <p className="basis-full text-sm text-muted-foreground">
+              Selecciona consultas para guardarlas como palabras clave, seguir
+              sus posiciones o preparar una revisión SEO.
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={!selectedRows.length}
+              onClick={() => setDraftRows(selectedRows)}
+            >
+              <FileText data-icon="inline-start" />
+              Preparar revisión SEO semanal
+            </Button>
+            <div className="@3xl:hidden">
+              <Select
+                items={compactSortOptions}
+                value={sort ? `${sort.id}:${sort.desc ? "desc" : "asc"}` : null}
+                onValueChange={(value) => {
+                  if (value) {
+                    const [id, direction] = value.split(":");
+                    table.setSorting([{ id, desc: direction === "desc" }]);
+                  }
+                }}
+              >
+                <SelectTrigger size="sm" aria-label="Ordenar consultas">
+                  <SelectValue placeholder="Ordenar consultas" />
+                </SelectTrigger>
+                <SelectContent>
+                  {compactSortOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        ) : null}
         <DataTable
           table={table}
           isFiltered={isFiltered && !isPastEnd}
@@ -312,7 +377,7 @@ export function StrikingDistanceTable({
         }
         onClear={() => setRowSelection({})}
         actions={
-          <div className="flex items-center gap-1 px-1.5">
+          <div className="flex flex-wrap items-center gap-1 px-1.5">
             <TableBulkActionButton
               icon={<Copy className="size-3.5" />}
               onClick={() => void copyKeywords()}
@@ -340,6 +405,14 @@ export function StrikingDistanceTable({
           </div>
         }
       />
+      {draftRows ? (
+        <WeeklyReviewDraft
+          projectId={projectId}
+          range={range}
+          rows={draftRows}
+          onClose={() => setDraftRows(null)}
+        />
+      ) : null}
     </>
   );
 }

@@ -6,6 +6,7 @@ import { DashboardDataTable } from "./DashboardDataTable";
 
 type Keyword = {
   query: string;
+  queries?: string[];
   page?: string;
   clicks: number;
   impressions: number;
@@ -17,7 +18,26 @@ const columns: ColumnDef<Keyword>[] = [
     header: ({ column }) => (
       <SortableHeader column={column} label="Palabra clave" />
     ),
-    filterFn: "includesString",
+    filterFn: (row, _, value: string) =>
+      (row.original.queries ?? [row.original.query]).some((query) =>
+        query.toLowerCase().includes(value.toLowerCase()),
+      ),
+    cell: ({ row }) => {
+      const { query, queries } = row.original;
+      if (!queries || queries.length === 1) return query;
+      return (
+        <details className="min-w-36">
+          <summary className="cursor-pointer font-medium">
+            {queries.length} consultas
+          </summary>
+          <ul className="mt-1 space-y-1 text-xs text-muted-foreground">
+            {queries.map((keyword) => (
+              <li key={keyword}>{keyword}</li>
+            ))}
+          </ul>
+        </details>
+      );
+    },
   },
   ...(["impressions", "clicks", "position"] as const).map(
     (id) =>
@@ -51,11 +71,13 @@ const columns: ColumnDef<Keyword>[] = [
 export function DashboardKeywordTable({
   rows,
   showPages = false,
+  groupByPage = false,
   sortBy = "impressions",
   ...tableProps
 }: {
   rows: Keyword[];
   showPages?: boolean;
+  groupByPage?: boolean;
   sortBy?: "impressions" | "clicks";
 } & Pick<
   ComponentProps<typeof DashboardDataTable>,
@@ -72,7 +94,15 @@ export function DashboardKeywordTable({
       {...tableProps}
       rows={rows}
       columns={
-        showPages ? [columns[0], pageColumn, ...columns.slice(1)] : columns
+        groupByPage
+          ? [
+              pageColumn,
+              { ...columns[0], header: "Consultas" },
+              ...columns.slice(1),
+            ]
+          : showPages
+            ? [columns[0], pageColumn, ...columns.slice(1)]
+            : columns
       }
       initialSorting={[{ id: sortBy, desc: true }]}
       filters={[

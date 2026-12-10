@@ -4,6 +4,7 @@ import { Button } from "@/client/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ReportsList } from "@/client/features/reports/ReportsList";
+import { WeeklySeoReviewSchedule } from "@/client/features/reports/WeeklySeoReviewSchedule";
 import {
   DeleteReportModal,
   reportsQueryKey,
@@ -43,7 +44,7 @@ function ReportsPage() {
       <div className="mx-auto max-w-7xl space-y-4">
         <PageHeader
           title="Informes"
-          description="Informes HTML que tus agentes han guardado en este proyecto."
+          description="Informes y borradores guardados en este proyecto."
           actions={
             <Button
               variant="ghost"
@@ -59,6 +60,8 @@ function ReportsPage() {
             </Button>
           }
         />
+
+        <WeeklySeoReviewSchedule projectId={projectId} />
 
         <QueryState
           query={reportsQuery}

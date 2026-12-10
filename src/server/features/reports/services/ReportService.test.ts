@@ -70,6 +70,16 @@ describe("saveReport", () => {
     mocks.countReports.mockResolvedValue(0);
     mocks.sumReportBytesForOrganization.mockResolvedValue(0);
     mocks.getReport.mockResolvedValue(storedReport);
+    mocks.insertReport.mockResolvedValue(true);
+  });
+
+  it("does not overwrite a scheduled report saved by a concurrent run", async () => {
+    mocks.insertReport.mockResolvedValueOnce(false);
+    const result = await save({
+      scheduledReportId: "weekly-seo-project_1-2026-12-13",
+    });
+    expect(result.created).toBe(false);
+    expect(mocks.updateReportContent).not.toHaveBeenCalled();
   });
 
   it("updates in place, keeping the stored skill and attribution", async () => {

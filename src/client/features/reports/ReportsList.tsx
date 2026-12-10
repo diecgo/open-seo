@@ -33,15 +33,29 @@ export function ReportsList({
       <EmptyState
         illustration={<ReportIllustration />}
         title="Aún no hay informes"
-        description="Pide a tu agente de IA una auditoría SEO o un análisis de competidores y su informe se guardará aquí."
+        description="Empieza una revisión desde las consultas de Search Console o pide a tu agente que guarde un informe."
         action={
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={<Link to="/ai" />}
-          >
-            Configura tu agente
-          </Button>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button
+              nativeButton={false}
+              render={
+                <Link
+                  to="/p/$projectId/search-performance"
+                  params={{ projectId }}
+                  search={{ tab: "striking" }}
+                />
+              }
+            >
+              Abrir Search Console
+            </Button>
+            <Button
+              variant="outline"
+              nativeButton={false}
+              render={<Link to="/ai" />}
+            >
+              Configura tu agente
+            </Button>
+          </div>
         }
       />
     );

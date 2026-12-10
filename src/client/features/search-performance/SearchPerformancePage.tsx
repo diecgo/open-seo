@@ -359,6 +359,7 @@ export function SearchPerformancePage({
                 <StrikingDistanceTable
                   projectId={projectId}
                   rows={report.strikingDistance}
+                  range={report.range}
                   page={page}
                   pageSize={pageSize}
                   onPageChange={(nextPage) =>

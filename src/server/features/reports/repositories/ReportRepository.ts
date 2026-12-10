@@ -132,7 +132,11 @@ async function sumReportBytesForOrganization(
 // createdAt/updatedAt are stamped here, not left to the column defaults: the
 // two dialects' defaults render different formats and the list order is a
 // lexicographic comparison against app-written ISO stamps.
-async function insertReport(params: {
+async function insertReport({
+  deduplicate,
+  ...params
+}: {
+  deduplicate?: boolean;
   id: string;
   projectId: string;
   title: string;
@@ -143,11 +147,19 @@ async function insertReport(params: {
   createdBy: string;
   createdByUserId: string;
   sizeBytes: number;
-}): Promise<void> {
+}): Promise<boolean> {
   const now = new Date().toISOString();
-  await db
+  const insert = db
     .insert(reports)
     .values({ ...params, createdAt: now, updatedAt: now });
+  if (deduplicate) {
+    const created = await insert
+      .onConflictDoNothing({ target: reports.id })
+      .returning({ id: reports.id });
+    return created.length > 0;
+  }
+  await insert;
+  return true;
 }
 
 // Content only: `created_by` and `created_by_user_id` are stamped at create and

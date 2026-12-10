@@ -3,10 +3,12 @@ import type { z } from "zod";
 import {
   getSearchPerformanceChanges,
   getSearchPerformanceDetail,
+  getSearchPerformanceReport,
   getSearchPerformanceTable,
 } from "@/serverFunctions/searchPerformance";
 import type {
   searchPerformanceInputSchema,
+  SearchPerformanceDateRange,
   SearchPerformanceTableDimension,
 } from "@/types/schemas/search-performance";
 
@@ -14,6 +16,19 @@ export type FilterInput = Omit<
   z.infer<typeof searchPerformanceInputSchema>,
   "projectId"
 >;
+
+export function dashboardGscReportOptions(
+  projectId: string,
+  siteUrl: string | null,
+  dateRange: SearchPerformanceDateRange = "last_28_days",
+) {
+  return queryOptions({
+    queryKey: ["dashboardGscReport", projectId, siteUrl, dateRange],
+    queryFn: () =>
+      getSearchPerformanceReport({ data: { projectId, dateRange } }),
+    staleTime: 10 * 60_000,
+  });
+}
 
 // Shared by the live table and prefetch so the query key and request agree.
 export function tableQueryOptions(

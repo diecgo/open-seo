@@ -26,7 +26,7 @@ export function TableBulkActionBar({
       <div
         role="toolbar"
         aria-label="Acciones en bloque"
-        className="pointer-events-auto flex items-stretch rounded-xl border border-border bg-popover/90 text-popover-foreground shadow-2xl backdrop-blur"
+        className="pointer-events-auto flex max-w-full flex-wrap items-stretch rounded-xl border border-border bg-popover/90 text-popover-foreground shadow-2xl backdrop-blur"
       >
         <div className="flex items-center gap-2 border-r border-border py-2 pr-3 pl-2 text-sm">
           <Button
