@@ -31,6 +31,7 @@ import { REPORT_APP_LIST_LIMIT } from "@/types/schemas/reports";
 import { DeleteReportDialog } from "./dialogs";
 import { fullDate, reportKind } from "./format";
 import { ReportsLoading, ReportsStart } from "./ListStates";
+import { WeeklySeoReviewSchedule } from "./WeeklySeoReviewSchedule";
 import { RetryButton } from "./parts";
 import { formatCreatedBy, reportsQueryKey, useDeleteReport } from "./shared";
 
@@ -110,6 +111,7 @@ export function ReportsListPage({ projectId }: { projectId: string }) {
           />
         }
       >
+        <WeeklySeoReviewSchedule projectId={projectId} />
         {body}
       </PageFrame>
       {pendingDelete ? (

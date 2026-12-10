@@ -8,6 +8,7 @@ import {
 } from "@/serverFunctions/searchPerformance";
 import type {
   searchPerformanceInputSchema,
+  SearchPerformanceDateRange,
   SearchPerformanceTableDimension,
 } from "@/types/schemas/search-performance";
 
@@ -24,6 +25,19 @@ export function reportQueryOptions(
     queryKey: ["searchPerformance", projectId, filterInput],
     queryFn: () =>
       getSearchPerformanceReport({ data: { projectId, ...filterInput } }),
+  });
+}
+
+export function dashboardGscReportOptions(
+  projectId: string,
+  siteUrl: string | null,
+  dateRange: SearchPerformanceDateRange = "last_28_days",
+) {
+  return queryOptions({
+    queryKey: ["dashboardGscReport", projectId, siteUrl, dateRange],
+    queryFn: () =>
+      getSearchPerformanceReport({ data: { projectId, dateRange } }),
+    staleTime: 10 * 60_000,
   });
 }
 

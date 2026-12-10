@@ -363,7 +363,7 @@ export default {
       console.error("[cron] Stale-audit reconcile failed:", err);
     }
     // Scope a per-request Postgres client for the cron run (no-op in D1 mode).
-    // The cron itself calls no provider: it starts Workflows, each carrying
+    // Rank and AI jobs start Workflows, each carrying
     // the organization that owns the tracker, which every gateway call the
     // run makes names (gateway-attribution.ts).
     const checks = await Promise.allSettled([
@@ -378,6 +378,11 @@ export default {
         const { enqueueWeeklyReportWorkflow } =
           await import("@/server/features/weekly-report/sendWeeklyReports");
         await enqueueWeeklyReportWorkflow(env);
+      }),
+      withPgClient(async () => {
+        const { runScheduledWeeklySeoReviews } =
+          await import("@/server/features/reports/services/scheduledWeeklySeoReview");
+        await runScheduledWeeklySeoReviews(new Date(controller.scheduledTime));
       }),
     ]);
     for (const result of checks)

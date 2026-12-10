@@ -74,6 +74,7 @@ const storedReport = (
 });
 
 beforeEach(() => {
+  mocks.insertReport.mockResolvedValue(true);
   mocks.isHostedServerAuthMode.mockResolvedValue(true);
   mocks.usesBetterAuthServer.mockResolvedValue(true);
   mocks.setShareToken.mockResolvedValue(true);

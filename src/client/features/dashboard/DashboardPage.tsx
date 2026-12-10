@@ -25,6 +25,7 @@ import {
   DashboardAgentPromptCard,
 } from "./DashboardAgentCard";
 import { WorkspaceMergeBanner } from "./WorkspaceMergeBanner";
+import { DashboardOpportunities } from "./DashboardOpportunities";
 import { SearchPanel } from "./SearchPanel";
 import { Ga4Card } from "./Ga4Card";
 import { RankingsPanel, rankSummariesQueryOptions } from "./RankingsPanel";
@@ -187,6 +188,12 @@ export function DashboardPage({
               connected={gscConnected}
               siteUrl={activation.gsc.siteUrl}
             />
+            {gscConnected ? (
+              <DashboardOpportunities
+                projectId={projectId}
+                siteUrl={activation.gsc.siteUrl}
+              />
+            ) : null}
             {ga4Connected || !activation.ga4.cardDismissedAt ? (
               <Ga4Card projectId={projectId} connected={ga4Connected} />
             ) : null}

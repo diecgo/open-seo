@@ -1,60 +1,85 @@
-import { CopyIcon, FloppyDiskIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import { CopyIcon, FileTextIcon, FloppyDiskIcon } from "@phosphor-icons/react";
 import { SelectionDock, Spinner } from "@/client/components/optic";
 import { copyQueries, useSaveQueriesAsKeywords } from "./actions";
-import type { OpportunityRow } from "./SearchPerformanceColumns";
+import type { OpportunityRow, Report } from "./SearchPerformanceColumns";
 import { TrackRankingsMenu } from "./TrackRankingsMenu";
+import { WeeklyReviewDraft } from "./WeeklyReviewDraft";
 
 /** What to do with the opportunities you picked: copy, save, or track them. */
 export function OpportunityDock({
   projectId,
   opportunities,
+  range,
   picked,
   onPickedChange,
 }: {
   projectId: string;
   opportunities: OpportunityRow[];
+  range: Report["range"] | undefined;
   picked: Set<string>;
   onPickedChange: (next: Set<string>) => void;
 }) {
   const queries = [...picked];
   const clear = () => onPickedChange(new Set());
   const save = useSaveQueriesAsKeywords(projectId, clear);
+  const [drafting, setDrafting] = useState(false);
   return (
-    <SelectionDock
-      count={picked.size}
-      total={opportunities.length}
-      noun={{ one: "query selected", many: "queries selected" }}
-      onSelectAll={() =>
-        onPickedChange(new Set(opportunities.map((row) => row.query)))
-      }
-      onClear={clear}
-    >
-      <button
-        type="button"
-        className="o-btn o-btn-quiet"
-        onClick={() => void copyQueries(queries)}
+    <>
+      <SelectionDock
+        count={picked.size}
+        total={opportunities.length}
+        noun={{ one: "query selected", many: "queries selected" }}
+        onSelectAll={() =>
+          onPickedChange(new Set(opportunities.map((row) => row.query)))
+        }
+        onClear={clear}
       >
-        <CopyIcon aria-hidden />
-        <span className="o-t">Copy</span>
-      </button>
-      <button
-        type="button"
-        className="o-btn o-btn-quiet"
-        disabled={save.isPending}
-        onClick={() => save.mutate(queries)}
-      >
-        {save.isPending ? (
-          <Spinner size="xs" />
-        ) : (
-          <FloppyDiskIcon aria-hidden />
-        )}
-        <span className="o-t">Save as keywords</span>
-      </button>
-      <TrackRankingsMenu
-        projectId={projectId}
-        queries={queries}
-        onAdded={clear}
-      />
-    </SelectionDock>
+        <button
+          type="button"
+          className="o-btn o-btn-quiet"
+          onClick={() => void copyQueries(queries)}
+        >
+          <CopyIcon aria-hidden />
+          <span className="o-t">Copy</span>
+        </button>
+        <button
+          type="button"
+          className="o-btn o-btn-quiet"
+          disabled={save.isPending}
+          onClick={() => save.mutate(queries)}
+        >
+          {save.isPending ? (
+            <Spinner size="xs" />
+          ) : (
+            <FloppyDiskIcon aria-hidden />
+          )}
+          <span className="o-t">Save as keywords</span>
+        </button>
+        <TrackRankingsMenu
+          projectId={projectId}
+          queries={queries}
+          onAdded={clear}
+        />
+        {range ? (
+          <button
+            type="button"
+            className="o-btn o-btn-quiet"
+            onClick={() => setDrafting(true)}
+          >
+            <FileTextIcon aria-hidden />
+            <span className="o-t">Preparar revisión SEO</span>
+          </button>
+        ) : null}
+      </SelectionDock>
+      {drafting && range ? (
+        <WeeklyReviewDraft
+          projectId={projectId}
+          range={range}
+          rows={opportunities.filter((row) => picked.has(row.query))}
+          onClose={() => setDrafting(false)}
+        />
+      ) : null}
+    </>
   );
 }

@@ -302,6 +302,7 @@ export function SearchPerformancePage({
             <OpportunityDock
               projectId={projectId}
               opportunities={opportunities}
+              range={connected?.range}
               picked={picked}
               onPickedChange={setPicked}
             />

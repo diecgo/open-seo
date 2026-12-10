@@ -185,6 +185,9 @@ export const projects = pgTable(
     // The IndexNow key the site hosts at /{key}.txt. Public by design, so it
     // is stored as plain text. Null until IndexNow is first used.
     indexnowKey: text("indexnow_key"),
+    weeklySeoReviewBy: text("weekly_seo_review_by"),
+    weeklySeoReviewEnabledAt: text("weekly_seo_review_enabled_at"),
+    weeklySeoReviewLastEnd: text("weekly_seo_review_last_end"),
   },
   (table) => [
     // Only the auto-created Default/null-domain project is a singleton. This
