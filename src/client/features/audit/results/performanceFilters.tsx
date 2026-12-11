@@ -19,20 +19,20 @@ import {
 } from "@/client/features/audit/results/filterParts";
 
 const DEVICE_CHOICES = [
-  { value: "all", label: "Both" },
+  { value: "all", label: "Ambos" },
   { value: "mobile", label: "Móvil" },
   { value: "desktop", label: "Escritorio" },
 ] as const;
 
 const STATUS_CHOICES = [
-  { value: "all", label: "Any" },
-  { value: "ok", label: "Finished" },
+  { value: "all", label: "Cualquiera" },
+  { value: "ok", label: "Terminada" },
   { value: "failed", label: "Fallida" },
 ] as const;
 
 function range(min: string, max: string) {
   if (min && max) return `${min}–${max}`;
-  return min ? `${min}+` : `up to ${max}`;
+  return min ? `${min}+` : `hasta ${max}`;
 }
 
 export function chipsFor(
@@ -50,8 +50,8 @@ export function chipsFor(
   if (filters.status !== "all")
     chips.push({
       id: "status",
-      name: "Check",
-      value: filters.status === "ok" ? "Finished" : "Fallida",
+      name: "Comprobación",
+      value: filters.status === "ok" ? "Terminada" : "Fallida",
       clear: () => set({ status: "all" }),
     });
   if (filters.minPerf || filters.maxPerf)
@@ -72,7 +72,7 @@ export function chipsFor(
     chips.push({
       id: "lcp",
       name: "LCP",
-      value: `up to ${filters.maxLcpSeconds} s`,
+      value: `hasta ${filters.maxLcpSeconds} s`,
       clear: () => set({ maxLcpSeconds: "" }),
     });
   return chips;
@@ -120,7 +120,7 @@ export function PerformanceFilterSheet({
         }
       >
         <FunnelSimpleIcon aria-hidden />
-        {hasChips ? "Edit filters" : "Filter"}
+        {hasChips ? "Editar filtros" : "Filtrar"}
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -128,8 +128,8 @@ export function PerformanceFilterSheet({
         className="o-pop o-area-audit-pop o-sheet gap-0"
       >
         <div className="o-pop-h">
-          <b>Filter Lighthouse checks</b>
-          <span>Applies when you close</span>
+          <b>Filtrar comprobaciones de Lighthouse</b>
+          <span>Se aplica al cerrar</span>
         </div>
         <div className="o-sheet-body">
           <ChoiceGroup
@@ -139,19 +139,19 @@ export function PerformanceFilterSheet({
             onChange={(device) => set({ device })}
           />
           <ChoiceGroup
-            title="Check"
+            title="Comprobación"
             choices={STATUS_CHOICES}
             value={draft.status}
             onChange={(status) => set({ status })}
           />
           <NumberRange
-            title="Performance score"
+            title="Puntuación de rendimiento"
             min={draft.minPerf}
             max={draft.maxPerf}
             onChange={(minPerf, maxPerf) => set({ minPerf, maxPerf })}
           />
           <NumberRange
-            title="SEO score"
+            title="Puntuación SEO"
             min={draft.minSeo}
             max={draft.maxSeo}
             onChange={(minSeo, maxSeo) => set({ minSeo, maxSeo })}
@@ -164,24 +164,24 @@ export function PerformanceFilterSheet({
                   type="button"
                   onClick={() => set({ maxLcpSeconds: "" })}
                 >
-                  Clear
+                  Borrar
                 </button>
               ) : null}
             </div>
             <label className="o-field o-lcp-field">
-              <span className="o-unit">At most</span>
+              <span className="o-unit">Como máximo</span>
               <input
                 inputMode="decimal"
                 value={draft.maxLcpSeconds}
                 placeholder="2.5"
-                aria-label="Largest Contentful Paint, at most, in seconds"
+                aria-label="Largest Contentful Paint, como máximo, en segundos"
                 onChange={(event) =>
                   set({
                     maxLcpSeconds: event.target.value.replace(/[^\d.]/g, ""),
                   })
                 }
               />
-              <span className="o-unit">seconds</span>
+              <span className="o-unit">segundos</span>
             </label>
           </div>
         </div>
@@ -206,10 +206,10 @@ export function PerformanceFilterSheet({
             }}
           >
             {shown === 0
-              ? "No checks match"
+              ? "Ninguna comprobación coincide"
               : shown === rows.length
-                ? `Show all ${fmtInt(shown)} checks`
-                : `Show ${fmtInt(shown)} of ${fmtInt(rows.length)} checks`}
+                ? `Ver las ${fmtInt(shown)} comprobaciones`
+                : `Ver ${fmtInt(shown)} de ${fmtInt(rows.length)} comprobaciones`}
           </button>
         </div>
       </PopoverContent>

@@ -28,7 +28,7 @@ export function LaunchBar({
   return (
     <form
       noValidate
-      aria-label="Start an audit"
+      aria-label="Lanzar una auditoría"
       onSubmit={(event) => {
         event.preventDefault();
         void launchForm.handleSubmit();
@@ -54,7 +54,7 @@ export function LaunchBar({
                   aria-label="URL del sitio"
                   aria-invalid={urlError ? true : undefined}
                   aria-describedby="launch-note"
-                  placeholder="Website to audit, like example.com"
+                  placeholder="Web que auditar, como example.com"
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={(event) => {
@@ -82,7 +82,7 @@ export function LaunchBar({
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? <Spinner size="xs" /> : null}
-                      {isSubmitting ? "Starting" : "Lanzar auditoría"}
+                      {isSubmitting ? "Lanzando" : "Lanzar auditoría"}
                     </button>
                   )}
                 </launchForm.Subscribe>
@@ -115,7 +115,7 @@ function LaunchNote({ controller }: { controller: Controller }) {
       <InfoIcon aria-hidden />
       <span>
         {urlError ??
-          (excludeError ? `Exclude paths: ${excludeError}` : submitError)}
+          (excludeError ? `Rutas excluidas: ${excludeError}` : submitError)}
       </span>
       {submitError && outOfCredits && !urlError && !excludeError ? (
         <span className="o-note-action">

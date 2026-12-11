@@ -92,7 +92,7 @@ export function ShopifyCrawlWarning({
       ) : (
         <ArrowClockwiseIcon aria-hidden />
       )}
-      Run again
+      Volver a lanzar
     </button>
   );
 
@@ -105,10 +105,10 @@ export function ShopifyCrawlWarning({
     return signedAndStillLimited ? (
       <Notice
         icon={<ShieldWarningIcon />}
-        title="Shopify limited this crawl despite your signature"
+        title="Shopify ha limitado este rastreo pese a tu firma"
         actions={rerunButton}
       >
-        To check that it was created for <code>{host}</code>, paste it again in{" "}
+        Para comprobar que se creó para <code>{host}</code>, vuelve a pegarla en{" "}
         <Link
           className="o-link"
           to="/p/$projectId/settings/integrations"
@@ -116,8 +116,8 @@ export function ShopifyCrawlWarning({
         >
           Ajustes del proyecto
         </Link>
-        . If it was, Shopify is still throttling this store: run the audit again
-        later or with fewer pages.
+        . Si es así, Shopify sigue limitando esta tienda: vuelve a lanzar la
+        auditoría más tarde o con menos páginas.
       </Notice>
     ) : (
       <Notice
@@ -125,20 +125,20 @@ export function ShopifyCrawlWarning({
         icon={<ShieldCheckIcon />}
         title={
           <>
-            Crawler access is saved for <code>{host}</code>
+            El acceso del rastreador está guardado para <code>{host}</code>
           </>
         }
         actions={rerunButton}
       >
-        Run the audit again to crawl with it.
+        Vuelve a lanzar la auditoría para rastrear con él.
       </Notice>
     );
   }
 
   const setupHint = canStoreCrawlerAccess ? null : (
     <p>
-      A signature can't be saved here until crawler access is set up.{" "}
-      <CrawlerAccessSetupHint />
+      No se puede guardar una firma aquí hasta que se configure el acceso del
+      rastreador. <CrawlerAccessSetupHint />
     </p>
   );
 
@@ -147,8 +147,8 @@ export function ShopifyCrawlWarning({
       icon={<ShieldWarningIcon />}
       title={
         expiredCredential?.expiresAt
-          ? "Your Shopify signature for this store has expired"
-          : "Shopify limited this crawl"
+          ? "Tu firma de Shopify para esta tienda ha caducado"
+          : "Shopify ha limitado este rastreo"
       }
       actions={
         <>
@@ -159,26 +159,27 @@ export function ShopifyCrawlWarning({
             target="_blank"
             rel="noreferrer"
           >
-            Shopify's crawler access guide
+            Guía de acceso de rastreadores de Shopify
           </a>
         </>
       }
     >
       {expiredCredential?.expiresAt ? (
         <p>
-          It ran out on{" "}
-          {new Date(expiredCredential.expiresAt).toLocaleDateString()}, so
-          requests after that went out unsigned and Shopify limited them.
+          Caducó el{" "}
+          {new Date(expiredCredential.expiresAt).toLocaleDateString("es-ES")},
+          así que las solicitudes posteriores se enviaron sin firma y Shopify
+          las limitó.
           {canStoreCrawlerAccess
-            ? " Signatures can't be renewed: create a fresh one in Shopify admin and paste it below to replace the stored values."
+            ? " Las firmas no se pueden renovar: crea una nueva en el admin de Shopify y pégala abajo para sustituir los valores guardados."
             : null}
         </p>
       ) : (
         <p>
-          Shopify rate-limits crawlers it hasn't authorized, so parts of this
-          report are missing.
+          Shopify limita la frecuencia de los rastreadores que no ha autorizado,
+          así que faltan partes de este informe.
           {canStoreCrawlerAccess
-            ? " If you own this store, authorizing OpenSEO takes about a minute."
+            ? " Si esta tienda es tuya, autorizar a OpenSEO lleva más o menos un minuto."
             : null}
         </p>
       )}
@@ -187,12 +188,12 @@ export function ShopifyCrawlWarning({
         <>
           <ol className="o-steps-list">
             <li>
-              In Shopify admin, go to Online Store → Preferences → Crawler
-              access and click Create signature.
+              En el admin de Shopify, ve a Online Store → Preferences → Crawler
+              access y haz clic en Create signature.
             </li>
             <li>
-              Pick the domain <code>{host}</code> and an expiry (up to 3
-              months).
+              Elige el dominio <code>{host}</code> y una caducidad (hasta 3
+              meses).
             </li>
             <li>Pega los dos valores abajo.</li>
           </ol>

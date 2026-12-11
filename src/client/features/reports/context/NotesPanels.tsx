@@ -61,8 +61,8 @@ export function CustomSectionsPanel({
           title="Aún no hay nada aquí"
           divider
         >
-          Agents add a section when they learn something important that has
-          nowhere else to live.
+          Los agentes añaden una sección cuando aprenden algo importante que no
+          encaja en ningún otro sitio.
         </SectionMessage>
       ) : (
         <ul className="o-cx-rows">
@@ -104,14 +104,14 @@ export function CustomSectionsPanel({
                     type="button"
                     className="o-btn o-btn-quiet o-sm o-icon-btn"
                     disabled={update.isPending}
-                    aria-label={`Edit ${title}`}
+                    aria-label={`Editar ${title}`}
                     title="Editar"
                     onClick={() => setEditingSlug(custom.slug)}
                   >
                     <PencilSimpleIcon aria-hidden />
                   </button>
                   <RemoveButton
-                    label={`Delete ${title}`}
+                    label={`Eliminar ${title}`}
                     confirmLabel="Eliminar"
                     pending={update.isPending}
                     onConfirm={() =>
@@ -167,7 +167,7 @@ function CustomSectionForm({
       </Field>
       <Field
         id={`${id}-content`}
-        label="Content"
+        label="Contenido"
         count={{ value: content.length, max: PROSE_MAX_CHARS }}
       >
         <TextArea
@@ -186,7 +186,7 @@ function CustomSectionForm({
           disabled={pending}
           onClick={onCancel}
         >
-          Cancel
+          Cancelar
         </button>
         <button
           type="submit"
@@ -194,7 +194,7 @@ function CustomSectionForm({
           disabled={pending || !content.trim()}
         >
           {pending ? <Spinner size="xs" /> : null}
-          Save
+          Guardar
         </button>
       </div>
     </form>
@@ -228,7 +228,8 @@ export function ResearchLogPanel({
           title="Aún no hay nada registrado"
           divider
         >
-          Los agentes registran aquí la investigación de pago a medida que la hacen.
+          Los agentes registran aquí la investigación de pago a medida que la
+          hacen.
         </SectionMessage>
       ) : (
         <>
@@ -259,15 +260,17 @@ export function ResearchLogPanel({
             <footer className="o-res-foot">
               <span>
                 {showAll
-                  ? `All ${researchLog.length} entries`
-                  : `Latest ${LOG_PREVIEW} of ${researchLog.length}`}
+                  ? `Las ${researchLog.length} entradas`
+                  : `Últimas ${LOG_PREVIEW} de ${researchLog.length}`}
               </span>
               <button
                 type="button"
                 className="o-btn o-btn-quiet o-sm"
                 onClick={() => setShowAll(!showAll)}
               >
-                {showAll ? "Show fewer" : `Show all ${researchLog.length}`}
+                {showAll
+                  ? "Mostrar menos"
+                  : `Mostrar las ${researchLog.length}`}
               </button>
             </footer>
           ) : null}

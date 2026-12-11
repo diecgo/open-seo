@@ -77,7 +77,7 @@ export function AgentSetup({
             <Icon aria-hidden />
             {/* "Añadir a" drops on narrow screens so both buttons fit one row. */}
             <span>
-              <span className="max-sm:sr-only">Add to </span>
+              <span className="max-sm:sr-only">Añadir a </span>
               {name}
             </span>
           </a>
@@ -86,7 +86,7 @@ export function AgentSetup({
         {connected ? (
           <p role="status" className="o-ob-plugin-ok">
             <CheckIcon aria-hidden />
-            Connected
+            Conectado
           </p>
         ) : copied ? (
           <p className="o-ob-plugin-note">

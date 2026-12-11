@@ -80,14 +80,14 @@ export function BusinessPanel({
   return (
     <Panel className="o-cx-panel" labelledBy="cx-business-title">
       <div id="cx-business" className="o-cx-anchor" />
-      <PanelHead id="cx-business-title" title="The business" />
+      <PanelHead id="cx-business-title" title="El negocio" />
       <div className="o-cx-fields">
         {nothingYet ? (
           <div className="o-cx-notice">
             <SparkleIcon aria-hidden />
             <p>
-              <b>Nothing written down yet.</b> Fill in what you can, or ask your
-              agent to draft it from your site.
+              <b>Aún no hay nada escrito.</b> Rellena lo que puedas o pide a tu
+              agente que lo redacte a partir de tu web.
             </p>
           </div>
         ) : null}
@@ -151,7 +151,7 @@ function Unsaved() {
   return (
     <span className="o-cx-unsaved">
       <i aria-hidden />
-      Unsaved
+      Sin guardar
     </span>
   );
 }

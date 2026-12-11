@@ -75,7 +75,8 @@ export function AnalyticsOnboardingStep({
         <div>
           <p className="o-ob-setting-label">Analítica de uso</p>
           <p className="o-ob-setting-desc">
-            Comparte la analítica de uso y las grabaciones de sesión para ayudar a mejorar OpenSEO.
+            Comparte la analítica de uso y las grabaciones de sesión para ayudar
+            a mejorar OpenSEO.
           </p>
         </div>
         <Switch
@@ -88,7 +89,8 @@ export function AnalyticsOnboardingStep({
         <div>
           <p className="o-ob-setting-label">Novedades del producto</p>
           <p className="o-ob-setting-desc">
-            Emails ocasionales sobre funciones nuevas y consejos. Puedes darte de baja cuando quieras.
+            Emails ocasionales sobre funciones nuevas y consejos. Puedes darte
+            de baja cuando quieras.
           </p>
         </div>
         <Switch
@@ -110,7 +112,7 @@ export function AnalyticsOnboardingStep({
               })
             }
           >
-            Continue
+            Continuar
             <ArrowRightIcon aria-hidden />
           </Btn>
         }

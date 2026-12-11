@@ -51,8 +51,8 @@ const AUTHORITY_PRESETS: Preset[] = [
   { label: "60+", min: "60", max: "" },
 ];
 const SPAM_PRESETS: Preset[] = [
-  { label: "Under 10", min: "", max: "9" },
-  { label: "Under 40", min: "", max: "39" },
+  { label: "Menos de 10", min: "", max: "9" },
+  { label: "Menos de 40", min: "", max: "39" },
   { label: "40+", min: "40", max: "" },
 ];
 const COUNT_PRESETS: Preset[] = [
@@ -66,15 +66,15 @@ export const LINK_GROUPS: FilterGroup<BacklinksTabFilterValues>[] = [
     kind: "terms",
     include: "include",
     exclude: "exclude",
-    what: "Linking page URL",
-    includePlaceholder: "blog, news",
-    excludePlaceholder: "forum, directory",
+    what: "URL de la página que enlaza",
+    includePlaceholder: "blog, noticias",
+    excludePlaceholder: "foro, directorio",
   },
   {
     kind: "range",
     min: "minDomainRank",
     max: "maxDomainRank",
-    title: "Domain authority",
+    title: "Autoridad del dominio",
     scale: "score",
     presets: AUTHORITY_PRESETS,
   },
@@ -82,7 +82,7 @@ export const LINK_GROUPS: FilterGroup<BacklinksTabFilterValues>[] = [
     kind: "range",
     min: "minLinkAuthority",
     max: "maxLinkAuthority",
-    title: "Link authority",
+    title: "Autoridad del enlace",
     scale: "score",
     presets: AUTHORITY_PRESETS,
   },
@@ -109,7 +109,7 @@ export const DOMAIN_GROUPS: FilterGroup<ReferringDomainsFilterValues>[] = [
     exclude: "exclude",
     what: "Dominio",
     includePlaceholder: "blog, .edu",
-    excludePlaceholder: "forum, directory",
+    excludePlaceholder: "foro, directorio",
   },
   {
     kind: "range",
@@ -123,7 +123,7 @@ export const DOMAIN_GROUPS: FilterGroup<ReferringDomainsFilterValues>[] = [
     kind: "range",
     min: "minRank",
     max: "maxRank",
-    title: "Domain authority",
+    title: "Autoridad del dominio",
     scale: "score",
     presets: AUTHORITY_PRESETS,
   },
@@ -166,7 +166,7 @@ export const PAGE_GROUPS: FilterGroup<TopPagesFilterValues>[] = [
     kind: "range",
     min: "minRank",
     max: "maxRank",
-    title: "Page authority",
+    title: "Autoridad de la página",
     scale: "score",
     presets: AUTHORITY_PRESETS,
   },
@@ -198,7 +198,7 @@ export function filterChips<T extends Record<string, string>>(
       if (set(group.exclude))
         chips.push({
           id: group.exclude,
-          name: "Excludes",
+          name: "Excluye",
           value: values[group.exclude],
           keys: [group.exclude],
         });
@@ -221,21 +221,23 @@ export function filterChips<T extends Record<string, string>>(
           id: group.linkType,
           name: "",
           value:
-            type === "dofollow" ? "Follow links only" : "Nofollow links only",
+            type === "dofollow"
+              ? "Solo enlaces follow"
+              : "Solo enlaces nofollow",
           keys: [group.linkType],
         });
       if (values[group.hideLost] === "true")
         chips.push({
           id: group.hideLost,
           name: "",
-          value: "Lost links hidden",
+          value: "Enlaces perdidos ocultos",
           keys: [group.hideLost],
         });
       if (values[group.hideBroken] === "true")
         chips.push({
           id: group.hideBroken,
           name: "",
-          value: "Broken links hidden",
+          value: "Enlaces rotos ocultos",
           keys: [group.hideBroken],
         });
     }

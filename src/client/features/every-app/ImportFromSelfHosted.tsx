@@ -26,10 +26,10 @@ export function ImportFromSelfHosted() {
   return (
     <Row
       label="Importar desde OpenSEO autoalojado"
-      description="Bring over the projects, history and chats from an OpenSEO you host yourself."
+      description="Trae los proyectos, el historial y los chats de un OpenSEO que alojas tú."
     >
       <Btn size="sm" onClick={() => setOpen(true)}>
-        Import
+        Importar
       </Btn>
       {open ? <ImportDialog onClose={() => setOpen(false)} /> : null}
     </Row>

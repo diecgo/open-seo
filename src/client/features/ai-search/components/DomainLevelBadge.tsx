@@ -15,7 +15,7 @@ export function DomainLevelBadge({ tooltip }: { tooltip: string }) {
         delay={150}
         render={<button type="button" className="bl-domain-tag" />}
       >
-        Whole domain
+        Todo el dominio
       </TooltipTrigger>
       <TooltipContent className="max-w-72">{tooltip}</TooltipContent>
     </Tooltip>

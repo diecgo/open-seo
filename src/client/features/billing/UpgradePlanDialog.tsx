@@ -70,14 +70,14 @@ export function UpgradePlanDialog({
 
   return (
     <GlassDialog
-      title={`Upgrade to the ${offer.name}`}
-      description="Your plan starts over today. Credits you haven’t used carry over until it renews."
+      title={`Mejora al ${offer.name}`}
+      description="Tu plan vuelve a empezar hoy. Los créditos que no hayas usado se mantienen hasta la renovación."
       busy={upgrading}
       onClose={onClose}
       actions={
         <>
           <Btn variant="quiet" disabled={upgrading} onClick={onClose}>
-            Cancel
+            Cancelar
           </Btn>
           <Btn
             variant="primary"
@@ -85,7 +85,9 @@ export function UpgradePlanDialog({
             disabled={!preview}
             onClick={() => mutation.mutate()}
           >
-            {preview ? `Pagar ${usd(preview.chargeUsd)} y mejorar` : "Mejora tu plan"}
+            {preview
+              ? `Pagar ${usd(preview.chargeUsd)} y mejorar`
+              : "Mejora tu plan"}
           </Btn>
         </>
       }
@@ -103,15 +105,15 @@ export function UpgradePlanDialog({
             </div>
             <div>
               <dt>Después</dt>
-              <dd>{usd(preview.renewalUsd)}/month</dd>
+              <dd>{usd(preview.renewalUsd)}/mes</dd>
             </div>
             <div className="o-plan-charge-credits">
               <dt>
-                Usage credits until {renewalDate(preview.renewsAt)}
+                Créditos de uso hasta el {renewalDate(preview.renewsAt)}
                 {preview.carriedUsd > 0 ? (
                   <small>
                     {usd(offer.monthlyCreditsUsd)} plan +{" "}
-                    {usd(preview.carriedUsd)} unused
+                    {usd(preview.carriedUsd)} sin usar
                   </small>
                 ) : null}
               </dt>
@@ -150,7 +152,7 @@ export function UpgradePlanDialog({
 
 // e.g. "Dec 21", like the refill date on the Billing page.
 function renewalDate(at: number) {
-  return new Date(at).toLocaleDateString(undefined, {
+  return new Date(at).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
   });

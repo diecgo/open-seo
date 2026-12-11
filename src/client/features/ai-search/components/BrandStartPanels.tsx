@@ -34,18 +34,18 @@ type Suggestion = {
 const WHAT_YOU_GET = [
   {
     icon: TrendUpIcon,
-    title: "How often AI cites it",
-    body: "Mentions in ChatGPT and Google AI Overview answers, and the search demand behind them.",
+    title: "Con qué frecuencia la cita la IA",
+    body: "Menciones en respuestas de ChatGPT y Google AI Overview, y la demanda de búsqueda que hay detrás.",
   },
   {
     icon: QuotesIcon,
-    title: "The prompts behind the mentions",
-    body: "Sample questions whose answers cite the brand, one click from Prompt Explorer.",
+    title: "Los prompts detrás de las menciones",
+    body: "Ejemplos de preguntas cuyas respuestas citan la marca, a un clic del Explorador de prompts.",
   },
   {
     icon: ChartBarIcon,
-    title: "Who else gets cited",
-    body: "The pages cited alongside it, and its share of mentions against competitors.",
+    title: "A quién más se cita",
+    body: "Las páginas citadas junto a ella y su cuota de menciones frente a los competidores.",
   },
 ];
 
@@ -96,7 +96,7 @@ export function BrandStartPanels({
                 aria-hidden
               />
             )}
-            {firstVisit ? "What a lookup shows" : "Recent lookups"}
+            {firstVisit ? "Qué muestra una búsqueda" : "Búsquedas recientes"}
           </h2>
         </div>
         {firstVisit ? (
@@ -143,7 +143,7 @@ export function BrandStartPanels({
                       <span className="truncate">
                         {item.competitors.length > 0
                           ? `vs ${item.competitors.join(", ")}`
-                          : "No competitors"}
+                          : "Sin competidores"}
                       </span>
                     </small>
                   </span>
@@ -152,7 +152,7 @@ export function BrandStartPanels({
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn o-remove"
-                  aria-label={`Remove ${item.query} from recent lookups`}
+                  aria-label={`Quitar ${item.query} de las búsquedas recientes`}
                   onClick={() => onRemove(item.timestamp)}
                 >
                   <XIcon aria-hidden />
@@ -174,7 +174,7 @@ export function BrandStartPanels({
               id="suggested-title"
             >
               <SparkleIcon className="size-4 text-(--o-ink-3)" aria-hidden />
-              Suggested for your site
+              Sugerencias para tu web
             </h2>
           </div>
           <ul className="o-tiles">
@@ -211,7 +211,7 @@ export function BrandStartPanels({
                       </b>
                       <small>{suggestion.note}</small>
                     </span>
-                    <span className="o-note o-tnum" title="Estimated cost">
+                    <span className="o-note o-tnum" title="Coste estimado">
                       ${cost.toFixed(2)}
                     </span>
                     <CaretRightIcon className="o-chev" aria-hidden />

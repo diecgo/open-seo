@@ -37,7 +37,7 @@ export function ReportViewer({ src, title }: { src: string; title: string }) {
 /** The report's opening screen in outline: title, byline, verdict, plan. */
 export function SheetPlaceholder() {
   return (
-    <div className="o-rp-sheet-wait" aria-busy aria-label="Loading the report">
+    <div className="o-rp-sheet-wait" aria-busy aria-label="Cargando el informe">
       <i style={{ width: "42%", height: 36 }} />
       <i style={{ width: "30%", marginTop: 22 }} />
       <i style={{ width: "58%", height: 16, marginTop: 52 }} />
@@ -95,7 +95,7 @@ export function FullScreenReport({
             onClick={onExit}
           >
             <ArrowsInIcon aria-hidden />
-            Exit full screen
+            Salir de pantalla completa
             <kbd className="o-kbd">Esc</kbd>
           </button>
         </div>

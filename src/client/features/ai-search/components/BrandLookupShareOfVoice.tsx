@@ -31,9 +31,9 @@ export function BrandLookupShareOfVoice({
   return (
     <>
       <div className="o-sub-head">
-        <h3 className="o-sub-title">Share of voice</h3>
+        <h3 className="o-sub-title">Cuota de voz</h3>
         {isDomainLevel ? (
-          <DomainLevelBadge tooltip="Share of voice compares whole domains. It isn't narrowed to the page or folder you searched." />
+          <DomainLevelBadge tooltip="La cuota de voz compara dominios completos. No se limita a la página o carpeta que has buscado." />
         ) : null}
       </div>
       <ol className="bl-sov">
@@ -58,7 +58,7 @@ export function BrandLookupShareOfVoice({
                 <span
                   className="bl-sov-track"
                   role="img"
-                  aria-label={`${entry.label}: ${hasData ? sharePercent(entry.sharePct ?? 0) : "no data"}`}
+                  aria-label={`${entry.label}: ${hasData ? sharePercent(entry.sharePct ?? 0) : "sin datos"}`}
                 >
                   <i style={cssVars({ "--w": `${width}%` })} />
                 </span>
@@ -73,8 +73,8 @@ export function BrandLookupShareOfVoice({
       {/* Names only the platforms actually summed: when one platform's
           comparison failed, the leaderboard must not claim both. */}
       <p className="bl-side-foot">
-        Share of mentions on{" "}
-        {shareOfVoice.platforms.map(formatPlatformLabel).join(" and ")}
+        Cuota de menciones en{" "}
+        {shareOfVoice.platforms.map(formatPlatformLabel).join(" y ")}
       </p>
     </>
   );

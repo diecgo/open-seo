@@ -87,23 +87,23 @@ function AuthConfigErrorCard({ message, onRetry }: CardProps) {
 
       {clientAuthMode === "hosted" ? (
         <p>
-          Hosted mode requires <code>BETTER_AUTH_SECRET</code> (32+ characters),{" "}
-          <code>BETTER_AUTH_URL</code>, and Google OAuth credentials on the
-          deployment.
+          El modo alojado necesita <code>BETTER_AUTH_SECRET</code> (32+
+          caracteres), <code>BETTER_AUTH_URL</code> y credenciales de Google
+          OAuth en el despliegue.
         </p>
       ) : null}
       {clientAuthMode === "everyapp" ? (
         <p>
           OpenSEO funciona detrás de un gateway de Every App, que es el que
-          Install it with <code>pnpm everyapp install</code> so it gets the
-          gateway&apos;s identity keys, and open it through the gateway.
+          Instálalo con <code>pnpm everyapp install</code> para que reciba las
+          claves de identidad del gateway, y ábrelo a través del gateway.
         </p>
       ) : null}
       {clientAuthMode === "cloudflare_access" ? (
         <p>
-          Cloudflare Access mode requires <code>TEAM_DOMAIN</code> (a full https
-          URL) and <code>POLICY_AUD</code> set on the deployment, with an Access
-          application protecting this hostname.
+          El modo Cloudflare Access necesita <code>TEAM_DOMAIN</code> (una URL
+          https completa) y <code>POLICY_AUD</code> configurados en el
+          despliegue, con una aplicación de Access que proteja este dominio.
         </p>
       ) : null}
     </StatusCard>
@@ -142,8 +142,8 @@ function UnauthenticatedErrorCard({ message, onRetry }: CardProps) {
     >
       <p>{message}</p>
       <p>
-        Esta instalación usa autenticación externa. Renueva tu sesión de
-        acceso y vuelve a intentarlo.
+        Esta instalación usa autenticación externa. Renueva tu sesión de acceso
+        y vuelve a intentarlo.
       </p>
     </StatusCard>
   );

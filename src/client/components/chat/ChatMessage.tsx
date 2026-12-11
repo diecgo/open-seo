@@ -105,7 +105,7 @@ function MessageActions({
           type="button"
           className="o-btn o-btn-quiet o-sm o-icon-btn"
           aria-label="Deshacer desde este mensaje"
-          title="Undo: remove this message and everything after it"
+          title="Deshacer: quita este mensaje y todo lo que va después"
           onClick={onUndo}
         >
           <ArrowUUpLeftIcon aria-hidden />
@@ -233,14 +233,14 @@ export function ChatMessage({
               className="o-btn o-btn-quiet o-sm"
               onClick={() => setEditing(false)}
             >
-              Cancel
+              Cancelar
             </button>
             <button
               type="button"
               className="o-btn o-btn-primary o-sm"
               onClick={submit}
             >
-              Save and resend
+              Guardar y reenviar
             </button>
           </div>
         </div>

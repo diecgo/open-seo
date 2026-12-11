@@ -96,8 +96,10 @@ export function CitationsView({
         <span className="o-ic">
           <LinkIcon aria-hidden />
         </span>
-        <h3>No citations yet</h3>
-        <p>Run your prompts to see which pages AI answers cite.</p>
+        <h3>Aún no hay citas</h3>
+        <p>
+          Ejecuta tus prompts para ver qué páginas citan las respuestas de IA.
+        </p>
       </div>
     );
   } else if (query.isError && !data) {
@@ -133,11 +135,13 @@ export function CitationsView({
   } else if (!data.rows.length) {
     body = (
       <div className="o-msg o-msg-divider o-compact">
-        <h3>{collecting ? "Recopilando respuestas" : "No citations match"}</h3>
+        <h3>
+          {collecting ? "Recopilando respuestas" : "Ninguna cita coincide"}
+        </h3>
         <p>
           {collecting
-            ? "Cited pages appear here as answers arrive."
-            : "Try another owner or more AI models."}
+            ? "Las páginas citadas aparecerán aquí a medida que lleguen las respuestas."
+            : "Prueba con otro propietario o con más modelos de IA."}
         </p>
       </div>
     );
@@ -146,15 +150,15 @@ export function CitationsView({
       <div
         className="o-tbl av-stbl"
         role="table"
-        aria-label={groupBy === "domain" ? "Cited sites" : "Cited pages"}
+        aria-label={groupBy === "domain" ? "Webs citadas" : "Páginas citadas"}
         aria-busy={query.isFetching}
         style={cssVars({ "--cols": tracks })}
       >
         <div className="o-thead" role="row">
           <span role="columnheader">
-            <span className="o-sr">Expand</span>
+            <span className="o-sr">Desplegar</span>
           </span>
-          <Th>{groupBy === "domain" ? "Site" : "Página citada"}</Th>
+          <Th>{groupBy === "domain" ? "Web" : "Página citada"}</Th>
           {columns.owner ? <Th>Propietario</Th> : null}
           <Th end>Respuestas</Th>
           {columns.prompts ? <Th end>Prompts</Th> : null}
@@ -162,7 +166,7 @@ export function CitationsView({
             <Th
               key={engine}
               end
-              help={`Answers from ${AI_ENGINE_LABELS[engine]}`}
+              help={`Respuestas de ${AI_ENGINE_LABELS[engine]}`}
             >
               <EngineMark engine={engine} />
               <span className="o-sr">{AI_ENGINE_LABELS[engine]}</span>
@@ -197,14 +201,14 @@ export function CitationsView({
     <Panel className="o-results av-view" labelledBy="av-view-title">
       <header className="o-res-head">
         <h2 className="o-sr" id="av-view-title">
-          Citations
+          Citas
         </h2>
         {views}
       </header>
       {runId ? (
         <div className="av-toolbar">
           <Seg
-            label="Group citations by"
+            label="Agrupar citas por"
             value={groupBy}
             onChange={(value) => {
               setGroupBy(value);
@@ -212,7 +216,7 @@ export function CitationsView({
             }}
             options={[
               { value: "url", label: "Páginas" },
-              { value: "domain", label: "Sites" },
+              { value: "domain", label: "Webs" },
             ]}
           />
           <Seg
@@ -223,15 +227,15 @@ export function CitationsView({
               reset();
             }}
             options={[
-              { value: "all", label: "All owners" },
-              { value: "own", label: "Yours" },
+              { value: "all", label: "Todos los propietarios" },
+              { value: "own", label: "Tuyas" },
               { value: "competitor", label: "Competidores" },
               { value: "other", label: "Tercero" },
             ]}
           />
           {state.engines.length > 1 ? (
             <EngineFilter
-              label="Filter AI models"
+              label="Filtrar modelos de IA"
               engines={state.engines}
               value={engines}
               onChange={(next) => {
@@ -255,8 +259,8 @@ export function CitationsView({
       {data && data.totalCount > 0 ? (
         <footer className="o-res-foot">
           <span>
-            {(page - 1) * PAGE + 1}–{Math.min(page * PAGE, data.totalCount)} of{" "}
-            {data.totalCount} {groupBy === "domain" ? "sites" : "pages"}
+            {(page - 1) * PAGE + 1}–{Math.min(page * PAGE, data.totalCount)} de{" "}
+            {data.totalCount} {groupBy === "domain" ? "webs" : "páginas"}
           </span>
           <Pager
             page={page}

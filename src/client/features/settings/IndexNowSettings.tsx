@@ -32,7 +32,10 @@ import { LoadError, Row, Section } from "./optic/layout";
 const urlsSchema = z.object({
   urls: z
     .string()
-    .refine((value) => splitUrls(value).length > 0, "Enter at least one URL."),
+    .refine(
+      (value) => splitUrls(value).length > 0,
+      "Introduce al menos una URL.",
+    ),
 });
 
 function splitUrls(value: string) {
@@ -138,7 +141,7 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
   });
 
   const description =
-    "Tell Bing about new and updated pages as soon as you publish them, instead of waiting for it to crawl your site. Bing also powers DuckDuckGo and Yahoo results. Google doesn't use IndexNow.";
+    "Avisa a Bing de las páginas nuevas y actualizadas en cuanto las publiques, en vez de esperar a que rastree tu web. Bing también alimenta los resultados de DuckDuckGo y Yahoo. Google no usa IndexNow.";
 
   if (setupQuery.isError) {
     return (
@@ -158,7 +161,7 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
   if (!setupQuery.data)
     return (
       <Section id="indexnow" title="IndexNow" description={description}>
-        <div role="status" aria-label="Loading IndexNow">
+        <div role="status" aria-label="Cargando IndexNow">
           <Row
             label={
               <span className="o-ws-ghost-line">
@@ -184,19 +187,19 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
   return (
     <Section id="indexnow" title="IndexNow" description={description}>
       {!domain ? (
-        <Row label="Add your website first">
+        <Row label="Primero añade tu web">
           <Link
             to="/p/$projectId/settings"
             params={{ projectId }}
             className={btnClass("secondary", "sm")}
           >
-            General settings
+            Ajustes generales
           </Link>
         </Row>
       ) : !key ? (
         <Row
           label="Configurar IndexNow"
-          description={`Creates a key that proves you own ${domain}.`}
+          description={`Crea una clave que demuestra que ${domain} es tuyo.`}
         >
           <Btn
             size="sm"
@@ -225,7 +228,7 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
                     return (
                       <div className="o-ws-stack">
                         <label htmlFor={urlsId} className="o-ws-faint">
-                          URLs, one per line
+                          URL, una por línea
                         </label>
                         <textarea
                           id={urlsId}
@@ -275,12 +278,12 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
             <div className="o-ws-agent-tip">
               <div>
                 <p>
-                  Or ask your agent:{" "}
-                  <span className="o-ws-quote">“{AGENT_PROMPT}”</span>
+                  O pídeselo a tu agente:{" "}
+                  <span className="o-ws-quote">«{AGENT_PROMPT}»</span>
                 </p>
                 <p className="o-ws-faint">
-                  If it can edit your site&rsquo;s code, it can add the key file
-                  too.
+                  Si puede editar el código de tu web, también puede añadir el
+                  archivo de clave.
                 </p>
               </div>
               <CopyButton
@@ -325,7 +328,9 @@ function KeyFileStep({
     <Step
       done={verified}
       title={
-        verified ? "Tu archivo de clave está configurado" : "Añade este archivo de clave a tu web"
+        verified
+          ? "Tu archivo de clave está configurado"
+          : "Añade este archivo de clave a tu web"
       }
     >
       {verified ? null : (
@@ -373,21 +378,22 @@ function KeyFileStep({
             <ul className="o-ws-bullets o-ws-disclosed">
               <li>
                 Web hecha con código: pon el archivo en la carpeta que tu web
-                serves as-is, often called <code>public</code> or{" "}
+                sirve tal cual, que suele llamarse <code>public</code> o{" "}
                 <code>static</code>.
               </li>
               <li>
-                WordPress: upload it with your host's file manager or SFTP to
-                the folder that holds <code>wp-config.php</code>. SEO plugins
-                like Rank Math can also submit to IndexNow for you.
+                WordPress: súbelo con el gestor de archivos de tu hosting o por
+                SFTP a la carpeta que contiene <code>wp-config.php</code>. Los
+                plugins de SEO como Rank Math también pueden enviar a IndexNow
+                por ti.
               </li>
               <li>
-                On Cloudflare: turn on Crawler Hints in Cloudflare's caching
+                En Cloudflare: activa Crawler Hints en los ajustes de caché de
                 Cloudflare y enviará por ti las páginas modificadas a IndexNow.
               </li>
               <li>
                 Los creadores de webs como Webflow, Shopify, Squarespace y Wix
-                usually don't let you add files at the root. Check whether yours
+                no suelen dejarte añadir archivos en la raíz. Comprueba si el
                 tuyo ya es compatible con IndexNow.
               </li>
             </ul>

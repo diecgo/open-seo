@@ -71,7 +71,7 @@ function relatedColumns(dimension: "query" | "page"): GridColumn<RelatedRow>[] {
       header: "Posición",
       width: "84px",
       align: "end",
-      help: "Average position. Lower is better.",
+      help: "Posición media. Cuanto más baja, mejor.",
       cell: (row) => formatPosition(row.position),
     },
   ];
@@ -92,7 +92,7 @@ function DetailLoading() {
       <div className="sp-chart-wrap">
         <div className="o-load-line sp-load-inline" role="status">
           <Spinner />
-          <span>Loading from Search Console</span>
+          <span>Cargando desde Search Console</span>
         </div>
         <span className="o-ghost sp-chart-ghost" />
       </div>
@@ -126,11 +126,11 @@ function DetailBody({
         <span className="o-ic o-bad">
           <WarningIcon aria-hidden />
         </span>
-        <h3>Couldn't load this {isQuery ? "query" : "page"}</h3>
+        <h3>No se ha podido cargar esta {isQuery ? "consulta" : "página"}</h3>
         <p>
           {getStandardErrorMessage(
             query.error,
-            "Search Console didn't respond.",
+            "Search Console no ha respondido.",
           )}
         </p>
         <div className="o-actions">
@@ -176,7 +176,7 @@ function DetailBody({
             </h3>
             {detail.related.length > 0 ? (
               <span className="o-hint">
-                Top {detail.related.length} by clicks
+                Las {detail.related.length} primeras por clics
               </span>
             ) : null}
           </div>

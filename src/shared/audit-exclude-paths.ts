@@ -14,7 +14,7 @@ const excludePathSchema = z
   .trim()
   .min(1)
   .max(MAX_EXCLUDE_PATH_LENGTH, {
-    error: `Each excluded path can be at most ${MAX_EXCLUDE_PATH_LENGTH} characters.`,
+    error: `Cada ruta excluida puede tener como máximo ${MAX_EXCLUDE_PATH_LENGTH} caracteres.`,
   })
   .refine((pattern) => /^[/*]\S*$/.test(pattern), {
     error: (issue) =>
@@ -24,7 +24,7 @@ const excludePathSchema = z
 export const excludePathsSchema = z
   .array(excludePathSchema)
   .max(MAX_EXCLUDE_PATHS, {
-    error: `You can exclude up to ${MAX_EXCLUDE_PATHS} paths.`,
+    error: `Puedes excluir hasta ${MAX_EXCLUDE_PATHS} rutas.`,
   });
 
 /** One pattern per line, as typed in the launch form. */

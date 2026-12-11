@@ -123,7 +123,7 @@ export function LoadingPanels({ target }: { target: string }) {
         <header className="o-res-head">
           <span className="o-ghost" style={{ width: 280, height: 14 }} />
         </header>
-        <GhostRows tab="backlinks" label={`Looking up ${target}`} />
+        <GhostRows tab="backlinks" label={`Buscando ${target}`} />
       </section>
     </>
   );
@@ -150,8 +150,8 @@ export function LookupError({
         </span>
         <h3>
           {outOfCredits
-            ? "You're out of credits"
-            : "This lookup didn't go through"}
+            ? "Te has quedado sin créditos"
+            : "No se ha podido completar la búsqueda"}
         </h3>
         <p>{message}</p>
         <div className="o-actions">

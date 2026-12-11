@@ -74,7 +74,7 @@ export function describeSchedule(
   time: LocalScheduleTime,
 ): string {
   const date = nextLocalOccurrence(time);
-  const localTime = date.toLocaleTimeString([], {
+  const localTime = date.toLocaleTimeString("es-ES", {
     hour: "numeric",
     minute: "2-digit",
   });
@@ -89,7 +89,7 @@ export function describeSchedule(
       : "";
   const when =
     interval === "daily"
-      ? "daily"
+      ? "cada día"
       : interval === "weekly"
         ? `cada ${WEEKDAYS[time.weekday].toLowerCase()}`
         : "el último día de cada mes";
@@ -97,7 +97,7 @@ export function describeSchedule(
 }
 
 export function formatNextCheck(nextCheckAt: string): string {
-  return parseDbTimestamp(nextCheckAt).toLocaleString([], {
+  return parseDbTimestamp(nextCheckAt).toLocaleString("es-ES", {
     weekday: "short",
     month: "short",
     day: "numeric",

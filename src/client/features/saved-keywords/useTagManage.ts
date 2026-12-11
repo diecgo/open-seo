@@ -42,7 +42,12 @@ export function useTagManage(projectId: string) {
       await invalidate();
       toast.success("Etiqueta actualizada");
     } catch (error) {
-      toast.error(getStandardErrorMessage(error, "Could not update tag"));
+      toast.error(
+        getStandardErrorMessage(
+          error,
+          "No se ha podido actualizar la etiqueta",
+        ),
+      );
     } finally {
       markBusy(input.tagId, false);
     }

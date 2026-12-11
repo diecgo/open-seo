@@ -145,9 +145,12 @@ export function PerformanceTable({
           <span
             className="o-code"
             data-tone="bad"
-            title={row.errorMessage ?? "Lighthouse no ha devuelto puntuaciones por categoría"}
+            title={
+              row.errorMessage ??
+              "Lighthouse no ha devuelto puntuaciones por categoría"
+            }
           >
-            Failed
+            Fallida
           </span>
         ) : (
           <Score score={row.performanceScore} />
@@ -174,7 +177,7 @@ export function PerformanceTable({
     {
       id: "lcpMs",
       header: "LCP",
-      help: "Largest Contentful Paint: when the main content shows",
+      help: "Largest Contentful Paint: cuándo aparece el contenido principal",
       width: "80px",
       align: "end",
       sortable: true,
@@ -189,7 +192,7 @@ export function PerformanceTable({
     {
       id: "cls",
       header: "CLS",
-      help: "Cumulative Layout Shift: how much the page jumps while loading",
+      help: "Cumulative Layout Shift: cuánto se mueve la página mientras carga",
       width: "72px",
       align: "end",
       sortable: true,
@@ -200,7 +203,7 @@ export function PerformanceTable({
     {
       id: "inpMs",
       header: "INP",
-      help: "Interaction to Next Paint: how fast the page answers a click",
+      help: "Interaction to Next Paint: lo rápido que responde la página a un clic",
       width: "80px",
       align: "end",
       sortable: true,
@@ -211,7 +214,7 @@ export function PerformanceTable({
     {
       id: "ttfbMs",
       header: "TTFB",
-      help: "Time to First Byte: how long the server took to start answering",
+      help: "Time to First Byte: cuánto tardó el servidor en empezar a responder",
       width: "84px",
       align: "end",
       sortable: true,
@@ -237,15 +240,15 @@ export function PerformanceTable({
           <MagnifyingGlassIcon aria-hidden />
           <input
             value={filters.query}
-            placeholder="Search pages"
-            aria-label="Search Lighthouse checks by page"
+            placeholder="Buscar páginas"
+            aria-label="Buscar comprobaciones de Lighthouse por página"
             onChange={(event) => set({ query: event.target.value })}
           />
           {filters.query ? (
             <button
               type="button"
               className="o-clear"
-              aria-label="Clear search"
+              aria-label="Borrar búsqueda"
               onClick={() => set({ query: "" })}
             >
               <XIcon aria-hidden />
@@ -262,14 +265,14 @@ export function PerformanceTable({
         <span className="o-grow" />
         <span className="o-tools-count o-tnum">
           {filtered
-            ? `${fmtInt(visible.length)} of ${fmtInt(rows.length)} checks`
-            : `${fmtInt(rows.length)} checks`}
+            ? `${fmtInt(visible.length)} de ${fmtInt(rows.length)} comprobaciones`
+            : `${fmtInt(rows.length)} comprobaciones`}
         </span>
       </div>
       {visible.length === 0 ? (
         <SectionMessage
           icon={MagnifyingGlassMinusIcon}
-          title="No checks match"
+          title="Ninguna comprobación coincide"
           divider
           actions={
             <button
@@ -277,14 +280,14 @@ export function PerformanceTable({
               className="o-btn o-btn-secondary o-sm"
               onClick={() => setFilters(EMPTY_PERFORMANCE_FILTERS)}
             >
-              Clear search and filters
+              Borrar búsqueda y filtros
             </button>
           }
         />
       ) : (
         <>
           <DataGrid
-            label="Lighthouse checks"
+            label="Comprobaciones de Lighthouse"
             columns={columns}
             rows={visible}
             getRowId={(row) => row.id}
@@ -296,7 +299,7 @@ export function PerformanceTable({
                   : {
                       field,
                       dir:
-                        field === "pagePath" || field.endsWith("Dificultad")
+                        field === "pagePath" || field.endsWith("Score")
                           ? "asc"
                           : "desc",
                     },
@@ -311,7 +314,7 @@ export function PerformanceTable({
                   className="o-btn o-btn-quiet o-sm"
                   onClick={() => open(row)}
                 >
-                  Issues
+                  Problemas
                   <CaretRightIcon aria-hidden />
                 </button>
               ) : null
@@ -319,15 +322,15 @@ export function PerformanceTable({
           />
           <footer className="o-res-foot">
             <span>
-              Scores:{" "}
+              Puntuaciones:{" "}
               <span className="o-score-key" data-band="good">
-                90+ good
+                90+ buena
               </span>
               <span className="o-score-key" data-band="fair">
-                50–89 needs work
+                50–89 mejorable
               </span>
               <span className="o-score-key" data-band="poor">
-                under 50 poor
+                menos de 50 mala
               </span>
             </span>
           </footer>

@@ -24,13 +24,13 @@ const ALPHA2 = new Map(
 
 const regionNames =
   typeof Intl.DisplayNames === "function"
-    ? new Intl.DisplayNames(["en"], { type: "region" })
+    ? new Intl.DisplayNames(["es-ES"], { type: "region" })
     : null;
 
 /** "United States" for "usa"; the code in capitals when it isn't known. */
 export function countryName(alpha3: string): string {
   const code = alpha3.toLowerCase();
-  if (code === "zzz") return "Unknown region";
+  if (code === "zzz") return "Región desconocida";
   const alpha2 = ALPHA2.get(code);
   if (!alpha2 || !regionNames) return code.toUpperCase();
   try {

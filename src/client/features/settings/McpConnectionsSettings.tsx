@@ -81,7 +81,7 @@ export function McpConnectionsSettings() {
       width: "120px",
       cell: (connection) => (
         <span className="o-ws-muted">
-          {new Date(connection.createdAt).toLocaleDateString()}
+          {new Date(connection.createdAt).toLocaleDateString("es-ES")}
         </span>
       ),
     },
@@ -91,11 +91,11 @@ export function McpConnectionsSettings() {
     <Section
       title="Agentes conectados"
       count={connectionsQuery.data?.length || undefined}
-      description="AI clients signed in to OpenSEO with OAuth or added through Stripe Projects."
+      description="Clientes de IA que han iniciado sesión en OpenSEO con OAuth o se han añadido con Stripe Projects."
       flush
     >
       {connectionsQuery.isPending ? (
-        <GhostMessage label="Loading connected agents" />
+        <GhostMessage label="Cargando agentes conectados" />
       ) : connectionsQuery.data === undefined ? (
         <LoadError
           error={connectionsQuery.error}
@@ -107,9 +107,10 @@ export function McpConnectionsSettings() {
         <SectionMessage
           compact
           icon={TerminalWindowIcon}
-          title="No agents connected yet"
+          title="Aún no hay agentes conectados"
         >
-          Agents you sign in from Agent setup show up here.
+          Aquí aparecen los agentes con los que inicies sesión desde Configura
+          tu agente.
         </SectionMessage>
       ) : (
         <DataGrid
@@ -122,7 +123,7 @@ export function McpConnectionsSettings() {
             <button
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn o-ws-quiet-danger"
-              aria-label={`Disconnect ${connection.clientName}`}
+              aria-label={`Desconectar ${connection.clientName}`}
               title="Desconectar"
               onClick={() => setDisconnecting(connection)}
             >
@@ -134,7 +135,7 @@ export function McpConnectionsSettings() {
 
       {disconnecting ? (
         <ConfirmAction
-          title={`¿Desconectar “${disconnecting.clientName}”?`}
+          title={`¿Desconectar «${disconnecting.clientName}»?`}
           confirmLabel="Desconectar"
           pending={disconnectMutation.isPending}
           onClose={() => setDisconnecting(null)}

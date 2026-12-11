@@ -133,9 +133,9 @@ export function groupSummary(
 ): [string, string] {
   switch (group) {
     case "include":
-      return ["Includes", parseTerms(values.include).join(", ")];
+      return ["Incluye", parseTerms(values.include).join(", ")];
     case "exclude":
-      return ["Excludes", parseTerms(values.exclude).join(", ")];
+      return ["Excluye", parseTerms(values.exclude).join(", ")];
     case "volume":
       return ["Volumen", rangeText(values.minVol, values.maxVol, fmtCompact)];
     case "kd":

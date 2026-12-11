@@ -16,7 +16,7 @@ export function ModelIcon({ k }: { k: keyof typeof ENGINES }) {
   return <EngineIcon engine={ENGINES[k]} className="pe-model-ic" aria-hidden />;
 }
 
-const relative = new Intl.RelativeTimeFormat("en", {
+const relative = new Intl.RelativeTimeFormat("es-ES", {
   numeric: "auto",
   style: "short",
 });

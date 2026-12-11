@@ -105,7 +105,7 @@ export function SavedKeywordsPanel(props: Props) {
                 params={{ projectId: props.projectId }}
                 className="o-btn o-btn-primary"
               >
-                Open Keyword Research
+                Abrir Palabras clave
               </Link>
               <button
                 type="button"
@@ -118,8 +118,9 @@ export function SavedKeywordsPanel(props: Props) {
             </>
           }
         >
-          Save keywords from Keyword Research to tag them, compare their numbers
-          and export them here. Or import a list you already have.
+          Guarda palabras desde la página Palabras clave para etiquetarlas,
+          comparar sus datos y exportarlas aquí. O importa una lista que ya
+          tengas.
         </SectionMessage>
       </section>
     );
@@ -141,11 +142,11 @@ export function SavedKeywordsPanel(props: Props) {
     >
       <header className="o-res-head">
         <h2 className="o-panel-title" id="sk-title">
-          Keywords
+          Palabras clave
           {hasData ? (
             <span className="o-count">
               {filtered && total != null
-                ? `${fmtInt(shown)} of ${fmtInt(total)}`
+                ? `${fmtInt(shown)} de ${fmtInt(total)}`
                 : fmtInt(shown)}
             </span>
           ) : null}
@@ -162,7 +163,7 @@ export function SavedKeywordsPanel(props: Props) {
         {hasData ? (
           <ExportMenu
             disabled={shown === 0 || props.exporting}
-            label={`Export ${fmtInt(shown)} ${filtered ? "filtered " : ""}${shown === 1 ? "keyword" : "keywords"}`}
+            label={`Exportar ${fmtInt(shown)} ${shown === 1 ? "palabra clave" : "palabras clave"}${filtered ? (shown === 1 ? " filtrada" : " filtradas") : ""}`}
             onExport={props.onExport}
           />
         ) : null}
@@ -194,7 +195,7 @@ export function SavedKeywordsPanel(props: Props) {
         <SectionMessage
           icon={WarningIcon}
           tone="bad"
-          title="Saved keywords didn't load"
+          title="No se han podido cargar las palabras guardadas"
           divider
           actions={<RetryButton error={loadError} />}
         >
@@ -234,13 +235,13 @@ export function SavedKeywordsPanel(props: Props) {
               <footer className="o-res-foot">
                 <span className="o-tnum">
                   {range.pageCount > 1
-                    ? `${fmtInt(range.start)}–${fmtInt(range.end)} of ${fmtInt(shown)} keywords`
-                    : `${fmtInt(shown)} ${shown === 1 ? "keyword" : "keywords"}`}
+                    ? `${fmtInt(range.start)}–${fmtInt(range.end)} de ${fmtInt(shown)} palabras clave`
+                    : `${fmtInt(shown)} ${shown === 1 ? "palabra clave" : "palabras clave"}`}
                 </span>
                 <div className="o-right">
                   {shown > SAVED_KEYWORD_PAGE_SIZES[0] ? (
                     <>
-                      <span>Rows</span>
+                      <span>Filas</span>
                       <Seg
                         size="sm"
                         label="Filas por página"
@@ -357,7 +358,9 @@ function NoMatches(props: Props) {
           .map((tag) => tag.name);
         found = {
           label:
-            names.length === 1 ? `the “${names[0]}” tag` : "the tag filter",
+            names.length === 1
+              ? `la etiqueta «${names[0]}»`
+              : "el filtro de etiquetas",
           gain,
           remove: () => onTagsChange([]),
         };
@@ -387,7 +390,7 @@ function NoMatches(props: Props) {
               className="o-btn o-btn-secondary o-sm"
               onClick={best.remove}
             >
-              Remove {best.label}
+              Quitar {best.label}
             </button>
           ) : null}
           <button
@@ -395,14 +398,14 @@ function NoMatches(props: Props) {
             className="o-btn o-btn-quiet o-sm"
             onClick={props.onClearAll}
           >
-            Clear all filters
+            Borrar todos los filtros
           </button>
         </>
       }
     >
       {best
-        ? `Removing ${best.label} brings back ${fmtInt(best.gain)} ${best.gain === 1 ? "keyword" : "keywords"}.`
-        : "Try a wider range, fewer words, or another tag."}
+        ? `Si quitas ${best.label}, vuelven ${fmtInt(best.gain)} ${best.gain === 1 ? "palabra clave" : "palabras clave"}.`
+        : "Prueba con un rango más amplio, menos palabras u otra etiqueta."}
     </SectionMessage>
   );
 }

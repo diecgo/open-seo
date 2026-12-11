@@ -31,7 +31,7 @@ function formSchema(takenNames: Set<string>) {
       .min(1, "Ponle un nombre a la plantilla.")
       .refine(
         (name) => !takenNames.has(name.toLowerCase()),
-        "Another template in this project has this name.",
+        "Ya hay otra plantilla con este nombre en el proyecto.",
       ),
     description: z
       .string()
@@ -45,22 +45,22 @@ function formSchema(takenNames: Set<string>) {
 }
 type Values = z.infer<ReturnType<typeof formSchema>>;
 
-const INSTRUCTIONS_PLACEHOLDER = `Audience: the client's marketing lead, not technical.
+const INSTRUCTIONS_PLACEHOLDER = `Público: el responsable de marketing del cliente, sin perfil técnico.
 Secciones, en orden: Dónde estamos / Qué hicimos este mes / Qué se movió / Qué esperar.
 Tono: claro y seguro. Explica cada término SEO. Sin exclamaciones.
 Firma como: Acme SEO
-Accent: #1C4ED8`;
+Acento: #1C4ED8`;
 
 /**
  * The lines a good brief has, from the placeholder above. Each one the
  * instructions lack is offered as a chip that starts the line.
  */
 const OUTLINE = [
-  { label: "Audience", start: "Audience: " },
-  { label: "Sections", start: "Sections, in order: " },
-  { label: "Tone", start: "Tone: " },
-  { label: "Sign-off", start: "Sign off as: " },
-  { label: "Accent colour", start: "Accent: #" },
+  { label: "Público", start: "Público: " },
+  { label: "Secciones", start: "Secciones, en orden: " },
+  { label: "Tono", start: "Tono: " },
+  { label: "Firma", start: "Firma como: " },
+  { label: "Color de acento", start: "Acento: #" },
 ];
 
 const hasLine = (text: string, start: string) => {
@@ -164,7 +164,7 @@ export function TemplateEditor({
   const errorMessage = saveMutation.isError
     ? saveMutation.error instanceof Error && saveMutation.error.message
       ? saveMutation.error.message
-      : "Couldn't save the template. Try again."
+      : "No se ha podido guardar la plantilla. Vuelve a intentarlo."
     : null;
 
   return (
@@ -182,14 +182,14 @@ export function TemplateEditor({
                   onClick={onDelete}
                 >
                   <TrashIcon aria-hidden />
-                  Delete
+                  Eliminar
                 </button>
               ) : null
             }
           >
             {template ? (
               <span className="o-tp-when" title={fullDate(template.updatedAt)}>
-                Updated {formatRelativeTime(template.updatedAt)}
+                Actualizada {formatRelativeTime(template.updatedAt)}
               </span>
             ) : null}
           </PanelHead>
@@ -212,7 +212,7 @@ export function TemplateEditor({
                       id={`${id}-name`}
                       name={field.name}
                       value={field.state.value}
-                      placeholder="e.g. Monthly client check-in"
+                      placeholder="p. ej., Seguimiento mensual del cliente"
                       maxLength={REPORT_TEMPLATE_MAX_NAME_CHARS}
                       aria-invalid={error ? true : undefined}
                       aria-describedby={error ? `${id}-name-hint` : undefined}
@@ -232,8 +232,8 @@ export function TemplateEditor({
                 return (
                   <Field
                     id={`${id}-description`}
-                    label="When to use it"
-                    hint="One line. This is what an agent reads to decide whether this template fits."
+                    label="Cuándo usarla"
+                    hint="Una línea. Es lo que lee el agente para decidir si esta plantilla encaja."
                     error={error}
                     count={{
                       value: field.state.value.length,
@@ -244,7 +244,7 @@ export function TemplateEditor({
                       id={`${id}-description`}
                       name={field.name}
                       value={field.state.value}
-                      placeholder="e.g. The monthly update we send retainer clients."
+                      placeholder="p. ej., La actualización mensual que enviamos a los clientes con cuota fija."
                       maxLength={REPORT_TEMPLATE_MAX_DESCRIPTION_CHARS}
                       aria-invalid={error ? true : undefined}
                       aria-describedby={`${id}-description-hint`}
@@ -268,7 +268,7 @@ export function TemplateEditor({
                     meta={
                       missing.length > 0 ? (
                         <span className="o-tp-outline">
-                          <span>Add a line</span>
+                          <span>Añadir una línea</span>
                           {missing.map((item) => (
                             <button
                               key={item.label}
@@ -334,7 +334,7 @@ export function TemplateEditor({
                 ) : dirty ? (
                   <p className="o-tp-unsaved">
                     <i aria-hidden />
-                    Unsaved changes
+                    Cambios sin guardar
                   </p>
                 ) : null}
                 <span className="o-grow" />
@@ -345,7 +345,7 @@ export function TemplateEditor({
                     disabled={submitting}
                     onClick={onCancelNew}
                   >
-                    Cancel
+                    Cancelar
                   </button>
                 ) : !isNew && dirty ? (
                   <button
@@ -357,7 +357,7 @@ export function TemplateEditor({
                       form.reset(initial);
                     }}
                   >
-                    Discard changes
+                    Descartar cambios
                   </button>
                 ) : null}
                 <button

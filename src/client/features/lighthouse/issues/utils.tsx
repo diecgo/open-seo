@@ -4,13 +4,13 @@ import type { CategoryTab, LighthouseIssue } from "./types";
 const ISSUE_HEADERS = [
   "Categoría",
   "Gravedad",
-  "Dificultad",
+  "Puntuación",
   "Título",
-  "Display Value",
+  "Valor mostrado",
   "Descripción",
-  "Impact (ms)",
-  "Impact (bytes)",
-  "Affected Items",
+  "Impacto (ms)",
+  "Impacto (bytes)",
+  "Elementos afectados",
 ];
 
 function issuesToRows(issues: LighthouseIssue[]): CsvValue[][] {
@@ -32,8 +32,9 @@ export function issuesToTable(issues: LighthouseIssue[]) {
 }
 
 export function categoryLabel(category: CategoryTab) {
-  if (category === "best-practices") return "Best practices";
+  if (category === "best-practices") return "Buenas prácticas";
   if (category === "all") return "Todas";
   if (category === "seo") return "SEO";
-  return `${category.charAt(0).toUpperCase()}${category.slice(1)}`;
+  if (category === "performance") return "Rendimiento";
+  return "Accesibilidad";
 }

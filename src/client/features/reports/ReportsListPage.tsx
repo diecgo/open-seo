@@ -64,7 +64,7 @@ export function ReportsListPage({ projectId }: { projectId: string }) {
         <SectionMessage
           icon={WarningIcon}
           tone="bad"
-          title="Couldn't load your reports"
+          title="No se han podido cargar tus informes"
           actions={
             <RetryButton
               pending={reportsQuery.isFetching}
@@ -72,7 +72,7 @@ export function ReportsListPage({ projectId }: { projectId: string }) {
             />
           }
         >
-          {getStandardErrorMessage(reportsQuery.error, "Something went wrong.")}
+          {getStandardErrorMessage(reportsQuery.error, "Algo ha fallado.")}
         </SectionMessage>
       </Panel>
     );
@@ -97,7 +97,7 @@ export function ReportsListPage({ projectId }: { projectId: string }) {
         head={
           <PageHead
             title="Informes"
-            description="What your agents found, written up as reports you can read, share and print."
+            description="Lo que han encontrado tus agentes, redactado en informes que puedes leer, compartir e imprimir."
             actions={
               <Link
                 className="o-btn o-btn-secondary"
@@ -105,7 +105,7 @@ export function ReportsListPage({ projectId }: { projectId: string }) {
                 params={{ projectId }}
               >
                 <LayoutIcon aria-hidden />
-                Templates
+                Plantillas
               </Link>
             }
           />
@@ -204,10 +204,10 @@ function ReportsPanel({
           {report.shareToken ? (
             <span
               className="o-rp-public"
-              title="Anyone with the link can read it"
+              title="Cualquiera con el enlace puede leerlo"
             >
               <GlobeIcon aria-hidden />
-              Public
+              Público
             </span>
           ) : null}
         </span>
@@ -225,7 +225,9 @@ function ReportsPanel({
         return (
           <span
             className="o-rp-kind"
-            title={kind.template ? "Written from a template" : undefined}
+            title={
+              kind.template ? "Escrito a partir de una plantilla" : undefined
+            }
           >
             {kind.template ? <LayoutIcon aria-hidden /> : null}
             {kind.label}
@@ -264,10 +266,10 @@ function ReportsPanel({
     <Panel className="o-results" labelledBy="reports-title">
       <PanelHead
         id="reports-title"
-        title="All reports"
+        title="Todos los informes"
         count={
           filtered
-            ? `${fmtInt(rows.length)} of ${fmtInt(reports.length)}`
+            ? `${fmtInt(rows.length)} de ${fmtInt(reports.length)}`
             : fmtInt(reports.length)
         }
       >
@@ -279,8 +281,8 @@ function ReportsPanel({
         <div className="o-error-strip" role="alert">
           <WarningIcon aria-hidden />
           <span>
-            Couldn't refresh the list.{" "}
-            {getStandardErrorMessage(refetchError, "Something went wrong.")}
+            No se ha podido actualizar la lista.{" "}
+            {getStandardErrorMessage(refetchError, "Algo ha fallado.")}
           </span>
           <RetryButton pending={refetching} onClick={onRetry} />
         </div>
@@ -288,7 +290,7 @@ function ReportsPanel({
       {rows.length === 0 ? (
         <SectionMessage
           icon={MagnifyingGlassMinusIcon}
-          title={`No reports match “${query.trim()}”`}
+          title={`Ningún informe coincide con «${query.trim()}»`}
           divider
           actions={
             <button
@@ -296,7 +298,7 @@ function ReportsPanel({
               className="o-btn o-btn-secondary o-sm"
               onClick={() => setQuery("")}
             >
-              Clear filter
+              Borrar filtro
             </button>
           }
         />
@@ -322,15 +324,15 @@ function ReportsPanel({
                 href={`/r/${report.id}`}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Open ${report.title} in a new tab`}
-                title="Open in a new tab"
+                aria-label={`Abrir ${report.title} en una pestaña nueva`}
+                title="Abrir en una pestaña nueva"
               >
                 <ArrowSquareOutIcon aria-hidden />
               </a>
               <button
                 type="button"
                 className="o-btn o-btn-quiet o-sm o-icon-btn"
-                aria-label={`Delete ${report.title}`}
+                aria-label={`Eliminar ${report.title}`}
                 title="Eliminar"
                 onClick={() => onDelete(report)}
               >
@@ -343,7 +345,8 @@ function ReportsPanel({
       {reports.length >= REPORT_APP_LIST_LIMIT ? (
         <footer className="o-res-foot">
           <span>
-            Showing the {fmtInt(REPORT_APP_LIST_LIMIT)} most recent reports.
+            Se muestran los {fmtInt(REPORT_APP_LIST_LIMIT)} informes más
+            recientes.
           </span>
         </footer>
       ) : null}
@@ -364,8 +367,8 @@ function FilterField({
       <input
         type="search"
         value={value}
-        placeholder="Filter by title or type"
-        aria-label="Filter reports"
+        placeholder="Filtrar por título o tipo"
+        aria-label="Filtrar informes"
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "Escape" && value) {
@@ -378,7 +381,7 @@ function FilterField({
         <button
           type="button"
           className="o-rp-clear"
-          aria-label="Clear filter"
+          aria-label="Borrar filtro"
           onClick={() => onChange("")}
         >
           <XIcon aria-hidden />

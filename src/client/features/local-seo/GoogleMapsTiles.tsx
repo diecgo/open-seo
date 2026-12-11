@@ -54,16 +54,17 @@ export function GoogleMapsTiles({ projectId }: { projectId: string }) {
         ref={note}
         className="o-ls-map-note"
         role="status"
-        title="Google Maps tiles couldn't load. Check the map key's access and quota."
+        title="No se han podido cargar los mosaicos de Google Maps. Revisa el acceso y la cuota de la clave del mapa."
       >
         <MapPinIcon aria-hidden />
         <span>
-          <b>Map unavailable</b> Google Maps tiles couldn't load.
+          <b>Mapa no disponible</b> No se han podido cargar los mosaicos de
+          Google Maps.
         </span>
         <button
           type="button"
           className="o-ls-x"
-          aria-label="Try loading the map again"
+          aria-label="Volver a cargar el mapa"
           title="Reintentar"
           disabled={copyright.isFetching}
           onClick={() => void copyright.refetch()}

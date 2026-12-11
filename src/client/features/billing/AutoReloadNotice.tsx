@@ -32,7 +32,7 @@ const CARD_FAILURES: Record<string, string> = {
 };
 
 function formatDate(epochMs: number) {
-  return new Date(epochMs).toLocaleDateString(undefined, {
+  return new Date(epochMs).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
   });
@@ -73,8 +73,8 @@ export function AutoReloadNotice({
           </>
         ) : (
           <>
-            Auto-reload isn&rsquo;t working right now. Buy credits above and
-            email {SUPPORT_EMAIL}.
+            La recarga automática no funciona ahora mismo. Compra créditos
+            arriba y escribe a {SUPPORT_EMAIL}.
           </>
         )}
       </Note>
@@ -93,14 +93,15 @@ export function AutoReloadNotice({
         action={
           onRaise && canRaise ? (
             <Btn size="sm" pending={pending} onClick={() => onRaise(raised)}>
-              Raise budget to ${raised}
+              Subir presupuesto a ${raised}
             </Btn>
           ) : null
         }
       >
-        You&rsquo;ve hit your ${saved.monthlyLimitUsd} monthly budget, so top-up
-        credits are paused{resetDate ? ` until ${resetDate}` : ""}.
-        {canRaise ? " Raise it to keep going." : ""}
+        Has llegado a tu presupuesto mensual de ${saved.monthlyLimitUsd}, así
+        que los créditos de recarga están en pausa
+        {resetDate ? ` hasta el ${resetDate}` : ""}.
+        {canRaise ? " Súbelo para seguir." : ""}
       </Note>
     );
   }

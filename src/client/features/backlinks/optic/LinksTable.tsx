@@ -87,7 +87,7 @@ const bareDomain = (domain: string | null) =>
 function FollowCell({ row }: { row: BacklinksRow }) {
   if (row.isDofollow == null) return <span className="o-nil">–</span>;
   const word = row.relAttributes.includes("sponsored")
-    ? "Sponsored"
+    ? "Patrocinado"
     : row.relAttributes.includes("ugc")
       ? "UGC"
       : row.isDofollow
@@ -120,14 +120,15 @@ function SourceCell({
         {item.status === "loading" ? (
           <>
             <Spinner size="xs" />
-            Loading the other links from {bareDomain(item.domain)}
+            Cargando los demás enlaces de {bareDomain(item.domain)}
           </>
         ) : item.status === "error" ? (
           <span className="bl-bad">
-            Couldn't load the other links from {bareDomain(item.domain)}.
+            No se han podido cargar los demás enlaces de{" "}
+            {bareDomain(item.domain)}.
           </span>
         ) : (
-          `No other links from ${bareDomain(item.domain)}.`
+          `No hay más enlaces de ${bareDomain(item.domain)}.`
         )}
       </span>
     );
@@ -150,7 +151,7 @@ function SourceCell({
           type="button"
           className="bl-chev"
           aria-expanded={item.expanded}
-          aria-label={`${item.expanded ? "Hide" : "Show"} all links from ${domain}`}
+          aria-label={`${item.expanded ? "Ocultar" : "Mostrar"} todos los enlaces de ${domain}`}
           tabIndex={-1}
           onClick={(event) => {
             event.stopPropagation();
@@ -171,8 +172,8 @@ function SourceCell({
       </span>
       {row.isLost ? <span className="bl-flag bl-flag-bad">Perdido</span> : null}
       {row.isBroken ? (
-        <span className="bl-flag" title="This link points to a broken page">
-          Broken
+        <span className="bl-flag" title="Este enlace apunta a una página rota">
+          Roto
         </span>
       ) : null}
     </span>
@@ -197,7 +198,7 @@ function AnchorCell({ row }: { row: BacklinksRow }) {
       {row.linksCount != null && row.linksCount > 1 ? (
         <span
           className="bl-times"
-          title={`This page links here ${row.linksCount} times`}
+          title={`Esta página enlaza aquí ${row.linksCount} veces`}
         >
           ×{row.linksCount}
         </span>
@@ -233,7 +234,7 @@ export function LinksTable({
   const columns: GridColumn<LinkDisplayRow>[] = [
     {
       id: "source",
-      header: "Linking page",
+      header: "Página que enlaza",
       width: "minmax(160px, 2.4fr)",
       cell: (item) => <SourceCell item={item} onToggle={toggle} />,
     },
@@ -246,7 +247,7 @@ export function LinksTable({
     },
     {
       id: "target",
-      header: "Links to",
+      header: "Enlaza a",
       width: "minmax(110px, 0.9fr)",
       hideBelow: 1000,
       cell: linkCell((row) =>
@@ -261,39 +262,39 @@ export function LinksTable({
     },
     {
       id: "follow",
-      header: "Follow",
-      help: "Follow links pass authority to the page. Nofollow, UGC and sponsored links ask search engines not to.",
+      header: "Seguimiento",
+      help: "Los enlaces follow transmiten autoridad a la página. Los nofollow, UGC y patrocinados piden a los buscadores que no lo hagan.",
       width: "96px",
       hideBelow: 640,
       cell: linkCell((row) => <FollowCell row={row} />),
     },
     {
       id: "domainRank",
-      header: "Domain authority",
-      help: `Authority of the linking site. ${AUTHORITY_HELP}`,
+      header: "Autoridad del dominio",
+      help: `Autoridad del sitio que enlaza. ${AUTHORITY_HELP}`,
       width: "136px",
       align: "end",
       sortable: true,
       cell: linkCell((row) => (
-        <Authority value={row.domainFromRank} label="Domain authority" />
+        <Authority value={row.domainFromRank} label="Autoridad del dominio" />
       )),
     },
     {
       id: "rank",
-      header: "Link authority",
-      help: `Authority this one link carries, from the linking page's own authority and how many links it gives out. ${AUTHORITY_HELP}`,
+      header: "Autoridad del enlace",
+      help: `Autoridad que transmite este enlace, según la autoridad de la página que enlaza y cuántos enlaces salientes tiene. ${AUTHORITY_HELP}`,
       width: "124px",
       align: "end",
       sortable: true,
       hideBelow: 1200,
       cell: linkCell((row) => (
-        <Authority value={row.rank} label="Link authority" />
+        <Authority value={row.rank} label="Autoridad del enlace" />
       )),
     },
     {
       id: "spamScore",
       header: "Spam",
-      help: `Spam score of the link, 0–100. ${SPAM_HELP}`,
+      help: `Puntuación de spam del enlace, de 0 a 100. ${SPAM_HELP}`,
       width: "72px",
       align: "end",
       sortable: true,
@@ -303,7 +304,7 @@ export function LinksTable({
     {
       id: "firstSeen",
       header: "Visto por primera vez",
-      help: "When the crawler first found this link",
+      help: "Cuándo encontró el rastreador este enlace por primera vez",
       width: "104px",
       align: "end",
       sortable: true,
@@ -323,7 +324,7 @@ export function LinksTable({
 
   return (
     <DataGrid
-      label="Links"
+      label="Enlaces"
       actionsWidth="72px"
       columns={columns}
       rows={displayRows}
@@ -346,15 +347,18 @@ export function LinksTable({
               <button
                 type="button"
                 className="o-btn o-btn-quiet o-sm o-icon-btn"
-                aria-label={`Look up links to ${bareDomain(item.row.domainFrom)}`}
-                title="Look up this site's backlinks in a new tab"
+                aria-label={`Buscar enlaces a ${bareDomain(item.row.domainFrom)}`}
+                title="Buscar los enlaces entrantes de este sitio en una pestaña nueva"
                 tabIndex={-1}
                 onClick={() => onLookUp(bareDomain(item.row.domainFrom))}
               >
                 <MagnifyingGlassIcon aria-hidden />
               </button>
             )}
-            <OpenLink url={item.row.urlFrom} label="Open the linking page" />
+            <OpenLink
+              url={item.row.urlFrom}
+              label="Abrir la página que enlaza"
+            />
           </>
         ) : null
       }

@@ -53,7 +53,7 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
             </Btn>
             {isRoot ? (
               <Link to="/" className={btnClass("secondary", "sm")}>
-                Home
+                Inicio
               </Link>
             ) : (
               <Link

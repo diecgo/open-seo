@@ -36,14 +36,14 @@ export function RenameTopicDialog({
         </Field>
         <div className="o-dialog-actions">
           <Btn variant="quiet" onClick={onClose}>
-            Cancel
+            Cancelar
           </Btn>
           <Btn
             type="submit"
             variant="primary"
             disabled={!next || next === topic}
           >
-            Rename
+            Renombrar
           </Btn>
         </div>
       </form>

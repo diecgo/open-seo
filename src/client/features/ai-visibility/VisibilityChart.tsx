@@ -40,7 +40,7 @@ export function trendPoints(trend: AiTrend): Point[] {
     time: Date.parse(run.createdAt),
     mention: run.mentionRate,
     citation: run.citationRate,
-    collected: `${run.coverage.answered} of ${run.coverage.expected} answers`,
+    collected: `${run.coverage.answered} de ${run.coverage.expected} respuestas`,
   }));
 }
 
@@ -140,7 +140,7 @@ export function VisibilityChart({ points }: { points: Point[] }) {
       className="av-chart"
       tabIndex={0}
       role="img"
-      aria-label={`Brand mention and owned citation rate, ${points.length} ${points.length === 1 ? "run" : "runs"}${point ? `. ${aiDay(point.time)}: mentions ${point.mention ?? "–"}%, citations ${point.citation ?? "–"}%` : ""}`}
+      aria-label={`Porcentaje de menciones de marca y citas propias, ${points.length} ${points.length === 1 ? "ejecución" : "ejecuciones"}${point ? `. ${aiDay(point.time)}: menciones ${point.mention ?? "–"} %, citas ${point.citation ?? "–"} %` : ""}`}
       onMouseMove={(event) => pick(event.clientX)}
       onMouseLeave={() => setActive(-1)}
       onBlur={() => setActive(-1)}

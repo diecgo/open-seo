@@ -35,7 +35,7 @@ export function DomainSearchBar({
     <form
       noValidate
       role="search"
-      aria-label="Domain lookup"
+      aria-label="Búsqueda de dominio"
       onSubmit={onSubmit}
     >
       <div
@@ -93,7 +93,7 @@ export function DomainSearchBar({
             </controlsForm.Field>
           </div>
           <button type="submit" className="o-btn o-btn-primary">
-            Search
+            Buscar
           </button>
         </div>
       </div>

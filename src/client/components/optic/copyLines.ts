@@ -7,16 +7,19 @@ import { copyText } from "@/client/lib/clipboard";
  */
 export async function copyLines(
   lines: string[],
-  noun: { one: string; many: string } = { one: "keyword", many: "keywords" },
+  noun: { one: string; many: string } = {
+    one: "palabra clave",
+    many: "palabras clave",
+  },
 ) {
   try {
     await copyText(lines.join("\n"));
     toast.success(
       lines.length === 1
-        ? `Copied “${lines[0]}”`
-        : `Copied ${lines.length} ${lines.length === 1 ? noun.one : noun.many}`,
+        ? `Copiado: «${lines[0]}»`
+        : `Se han copiado ${lines.length} ${lines.length === 1 ? noun.one : noun.many}`,
     );
   } catch {
-    toast.error("Couldn't copy to the clipboard");
+    toast.error("No se ha podido copiar al portapapeles");
   }
 }

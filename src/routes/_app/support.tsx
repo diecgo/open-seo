@@ -23,7 +23,7 @@ function SupportPage() {
   return (
     <WorkspacePage
       title="Ayuda y comunidad"
-      description="We're super open to feedback and want to learn how you work, so we can make OpenSEO better."
+      description="Nos encanta recibir comentarios y queremos saber cómo trabajas para mejorar OpenSEO."
     >
       <div className="o-ws-channels">
         <Channel

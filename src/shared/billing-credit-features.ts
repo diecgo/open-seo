@@ -11,22 +11,22 @@ export type CreditFeature =
   | "agent";
 
 const CREDIT_FEATURE_LABELS: Record<string, string> = {
-  keyword_research: "Keyword Research",
-  domain_overview: "Domain Overview",
+  keyword_research: "Palabras clave",
+  domain_overview: "Análisis de dominio",
   backlinks: "Backlinks",
-  site_audit: "Site Audit",
-  rank_tracking: "Rank Tracking",
-  ai_citations: "AI Citations",
-  ai_prompt_responses: "AI Prompt Responses",
-  ai_search: "AI Search",
-  local_seo: "Local SEO",
-  web_research: "Web Research",
+  site_audit: "Auditoría del sitio",
+  rank_tracking: "Seguimiento de posiciones",
+  ai_citations: "Citas en IA",
+  ai_prompt_responses: "Respuestas a prompts de IA",
+  ai_search: "Búsqueda con IA",
+  local_seo: "SEO local",
+  web_research: "Investigación web",
   // The onboarding chat is gone, but historical usage events still carry this
   // key — keep the label so old billing breakdowns don't render "Other".
-  onboarding: "Onboarding",
-  agent: "Sam Agent",
+  onboarding: "Bienvenida",
+  agent: "Agente Sam",
 };
 
 export function creditFeatureLabel(key: string) {
-  return CREDIT_FEATURE_LABELS[key] ?? "Other";
+  return CREDIT_FEATURE_LABELS[key] ?? "Otros";
 }

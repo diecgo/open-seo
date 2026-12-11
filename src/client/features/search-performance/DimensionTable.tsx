@@ -28,8 +28,8 @@ export type TableQuery = UseQueryResult<
 >;
 
 const NOUN = {
-  query: { one: "query", many: "queries" },
-  page: { one: "page", many: "pages" },
+  query: { one: "consulta", many: "consultas" },
+  page: { one: "página", many: "páginas" },
 };
 
 function dimensionValue(row: SearchPerformanceTableRow, field: string) {
@@ -92,7 +92,7 @@ export function DimensionTable({
       <>
         <div className="o-load-line sp-load-line" role="status">
           <Spinner />
-          <span>Loading {noun.many} from Search Console</span>
+          <span>Cargando {noun.many} desde Search Console</span>
         </div>
         <GhostRows cols={showPosition ? 5 : 4} />
       </>
@@ -111,21 +111,21 @@ export function DimensionTable({
         {isPastEnd ? (
           <Message
             icon={MagnifyingGlassMinusIcon}
-            title="This page is past the end"
+            title="Esta página está más allá del final"
             actions={
               <button
                 type="button"
                 className="o-btn o-btn-secondary o-sm"
                 onClick={() => onPage(1)}
               >
-                Go to the first page
+                Ir a la primera página
               </button>
             }
           />
         ) : filtered ? (
           <Message
             icon={MagnifyingGlassMinusIcon}
-            title={`No ${noun.many} match these filters`}
+            title={`No hay ${noun.many} que coincidan con estos filtros`}
             actions={
               <button
                 type="button"
@@ -139,9 +139,10 @@ export function DimensionTable({
         ) : (
           <Message
             icon={MagnifyingGlassMinusIcon}
-            title={`No ${noun.many} for these dates`}
+            title={`No hay ${noun.many} para estas fechas`}
           >
-            Search Console data can take a few days to appear for a new site.
+            Los datos de Search Console pueden tardar unos días en aparecer en
+            un sitio nuevo.
           </Message>
         )}
       </>
@@ -174,9 +175,9 @@ export function DimensionTable({
           data.totalCount === null
             ? `${fmtInt(start)}–${fmtInt(end)} ${noun.many}`
             : data.totalCount > rows.length
-              ? `${fmtInt(start)}–${fmtInt(end)} of ${fmtInt(data.totalCount)} ${noun.many}`
+              ? `${fmtInt(start)}–${fmtInt(end)} de ${fmtInt(data.totalCount)} ${noun.many}`
               : `${fmtInt(data.totalCount)} ${data.totalCount === 1 ? noun.one : noun.many}`
-        }${resorted ? " · sorted within this page" : ""}`}
+        }${resorted ? " · ordenadas dentro de esta página" : ""}`}
         pageSize={pageSize}
         onPageSize={onPageSize}
         showSizes={page > 1 || data.hasNextPage}

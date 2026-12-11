@@ -64,7 +64,7 @@ export default function LocalRankMap({
       keyboard={false}
       attributionControl={false}
       className="o-ls-leaflet"
-      aria-label="Ranking at each search point, on a Google Maps basemap"
+      aria-label="Posición en cada punto de búsqueda, sobre un mapa de Google Maps"
     >
       <FitGridOnResize bounds={bounds} />
       <GoogleMapsTiles projectId={projectId} />
@@ -116,7 +116,7 @@ function RankPin({
   const band = rankBand(point.rank);
   const name = preview
     ? ""
-    : `Row ${point.row + 1}, column ${point.col + 1}: ${localPointLabel(point)}`;
+    : `Fila ${point.row + 1}, columna ${point.col + 1}: ${localPointLabel(point)}`;
   // A new icon replaces the pin's element and drops keyboard focus, so it is
   // rebuilt only when what the pin says changes, not when it is picked. While
   // a check runs, a pin that just got its rank pops in: the map fills in as

@@ -158,41 +158,41 @@ export function RankingsPanel({
   const device = config.devices === "mobile" ? "mobile" : "desktop";
   const data = resultsQuery.data;
   const summary = data ? summarise(data.rows, device, config.serpDepth) : null;
-  const vs = "vs a week earlier";
+  const vs = "frente a una semana antes";
 
   return (
     <DashPanel
       id="rankings"
-      title="Rankings"
+      title="Posiciones"
       icon={<TrendUpIcon className="o-dash-src-ic" aria-hidden />}
       meta={
         <MetaParts
           parts={[
             config.domain,
-            config.devices === "both" && "desktop",
+            config.devices === "both" && "escritorio",
             config.lastRunCompletedAt &&
-              `checked ${formatDay(config.lastRunCompletedAt)}`,
+              `comprobado el ${formatDay(config.lastRunCompletedAt)}`,
           ]}
         />
       }
       action={
         configs.length > 1 ? (
           <PanelLink to="/p/$projectId/rank-tracking" params={{ projectId }}>
-            All {configs.length} sites
+            Los {configs.length} sitios
           </PanelLink>
         ) : (
           <PanelLink
             to="/p/$projectId/rank-tracking/$configId"
             params={{ projectId, configId: config.id }}
           >
-            Rank tracking
+            Seguimiento de posiciones
           </PanelLink>
         )
       }
     >
       {resultsQuery.isError ? (
         <PanelError
-          title="Couldn't load rankings"
+          title="No se han podido cargar las posiciones"
           error={resultsQuery.error}
           icon={WarningIcon}
           retrying={resultsQuery.isFetching}
@@ -223,19 +223,19 @@ export function RankingsPanel({
           <span className="o-ic">
             <TrendUpIcon aria-hidden />
           </span>
-          <h3>Waiting for the first check</h3>
+          <h3>Esperando la primera comprobación</h3>
           <p>
-            Positions for {fmtInt(config.keywordCount)} keywords appear here
-            once {config.domain} has been checked.
+            Las posiciones de {fmtInt(config.keywordCount)} palabras clave
+            aparecerán aquí cuando se compruebe {config.domain}.
           </p>
         </div>
       ) : (
         <div className="o-dash-body">
           <dl className="o-dash-stats">
-            <Stat label="In the top 3" value={fmtInt(summary.top3)}>
+            <Stat label="En el top 3" value={fmtInt(summary.top3)}>
               <Delta change={summary.top3Change} unit="" label={vs} />
             </Stat>
-            <Stat label="In the top 10" value={fmtInt(summary.top10)}>
+            <Stat label="En el top 10" value={fmtInt(summary.top10)}>
               <Delta change={summary.top10Change} unit="" label={vs} />
             </Stat>
             <Stat
@@ -252,20 +252,23 @@ export function RankingsPanel({
             </Stat>
           </dl>
           <div className="o-dash-chart-head">
-            <h3 className="o-sub-title">Biggest moves</h3>
+            <h3 className="o-sub-title">Mayores cambios</h3>
             {summary.hasPrevious ? (
               <span className="o-hint o-tnum">
-                {fmtInt(summary.up)} up · {fmtInt(summary.down)} down of{" "}
+                {fmtInt(summary.up)} suben · {fmtInt(summary.down)} bajan de{" "}
                 {fmtInt(data?.rows.length ?? 0)}
               </span>
             ) : null}
           </div>
           {!summary.hasPrevious ? (
             <p className="o-dash-quiet">
-              Moves show after the next check, compared with this one.
+              Los cambios aparecen tras la próxima comprobación, comparados con
+              esta.
             </p>
           ) : summary.moves.length === 0 ? (
-            <p className="o-dash-quiet">No position changes this week.</p>
+            <p className="o-dash-quiet">
+              No hay cambios de posición esta semana.
+            </p>
           ) : (
             <ul className="o-dash-list o-dash-moves">
               {summary.moves.slice(0, 5).map((move) => (
@@ -280,8 +283,8 @@ export function RankingsPanel({
                     )}
                     title={
                       move.position == null
-                        ? `Not in the top ${config.serpDepth}`
-                        : `Position ${move.position}`
+                        ? `Fuera del top ${config.serpDepth}`
+                        : `Posición ${move.position}`
                     }
                   >
                     {move.position == null ? "–" : `#${move.position}`}
@@ -299,17 +302,17 @@ export function RankingsPanel({
 
 function MoveLabel({ move }: { move: Move }) {
   if (move.previous == null)
-    return <span className="o-delta o-up o-dash-move">New</span>;
+    return <span className="o-delta o-up o-dash-move">Nueva</span>;
   if (move.position == null)
     return <span className="o-delta o-down o-dash-move">Perdido</span>;
   const Icon = move.change > 0 ? ArrowUpIcon : ArrowDownIcon;
   return (
     <span
       className={cn("o-delta o-dash-move", move.change > 0 ? "o-up" : "o-down")}
-      title={`Was #${move.previous}`}
+      title={`Antes: #${move.previous}`}
     >
       <Icon aria-hidden />
-      <span className="o-sr">{move.change > 0 ? "Up" : "Down"} </span>
+      <span className="o-sr">{move.change > 0 ? "Sube" : "Baja"} </span>
       {Math.abs(move.change)}
     </span>
   );

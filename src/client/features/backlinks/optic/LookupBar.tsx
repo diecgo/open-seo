@@ -88,7 +88,7 @@ export function LookupBar({
     <form
       noValidate
       role="search"
-      aria-label="Backlinks lookup"
+      aria-label="Búsqueda de enlaces entrantes"
       onSubmit={(event) => {
         event.preventDefault();
         void form.handleSubmit();
@@ -107,7 +107,7 @@ export function LookupBar({
                 ref={inputRef}
                 className="bl-q-input"
                 value={field.state.value}
-                placeholder="Enter a domain or page URL, like example.com"
+                placeholder="Introduce un dominio o la URL de una página, como example.com"
                 aria-label="Dominio o URL"
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? "bl-target-error" : undefined}
@@ -140,7 +140,7 @@ export function LookupBar({
             )}
           </form.Field>
           <button type="submit" className="o-btn o-btn-primary">
-            Search
+            Buscar
           </button>
         </div>
       </div>
@@ -171,7 +171,7 @@ function ScopeMenu({
           <button
             type="button"
             className="o-btn o-btn-quiet bl-scope-btn"
-            aria-label={`Scope: ${RESEARCH_SCOPE_LABELS[value]}`}
+            aria-label={`Ámbito: ${RESEARCH_SCOPE_LABELS[value]}`}
           />
         }
       >
@@ -185,10 +185,10 @@ function ScopeMenu({
         className="o-pop o-area-backlinks bl-scope-pop gap-0"
       >
         <div className="o-pop-h">
-          <b>Which links count</b>
-          <span>Applies to your next search</span>
+          <b>Qué enlaces cuentan</b>
+          <span>Se aplica a tu próxima búsqueda</span>
         </div>
-        <div className="o-radio-list" role="radiogroup" aria-label="Scope">
+        <div className="o-radio-list" role="radiogroup" aria-label="Ámbito">
           {RESEARCH_SCOPES.map((scope) => {
             const ItemIcon = SCOPE_ICONS[scope];
             return (

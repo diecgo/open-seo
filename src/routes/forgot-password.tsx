@@ -21,7 +21,7 @@ const forgotPasswordSchema = z.object({
 
 export const Route = createFileRoute("/forgot-password")({
   head: () => ({
-    ...pageHead("Forgot password"),
+    ...pageHead("Contraseña olvidada"),
     links: wordmarkPreloadLinks,
   }),
   validateSearch: authRedirectSearchSchema,
@@ -56,7 +56,9 @@ function ForgotPasswordPage() {
         if (result.error) {
           formApi.setErrorMap({
             onSubmit: {
-              form: result.error.message || "We couldn't send the reset email.",
+              form:
+                result.error.message ||
+                "No hemos podido enviar el email para restablecer la contraseña.",
               fields: {},
             },
           });
@@ -65,7 +67,7 @@ function ForgotPasswordPage() {
       } catch {
         formApi.setErrorMap({
           onSubmit: {
-            form: "We couldn't send the reset email right now. Please try again.",
+            form: "Ahora mismo no podemos enviar el email para restablecer la contraseña. Vuelve a intentarlo.",
             fields: {},
           },
         });
@@ -88,15 +90,17 @@ function ForgotPasswordPage() {
 
           return (
             <AuthPageCard
-              title={isSuccess ? "Check your email" : "Forgot password"}
+              title={
+                isSuccess ? "Revisa tu email" : "¿Has olvidado la contraseña?"
+              }
               helperText={
                 isSuccess
                   ? undefined
                   : isHostedMode
-                    ? "Enter your email and we'll send you a password reset link."
+                    ? "Introduce tu email y te enviaremos un enlace para restablecer la contraseña."
                     : isOperatorReset
-                      ? "Ask your server administrator to reset your password."
-                      : "Password reset isn't available right now."
+                      ? "Pide al administrador del servidor que restablezca tu contraseña."
+                      : "Ahora mismo no se puede restablecer la contraseña."
               }
               footer={
                 <p>
@@ -105,16 +109,16 @@ function ForgotPasswordPage() {
                     search={getSignInSearch(redirectTo)}
                     className="o-auth-link o-auth-link-quiet"
                   >
-                    Back to sign in
+                    Volver a iniciar sesión
                   </Link>
                 </p>
               }
             >
               {isSuccess ? (
                 <Note tone="ok">
-                  If an account exists for {submittedEmail}, you'll receive
-                  password reset instructions shortly. Don't see it? Check your
-                  spam folder.
+                  Si existe una cuenta para {submittedEmail}, en breve recibirás
+                  instrucciones para restablecer la contraseña. ¿No lo ves? Mira
+                  en la carpeta de spam.
                 </Note>
               ) : (
                 <form.AppForm>
@@ -122,9 +126,9 @@ function ForgotPasswordPage() {
                     <form.AppField name="email">
                       {(field) => (
                         <field.TextField
-                          label="Email address"
+                          label="Email"
                           type="email"
-                          placeholder="Email address..."
+                          placeholder="Email..."
                           autoComplete="email"
                           disabled={!isHostedMode}
                           required
@@ -142,9 +146,7 @@ function ForgotPasswordPage() {
                       pending={isSubmitting}
                       disabled={!isHostedMode}
                     >
-                      {isSubmitting
-                        ? "Sending reset link..."
-                        : "Send reset link"}
+                      {isSubmitting ? "Enviando enlace..." : "Enviar enlace"}
                     </Btn>
                   </form.Form>
                 </form.AppForm>

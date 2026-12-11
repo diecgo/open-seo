@@ -103,10 +103,10 @@ export function WrappedPopup({
           <WrappedTeaser deck={deck} />
           <div className="wr-invite-body">
             <DialogTitle className="wr-dialog-title">
-              Your SEO Wrapped is ready
+              Tu SEO Wrapped está listo
             </DialogTitle>
             <DialogDescription className="wr-dialog-desc">
-              See it later at {window.location.host}
+              Puedes verlo más tarde en {window.location.host}
               {WRAPPED_LINK}
             </DialogDescription>
             <div className="o-dialog-actions">
@@ -115,7 +115,7 @@ export function WrappedPopup({
                 className="o-btn o-btn-quiet"
                 onClick={close}
               >
-                Not now
+                Ahora no
               </button>
               <button
                 ref={viewRef}
@@ -126,7 +126,7 @@ export function WrappedPopup({
                   setViewing(true);
                 }}
               >
-                View your SEO Wrapped
+                Ver tu SEO Wrapped
               </button>
             </div>
           </div>

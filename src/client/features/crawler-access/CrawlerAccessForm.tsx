@@ -26,7 +26,7 @@ export function CrawlerAccessSetupHint() {
   if (isEveryAppClientAuthMode()) {
     return (
       <>
-        An admin sets <code>CRAWLER_ACCESS_SECRET</code> with{" "}
+        Un administrador configura <code>CRAWLER_ACCESS_SECRET</code> con{" "}
         <code>
           pnpm everyapp secret set CRAWLER_ACCESS_SECRET --app openseo
         </code>
@@ -36,8 +36,9 @@ export function CrawlerAccessSetupHint() {
   }
   return (
     <>
-      An admin sets <code>CRAWLER_ACCESS_SECRET</code> to at least 32 random
-      characters in the deployment's environment, then redeploys.
+      Un administrador configura <code>CRAWLER_ACCESS_SECRET</code> con al menos
+      32 caracteres aleatorios en el entorno del despliegue y vuelve a
+      desplegar.
     </>
   );
 }
@@ -89,7 +90,9 @@ export function CrawlerAccessForm({
       await queryClient.invalidateQueries({
         queryKey: crawlerCredentialsQueryKey,
       });
-      toast.success(`Crawler access saved for ${result.credential.host}`);
+      toast.success(
+        `Acceso del rastreador guardado para ${result.credential.host}`,
+      );
       onSaved?.();
     },
   });

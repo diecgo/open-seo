@@ -35,9 +35,13 @@ export function ScheduledChecksPausedNotice({
   });
   if (!affected || !paused) return null;
   return (
-    <Notice tone="warn" icon={WarningIcon} title="Scheduled checks are paused">
-      while our rankings data provider recovers from an outage. They catch up on
-      their own once it's back.
+    <Notice
+      tone="warn"
+      icon={WarningIcon}
+      title="Las comprobaciones programadas están en pausa"
+    >
+      mientras nuestro proveedor de datos de posiciones se recupera de una
+      caída. Se pondrán al día solas cuando vuelva.
     </Notice>
   );
 }
@@ -47,7 +51,7 @@ export function FreePlanNotice() {
     <Notice
       tone="warn"
       icon={LockIcon}
-      title="Positions aren't checked on the free plan."
+      title="En el plan gratuito no se comprueban las posiciones."
       action={
         <Link
           className="o-btn o-btn-secondary o-sm"
@@ -74,25 +78,32 @@ export function RunNotice({
       <Notice
         tone="warn"
         icon={WarningIcon}
-        title="This check stopped responding."
+        title="Esta comprobación ha dejado de responder."
       >
-        You can start a new one to replace it.
+        Puedes iniciar una nueva para sustituirla.
       </Notice>
     );
   }
   if (run.isDelayed) {
     return (
-      <Notice tone="warn" icon={ClockIcon} title="This check is delayed">
-        because our search data provider is slow. We keep waiting for up to 6
-        hours, and you can leave this page.
+      <Notice
+        tone="warn"
+        icon={ClockIcon}
+        title="Esta comprobación va con retraso"
+      >
+        porque nuestro proveedor de datos de búsqueda va lento. Seguimos
+        esperando hasta 6 horas, y puedes salir de esta página.
       </Notice>
     );
   }
   if (run.status === "pending" || run.status === "running") {
     return (
-      <Notice icon={ClockIcon} title="This check takes about an hour">
-        because Google's results have been unreliable lately. You can leave this
-        page while it runs.{" "}
+      <Notice
+        icon={ClockIcon}
+        title="Esta comprobación tarda alrededor de una hora"
+      >
+        porque los resultados de Google han sido poco fiables últimamente.
+        Puedes salir de esta página mientras se ejecuta.{" "}
         <ExternalTextLink href={WHAT_CHANGED_URL}>
           Lee qué ha cambiado
         </ExternalTextLink>
@@ -104,10 +115,10 @@ export function RunNotice({
       <Notice
         tone="bad"
         icon={CreditCardIcon}
-        title="Your last rank check didn't run."
+        title="Tu última comprobación de posiciones no se ha ejecutado."
         action={<GetCreditsButton />}
       >
-        There weren't enough credits for it.
+        No había créditos suficientes.
       </Notice>
     );
   }
@@ -119,7 +130,7 @@ export function RunNotice({
       <Notice
         tone="bad"
         icon={WarningIcon}
-        title="Your last rank check didn't run."
+        title="Tu última comprobación de posiciones no se ha ejecutado."
       >
         {run.errorMessage}
       </Notice>
@@ -133,10 +144,10 @@ export function RunNotice({
       <Notice
         tone="warn"
         icon={WarningIcon}
-        title="We couldn't finish your last check."
+        title="No hemos podido terminar tu última comprobación."
       >
-        Our search data provider didn't return Google's results within 6 hours.
-        Please try again later.
+        Nuestro proveedor de datos de búsqueda no devolvió los resultados de
+        Google en 6 horas. Vuelve a intentarlo más tarde.
       </Notice>
     );
   }
@@ -145,10 +156,11 @@ export function RunNotice({
       <Notice
         tone="warn"
         icon={WarningIcon}
-        title="We couldn't finish your last check."
+        title="No hemos podido terminar tu última comprobación."
       >
-        Google's results have been unreliable for all rank trackers lately.
-        Please try again later.{" "}
+        Últimamente los resultados de Google han sido poco fiables para todas
+        las herramientas de seguimiento de posiciones. Vuelve a intentarlo más
+        tarde.{" "}
         <ExternalTextLink href={WHAT_CHANGED_URL}>
           Lee qué ha cambiado
         </ExternalTextLink>
@@ -161,10 +173,11 @@ export function RunNotice({
       <Notice
         tone="warn"
         icon={WarningIcon}
-        title="Some keywords couldn't be checked."
+        title="No se han podido comprobar algunas palabras clave."
       >
-        Google's results have been unreliable for all rank trackers lately, so
-        these show their last known position.{" "}
+        Últimamente los resultados de Google han sido poco fiables para todas
+        las herramientas de seguimiento de posiciones, así que estas muestran su
+        última posición conocida.{" "}
         <ExternalTextLink href={WHAT_CHANGED_URL}>
           Lee qué ha cambiado
         </ExternalTextLink>

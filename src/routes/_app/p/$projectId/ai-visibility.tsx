@@ -33,9 +33,15 @@ function AiVisibilityLayout() {
   });
   // The setup screens keep the title of the page they stand in for.
   const gateHead = research ? (
-    <PageHead title="Investigación de prompts" description={RESEARCH_DESCRIPTION} />
+    <PageHead
+      title="Investigación de prompts"
+      description={RESEARCH_DESCRIPTION}
+    />
   ) : (
-    <PageHead title="Seguimiento de prompts" description={TRACKING_DESCRIPTION} />
+    <PageHead
+      title="Seguimiento de prompts"
+      description={TRACKING_DESCRIPTION}
+    />
   );
   return (
     // Each page owns its scroll (Optic's PageFrame); the gates' own screens
@@ -48,8 +54,8 @@ function AiVisibilityLayout() {
             intro={
               research
                 ? {
-                    title: "Find the prompts worth tracking",
-                    body: "We’ll research your brand, then suggest the questions people ask AI about your market and the sites the answers cite.",
+                    title: "Encuentra los prompts que vale la pena seguir",
+                    body: "Investigaremos tu marca y te sugeriremos las preguntas que la gente hace a la IA sobre tu mercado y los sitios que citan las respuestas.",
                   }
                 : undefined
             }

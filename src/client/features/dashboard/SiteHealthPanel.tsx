@@ -76,7 +76,7 @@ export function SiteHealthPanel({
     return (
       <DashPanel id="health" title="Salud del sitio" icon={icon}>
         <PanelError
-          title="Couldn't load site health"
+          title="No se ha podido cargar la salud del sitio"
           error={error}
           icon={WarningIcon}
           retrying={retrying}
@@ -94,14 +94,14 @@ export function SiteHealthPanel({
           </span>
           <h3>Descubre qué está frenando tu sitio web</h3>
           <p>
-            Scan up to 50 pages for broken links, missing titles and pages
-            Google can't index.
+            Analiza hasta 50 páginas en busca de enlaces rotos, títulos ausentes
+            y páginas que Google no puede indexar.
           </p>
           {scan.isError ? (
             <p className="o-dash-error" role="alert">
               {getStandardErrorMessage(
                 scan.error,
-                "Could not start your scan.",
+                "No se ha podido iniciar el análisis.",
               )}
             </p>
           ) : null}
@@ -114,7 +114,9 @@ export function SiteHealthPanel({
                 onClick={() => scan.mutate()}
               >
                 {scan.isPending ? <Spinner size="xs" /> : null}
-                {scan.isPending ? "Starting scan" : "Analizar mi sitio web"}
+                {scan.isPending
+                  ? "Iniciando análisis"
+                  : "Analizar mi sitio web"}
               </button>
             ) : (
               <Link
@@ -144,7 +146,7 @@ export function SiteHealthPanel({
         id="health"
         title="Salud del sitio"
         icon={icon}
-        meta={`Started ${formatDay(audit.startedAt)}`}
+        meta={`Iniciado el ${formatDay(audit.startedAt)}`}
         action={
           <PanelLink
             to="/p/$projectId/audit"
@@ -172,7 +174,11 @@ export function SiteHealthPanel({
             <div
               className="o-dash-bar"
               role="progressbar"
-              aria-label={isLighthouse ? "Lighthouse checks" : "Páginas rastreadas"}
+              aria-label={
+                isLighthouse
+                  ? "Comprobaciones de Lighthouse"
+                  : "Páginas rastreadas"
+              }
               aria-valuemin={0}
               aria-valuemax={total || 1}
               aria-valuenow={checked}
@@ -186,10 +192,10 @@ export function SiteHealthPanel({
           ) : null}
           <p className="o-dash-quiet o-tnum">
             {isLighthouse
-              ? `${fmtInt(checked)} of ${fmtInt(total)} checks${audit.lighthouseFailed > 0 ? ` (${fmtInt(audit.lighthouseFailed)} failed)` : ""}`
+              ? `${fmtInt(checked)} de ${fmtInt(total)} comprobaciones${audit.lighthouseFailed > 0 ? ` (${fmtInt(audit.lighthouseFailed)} fallidas)` : ""}`
               : isFinalizing
-                ? `${fmtInt(audit.pagesCrawled)} pages crawled. Finishing your report.`
-                : `${fmtInt(checked)} of up to ${fmtInt(total)} pages crawled`}
+                ? `${fmtInt(audit.pagesCrawled)} páginas rastreadas. Terminando tu informe.`
+                : `${fmtInt(checked)} de hasta ${fmtInt(total)} páginas rastreadas`}
           </p>
         </div>
       </DashPanel>
@@ -207,8 +213,8 @@ export function SiteHealthPanel({
       meta={
         <MetaParts
           parts={[
-            `${fmtInt(audit.pagesCrawled)} ${audit.pagesCrawled === 1 ? "page" : "pages"}`,
-            `scanned ${formatDay(audit.startedAt)}`,
+            `${fmtInt(audit.pagesCrawled)} ${audit.pagesCrawled === 1 ? "página" : "páginas"}`,
+            `analizado el ${formatDay(audit.startedAt)}`,
           ]}
         />
       }
@@ -228,8 +234,8 @@ export function SiteHealthPanel({
             <WarningIcon aria-hidden />
             <span>
               {refused
-                ? "Your site refused our crawler, so the latest scan couldn't reach any pages."
-                : "The latest scan didn't finish. Review the results or try again."}
+                ? "Tu sitio ha bloqueado nuestro rastreador, así que el último análisis no ha llegado a ninguna página."
+                : "El último análisis no ha terminado. Revisa los resultados o vuelve a intentarlo."}
             </span>
           </p>
         ) : null}
@@ -237,15 +243,17 @@ export function SiteHealthPanel({
           completed ? (
             <p className="o-dash-healthy">
               <CheckCircleIcon aria-hidden />
-              No issues found. Your site looks healthy.
+              No se han encontrado problemas. Tu sitio parece estar sano.
             </p>
           ) : (
-            <p className="o-dash-quiet">Vuelve a lanzar la auditoría para ver los problemas.</p>
+            <p className="o-dash-quiet">
+              Vuelve a lanzar la auditoría para ver los problemas.
+            </p>
           )
         ) : (
           <>
             <div className="o-dash-chart-head">
-              <h3 className="o-sub-title">Top issues</h3>
+              <h3 className="o-sub-title">Principales problemas</h3>
               <span className="o-hint">Páginas afectadas</span>
             </div>
             <ul className="o-dash-list o-dash-issues">

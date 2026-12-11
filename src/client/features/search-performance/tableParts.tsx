@@ -64,7 +64,7 @@ export function OpenPager({
       >
         <CaretLeftIcon aria-hidden />
       </button>
-      <span className="o-pg">Page {fmtInt(page)}</span>
+      <span className="o-pg">Página {fmtInt(page)}</span>
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn"
@@ -102,7 +102,7 @@ export function Footer({
       <div className="o-right">
         {showSizes ? (
           <>
-            <span>Rows</span>
+            <span>Filas</span>
             <Seg
               size="sm"
               label="Filas por página"
@@ -157,7 +157,10 @@ export function ErrorStrip({
     <div className="o-error-strip" role="alert">
       <WarningIcon aria-hidden />
       <span>
-        {getStandardErrorMessage(error, "Couldn't load Search Console data.")}
+        {getStandardErrorMessage(
+          error,
+          "No se han podido cargar los datos de Search Console.",
+        )}
       </span>
       <button
         type="button"

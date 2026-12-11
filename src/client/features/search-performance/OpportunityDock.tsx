@@ -30,7 +30,7 @@ export function OpportunityDock({
       <SelectionDock
         count={picked.size}
         total={opportunities.length}
-        noun={{ one: "query selected", many: "queries selected" }}
+        noun={{ one: "consulta seleccionada", many: "consultas seleccionadas" }}
         onSelectAll={() =>
           onPickedChange(new Set(opportunities.map((row) => row.query)))
         }

@@ -54,10 +54,10 @@ export function ResearchRow({
       >
         <span className="o-cell o-cb" role="cell">
           {prompt.tracked ? (
-            <span className="av-tracked-dot" title="Already tracked" />
+            <span className="av-tracked-dot" title="Ya se sigue" />
           ) : (
             <Checkbox
-              label={`Select ${prompt.text}`}
+              label={`Seleccionar ${prompt.text}`}
               checked={checked}
               onChange={(on) => onCheck(on)}
             />
@@ -90,7 +90,7 @@ export function ResearchRow({
               aria-hidden
             />
             <span className={columns.sources ? undefined : "o-sr"}>
-              {prompt.brandMentioned ? "Named" : "Not named"}
+              {prompt.brandMentioned ? "Nombrada" : "No nombrada"}
             </span>
           </span>
         </span>
@@ -105,7 +105,7 @@ export function ResearchRow({
                 data-r={prompt.ownDomainCited ? "cited" : "absent"}
                 aria-hidden
               />
-              {prompt.ownDomainCited ? "Citada" : "Not cited"}
+              {prompt.ownDomainCited ? "Citada" : "No citada"}
             </span>
           </span>
         ) : null}
@@ -118,11 +118,11 @@ export function ResearchRow({
                 ))}
                 <span className="av-more">
                   {prompt.sources.length}{" "}
-                  {prompt.sources.length === 1 ? "page" : "pages"}
+                  {prompt.sources.length === 1 ? "página" : "páginas"}
                 </span>
               </span>
             ) : (
-              <span className="o-nil">None</span>
+              <span className="o-nil">Ninguna</span>
             )}
           </span>
         ) : null}
@@ -135,8 +135,8 @@ export function ResearchRow({
           <span role="cell">
             <span className="av-cited-h">
               {prompt.sources.length
-                ? `What the answer cited${prompt.brandMentioned ? " · it names your brand" : ""}`
-                : "The answer cited no pages. It answered from what the model already knew."}
+                ? `Lo que citó la respuesta${prompt.brandMentioned ? " · nombra tu marca" : ""}`
+                : "La respuesta no citó ninguna página. Respondió con lo que el modelo ya sabía."}
             </span>
             {prompt.sources.length ? (
               <ul>
@@ -155,7 +155,7 @@ export function ResearchRow({
                               {source.title ?? source.url}
                             </span>
                             {source.own ? (
-                              <span className="av-pill av-pill-you">Yours</span>
+                              <span className="av-pill av-pill-you">Tuya</span>
                             ) : null}
                           </span>
                           <ArrowSquareOutIcon aria-hidden />

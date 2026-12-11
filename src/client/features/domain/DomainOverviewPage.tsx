@@ -579,7 +579,7 @@ export function DomainOverviewPage({
         <FailedMessage
           divider={false}
           error={overviewQuery.error}
-          title="This lookup didn't go through"
+          title="No se ha podido completar la búsqueda"
           fallback="No se ha podido completar la búsqueda."
           onRetry={() => void overviewQuery.refetch()}
           retrying={overviewQuery.isFetching}
@@ -606,7 +606,7 @@ export function DomainOverviewPage({
             <FailedMessage
               inline
               error={overviewQuery.error}
-              title="This lookup didn't go through"
+              title="No se ha podido completar la búsqueda"
               fallback="No se ha podido completar la búsqueda."
               onRetry={() => void overviewQuery.refetch()}
               retrying={overviewQuery.isFetching}

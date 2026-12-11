@@ -34,7 +34,7 @@ export function SavedKeywordsDock({
       </button>
       <ExportMenu
         trigger="dock"
-        label={`Export ${fmtInt(count)} selected ${count === 1 ? "keyword" : "keywords"}`}
+        label={`Exportar ${fmtInt(count)} ${count === 1 ? "palabra clave seleccionada" : "palabras clave seleccionadas"}`}
         onExport={onExport}
       />
       <button

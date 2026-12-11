@@ -53,26 +53,26 @@ export function Ga4Card({
     return <Ga4ConnectCard projectId={projectId} connected={connected} />;
   }
 
-  const vs = "vs the previous 28 days";
+  const vs = "frente a los 28 días anteriores";
   return (
     <DashPanel
       id="traffic"
-      title="Organic traffic"
+      title="Tráfico orgánico"
       icon={<GoogleAnalyticsLogo className="size-4" />}
-      meta={<MetaParts parts={["Google Analytics", "last 28 days"]} />}
+      meta={<MetaParts parts={["Google Analytics", "últimos 28 días"]} />}
       action={
         <PanelLink
           to="/p/$projectId/settings"
           params={{ projectId }}
           hash="google-analytics"
         >
-          Manage
+          Gestionar
         </PanelLink>
       }
     >
       {reportQuery.isError ? (
         <PanelError
-          title="Couldn't load Google Analytics data"
+          title="No se han podido cargar los datos de Google Analytics"
           error={reportQuery.error}
           icon={WarningIcon}
           retrying={reportQuery.isFetching}
@@ -95,7 +95,8 @@ export function Ga4Card({
         // period would otherwise draw a flat line in an empty box.
         <div className="o-dash-body">
           <div className="o-dash-chart-empty o-dash-fill">
-            Aún no hay tráfico de búsqueda orgánica registrado en los últimos 28 días.
+            Aún no hay tráfico de búsqueda orgánica registrado en los últimos 28
+            días.
           </div>
         </div>
       ) : (
@@ -161,7 +162,7 @@ export function Ga4Card({
           <TrendLines
             series={SERIES}
             data={report.trend}
-            label="Daily organic sessions"
+            label="Sesiones orgánicas diarias"
           />
         </div>
       )}

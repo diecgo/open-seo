@@ -57,7 +57,7 @@ function WidgetBody({ host }: { host: WidgetHost }) {
       {!snapshot && !host.error ? (
         <div role="status" aria-busy="true" className="space-y-3">
           <span className="text-sm text-muted-foreground">
-            Loading OpenSEO results…
+            Cargando resultados de OpenSEO…
           </span>
           <Skeleton className="h-10" />
           <Skeleton className="h-24" />
@@ -71,8 +71,8 @@ function WidgetBody({ host }: { host: WidgetHost }) {
       ) : snapshot ? (
         <p role="alert">
           {host.conversation
-            ? "Could not read these results. Ask your assistant to run the OpenSEO tool again."
-            : "Could not read these results. Refresh to try again."}
+            ? "No se han podido leer estos resultados. Pide a tu asistente que vuelva a ejecutar la herramienta de OpenSEO."
+            : "No se han podido leer estos resultados. Recarga para volver a intentarlo."}
         </p>
       ) : null}
       {host.notice && (
@@ -99,7 +99,7 @@ function McpWidget() {
             disabled={!host.isConnected || host.busy}
             onClick={() => host.open(appUrl)}
           >
-            Open in OpenSEO
+            Abrir en OpenSEO
             <ArrowSquareOutIcon />
           </Button>
         )}
@@ -132,7 +132,7 @@ function EmbedWidgets({ page }: { page: EmbedPage }) {
         <span className="font-medium">OpenSEO</span>
         <Button variant="ghost" onClick={() => window.location.reload()}>
           <ArrowClockwiseIcon />
-          Refresh
+          Recargar
         </Button>
       </header>
       {page.widgets.map((widget) => (

@@ -45,7 +45,7 @@ export function FilterSheet({
         }
       >
         <FunnelSimpleIcon aria-hidden />
-        {active > 0 ? "Edit filters" : "Filter"}
+        {active > 0 ? "Editar filtros" : "Filtrar"}
         {active === 0 ? <span className="o-kbd">F</span> : null}
       </PopoverTrigger>
       <PopoverContent
@@ -76,14 +76,14 @@ export function FilterChip({
 }) {
   return (
     <span className="o-chip">
-      <button type="button" onClick={onEdit} title="Edit filters">
+      <button type="button" onClick={onEdit} title="Editar filtros">
         {name ? <span className="o-k">{name}</span> : null}
         <span className="max-w-56 truncate">{value}</span>
       </button>
       <button
         type="button"
         className="o-x"
-        aria-label={removeLabel ?? `Remove ${name?.toLowerCase()} filter`}
+        aria-label={removeLabel ?? `Quitar filtro de ${name?.toLowerCase()}`}
         onClick={onRemove}
       >
         <XIcon aria-hidden />

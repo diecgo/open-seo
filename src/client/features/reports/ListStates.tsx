@@ -13,15 +13,15 @@ import { copyText } from "@/client/lib/clipboard";
 const PROMPTS = [
   {
     text: "Audit my site and save the findings as a report",
-    note: "SEO audit",
+    note: "Auditoría SEO",
   },
   {
     text: "Compare my site with my biggest competitor and save a report",
-    note: "Competitor analysis",
+    note: "Análisis de la competencia",
   },
   {
     text: "Find keywords I could rank for and save a report",
-    note: "Keyword research",
+    note: "Investigación de palabras clave",
   },
 ];
 
@@ -31,10 +31,10 @@ const GHOST_TITLES = [58, 44, 66, 38, 52];
 export function ReportsLoading() {
   return (
     <Panel className="o-results">
-      <PanelHead title="All reports" />
+      <PanelHead title="Todos los informes" />
       <div className="o-load-line o-rp-load" role="status">
         <Spinner />
-        <span>Loading reports</span>
+        <span>Cargando informes</span>
       </div>
       <div className="o-tbl o-skeleton o-rp-ghost" aria-hidden>
         {GHOST_TITLES.map((width, index) => (
@@ -67,9 +67,9 @@ export function ReportsStart({ projectId }: { projectId: string }) {
   const copy = async (text: string) => {
     try {
       await copyText(text);
-      toast.success("Prompt copied. Paste it into your agent.");
+      toast.success("Prompt copiado. Pégalo en tu agente.");
     } catch {
-      toast.error("Couldn't copy to the clipboard");
+      toast.error("No se ha podido copiar al portapapeles");
     }
   };
   return (
@@ -78,7 +78,7 @@ export function ReportsStart({ projectId }: { projectId: string }) {
         <div className="o-sub-head">
           <h2 className="o-sub-title o-rp-sub" id="ask-title">
             <ChatCenteredTextIcon aria-hidden />
-            Ask your agent for a report
+            Pide un informe a tu agente
           </h2>
         </div>
         <ul className="o-tiles">
@@ -87,7 +87,7 @@ export function ReportsStart({ projectId }: { projectId: string }) {
               <button
                 type="button"
                 className="o-tile o-rp-prompt"
-                title="Copy this prompt"
+                title="Copiar este prompt"
                 onClick={() => void copy(prompt.text)}
               >
                 <ChatCenteredTextIcon aria-hidden />
@@ -112,8 +112,8 @@ export function ReportsStart({ projectId }: { projectId: string }) {
           </h2>
         </div>
         <p className="o-rp-lede">
-          Reports come from the agent you already use, like Claude Code, Codex
-          or ChatGPT, once it is connected to OpenSEO.
+          Los informes los crea el agente que ya usas, como Claude Code, Codex o
+          ChatGPT, cuando lo conectas a OpenSEO.
         </p>
         <div className="o-rp-actions">
           <Link className="o-btn o-btn-primary" to="/ai">
@@ -123,11 +123,11 @@ export function ReportsStart({ projectId }: { projectId: string }) {
         <div className="o-rp-aside">
           <h3 className="o-sub-title o-rp-sub">
             <LayoutIcon aria-hidden />
-            Templates
+            Plantillas
           </h3>
           <p className="o-rp-lede">
-            For reports you send often, a template tells the agent who it is
-            for, which sections it has and how it sounds.
+            Para los informes que envías a menudo, una plantilla le dice al
+            agente para quién son, qué secciones tienen y qué tono usar.
           </p>
           <div className="o-rp-actions">
             <Link
@@ -135,7 +135,7 @@ export function ReportsStart({ projectId }: { projectId: string }) {
               to="/p/$projectId/reports/templates"
               params={{ projectId }}
             >
-              Create a template
+              Crear una plantilla
             </Link>
           </div>
         </div>

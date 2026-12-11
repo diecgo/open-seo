@@ -163,7 +163,7 @@ export function DashboardKeywords({
       label: "Palabra clave",
       kind: "text",
       get: (row) => row.query,
-      placeholder: "pricing, near me",
+      placeholder: "precios, cerca de mí",
     },
     ...(showPages
       ? [
@@ -198,7 +198,7 @@ export function DashboardKeywords({
       openEnded: true,
       format: (n) => fmtCompact(n),
       presets: [
-        { label: "None", min: "", max: "0" },
+        { label: "Ninguno", min: "", max: "0" },
         { label: "1+", min: "1", max: "" },
         { label: "10+", min: "10", max: "" },
       ],
@@ -222,13 +222,13 @@ export function DashboardKeywords({
 
   return (
     <SiteTable
-      label="Search Console keywords"
-      noun={{ one: "keyword", many: "keywords" }}
+      label="Palabras clave de Search Console"
+      noun={{ one: "palabra clave", many: "palabras clave" }}
       resetKey={source}
       views={
         <Seg
           size="sm"
-          label="Keyword list"
+          label="Lista de palabras clave"
           value={source}
           onChange={setSource}
           options={[...SOURCES]}
@@ -246,7 +246,7 @@ export function DashboardKeywords({
           params={{ projectId }}
           className="o-btn o-btn-quiet o-sm o-dash-link"
         >
-          GSC insights
+          Análisis de GSC
           <CaretRightIcon aria-hidden />
         </Link>
       }
@@ -262,7 +262,7 @@ export function DashboardKeywords({
       error={
         query.isError ? (
           <PanelError
-            title="Couldn't load keywords"
+            title="No se han podido cargar las palabras clave"
             error={query.error}
             retrying={query.isFetching}
             onRetry={() => void query.refetch()}
@@ -275,14 +275,18 @@ export function DashboardKeywords({
             ? {
                 title: "Aún no hay datos de búsqueda",
                 description:
-                  "Google hasn't reported searches for your website yet.",
+                  "Google aún no ha registrado búsquedas de tu sitio web.",
               }
             : {
                 title: "No hay palabras clave nuevas esta semana",
-                description: "See your existing searches under Top keywords.",
+                description:
+                  "Consulta tus búsquedas actuales en «Mejores palabras clave».",
               }
           : source === "striking"
-            ? { title: "No keywords at positions 5–20 in this period" }
+            ? {
+                title:
+                  "No hay palabras clave en las posiciones 5–20 en este periodo",
+              }
             : { title: "Aún no hay palabras clave" }
       }
     />

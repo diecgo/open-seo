@@ -12,9 +12,9 @@ export const CURRENCY_SYMBOLS: Record<Currency, string> = {
 
 /** How a sentence names the currency: "CPC now shows in euros". */
 export const CURRENCY_NAMES: Record<Currency, string> = {
-  [Currency.Usd]: "US dollars",
+  [Currency.Usd]: "dólares estadounidenses",
   [Currency.Eur]: "euros",
-  [Currency.Gbp]: "British pounds",
+  [Currency.Gbp]: "libras esterlinas",
 };
 
 /** Euro area members (ISO 3166-1 alpha-2), as of Bulgaria joining in 2026. */

@@ -18,16 +18,16 @@ export function AnnualPlanDialog({
       title="De momento, el cambio a anual se gestiona por email"
       description={
         <>
-          Email {SUPPORT_EMAIL} and we&rsquo;ll move you to the {planName} at $
-          {annualPriceUsd.toLocaleString()}/year. We&rsquo;ll credit the rest of
-          your month toward it.
+          Escribe a {SUPPORT_EMAIL} y te pasaremos al {planName} por $
+          {annualPriceUsd.toLocaleString("es-ES")} al año. Descontaremos lo que
+          te queda del mes.
         </>
       }
       onClose={onClose}
       actions={
         <>
           <Btn variant="quiet" onClick={onClose}>
-            Close
+            Cerrar
           </Btn>
           <a
             className={btnClass("primary")}

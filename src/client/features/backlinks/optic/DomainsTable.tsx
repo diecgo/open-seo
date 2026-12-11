@@ -54,7 +54,7 @@ export function DomainsTable({
     },
     {
       id: "referringPages",
-      header: "Linking pages",
+      header: "Páginas que enlazan",
       width: "124px",
       align: "end",
       sortable: true,
@@ -63,18 +63,20 @@ export function DomainsTable({
     },
     {
       id: "rank",
-      header: "Domain authority",
-      help: `Authority of this site. ${AUTHORITY_HELP}`,
+      header: "Autoridad del dominio",
+      help: `Autoridad de este sitio. ${AUTHORITY_HELP}`,
       width: "136px",
       align: "end",
       sortable: true,
       hideBelow: 480,
-      cell: (row) => <Authority value={row.rank} label="Domain authority" />,
+      cell: (row) => (
+        <Authority value={row.rank} label="Autoridad del dominio" />
+      ),
     },
     {
       id: "spamScore",
       header: "Spam",
-      help: `Spam score of this site's links, 0–100. ${SPAM_HELP}`,
+      help: `Puntuación de spam de los enlaces de este sitio, de 0 a 100. ${SPAM_HELP}`,
       width: "72px",
       align: "end",
       sortable: true,
@@ -84,7 +86,7 @@ export function DomainsTable({
     {
       id: "firstSeen",
       header: "Visto por primera vez",
-      help: "When the crawler first found a link from this site",
+      help: "Cuándo encontró el rastreador por primera vez un enlace de este sitio",
       width: "104px",
       align: "end",
       sortable: true,
@@ -93,8 +95,8 @@ export function DomainsTable({
     },
     {
       id: "brokenBacklinks",
-      header: "Broken links",
-      help: "Links from this site that point to broken pages here",
+      header: "Enlaces rotos",
+      help: "Enlaces de este sitio que apuntan a páginas rotas de aquí",
       width: "116px",
       align: "end",
       sortable: true,
@@ -104,7 +106,7 @@ export function DomainsTable({
           value={row.brokenBacklinks}
           title={
             row.brokenPages
-              ? `${fmtInt(row.brokenBacklinks)} broken links to ${fmtInt(row.brokenPages)} broken ${row.brokenPages === 1 ? "page" : "pages"}`
+              ? `${fmtInt(row.brokenBacklinks)} enlaces rotos a ${fmtInt(row.brokenPages)} ${row.brokenPages === 1 ? "página rota" : "páginas rotas"}`
               : undefined
           }
         />
@@ -127,14 +129,14 @@ export function DomainsTable({
             <button
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn"
-              aria-label={`Look up links to ${row.domain}`}
-              title="Look up this site's backlinks in a new tab"
+              aria-label={`Buscar enlaces a ${row.domain}`}
+              title="Buscar los enlaces entrantes de este sitio en una pestaña nueva"
               tabIndex={-1}
               onClick={() => onLookUp(row.domain ?? "")}
             >
               <MagnifyingGlassIcon aria-hidden />
             </button>
-            <OpenLink url={siteUrl(row.domain)} label={`Open ${row.domain}`} />
+            <OpenLink url={siteUrl(row.domain)} label={`Abrir ${row.domain}`} />
           </>
         ) : null
       }

@@ -98,7 +98,7 @@ export function backlinksFilterBudgetError(
 ): string | null {
   const limit = backlinksFilterConditionLimit(scope, hideSpam);
   if (countFilterConditions(values) <= limit) return null;
-  return `These filters need more than the ${limit} conditions one request allows. Each word and each range counts as one. Remove some in Filters${hideSpam ? ", or turn off Hide likely spam" : ""}.`;
+  return `Estos filtros necesitan más de las ${limit} condiciones que admite una petición. Cada palabra y cada rango cuentan como una. Quita algunas en Filtros${hideSpam ? " o desactiva Ocultar posible spam" : ""}.`;
 }
 
 /**

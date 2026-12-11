@@ -69,7 +69,7 @@ export function DomainKeywordsTable({
       width: "92px",
       align: "end",
       sortable: true,
-      help: "Estimated visits a month from this keyword",
+      help: "Visitas estimadas al mes por esta palabra clave",
       cell: (row) => nil(row.traffic, fmtInt(Math.round(row.traffic ?? 0))),
     },
     {
@@ -78,7 +78,7 @@ export function DomainKeywordsTable({
       width: "96px",
       align: "end",
       sortable: true,
-      help: "Average monthly searches",
+      help: "Búsquedas mensuales medias",
       hideBelow: 640,
       cell: (row) => nil(row.searchVolume, fmtInt(row.searchVolume)),
     },
@@ -88,7 +88,7 @@ export function DomainKeywordsTable({
       width: "112px",
       align: "end",
       sortable: true,
-      help: "Organic ranking difficulty, 0–100. Higher means harder to reach Google's top 10.",
+      help: "Dificultad para posicionar en orgánico, de 0 a 100. Cuanto más alta, más cuesta llegar al top 10 de Google.",
       hideBelow: 760,
       cell: (row) => <Difficulty value={row.keywordDifficulty} />,
     },
@@ -104,7 +104,7 @@ export function DomainKeywordsTable({
     },
     {
       id: "url",
-      header: "Ranking page",
+      header: "Página posicionada",
       width: "minmax(140px, 1fr)",
       hideBelow: 560,
       cell: (row) => (

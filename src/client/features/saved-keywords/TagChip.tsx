@@ -28,8 +28,8 @@ export function TagChip({
       aria-pressed={pressed}
       title={
         pressed
-          ? `Stop filtering by “${tag.name}”`
-          : `Show keywords tagged “${tag.name}”`
+          ? `Dejar de filtrar por «${tag.name}»`
+          : `Mostrar palabras clave con la etiqueta «${tag.name}»`
       }
       onClick={(event) => {
         event.stopPropagation();

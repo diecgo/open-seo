@@ -65,7 +65,7 @@ export function SuggestedCompetitors({
           Competidores sugeridos
         </h3>
         <span className="o-hint">
-          Other sites AI answers cite most for your prompts
+          Otras webs que más citan las respuestas de IA para tus prompts
         </span>
       </div>
       <ul className="av-suggest-list">
@@ -74,8 +74,8 @@ export function SuggestedCompetitors({
             <Favicon domain={row.domain} />
             <span className="av-suggest-domain">{row.domain}</span>
             <span className="av-suggest-count">
-              Cited in {row.answerCount}{" "}
-              {row.answerCount === 1 ? "answer" : "answers"}
+              Citada en {row.answerCount}{" "}
+              {row.answerCount === 1 ? "respuesta" : "respuestas"}
             </span>
             <button
               type="button"
@@ -84,7 +84,7 @@ export function SuggestedCompetitors({
               onClick={() => add.mutate(row.domain)}
             >
               <PlusIcon aria-hidden />
-              Add
+              Añadir
             </button>
           </li>
         ))}

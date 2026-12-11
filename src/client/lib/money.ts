@@ -49,7 +49,7 @@ export function cpcRangeFormat(money: Money) {
     unit: moneySymbol(money),
     format,
     presets: [
-      { label: `Under ${format(1)}`, min: "", max: "0.99" },
+      { label: `Menos de ${format(1)}`, min: "", max: "0.99" },
       { label: `${format(1)}–${format(5)}`, min: "1", max: "5" },
       { label: `${format(5)}+`, min: "5", max: "" },
     ],
@@ -60,6 +60,6 @@ export function cpcRangeFormat(money: Money) {
 export function cpcHelp(money: Money) {
   const name = CURRENCY_NAMES[money.currency];
   return money.currency === Currency.Usd
-    ? `Cost per click in ${name}`
-    : `Cost per click in ${name}, converted from US dollars at the latest ECB rate`;
+    ? `Coste por clic en ${name}`
+    : `Coste por clic en ${name}, convertido desde dólares estadounidenses al último tipo del BCE`;
 }

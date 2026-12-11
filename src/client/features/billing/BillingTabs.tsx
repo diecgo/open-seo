@@ -22,11 +22,11 @@ export function BillingTabs({
 
   return (
     <Section
-      title={showInvoices ? "Invoices" : "Uso"}
+      title={showInvoices ? "Facturas" : "Uso"}
       actions={
         invoiceEmailsEnabled !== null ? (
           <Seg
-            label="Billing history"
+            label="Historial de facturación"
             size="sm"
             value={tab}
             onChange={onTabChange}

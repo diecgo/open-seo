@@ -157,13 +157,16 @@ export function PagesTab({
     body = query.isError ? (
       <FailedMessage
         error={query.error}
-        title="Couldn't load pages"
+        title="No se han podido cargar las páginas"
         fallback="No se han podido cargar las páginas."
         onRetry={() => void query.refetch()}
         retrying={query.isFetching}
       />
     ) : (
-      <TableLoading variant="pages" message={`Loading ${target}'s top pages`} />
+      <TableLoading
+        variant="pages"
+        message={`Cargando las páginas principales de ${target}`}
+      />
     );
   } else if (rows.length === 0) {
     body = (
@@ -173,13 +176,13 @@ export function PagesTab({
         </span>
         <h3>
           {filtered
-            ? "No pages match these filters"
-            : "No pages with organic traffic found"}
+            ? "Ninguna página coincide con estos filtros"
+            : "No se han encontrado páginas con tráfico orgánico"}
         </h3>
         <p>
           {filtered
-            ? "Try a wider range, or fewer words to include."
-            : "Try a broader scope or another country."}
+            ? "Prueba con un rango más amplio o con menos palabras que incluir."
+            : "Prueba con un ámbito más amplio o con otro país."}
         </p>
         {filtered ? (
           <div className="o-actions">
@@ -201,7 +204,7 @@ export function PagesTab({
           <FailedMessage
             inline
             error={query.error}
-            title="Couldn't load pages"
+            title="No se han podido cargar las páginas"
             fallback="No se han podido cargar las páginas."
             onRetry={() => void query.refetch()}
             retrying={query.isFetching}
@@ -225,8 +228,8 @@ export function PagesTab({
                     <button
                       type="button"
                       className="o-btn o-btn-quiet o-sm o-icon-btn"
-                      aria-label={`Keywords for ${row.relativePath ?? row.page}`}
-                      title="Look up this page's keywords"
+                      aria-label={`Palabras clave de ${row.relativePath ?? row.page}`}
+                      title="Buscar las palabras clave de esta página"
                       tabIndex={-1}
                       onClick={() => onLookUpPage(row.page)}
                     >
@@ -237,7 +240,7 @@ export function PagesTab({
           />
         </div>
         <TableFoot
-          noun={{ one: "page", many: "pages" }}
+          noun={{ one: "página", many: "páginas" }}
           page={routeState.page}
           pageSize={routeState.pageSize}
           totalCount={totalCount}
@@ -253,7 +256,7 @@ export function PagesTab({
   return (
     <section
       className="o-panel o-results o-thick o-cast"
-      aria-label="Top pages"
+      aria-label="Páginas principales"
       aria-busy={query.isFetching || undefined}
     >
       <header className="o-res-head">
@@ -270,13 +273,13 @@ export function PagesTab({
           onClear={resetFilters}
         />
         <span className="o-grow" />
-        {refetching ? <Spinner size="xs" label="Loading pages" /> : null}
+        {refetching ? <Spinner size="xs" label="Cargando páginas" /> : null}
         <ExportMenu
           disabled={rows.length === 0}
-          label={`Export ${fmtInt(rows.length)} ${rows.length === 1 ? "page" : "pages"} on this page`}
+          label={`Exportar ${fmtInt(rows.length)} ${rows.length === 1 ? "página" : "páginas"} de esta página`}
           onExport={exportAll}
           onCopy={() => exportAll("copy-json")}
-          copyLabel="Copy as JSON"
+          copyLabel="Copiar como JSON"
         />
       </header>
       {filtersOverBudget ? (

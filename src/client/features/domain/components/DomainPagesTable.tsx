@@ -50,7 +50,7 @@ export function DomainPagesTable({
       width: "88px",
       align: "end",
       sortable: true,
-      help: "Estimated organic visits a month to this page",
+      help: "Visitas orgánicas estimadas al mes a esta página",
       cell: (row) =>
         row.organicTraffic == null ? (
           <span className="o-nil">–</span>
@@ -62,10 +62,10 @@ export function DomainPagesTable({
       ? [
           {
             id: "share",
-            header: "Compartir",
+            header: "Cuota",
             width: "80px",
             align: "end" as const,
-            help: "The page's share of the site's estimated organic traffic",
+            help: "Parte del tráfico orgánico estimado del sitio que recibe esta página",
             hideBelow: 520,
             cell: (row: PageRow) => (
               <span className="o-dom-pct">
@@ -92,7 +92,7 @@ export function DomainPagesTable({
 
   return (
     <DataGrid
-      label="Top pages"
+      label="Páginas principales"
       columns={columns}
       rows={rows}
       getRowId={(row) => row.page}
@@ -109,6 +109,6 @@ export function DomainPagesTable({
 function share(traffic: number | null, siteTraffic: number) {
   if (traffic == null) return "–";
   const percent = Math.min(100, (traffic / siteTraffic) * 100);
-  if (percent < 0.1) return "<0.1%";
-  return `${percent >= 10 ? Math.round(percent) : percent.toFixed(1)}%`;
+  if (percent < 0.1) return "<0,1 %";
+  return `${percent >= 10 ? Math.round(percent) : percent.toFixed(1).replace(".", ",")} %`;
 }

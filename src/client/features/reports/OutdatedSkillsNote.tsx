@@ -9,8 +9,8 @@ export function OutdatedSkillsNote() {
     <div className="o-rd-note" role="note">
       <InfoIcon aria-hidden />
       <span>
-        This report uses an older format because the OpenSEO skills that wrote
-        it are out of date.
+        Este informe usa un formato antiguo porque las skills de OpenSEO que lo
+        escribieron no están actualizadas.
       </span>
       <a
         className="o-btn o-btn-quiet o-sm"
@@ -18,7 +18,7 @@ export function OutdatedSkillsNote() {
         target="_blank"
         rel="noreferrer"
       >
-        Update skills
+        Actualizar skills
       </a>
     </div>
   );

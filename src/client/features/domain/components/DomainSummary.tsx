@@ -11,10 +11,10 @@ import {
 import { SCOPE_ICONS } from "./ScopePicker";
 
 const SCOPE_COVERAGE: Record<ResearchScope, string> = {
-  subdomains: "the domain and its subdomains",
-  domain: "this hostname, without subdomains",
-  subfolder: "this folder and the pages under it",
-  exact_url: "this one page",
+  subdomains: "el dominio y sus subdominios",
+  domain: "este nombre de host, sin subdominios",
+  subfolder: "esta carpeta y las páginas que contiene",
+  exact_url: "solo esta página",
 };
 
 /**
@@ -64,10 +64,10 @@ export function DomainSummary({
         <>
           <dl className="o-metrics">
             <div className="o-metric">
-              <dt>Organic traffic</dt>
+              <dt>Tráfico orgánico</dt>
               <dd>
                 <span className="o-v">{fmtInt(overview.organicTraffic)}</span>
-                <span className="o-u">visits a month</span>
+                <span className="o-u">visitas al mes</span>
               </dd>
             </div>
             <div className="o-metric">
@@ -81,8 +81,8 @@ export function DomainSummary({
             <p className="o-dom-note">
               <InfoIcon aria-hidden />
               <span>
-                These numbers cover all of {overview.domain}, including
-                subdomains. The tables below cover{" "}
+                Estas cifras cubren todo {overview.domain}, subdominios
+                incluidos. Las tablas de abajo cubren{" "}
                 {SCOPE_COVERAGE[overview.scope]}.
               </span>
             </p>
@@ -92,8 +92,8 @@ export function DomainSummary({
         <p className="o-notice" role="status">
           <WarningIcon aria-hidden />
           <span>
-            Not enough search data for {overview.displayTarget} in{" "}
-            {country?.label ?? "this country"} yet.
+            Aún no hay suficientes datos de búsqueda de {overview.displayTarget}{" "}
+            en {country?.label ?? "este país"}.
           </span>
         </p>
       )}

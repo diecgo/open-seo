@@ -90,13 +90,13 @@ export function LocalKeywordsTable({
     >
       <header className="o-res-head">
         <h2 className="o-panel-title" id="ls-keywords-title">
-          Keywords
+          Palabras clave
           <span className="o-count">{keywords.length}</span>
         </h2>
         {onHistoryChange ? (
           <Seg
             size="sm"
-            label="Keywords view"
+            label="Vista de palabras clave"
             value={history ? "history" : "latest"}
             onChange={(value) => onHistoryChange(value === "history")}
             options={[
@@ -106,7 +106,9 @@ export function LocalKeywordsTable({
           />
         ) : null}
         {history ? (
-          <span className="o-hint">Average rank where found, per check</span>
+          <span className="o-hint">
+            Posición media donde aparece, por comprobación
+          </span>
         ) : null}
         <span className="o-grow" />
         {/* Disabled, not hidden, while a check runs, so the header stays put. */}
@@ -114,7 +116,7 @@ export function LocalKeywordsTable({
           type="button"
           className="o-btn o-btn-secondary o-sm"
           disabled={!onManage}
-          title={onManage ? undefined : "Wait for the check to finish"}
+          title={onManage ? undefined : "Espera a que termine la comprobación"}
           onClick={() => onManage?.()}
         >
           <PencilSimpleIcon aria-hidden />
@@ -195,16 +197,16 @@ function LatestTable({
       width: "112px",
       align: "end",
       sortable: true,
-      help: "Average position where the business was found",
+      help: "Posición media en los puntos donde aparece el negocio",
       cell: (row) => <RankValue value={row.latest?.summary?.averageRank} />,
     },
     {
       id: "top3",
-      header: "In top 3",
+      header: "En el top 3",
       width: "128px",
       align: "end",
       sortable: true,
-      help: "Share of points where the business ranked 1 to 3",
+      help: "Porcentaje de puntos donde el negocio está entre las posiciones 1 y 3",
       cell: (row) =>
         row.latest?.summary?.top3Percent == null ? (
           <span className="o-nil">–</span>
@@ -214,17 +216,17 @@ function LatestTable({
     },
     {
       id: "found",
-      header: "Found at",
+      header: "Aparece en",
       width: "120px",
       align: "end",
       sortable: true,
-      help: "Points where the business was in the top 20",
+      help: "Puntos donde el negocio está en el top 20",
       hideBelow: 520,
       cell: (row) =>
         row.latest?.summary ? (
           <span>
             {row.latest.summary.found}
-            <span className="o-ls-of"> of {row.latest.summary.completed}</span>
+            <span className="o-ls-of"> de {row.latest.summary.completed}</span>
           </span>
         ) : (
           <span className="o-nil">–</span>
@@ -235,7 +237,7 @@ function LatestTable({
   if (rows.length === 0) return null;
   return (
     <DataGrid
-      label="Tracked keywords"
+      label="Palabras clave seguidas"
       columns={columns}
       rows={sorted}
       getRowId={(row) => row.id}
@@ -289,9 +291,9 @@ function Share({ percent }: { percent: number }) {
 }
 
 const STATUS_LABEL: Partial<Record<LocalScanStatus, string>> = {
-  [LocalScanStatus.Queued]: "Waiting",
-  [LocalScanStatus.Running]: "Checking",
-  [LocalScanStatus.Partial]: "Partial",
+  [LocalScanStatus.Queued]: "En espera",
+  [LocalScanStatus.Running]: "Comprobando",
+  [LocalScanStatus.Partial]: "Parcial",
   [LocalScanStatus.Failed]: "Fallida",
 };
 
@@ -323,7 +325,7 @@ function ScanNote({
     return (
       <span
         className="o-ls-status"
-        title={`Latest results for this keyword: ${checkTime(scan.createdAt)}`}
+        title={`Últimos resultados de esta palabra clave: ${checkTime(scan.createdAt)}`}
       >
         {checkDay(scan.createdAt)}
       </span>

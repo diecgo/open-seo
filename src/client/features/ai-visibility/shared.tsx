@@ -179,7 +179,7 @@ export function AiQueryError({
       <WarningIcon aria-hidden />
       <span>
         {outOfCredits
-          ? "You're out of credits."
+          ? "Te has quedado sin créditos."
           : getStandardErrorMessage(
               error,
               "No se pudo cargar la visibilidad en IA. Inténtalo de nuevo.",
@@ -224,7 +224,7 @@ export function AiLoadFailed({
         <span className="o-ic o-warn">
           <WarningIcon aria-hidden />
         </span>
-        <h3>You're out of credits</h3>
+        <h3>Te has quedado sin créditos</h3>
         <div className="o-actions">
           <GetCreditsButton />
         </div>

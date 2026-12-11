@@ -105,7 +105,7 @@ export function LocalKeywordMap({
         <div className="o-ov-top">
           <div className="o-ov-head">
             <h2 id="ls-kw-title" title={keyword?.keyword}>
-              {keyword ? keyword.keyword : "Search area"}
+              {keyword ? keyword.keyword : "Zona de búsqueda"}
             </h2>
             <CheckTag
               areaLabel={keyword ? null : localAreaLabel(tracker, unit)}
@@ -130,9 +130,9 @@ export function LocalKeywordMap({
               <WarningIcon aria-hidden />
               <span>
                 {failedCheck.error ??
-                  `The check on ${checkTime(failedCheck.createdAt)} returned no rankings.`}{" "}
+                  `La comprobación del ${checkTime(failedCheck.createdAt)} no ha devuelto posiciones.`}{" "}
                 {selectedScan
-                  ? `These results are from ${checkTime(selectedScan.createdAt)}.`
+                  ? `Estos resultados son del ${checkTime(selectedScan.createdAt)}.`
                   : null}
               </span>
             </p>
@@ -149,7 +149,7 @@ export function LocalKeywordMap({
               <span>
                 {getStandardErrorMessage(
                   query.error,
-                  "Couldn't load this check's results.",
+                  "No se han podido cargar los resultados de esta comprobación.",
                 )}
               </span>
               <button
@@ -178,8 +178,12 @@ export function LocalKeywordMap({
           <div className="o-sub-head">
             <h3 className="o-sub-title">
               {preview && !selectedScan
-                ? plural(points.length, "search point")
-                : "Rank at each point"}
+                ? plural(
+                    points.length,
+                    "punto de búsqueda",
+                    "puntos de búsqueda",
+                  )
+                : "Posición en cada punto"}
             </h3>
             {preview && !selectedScan ? null : (
               <RankLegend points={preview ? [] : points} />
@@ -206,7 +210,7 @@ export function LocalKeywordMap({
       {!keyword ? (
         <PointColumn>
           <PointMessage
-            title="Add keywords to check"
+            title="Añade palabras clave que comprobar"
             actions={
               onManageKeywords ? (
                 <button
@@ -219,13 +223,14 @@ export function LocalKeywordMap({
               ) : null
             }
           >
-            Enter the searches customers use to find this business.
+            Escribe las búsquedas que usan los clientes para encontrar este
+            negocio.
           </PointMessage>
         </PointColumn>
       ) : !selectedScan ? (
         <PointColumn>
           <PointMessage
-            title="No rankings yet"
+            title="Aún no hay posiciones"
             actions={
               onCheck ? (
                 <button
@@ -238,9 +243,9 @@ export function LocalKeywordMap({
               ) : null
             }
           >
-            A check searches Google Maps from each of the {estimate.points}{" "}
-            points, for every keyword:{" "}
-            {plural(estimate.searches, "search", "searches")} in all.
+            Una comprobación busca en Google Maps desde cada uno de los{" "}
+            {estimate.points} puntos, para cada palabra clave:{" "}
+            {plural(estimate.searches, "búsqueda")} en total.
           </PointMessage>
         </PointColumn>
       ) : scanData && point ? (
@@ -257,8 +262,8 @@ export function LocalKeywordMap({
       ) : (
         <PointColumn>
           {query.isError ? (
-            <PointMessage title="Results didn't load">
-              Try again above.
+            <PointMessage title="No se han cargado los resultados">
+              Vuelve a intentarlo arriba.
             </PointMessage>
           ) : (
             <PointGhostRows />
@@ -284,13 +289,13 @@ function CheckTag({
   // The head's meter is the check's one progress sign; this only says why
   // the numbers aren't final yet.
   if (isLocalScanActive(scan.status))
-    return <span className="o-tag">Checking now</span>;
+    return <span className="o-tag">Comprobando ahora</span>;
   return (
     <span className="o-tag">
       {historical ? (
         <ClockCounterClockwiseIcon aria-hidden className="o-ls-tag-ic" />
       ) : null}
-      {historical ? "Earlier check" : "Latest results"} ·{" "}
+      {historical ? "Comprobación anterior" : "Últimos resultados"} ·{" "}
       {checkTime(scan.createdAt)}
     </span>
   );
@@ -310,23 +315,23 @@ function ScanMetrics({
   return (
     <dl className="o-metrics">
       <Metric
-        label="Average rank"
+        label="Posición media"
         value={summary?.averageRank?.toFixed(1)}
-        unit={summary?.averageRank == null ? null : "where found"}
+        unit={summary?.averageRank == null ? null : "donde aparece"}
       />
       <Metric
-        label="In the top 3"
+        label="En el top 3"
         value={summary?.top3Percent == null ? null : `${summary.top3Percent}%`}
-        unit={summary?.top3Percent == null ? null : "of points"}
+        unit={summary?.top3Percent == null ? null : "de los puntos"}
       />
       <Metric
-        label="Found at"
+        label="Aparece en"
         value={summary ? fmtInt(summary.found) : null}
         unit={
           summary
             ? running
-              ? `of ${fmtInt(summary.completed)} so far`
-              : `of ${plural(summary.completed, "point")}`
+              ? `de ${fmtInt(summary.completed)} por ahora`
+              : `de ${plural(summary.completed, "punto")}`
             : null
         }
       />

@@ -17,8 +17,12 @@ export function googleAuthErrorCopy(
   code: string,
   providerLabel?: string,
 ): { title: string; description: string } {
-  const what = providerLabel ? `La conexión con ${providerLabel}` : "El inicio de sesión";
-  const provider = providerLabel ? "Google" : "el proveedor de inicio de sesión";
+  const what = providerLabel
+    ? `La conexión con ${providerLabel}`
+    : "El inicio de sesión";
+  const provider = providerLabel
+    ? "Google"
+    : "el proveedor de inicio de sesión";
 
   switch (code) {
     case ACCOUNT_DELETION_SCHEDULED_ERROR:
@@ -44,8 +48,8 @@ export function googleAuthErrorCopy(
       };
     case SIGN_UP_EMAIL_REFUSED_CODE:
       return {
-        title: "We can't accept that email address",
-        description: "Sign up with a different one.",
+        title: "No podemos aceptar ese email",
+        description: "Regístrate con otro.",
       };
     case "state_mismatch":
       return {

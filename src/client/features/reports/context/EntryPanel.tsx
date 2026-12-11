@@ -91,7 +91,7 @@ export function EntryPanel<T>({
                     type="button"
                     className="o-btn o-btn-quiet o-sm o-icon-btn"
                     disabled={pending}
-                    aria-label={`Edit ${label}`}
+                    aria-label={`Editar ${label}`}
                     title="Editar"
                     onClick={() => setEditing(id)}
                   >
@@ -130,7 +130,7 @@ export function FormActions({
         disabled={pending}
         onClick={onCancel}
       >
-        Cancel
+        Cancelar
       </button>
       <button
         type="submit"
@@ -138,7 +138,7 @@ export function FormActions({
         disabled={pending || disabled}
       >
         {pending ? <Spinner size="xs" /> : null}
-        Save
+        Guardar
       </button>
     </div>
   );

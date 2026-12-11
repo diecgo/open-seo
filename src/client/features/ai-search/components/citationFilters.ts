@@ -41,7 +41,7 @@ export type RangeSpec = {
 
 export const NOUNS = {
   queries: { one: "prompt", many: "prompts", title: "prompts" },
-  pages: { one: "page", many: "pages", title: "cited pages" },
+  pages: { one: "página", many: "páginas", title: "páginas citadas" },
 } as const;
 
 export const RANGES: Record<CitationTab, RangeSpec> = {
@@ -121,9 +121,9 @@ export type Chip = {
 export function chips(tab: CitationTab, draft: CitationDraft): Chip[] {
   const out: Chip[] = [];
   if (draft.include.trim())
-    out.push({ key: "include", name: "Includes", value: draft.include });
+    out.push({ key: "include", name: "Incluye", value: draft.include });
   if (draft.exclude.trim())
-    out.push({ key: "exclude", name: "Excludes", value: draft.exclude });
+    out.push({ key: "exclude", name: "Excluye", value: draft.exclude });
   if (draft.platform)
     out.push({
       key: "platform",

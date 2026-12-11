@@ -27,8 +27,8 @@ import {
 } from "./positions";
 
 const RANGES = [
-  { value: 30, label: "30 days" },
-  { value: 90, label: "90 days" },
+  { value: 30, label: "30 días" },
+  { value: 90, label: "90 días" },
   { value: 730, label: "Todas" },
 ];
 
@@ -150,7 +150,7 @@ function HistoryBody({
           })}
           target="_blank"
           rel="noopener noreferrer"
-          title="Search this keyword on Google with the tracked language, country and city"
+          title="Buscar esta palabra clave en Google con el idioma, el país y la ciudad del seguimiento"
         >
           <ArrowSquareOutIcon aria-hidden />
           Abrir en Google
@@ -170,8 +170,8 @@ function HistoryBody({
           <div key={device} className="o-metric">
             <dt>
               {trackedDevices.length > 1
-                ? `${deviceLabel(device)} now`
-                : "Position now"}
+                ? `${deviceLabel(device)} ahora`
+                : "Posición actual"}
             </dt>
             <dd>
               <span className="o-v">
@@ -182,7 +182,7 @@ function HistoryBody({
           </div>
         ))}
         <div className="o-metric">
-          <dt>Best in this range</dt>
+          <dt>Mejor en este periodo</dt>
           <dd>
             {best ? (
               <>
@@ -204,7 +204,7 @@ function HistoryBody({
       <section className="rt-history-chart">
         <div className="o-sub-head">
           <h3 className="o-sub-title">
-            Position over time
+            Posición a lo largo del tiempo
             {trackedDevices.length > 1 ? (
               <span className="rt-key">
                 {trackedDevices.map((device) => (
@@ -218,7 +218,7 @@ function HistoryBody({
           </h3>
           <Seg
             size="sm"
-            label="Time range"
+            label="Periodo"
             value={sinceDays}
             onChange={setSinceDays}
             options={RANGES}
@@ -232,7 +232,7 @@ function HistoryBody({
           <div className="o-chart-empty rt-chart-msg rt-pc-msg" role="alert">
             <span>
               <WarningIcon aria-hidden />
-              Couldn't load this keyword's history.{" "}
+              No se ha podido cargar el historial de esta palabra clave.{" "}
               <button
                 type="button"
                 className="rt-link"
@@ -247,9 +247,9 @@ function HistoryBody({
             <span>
               {perDevice === 0
                 ? sinceDays < 730
-                  ? "No checks in this range."
-                  : "Not checked yet. The chart starts after the first check."
-                : "One check so far. The line fills in after the next one."}
+                  ? "No hay comprobaciones en este periodo."
+                  : "Aún sin comprobar. El gráfico empieza tras la primera comprobación."
+                : "De momento hay una comprobación. La línea se completa tras la siguiente."}
             </span>
           </div>
         ) : (
@@ -257,7 +257,7 @@ function HistoryBody({
             points={chartPoints}
             depth={config.serpDepth}
             devices={trackedDevices}
-            label={`Google position for ${row.keyword} over time`}
+            label={`Posición en Google de ${row.keyword} a lo largo del tiempo`}
           />
         )}
       </section>

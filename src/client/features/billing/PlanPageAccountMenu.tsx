@@ -37,7 +37,7 @@ export function PlanPageAccountMenu({ email }: { email: string | undefined }) {
           <DropdownMenuGroup>
             <DropdownMenuLabel className="truncate" data-ph-mask>
               <span className="block text-xs font-normal text-(--o-ink-3)">
-                Signed in as
+                Sesión iniciada como
               </span>
               {email}
             </DropdownMenuLabel>

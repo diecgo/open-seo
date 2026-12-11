@@ -30,7 +30,7 @@ export function ProjectPage({
       parent={
         <>
           <Link className="o-crumb-link" to="/projects">
-            Projects
+            Proyectos
           </Link>
           <CaretRightIcon aria-hidden />
           {project ? (

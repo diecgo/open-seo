@@ -65,9 +65,9 @@ function pickedProjects(
   });
   const hidden = names.length - NAMED_PROJECTS;
   return names.length === 0
-    ? "No projects"
+    ? "Sin proyectos"
     : names.slice(0, NAMED_PROJECTS).join(", ") +
-        (hidden > 0 ? ` +${hidden} more` : "");
+        (hidden > 0 ? ` y ${hidden} más` : "");
 }
 
 function Person({
@@ -132,7 +132,7 @@ export function teamColumns(
             name={
               <>
                 {member.user.name || member.user.email}
-                {isSelf ? <span className="o-ws-faint"> (you)</span> : null}
+                {isSelf ? <span className="o-ws-faint"> (tú)</span> : null}
               </>
             }
             detail={member.user.name ? member.user.email : undefined}
@@ -163,12 +163,12 @@ export function teamColumns(
       cell: (row) =>
         row.kind === "member" ? (
           <span className="o-ws-status" data-tone="ok">
-            Active
+            Activo
           </span>
         ) : (
           <span className="o-ws-status" data-tone="warn">
-            Invited · expires{" "}
-            {new Date(row.invitation.expiresAt).toLocaleDateString()}
+            Invitado · caduca el{" "}
+            {new Date(row.invitation.expiresAt).toLocaleDateString("es-ES")}
           </span>
         ),
     },
@@ -233,7 +233,7 @@ export function MemberMenu({
       {canEditAccess ? (
         <DropdownMenuItem onClick={onEditAccess}>
           <FolderLockIcon />
-          Edit access
+          Editar acceso
         </DropdownMenuItem>
       ) : null}
       {canTransferOwnership ? (

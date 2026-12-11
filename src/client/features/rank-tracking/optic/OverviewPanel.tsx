@@ -1,5 +1,4 @@
 import { formatNextCheck } from "../scheduleTime";
-import { scheduleLabel } from "@/shared/rank-tracking";
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { WarningIcon, ClockIcon, TrendUpIcon } from "@phosphor-icons/react";
@@ -27,9 +26,15 @@ import {
 } from "./positions";
 import { MoversColumn } from "./Movers";
 
+const SCHEDULE_CHECKS = {
+  daily: "Comprobación diaria",
+  weekly: "Comprobación semanal",
+  monthly: "Comprobación mensual",
+};
+
 const RANGES = [
-  { value: 30, label: "30 days" },
-  { value: 90, label: "90 days" },
+  { value: 30, label: "30 días" },
+  { value: 90, label: "90 días" },
   { value: 730, label: "Todas" },
 ];
 
@@ -81,9 +86,10 @@ export function OverviewPanel({
             <p className="rt-first-check">
               <ClockIcon aria-hidden />
               <span>
-                No positions yet. They show here after the first check
+                Aún no hay posiciones. Aparecerán aquí tras la primera
+                comprobación
                 {config.scheduleInterval !== "manual" && config.nextCheckAt
-                  ? `, due ${formatNextCheck(config.nextCheckAt)}.`
+                  ? `, prevista para el ${formatNextCheck(config.nextCheckAt)}.`
                   : "."}
               </span>
             </p>
@@ -102,14 +108,14 @@ export function OverviewPanel({
                 since={since}
               />
               <Metric
-                label={`In the top ${depth}`}
+                label={`En el top ${depth}`}
                 value={summary.ranking}
                 of={summary.checked}
                 change={compared ? summary.ranking - summary.prevRanking : null}
                 since={since}
               />
               <div className="o-metric">
-                <dt>Moved since {since}</dt>
+                <dt>Cambios desde {since}</dt>
                 <dd>
                   {compared ? (
                     <span className="rt-moved">
@@ -118,7 +124,7 @@ export function OverviewPanel({
                         data-zero={
                           summary.up + summary.entered === 0 ? "" : undefined
                         }
-                        title={`${summary.up} up, ${summary.entered} new`}
+                        title={`${summary.up} suben, ${summary.entered} nuevas`}
                       >
                         ↑ {summary.up + summary.entered}
                       </span>
@@ -127,7 +133,7 @@ export function OverviewPanel({
                         data-zero={
                           summary.down + summary.lost === 0 ? "" : undefined
                         }
-                        title={`${summary.down} down, ${summary.lost} lost`}
+                        title={`${summary.down} bajan, ${summary.lost} perdidas`}
                       >
                         ↓ {summary.down + summary.lost}
                       </span>
@@ -192,13 +198,15 @@ function TrackerMeta({
     </span>,
     <span key="schedule">
       {config.scheduleInterval === "manual"
-        ? "Checked by hand"
-        : `${scheduleLabel(config.scheduleInterval)} checks`}
+        ? "Comprobación manual"
+        : SCHEDULE_CHECKS[config.scheduleInterval]}
     </span>,
-    <span key="depth">Top {config.serpDepth} results</span>,
+    <span key="depth">Top {config.serpDepth} resultados</span>,
   ];
   if (costUsd != null && costUsd > 0) {
-    items.push(<span key="cost">Up to ${costUsd.toFixed(2)} a check</span>);
+    items.push(
+      <span key="cost">Hasta ${costUsd.toFixed(2)} por comprobación</span>,
+    );
   }
   return <p className="rt-meta">{items}</p>;
 }
@@ -221,15 +229,15 @@ function Metric({
       <dt>{label}</dt>
       <dd>
         <span className="o-v">{value}</span>
-        {of != null ? <span className="o-u">of {of}</span> : null}
+        {of != null ? <span className="o-u">de {of}</span> : null}
         {change != null ? (
           <span
             className="rt-delta"
             data-dir={change > 0 ? "up" : change < 0 ? "down" : "same"}
             title={
               change === 0
-                ? `No change since ${since}`
-                : `${signed(change)} since ${since}`
+                ? `Sin cambios desde ${since}`
+                : `${signed(change)} desde ${since}`
             }
           >
             {change === 0 ? "±0" : signed(change)}
@@ -274,10 +282,10 @@ function TrendSection({
     <div className="o-trend-wrap">
       <div className="o-sub-head">
         <h3 className="o-sub-title">
-          Positions over time
+          Posiciones a lo largo del tiempo
           {points.length > 1 && first && last ? (
             <span className="o-hint">
-              {plural(points.length, "check")} ·{" "}
+              {plural(points.length, "comprobación", "comprobaciones")} ·{" "}
               {new Date(first.checkedAt).toLocaleDateString("es-ES", {
                 month: "short",
                 day: "numeric",
@@ -292,7 +300,7 @@ function TrendSection({
         </h3>
         <Seg
           size="sm"
-          label="Time range"
+          label="Periodo"
           value={sinceDays}
           onChange={setSinceDays}
           options={RANGES}
@@ -316,7 +324,7 @@ function TrendSection({
         <div className="o-chart-empty rt-chart-msg" role="alert">
           <span>
             <WarningIcon aria-hidden />
-            Couldn't load the position history.{" "}
+            No se ha podido cargar el historial de posiciones.{" "}
             <button
               type="button"
               className="rt-link"
@@ -332,15 +340,15 @@ function TrendSection({
             <TrendUpIcon aria-hidden />
             {points.length === 0
               ? sinceDays < 730
-                ? "No checks in this range."
-                : "The chart starts after the first check."
-              : "One check so far. The trend fills in after the next one."}
+                ? "No hay comprobaciones en este periodo."
+                : "El gráfico empieza tras la primera comprobación."
+              : "De momento hay una comprobación. La tendencia se completa tras la siguiente."}
           </span>
         </div>
       ) : (
         <DistributionChart
           points={points}
-          label="Keywords in each band of positions, per check"
+          label="Palabras clave en cada franja de posiciones, por comprobación"
         />
       )}
     </div>

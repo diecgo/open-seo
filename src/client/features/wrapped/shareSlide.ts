@@ -72,16 +72,16 @@ export async function shareSlide(
   switch (target) {
     case ShareTarget.Download:
       downloadBlob(await png, filename);
-      return "Slide downloaded";
+      return "Diapositiva descargada";
     case ShareTarget.Copy:
       return (await copyForPost(png, filename))
-        ? "Slide copied"
-        : "Copying images isn’t supported here, so the slide downloaded";
+        ? "Diapositiva copiada"
+        : "Aquí no se pueden copiar imágenes, así que se ha descargado la diapositiva";
     case ShareTarget.System: {
       const file = new File([await png], filename, { type: "image/png" });
       try {
         await navigator.share({ files: [file], text: caption });
-        return "Slide shared";
+        return "Diapositiva compartida";
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError")
           return null;

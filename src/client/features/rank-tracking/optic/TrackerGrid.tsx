@@ -107,7 +107,7 @@ export function TrackerGrid({
     },
     {
       id: "market",
-      header: "Location",
+      header: "Ubicación",
       width: "minmax(150px, 1fr)",
       hideBelow: 620,
       ghost: () => <span className="o-ghost" style={{ width: 96 }} />,
@@ -137,7 +137,7 @@ export function TrackerGrid({
         summary.keywordCount > 0 ? (
           fmtInt(summary.keywordCount)
         ) : (
-          <span className="o-nil">None yet</span>
+          <span className="o-nil">Ninguna aún</span>
         ),
     },
     {
@@ -152,10 +152,10 @@ export function TrackerGrid({
           {summary.scheduleInterval !== "manual" && summary.nextCheckAt ? (
             <span
               className="rt-dim"
-              title={`Next check ${formatNextCheck(summary.nextCheckAt)}`}
+              title={`Próxima comprobación: ${formatNextCheck(summary.nextCheckAt)}`}
             >
               {" "}
-              · next {shortDate(summary.nextCheckAt)}
+              · próxima: {shortDate(summary.nextCheckAt)}
             </span>
           ) : null}
         </span>
@@ -207,17 +207,17 @@ function LastCheck({ summary }: { summary: ConfigSummary }) {
         data-tone="warn"
         title={
           summary.lastSkipReason === "plan_required"
-            ? "The last scheduled check was skipped: scheduled checks need a paid plan"
-            : "The last scheduled check was skipped: not enough credits"
+            ? "Se omitió la última comprobación programada: las comprobaciones programadas requieren un plan de pago"
+            : "Se omitió la última comprobación programada: no había créditos suficientes"
         }
       >
         <WarningIcon aria-hidden />
-        Skipped
+        Omitida
       </span>
     );
   }
   if (!summary.lastRunCompletedAt) {
-    return <span className="o-nil">Not yet</span>;
+    return <span className="o-nil">Aún no</span>;
   }
   return (
     <span className="rt-status">
@@ -225,7 +225,7 @@ function LastCheck({ summary }: { summary: ConfigSummary }) {
       {summary.lastRunIncomplete ? (
         <span
           className="rt-incomplete"
-          title="Some results from the last check are missing"
+          title="Faltan algunos resultados de la última comprobación"
           aria-label="Última comprobación incompleta"
         >
           <InfoIcon aria-hidden />
@@ -281,8 +281,8 @@ export function ListFilters({
         <MagnifyingGlassIcon aria-hidden />
         <input
           value={filters.query}
-          placeholder="Find a domain or city"
-          aria-label="Find a domain or city"
+          placeholder="Busca un dominio o una ciudad"
+          aria-label="Busca un dominio o una ciudad"
           onChange={(event) =>
             onChange({ ...filters, query: event.target.value })
           }
@@ -291,7 +291,7 @@ export function ListFilters({
           <button
             type="button"
             className="rt-field-clear"
-            aria-label="Clear search"
+            aria-label="Borrar búsqueda"
             onClick={() => onChange({ ...filters, query: "" })}
           >
             <XIcon aria-hidden />
@@ -347,7 +347,7 @@ export function ListFilters({
           className="o-btn o-btn-quiet o-sm"
           onClick={onClear}
         >
-          Clear
+          Borrar
         </button>
       ) : null}
     </div>

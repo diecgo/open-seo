@@ -148,7 +148,7 @@ export function DashboardSetupAction({
             ? "Comprobando permisos del espacio de trabajo…"
             : org.isError
               ? getStandardErrorMessage(org.error)
-              : "Ask an organization owner or admin to help with this step."}
+              : "Pide ayuda con este paso a un propietario o administrador de la organización."}
         </p>
       </div>
     );
@@ -229,7 +229,7 @@ export function DashboardSetupAction({
 }
 
 function getSkillsSetupPrompt(domain: string | null) {
-  const site = domain ? ` for ${domain}` : "";
+  const site = domain ? ` para ${domain}` : "";
   return `Comprueba si tengo las skills de OpenSEO configuradas en este agente. Si no, guíame para instalarlas con https://openseo.so/docs/skills/setup. Después recomiéndame la skill de OpenSEO más útil para probar primero${site} y enséñame a usarla.`;
 }
 

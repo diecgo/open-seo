@@ -99,7 +99,7 @@ export function KeywordList({
     <FieldBlock
       label={label}
       htmlFor={`${id}-0`}
-      aside={`${filled} of ${max}`}
+      aside={`${filled} de ${max}`}
       description={description}
     >
       <div className="o-ls-kw-list">
@@ -107,7 +107,9 @@ export function KeywordList({
           <div key={index} className="o-field o-ls-kw-row">
             <input
               id={`${id}-${index}`}
-              aria-label={index === 0 ? undefined : `Palabra clave ${index + 1}`}
+              aria-label={
+                index === 0 ? undefined : `Palabra clave ${index + 1}`
+              }
               placeholder={placeholder}
               maxLength={maxLength}
               autoFocus={index === addedRow}
@@ -161,7 +163,7 @@ export function KeywordList({
         }}
       >
         <PlusIcon aria-hidden />
-        Add keyword
+        Añadir palabra clave
       </button>
     </FieldBlock>
   );
@@ -239,7 +241,7 @@ export function AreaPicker({
             <span className="o-ls-area-text">
               <b>{option.name}</b>
               <small>
-                {option.width} · {option.points} points
+                {option.width} · {option.points} puntos
               </small>
             </span>
           </Radio.Root>
@@ -271,7 +273,7 @@ export function CenterField({
       label="Centro de la cuadrícula"
       hint={
         <>
-          Drag the pin, or click the map, to move the grid.
+          Arrastra el marcador o haz clic en el mapa para mover la cuadrícula.
           {note ? <span className="o-ls-note-line">{note}</span> : null}
         </>
       }

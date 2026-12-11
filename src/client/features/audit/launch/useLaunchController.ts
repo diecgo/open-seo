@@ -169,7 +169,10 @@ export function useLaunchController({
         setOutOfCredits(creditsShort);
         const message = creditsShort
           ? renderingCreditsNeededText(effectiveMaxPages)
-          : getStandardErrorMessage(error, "Failed to start audit");
+          : getStandardErrorMessage(
+              error,
+              "No se ha podido lanzar la auditoría",
+            );
         formApi.setErrorMap({
           onSubmit: createFormValidationErrors({ form: message }),
         });

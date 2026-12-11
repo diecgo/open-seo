@@ -57,7 +57,7 @@ export function CompetitorsPanel({
       addLabel="Añadir competidor"
       emptyIcon={SwordIcon}
       emptyTitle="Aún no hay competidores"
-      emptyText="Add the sites you compete with, or ask your agent to find them from your rankings."
+      emptyText="Añade las webs con las que compites o pide a tu agente que las encuentre a partir de tus posiciones."
       items={competitors}
       getId={(item) => item.id}
       getLabel={(item) => item.domain}
@@ -111,7 +111,7 @@ function CompetitorForm({
   return (
     <form
       className="o-cx-form"
-      aria-label={initial ? `Edit ${initial.domain}` : "Add a competitor"}
+      aria-label={initial ? `Editar ${initial.domain}` : "Añadir un competidor"}
       onSubmit={(event) => {
         event.preventDefault();
         if (!draft.domain.trim() || pending) return;
@@ -134,26 +134,26 @@ function CompetitorForm({
             maxLength={255}
           />
         </Field>
-        <Field id={`${id}-name`} label="Nombre" meta="Optional">
+        <Field id={`${id}-name`} label="Nombre" meta="Opcional">
           <TextInput
             id={`${id}-name`}
             value={draft.name}
             onChange={(event) =>
               setDraft({ ...draft, name: event.target.value })
             }
-            placeholder="Competitor Inc."
+            placeholder="Competidor S. L."
             maxLength={120}
           />
         </Field>
       </div>
-      <Field id={`${id}-notes`} label="Why they matter" meta="Optional">
+      <Field id={`${id}-notes`} label="Por qué importa" meta="Opcional">
         <TextInput
           id={`${id}-notes`}
           value={draft.notes}
           onChange={(event) =>
             setDraft({ ...draft, notes: event.target.value })
           }
-          placeholder="e.g. Wins every comparison keyword"
+          placeholder="p. ej., Gana en todas las palabras clave comparativas"
           maxLength={500}
         />
       </Field>
@@ -284,7 +284,7 @@ function KeyPageForm({
   return (
     <form
       className="o-cx-form"
-      aria-label={initial ? `Edit ${initial.url}` : "Add a key page"}
+      aria-label={initial ? `Editar ${initial.url}` : "Añadir una página clave"}
       onSubmit={(event) => {
         event.preventDefault();
         if (!draft.url.trim() || pending) return;
@@ -307,7 +307,7 @@ function KeyPageForm({
       <div className="o-fld">
         <div className="o-fld-head">
           <span className="o-cx-label" aria-hidden>
-            Role
+            Función
           </span>
         </div>
         <div className="o-cx-seg">
@@ -324,18 +324,18 @@ function KeyPageForm({
         </div>
       </div>
       <div className="o-cx-form-grid">
-        <Field id={`${id}-topic`} label="Tema objetivo" meta="Optional">
+        <Field id={`${id}-topic`} label="Tema objetivo" meta="Opcional">
           <TextInput
             id={`${id}-topic`}
             value={draft.topic}
             onChange={(event) =>
               setDraft({ ...draft, topic: event.target.value })
             }
-            placeholder="e.g. pricing plans"
+            placeholder="p. ej., planes de precios"
             maxLength={200}
           />
         </Field>
-        <Field id={`${id}-notes`} label="Notes" meta="Optional">
+        <Field id={`${id}-notes`} label="Notas" meta="Opcional">
           <TextInput
             id={`${id}-notes`}
             value={draft.notes}

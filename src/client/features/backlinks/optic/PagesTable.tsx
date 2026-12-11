@@ -54,18 +54,20 @@ export function PagesTable({
     },
     {
       id: "rank",
-      header: "Page authority",
-      help: `Authority of this page. ${AUTHORITY_HELP}`,
+      header: "Autoridad de la página",
+      help: `Autoridad de esta página. ${AUTHORITY_HELP}`,
       width: "136px",
       align: "end",
       sortable: true,
       hideBelow: 560,
-      cell: (row) => <Authority value={row.rank} label="Page authority" />,
+      cell: (row) => (
+        <Authority value={row.rank} label="Autoridad de la página" />
+      ),
     },
     {
       id: "brokenBacklinks",
-      header: "Broken links",
-      help: "Links pointing to this page while it's broken",
+      header: "Enlaces rotos",
+      help: "Enlaces que apuntan a esta página mientras está rota",
       width: "116px",
       align: "end",
       sortable: true,
@@ -77,7 +79,7 @@ export function PagesTable({
   return (
     <DataGrid
       actionsWidth="72px"
-      label="Top pages"
+      label="Páginas principales"
       columns={columns}
       rows={rows}
       getRowId={(row) => row.page ?? ""}
@@ -89,8 +91,8 @@ export function PagesTable({
             <button
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn"
-              aria-label="Copy URL"
-              title="Copy URL"
+              aria-label="Copiar URL"
+              title="Copiar URL"
               tabIndex={-1}
               onClick={() =>
                 void copyLines([row.page ?? ""], { one: "URL", many: "URLs" })
@@ -98,7 +100,7 @@ export function PagesTable({
             >
               <CopyIcon aria-hidden />
             </button>
-            <OpenLink url={row.page} label="Open this page" />
+            <OpenLink url={row.page} label="Abrir esta página" />
           </>
         ) : null
       }

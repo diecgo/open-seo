@@ -37,7 +37,7 @@ export function ProjectGeneralSettings({ projectId }: { projectId: string }) {
   if (projectsQuery.isPending) {
     return (
       <Section title="General">
-        <GhostRows rows={3} label="Loading the project" />
+        <GhostRows rows={3} label="Cargando el proyecto" />
       </Section>
     );
   }
@@ -59,10 +59,10 @@ export function ProjectGeneralSettings({ projectId }: { projectId: string }) {
       <Section title="General">
         <SectionMessage
           icon={FolderDashedIcon}
-          title="This project was not found"
+          title="No se ha encontrado este proyecto"
         >
-          It may have been archived or deleted. Pick another one on the Projects
-          page.
+          Puede que se haya archivado o eliminado. Elige otro en la página de
+          Proyectos.
         </SectionMessage>
       </Section>
     );
@@ -72,7 +72,7 @@ export function ProjectGeneralSettings({ projectId }: { projectId: string }) {
       {projectsQuery.isError ? (
         <LoadError
           error={projectsQuery.error}
-          fallback="Failed to refresh the project."
+          fallback="No se ha podido actualizar el proyecto."
           onRetry={() => void projectsQuery.refetch()}
           retrying={projectsQuery.isFetching}
         />
@@ -218,7 +218,7 @@ function GeneralSection({ project }: { project: ProjectSummary }) {
                 field
                 label={
                   <>
-                    Website<span className="o-ws-opt">optional</span>
+                    Web<span className="o-ws-opt">opcional</span>
                   </>
                 }
                 htmlFor={domainId}
@@ -248,7 +248,7 @@ function GeneralSection({ project }: { project: ProjectSummary }) {
                 field
                 labeled
                 label="Mercado"
-                description="Keyword, SERP, and domain data uses this country and language unless a call asks for a different one."
+                description="Los datos de palabras clave, SERP y dominios usan este país e idioma salvo que una consulta pida otros."
               >
                 <ProjectMarketFields
                   value={field.state.value}
@@ -337,10 +337,10 @@ function ArchiveSection({
   return (
     <Section title="Archivar">
       <Row
-        label="Archive this project"
+        label="Archivar este proyecto"
         description={
           canArchive
-            ? "It leaves your workspace and its scheduled rank tracking stops. You can restore it later from the Projects page."
+            ? "Sale de tu espacio de trabajo y se detiene su seguimiento de posiciones programado. Puedes restaurarlo más adelante desde la página de Proyectos."
             : "No puedes archivar tu único proyecto."
         }
       >
@@ -356,14 +356,15 @@ function ArchiveSection({
       </Row>
       {confirming ? (
         <ConfirmAction
-          title={`Archive “${project.name}”?`}
+          title={`¿Archivar «${project.name}»?`}
           confirmLabel="Archivar proyecto"
           pending={archiveMutation.isPending}
           onClose={() => setConfirming(false)}
           onConfirm={() => archiveMutation.mutate()}
         >
-          It leaves your workspace and its scheduled rank tracking stops. Its
-          data stays, and you can restore it from the Projects page.
+          Sale de tu espacio de trabajo y se detiene su seguimiento de
+          posiciones programado. Sus datos se conservan y puedes restaurarlo
+          desde la página de Proyectos.
         </ConfirmAction>
       ) : null}
     </Section>

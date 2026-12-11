@@ -77,8 +77,8 @@ export function LocalTrackerDetail({
             tone={missing ? "neutral" : "bad"}
             title={
               missing
-                ? "This business isn't tracked in this project"
-                : "Couldn't open this business"
+                ? "Este negocio no se sigue en este proyecto"
+                : "No se ha podido abrir este negocio"
             }
             actions={
               <>
@@ -102,14 +102,14 @@ export function LocalTrackerDetail({
                   to="/p/$projectId/local-seo"
                   params={{ projectId }}
                 >
-                  All businesses
+                  Todos los negocios
                 </Link>
               </>
             }
           >
             {missing
-              ? "It may have been deleted, or the link is from another project."
-              : getStandardErrorMessage(query.error, "Something went wrong.")}
+              ? "Puede que se haya eliminado o que el enlace sea de otro proyecto."
+              : getStandardErrorMessage(query.error, "Algo ha fallado.")}
           </SectionMessage>
         </section>
       </PageFrame>
@@ -152,7 +152,7 @@ function TrackerContent({
   const historyAvailable =
     checks.filter((check) => !isLocalScanActive(check.status)).length >= 2;
   const history = historyAvailable && search.view === "history";
-  const busyTitle = active ? "Wait for the check to finish" : undefined;
+  const busyTitle = active ? "Espera a que termine la comprobación" : undefined;
   const openCheck =
     keywords.length && !active ? () => setConfirming(true) : null;
   const openKeywords = active ? null : () => setManagingKeywords(true);
@@ -175,7 +175,7 @@ function TrackerContent({
               <span className="o-ls-sep" aria-hidden>
                 ·
               </span>
-              <span className="o-ls-nowrap">Mobile searches</span>
+              <span className="o-ls-nowrap">Búsquedas en móvil</span>
             </>
           }
           actions={
@@ -201,7 +201,7 @@ function TrackerContent({
                   title={
                     keywords.length
                       ? undefined
-                      : "Add keywords to check rankings"
+                      : "Añade palabras clave para comprobar posiciones"
                   }
                   onClick={() => openCheck?.()}
                 >

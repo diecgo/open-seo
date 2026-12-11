@@ -69,7 +69,7 @@ function EmbedSettingsCard({ projectId }: { projectId: string }) {
     <Section
       id="embed-links"
       title="Enlaces para insertar"
-      description="Live, read-only views of this project for any site that can embed a page."
+      description="Vistas en directo y de solo lectura de este proyecto para cualquier sitio que pueda insertar una página."
     >
       {linkQuery.isError ? (
         <LoadError
@@ -86,7 +86,7 @@ function EmbedSettingsCard({ projectId }: { projectId: string }) {
             description={
               token
                 ? "Si lo desactivas, dejarán de funcionar todos los enlaces para insertar de este proyecto."
-                : "Anyone with a link can view it."
+                : "Cualquiera con un enlace puede verlo."
             }
           >
             <Switch

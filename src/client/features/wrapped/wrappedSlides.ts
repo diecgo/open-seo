@@ -138,22 +138,22 @@ function formatDay(date: string, short = false) {
 
 export function periodLabel(period: WrappedDeckData["period"]) {
   return period.mode === WrappedPeriodMode.SinceInstall
-    ? `Since ${formatDay(period.installedOn)}`
+    ? `Desde el ${formatDay(period.installedOn)}`
     : `${formatDay(period.startDate, true)} – ${formatDay(period.endDate)}`;
 }
 
 /** The period's name beside the baseline's "Before". */
 export function periodName(period: WrappedDeckData["period"]) {
   return period.mode === WrappedPeriodMode.SinceInstall
-    ? "Since you started"
-    : `Last ${period.days} days`;
+    ? "Desde que empezaste"
+    : `Últimos ${period.days} días`;
 }
 
 /** "the 120 days before", for "up 42% on the 120 days before". */
 export function baselineLabel(period: WrappedDeckData["period"]) {
   return period.mode === WrappedPeriodMode.SinceInstall
-    ? `the ${period.days} days before you started`
-    : `the ${period.days} days before`;
+    ? `los ${period.days} días antes de empezar`
+    : `los ${period.days} días anteriores`;
 }
 
 /** The deck's one-line headline: its biggest win, or a neutral line. */
@@ -162,22 +162,22 @@ export function headline(deck: WrappedDeckData): string {
   if (search && wins.includes(WrappedWin.Clicks)) {
     const change = describeChange(search.clicks, search.prevClicks);
     return change === null
-      ? "Your first clicks from Google"
-      : `Clicks up ${change.amount}`;
+      ? "Tus primeros clics desde Google"
+      : `Clics: +${change.amount}`;
   }
   if (search && wins.includes(WrappedWin.Impressions)) {
     const change = describeChange(search.impressions, search.prevImpressions);
     return change === null
-      ? "Google started showing you"
-      : `Impressions up ${change.amount}`;
+      ? "Google empezó a mostrarte"
+      : `Impresiones: +${change.amount}`;
   }
   if (rankings && wins.includes(WrappedWin.Top10)) {
     const gained = rankings.top10Now - rankings.top10Before;
-    return `${gained} more keyword${gained === 1 ? "" : "s"} in the top 10`;
+    return `${gained} ${gained === 1 ? "palabra clave más" : "palabras clave más"} en el top 10`;
   }
   if (rankings && wins.includes(WrappedWin.Climbers))
-    return `${rankings.improved} keyword${rankings.improved === 1 ? "" : "s"} climbed`;
-  return "Here’s where things stand";
+    return `${rankings.improved} ${rankings.improved === 1 ? "palabra clave ha subido" : "palabras clave han subido"}`;
+  return "Así están las cosas";
 }
 
 // Slides and posts name a page without its query string, which can carry
@@ -194,15 +194,17 @@ export function pagePath(url: string) {
  *  page", which the bare host would confuse with the whole site. */
 function pageName(url: string) {
   const { host, pathname } = new URL(url);
-  return pathname === "/" ? `${host}’s home page` : `${host}${pathname}`;
+  return pathname === "/"
+    ? `la página de inicio de ${host}`
+    : `${host}${pathname}`;
 }
 
-const shareSuffix = `Get your SEO Wrapped: https://app.openseo.so${WRAPPED_LINK}`;
+const shareSuffix = `Consigue tu SEO Wrapped: https://app.openseo.so${WRAPPED_LINK}`;
 
 /** ", up 82%" when a number grew; posts only celebrate. */
 function upBy(current: number, previous: number) {
   const change = describeChange(current, previous);
-  return change?.direction === "up" ? `, up ${change.amount}` : "";
+  return change?.direction === "up" ? `, un ${change.amount} más` : "";
 }
 
 /** The post for the intro and summary: the deck's biggest win, said the way
@@ -212,22 +214,22 @@ function winCaption(deck: WrappedDeckData, site: string) {
   if (search && wins.includes(WrappedWin.Clicks)) {
     const change = describeChange(search.clicks, search.prevClicks);
     return change === null
-      ? `${site} got its first clicks from Google this year.`
-      : `Clicks were up ${change.amount} for ${site} this year.`;
+      ? `${site} ha conseguido este año sus primeros clics desde Google.`
+      : `Los clics de ${site} han subido un ${change.amount} este año.`;
   }
   if (search && wins.includes(WrappedWin.Impressions)) {
     const change = describeChange(search.impressions, search.prevImpressions);
     return change === null
-      ? `Google started showing ${site} this year.`
-      : `Impressions were up ${change.amount} for ${site} this year.`;
+      ? `Google ha empezado a mostrar ${site} este año.`
+      : `Las impresiones de ${site} han subido un ${change.amount} este año.`;
   }
   if (rankings && wins.includes(WrappedWin.Top10)) {
     const gained = rankings.top10Now - rankings.top10Before;
-    return `${site} got ${gained} more keyword${gained === 1 ? "" : "s"} into Google’s top 10 this year.`;
+    return `${site} ha metido este año ${gained} ${gained === 1 ? "palabra clave más" : "palabras clave más"} en el top 10 de Google.`;
   }
   if (rankings && wins.includes(WrappedWin.Climbers))
-    return `${rankings.improved} of ${site}’s keywords climbed in Google this year.`;
-  return `Here’s ${site}’s year in SEO.`;
+    return `${rankings.improved} palabras clave de ${site} han subido en Google este año.`;
+  return `Este es el año SEO de ${site}.`;
 }
 
 /** The post text that goes with a slide when it is shared. */
@@ -239,27 +241,27 @@ export function shareCaption(kind: WrappedSlideKind, deck: WrappedDeckData) {
     switch (kind) {
       case WrappedSlideKind.Clicks:
         return search
-          ? `${site} got ${count.format(search.clicks)} clicks from Google this year${upBy(search.clicks, search.prevClicks)}.`
+          ? `${site} ha conseguido ${count.format(search.clicks)} clics desde Google este año${upBy(search.clicks, search.prevClicks)}.`
           : null;
       case WrappedSlideKind.Impressions:
         return search
-          ? `${site} showed up in Google ${count.format(search.impressions)} times this year${upBy(search.impressions, search.prevImpressions)}.`
+          ? `${site} ha aparecido ${count.format(search.impressions)} veces en Google este año${upBy(search.impressions, search.prevImpressions)}.`
           : null;
       case WrappedSlideKind.Query:
         return search?.topQuery
-          ? `“${search.topQuery.key}” was ${site}’s breakout search this year, with ${count.format(search.topQuery.clicks)} clicks.`
+          ? `«${search.topQuery.key}» ha sido la búsqueda revelación de ${site} este año, con ${count.format(search.topQuery.clicks)} clics.`
           : null;
       case WrappedSlideKind.Page:
         return search?.topPage
-          ? `${pageName(search.topPage.key)} picked up ${count.format(search.topPage.clicks - search.topPage.prevClicks)} more clicks this year.`
+          ? `${pageName(search.topPage.key)} ha ganado ${count.format(search.topPage.clicks - search.topPage.prevClicks)} clics más este año.`
           : null;
       case WrappedSlideKind.Rankings:
         return rankings
-          ? `${site} went from ${rankings.top10Before} to ${rankings.top10Now} keywords in Google’s top 10 this year.`
+          ? `${site} ha pasado de ${rankings.top10Before} a ${rankings.top10Now} palabras clave en el top 10 de Google este año.`
           : null;
       case WrappedSlideKind.Activity:
         return activity
-          ? `Put in ${count.format(activityTotal(activity))} SEO actions on ${site} this year.`
+          ? `${count.format(activityTotal(activity))} acciones de SEO en ${site} este año.`
           : null;
       case WrappedSlideKind.Intro:
       case WrappedSlideKind.Summary:

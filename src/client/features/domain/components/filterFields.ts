@@ -16,14 +16,14 @@ const compact = new Intl.NumberFormat("es-ES", {
 export const KEYWORD_TEXT_FILTERS: TextFilter<KeywordsFilterValues>[] = [
   {
     key: "include",
-    chip: "Includes",
-    label: "Include terms",
+    chip: "Incluye",
+    label: "Incluir términos",
     placeholder: "auditoría, comprobador, plantilla",
   },
   {
     key: "exclude",
-    chip: "Excludes",
-    label: "Exclude terms",
+    chip: "Excluye",
+    label: "Excluir términos",
     placeholder: "empleo, sueldo, curso",
     exclude: true,
   },
@@ -53,7 +53,7 @@ export const keywordRangeFilters = (
     max: "maxVol",
     format: (n) => compact.format(n),
     presets: [
-      { label: "Under 1K", min: "", max: "999" },
+      { label: "Menos de 1K", min: "", max: "999" },
       { label: "100+", min: "100", max: "" },
       { label: "1K+", min: "1000", max: "" },
       { label: "10K+", min: "10000", max: "" },
@@ -79,14 +79,14 @@ export const keywordRangeFilters = (
     max: "maxKd",
     format: (n) => String(n),
     presets: [
-      { label: "Easy", min: "", max: "29" },
-      { label: "Medium", min: "30", max: "49" },
-      { label: "Hard", min: "50", max: "69" },
-      { label: "Very hard", min: "70", max: "" },
+      { label: "Fácil", min: "", max: "29" },
+      { label: "Media", min: "30", max: "49" },
+      { label: "Difícil", min: "50", max: "69" },
+      { label: "Muy difícil", min: "70", max: "" },
     ],
   },
   {
-    title: "Cost per click",
+    title: "Coste por clic",
     chip: "CPC",
     min: "minCpc",
     max: "maxCpc",
@@ -98,14 +98,14 @@ export const keywordRangeFilters = (
 export const PAGE_TEXT_FILTERS: TextFilter<PagesFilterValues>[] = [
   {
     key: "include",
-    chip: "Includes",
-    label: "Include page terms",
+    chip: "Incluye",
+    label: "Incluir términos de la página",
     placeholder: "precios, herramientas, guías",
   },
   {
     key: "exclude",
-    chip: "Excludes",
-    label: "Exclude page terms",
+    chip: "Excluye",
+    label: "Excluir términos de la página",
     placeholder: "blog, etiqueta, archivo",
     exclude: true,
   },

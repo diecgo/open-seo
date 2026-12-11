@@ -210,11 +210,11 @@ type Describe = (
 
 const textLength: Describe = (d) => {
   const text = str(d.title) ?? str(d.description);
-  const rule = d.max != null ? `max ${num(d.max)}` : `min ${num(d.min)}`;
+  const rule = d.max != null ? `máx. ${num(d.max)}` : `mín. ${num(d.min)}`;
   return (
     [
       text ? `“${text}”` : null,
-      d.length != null ? `${num(d.length)} characters, ${rule}` : null,
+      d.length != null ? `${num(d.length)} caracteres, ${rule}` : null,
     ]
       .filter(Boolean)
       .join("\u2002·\u2002") || null
@@ -228,21 +228,21 @@ const duplicates: Describe = (d, path) => {
   const count = typeof d.groupSize === "number" ? d.groupSize - 1 : 0;
   if (count <= 0) return null;
   const more = count - others.length;
-  return `Same as ${others.join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
+  return `Igual que ${others.join(", ")}${more > 0 ? ` y ${more} más` : ""}`;
 };
 
 const hops: Describe = (d, path) =>
   Array.isArray(d.hops) ? d.hops.map(path).filter(Boolean).join(" → ") : null;
 
 const words: Describe = (d) =>
-  d.wordCount != null ? `${num(d.wordCount)} words` : null;
+  d.wordCount != null ? `${num(d.wordCount)} palabras` : null;
 
 const httpStatus: Describe = (d) =>
   d.statusCode != null ? `HTTP ${plain(d.statusCode)}` : null;
 
 const crawlStop: Describe = (d) =>
   d.urlsNotCrawled != null
-    ? `${num(d.pagesCrawled)} pages crawled, ${num(d.urlsNotCrawled)} found but not crawled`
+    ? `${num(d.pagesCrawled)} páginas rastreadas, ${num(d.urlsNotCrawled)} encontradas pero sin rastrear`
     : null;
 
 const DESCRIBE: Record<string, Describe> = {
@@ -266,23 +266,25 @@ const DESCRIBE: Record<string, Describe> = {
   "crawl-time-limit": crawlStop,
   "crawl-credits-exhausted": crawlStop,
   "broken-internal-link": (d, path) =>
-    `Links to ${path(d.targetUrl) ?? "a page"}${d.targetStatus ? ` (${plain(d.targetStatus)})` : ""}`,
+    `Enlaza a ${path(d.targetUrl) ?? "una página"}${d.targetStatus ? ` (${plain(d.targetStatus)})` : ""}`,
   "slow-response": (d) =>
-    d.responseTimeMs != null ? `Answered in ${num(d.responseTimeMs)} ms` : null,
+    d.responseTimeMs != null
+      ? `Respondió en ${num(d.responseTimeMs)} ms`
+      : null,
   "images-missing-alt": (d) =>
     d.imagesMissingAlt != null
-      ? `${num(d.imagesMissingAlt)} of ${num(d.imagesTotal)} images have no alt text`
+      ? `${num(d.imagesMissingAlt)} de ${num(d.imagesTotal)} imágenes no tienen texto alternativo`
       : null,
   "multiple-h1": (d) =>
-    d.h1Count != null ? `${num(d.h1Count)} H1 headings` : null,
+    d.h1Count != null ? `${num(d.h1Count)} encabezados H1` : null,
   "deep-page": (d) =>
     d.crawlDepth != null
-      ? `${num(d.crawlDepth)} clicks from the start page`
+      ? `a ${num(d.crawlDepth)} clics de la página de inicio`
       : null,
   "canonicalized-page": (d, path) =>
     d.canonicalUrl ? `Canonical: ${path(d.canonicalUrl)}` : null,
   "canonical-conflict": (d, path) =>
-    `HTML says ${path(d.htmlCanonical)}, the header says ${path(d.headerCanonical)}`,
+    `El HTML indica ${path(d.htmlCanonical)} y la cabecera, ${path(d.headerCanonical)}`,
   "noindex-page": (d) =>
     [
       str(d.robotsMeta) ? `robots meta: ${str(d.robotsMeta)}` : null,

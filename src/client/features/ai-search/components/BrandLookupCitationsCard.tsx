@@ -177,7 +177,7 @@ export function BrandLookupCitations({
               value: "pages",
               label: (
                 <>
-                  Cited pages{" "}
+                  Páginas citadas{" "}
                   <span className="bl-seg-n">{result.topPages.length}</span>
                 </>
               ),
@@ -224,7 +224,7 @@ export function BrandLookupCitations({
         <span className="o-grow" />
         <ExportMenu
           disabled={shown === 0}
-          label={`Export ${fmtInt(shown)} ${active.length > 0 ? "filtered " : ""}${shown === 1 ? noun.one : noun.many}`}
+          label={`Exportar ${fmtInt(shown)} ${shown === 1 ? noun.one : noun.many}${active.length > 0 ? " (con filtros)" : ""}`}
           onExport={onExport}
           onCopy={() =>
             void copyLines(
@@ -232,28 +232,30 @@ export function BrandLookupCitations({
                 ? pages.map((row) => row.url)
                 : queries.map((row) => row.question),
               onPages
-                ? { one: "page URL", many: "page URLs" }
+                ? { one: "URL de página", many: "URLs de página" }
                 : { one: "prompt", many: "prompts" },
             )
           }
-          copyLabel={onPages ? "Copy page URLs" : "Copy prompts"}
+          copyLabel={onPages ? "Copiar URLs de página" : "Copiar prompts"}
         />
       </header>
       <p className="bl-caption">
         <span>
           {onPages ? (
             <>
-              {isUrlScoped ? "Cited pages within " : "Pages cited alongside "}
+              {isUrlScoped
+                ? "Páginas citadas dentro de "
+                : "Páginas citadas junto a "}
               <b>{result.resolvedTarget}</b>
-              {isUrlScoped ? "." : " in AI answers."} Example prompts come from
-              the fetched sample.
+              {isUrlScoped ? "." : " en respuestas de IA."} Los ejemplos de
+              prompts proceden de la muestra obtenida.
             </>
           ) : (
             <>
-              A fetched sample of prompts whose AI answer cited{" "}
-              {isUrlScoped ? "a page within " : null}
+              Una muestra de prompts cuya respuesta de IA citó{" "}
+              {isUrlScoped ? "una página dentro de " : null}
               <b>{result.resolvedTarget}</b>
-              {isUrlScoped ? "." : " in its text or sources."}
+              {isUrlScoped ? "." : " en su texto o en sus fuentes."}
             </>
           )}
         </span>
@@ -272,14 +274,14 @@ export function BrandLookupCitations({
           <h3>
             {isUrlScoped
               ? onPages
-                ? `None of this domain's top cited pages fall under ${result.resolvedTarget}`
-                : `No sampled prompts cited a page under ${result.resolvedTarget}`
+                ? `Ninguna de las páginas más citadas de este dominio está dentro de ${result.resolvedTarget}`
+                : `Ningún prompt de la muestra citó una página dentro de ${result.resolvedTarget}`
               : onPages
-                ? "No cited pages to show"
-                : "No prompts to show"}
+                ? "No hay páginas citadas que mostrar"
+                : "No hay prompts que mostrar"}
           </h3>
           {isUrlScoped ? (
-            <p>Broaden the scope to see domain-level {noun.many}.</p>
+            <p>Amplía el ámbito para ver {noun.many} a nivel de dominio.</p>
           ) : null}
         </div>
       ) : shown === 0 ? (
@@ -287,15 +289,17 @@ export function BrandLookupCitations({
           <span className="o-ic">
             <MagnifyingGlassMinusIcon aria-hidden />
           </span>
-          <h3>No {noun.many} match these filters</h3>
-          <p>Try fewer words, a wider range, or both platforms.</p>
+          <h3>No hay {noun.many} que coincidan con estos filtros</h3>
+          <p>
+            Prueba con menos palabras, un rango más amplio o ambas plataformas.
+          </p>
           <div className="o-actions">
             <button
               type="button"
               className="o-btn o-btn-secondary o-sm"
               onClick={() => apply(EMPTY_DRAFT)}
             >
-              Clear all filters
+              Borrar todos los filtros
             </button>
           </div>
         </div>
@@ -303,7 +307,7 @@ export function BrandLookupCitations({
         <>
           {onPages ? (
             <DataGrid
-              label="Cited pages"
+              label="Páginas citadas"
               columns={pageColumns({
                 showPlatform: pagePlatforms.length > 1,
                 targetDomain,
@@ -349,7 +353,7 @@ export function BrandLookupCitations({
             <span className="o-tnum">
               {shown === total
                 ? `${fmtInt(total)} ${total === 1 ? noun.one : noun.many}`
-                : `${fmtInt(shown)} of ${fmtInt(total)} ${noun.many}`}
+                : `${fmtInt(shown)} de ${fmtInt(total)} ${noun.many}`}
             </span>
           </footer>
         </>

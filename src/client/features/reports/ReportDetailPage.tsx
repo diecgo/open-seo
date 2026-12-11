@@ -142,7 +142,7 @@ export function ReportDetailPage({
     return (
       <Frame
         projectId={projectId}
-        title={notFound ? "Informe no encontrado" : "Report"}
+        title={notFound ? "Informe no encontrado" : "Informe"}
       >
         <Panel>
           {/* A deleted report and another project's report are the same
@@ -151,18 +151,18 @@ export function ReportDetailPage({
           {notFound ? (
             <SectionMessage
               icon={FileXIcon}
-              title="This report isn't here"
+              title="Este informe no está aquí"
               actions={
                 <Link
                   className="o-btn o-btn-secondary o-sm"
                   to="/p/$projectId/reports"
                   params={{ projectId }}
                 >
-                  Back to reports
+                  Volver a los informes
                 </Link>
               }
             >
-              It was deleted, or it belongs to a project you can't open.
+              Se ha eliminado o pertenece a un proyecto que no puedes abrir.
             </SectionMessage>
           ) : (
             <SectionMessage
@@ -176,10 +176,7 @@ export function ReportDetailPage({
                 />
               }
             >
-              {getStandardErrorMessage(
-                reportQuery.error,
-                "Something went wrong.",
-              )}
+              {getStandardErrorMessage(reportQuery.error, "Algo ha fallado.")}
             </SectionMessage>
           )}
         </Panel>
@@ -228,7 +225,7 @@ export function ReportDetailPage({
               ) : (
                 <LockIcon aria-hidden />
               )}
-              Share
+              Compartir
             </button>
           ) : null}
           <button
@@ -239,7 +236,7 @@ export function ReportDetailPage({
             onClick={exportPdf}
           >
             <FileArrowDownIcon aria-hidden />
-            <span className="o-rd-label">Export PDF</span>
+            <span className="o-rd-label">Exportar PDF</span>
           </button>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -272,7 +269,7 @@ export function ReportDetailPage({
             type="button"
             className="o-btn o-btn-quiet o-sm o-icon-btn"
             aria-label="Pantalla completa"
-            title="Full screen (F)"
+            title="Pantalla completa (F)"
             onClick={() => onFullChange(true)}
           >
             <ArrowsOutIcon aria-hidden />
@@ -282,8 +279,8 @@ export function ReportDetailPage({
             href={`/r/${report.id}`}
             target="_blank"
             rel="noreferrer"
-            aria-label="Open in a new tab"
-            title="Open in a new tab"
+            aria-label="Abrir en una pestaña nueva"
+            title="Abrir en una pestaña nueva"
           >
             <ArrowSquareOutIcon aria-hidden />
           </a>
@@ -293,10 +290,7 @@ export function ReportDetailPage({
             <WarningIcon aria-hidden />
             <span>
               Couldn't refresh this report.{" "}
-              {getStandardErrorMessage(
-                reportQuery.error,
-                "Something went wrong.",
-              )}
+              {getStandardErrorMessage(reportQuery.error, "Algo ha fallado.")}
             </span>
             <RetryButton
               pending={reportQuery.isFetching}
@@ -375,24 +369,24 @@ function ReportMeta({
         <dt className="o-sr">Tipo</dt>
         <dd className="o-rp-kind">
           {kind?.template ? <LayoutIcon aria-hidden /> : null}
-          {kind?.label ?? "No type"}
+          {kind?.label ?? "Sin tipo"}
         </dd>
       </div>
       <div>
-        <dt>By</dt>
+        <dt>Por</dt>
         <dd>{formatCreatedBy(report)}</dd>
       </div>
       <div>
         <dt className="o-sr">Actualizada</dt>
         <dd>
           <time dateTime={report.updatedAt} title={fullDate(report.updatedAt)}>
-            Updated {formatRelativeTime(report.updatedAt)}
+            Actualizado {formatRelativeTime(report.updatedAt)}
           </time>
         </dd>
       </div>
       {report.shareToken ? (
         <div>
-          <dt className="o-sr">Sharing</dt>
+          <dt className="o-sr">Uso compartido</dt>
           <dd>
             {onShare ? (
               <button type="button" className="o-rp-public" onClick={onShare}>

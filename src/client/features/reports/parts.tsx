@@ -31,7 +31,7 @@ export function ReportsCrumb({ projectId }: { projectId: string }) {
       to="/p/$projectId/reports"
       params={{ projectId }}
     >
-      Reports
+      Informes
     </Link>
   );
 }

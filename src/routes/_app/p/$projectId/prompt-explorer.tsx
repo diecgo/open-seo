@@ -57,7 +57,7 @@ function PromptExplorerRoute() {
         value={
           <PageHead
             title="Explorador de prompts"
-            description="Ask a prompt the way your customers would, and see what each AI model answers and cites."
+            description="Haz una pregunta como la haría tu cliente y mira qué responde y qué cita cada modelo de IA."
           />
         }
       >
@@ -65,8 +65,8 @@ function PromptExplorerRoute() {
           <AiResearchSetupGate
             projectId={projectId}
             intro={{
-              title: "Ask AI about your market",
-              body: "First we research your brand and the questions your customers ask, so every answer can be checked for mentions of you.",
+              title: "Pregunta a la IA por tu mercado",
+              body: "Primero investigamos tu marca y las preguntas que hacen tus clientes, para poder comprobar si cada respuesta te menciona.",
             }}
           >
             <PromptExplorerPage

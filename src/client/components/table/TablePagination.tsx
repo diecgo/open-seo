@@ -108,8 +108,10 @@ export function TablePagination<TSize extends number>({
 
         <div className="flex items-center gap-2">
           <span className="whitespace-nowrap text-sm tabular-nums text-muted-foreground">
-            Page {currentPage.toLocaleString()}
-            {totalPages != null ? ` of ${totalPages.toLocaleString()}` : ""}
+            Página {currentPage.toLocaleString("es-ES")}
+            {totalPages != null
+              ? ` de ${totalPages.toLocaleString("es-ES")}`
+              : ""}
           </span>
           <div className="flex items-center gap-1">
             {renderPageButton({

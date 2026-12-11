@@ -70,7 +70,7 @@ const dayYearFormat = new Intl.DateTimeFormat("es-ES", {
 /** "Today", "Nov 3", or "Nov 3, 2025" outside this year. */
 export function formatFetchedDate(value: string, now = new Date()) {
   const date = new Date(value);
-  if (date.toDateString() === now.toDateString()) return "Today";
+  if (date.toDateString() === now.toDateString()) return "Hoy";
   return date.getFullYear() === now.getFullYear()
     ? dayFormat.format(date)
     : dayYearFormat.format(date);

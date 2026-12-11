@@ -113,7 +113,7 @@ export function PromptResearchKeyword({
     body = (
       <>
         <p className="o-sr o-load-sr" role="status">
-          Finding the questions people ask about “{keyword}”
+          Buscando las preguntas que la gente hace sobre «{keyword}»
         </p>
         <div
           className="o-tbl o-skeleton av-rtbl"
@@ -137,7 +137,7 @@ export function PromptResearchKeyword({
     body = (
       <div className="av-divider">
         <AiLoadFailed
-          title="This research didn't go through"
+          title="Esta investigación no se ha completado"
           error={research.error}
           retry={() => void research.refetch()}
           retrying={research.isFetching}
@@ -150,7 +150,7 @@ export function PromptResearchKeyword({
         <span className="o-ic">
           <ChatCenteredTextIcon aria-hidden />
         </span>
-        <h3>No prompts found for “{keyword}”</h3>
+        <h3>No se encontraron prompts para «{keyword}»</h3>
         <p>Prueba con un término más corto y general.</p>
       </div>
     );
@@ -159,14 +159,16 @@ export function PromptResearchKeyword({
       <div
         className="o-tbl av-rtbl"
         role="table"
-        aria-label={`Prompts about ${keyword}`}
+        aria-label={`Prompts sobre ${keyword}`}
         style={cssVars({ "--cols": tracks })}
       >
         <div className="o-thead" role="row">
           <span className="o-cell o-cb" role="columnheader">
             <Checkbox
               label={
-                all ? "Borrar selección" : "Select all prompts you don't track"
+                all
+                  ? "Borrar selección"
+                  : "Seleccionar todos los prompts que no sigues"
               }
               checked={all}
               indeterminate={chosen.length > 0 && !all}
@@ -178,12 +180,12 @@ export function PromptResearchKeyword({
             />
           </span>
           <Th>Prompt</Th>
-          <Th help="Whether ChatGPT's answer names your brand">
+          <Th help="Si la respuesta de ChatGPT nombra tu marca">
             {columns.sources ? "Marca" : <span className="o-sr">Marca</span>}
           </Th>
           {columns.site ? (
-            <Th help="Whether ChatGPT's answer cites a page on your site">
-              Site
+            <Th help="Si la respuesta de ChatGPT cita una página de tu web">
+              Web
             </Th>
           ) : null}
           {columns.sources ? <Th>Fuentes</Th> : null}
@@ -239,7 +241,7 @@ export function PromptResearchKeyword({
         <Panel className="o-results" labelledBy="av-research-title">
           <header className="o-res-head">
             <h2 className="o-panel-title" id="av-research-title">
-              Questions about “{keyword}”
+              Preguntas sobre «{keyword}»
               {research.data ? (
                 <span className="o-count">{prompts.length}</span>
               ) : null}
@@ -247,14 +249,14 @@ export function PromptResearchKeyword({
             {research.data && prompts.length ? (
               <span className="av-research-sum">
                 <span>
-                  <b>{named}</b> named
+                  <b>{named}</b> te nombran
                 </span>
                 <span>
-                  <b>{cited}</b> cited
+                  <b>{cited}</b> te citan
                 </span>
                 {trackedCount ? (
                   <span>
-                    <b>{trackedCount}</b> tracked
+                    <b>{trackedCount}</b> seguidos
                   </span>
                 ) : null}
               </span>

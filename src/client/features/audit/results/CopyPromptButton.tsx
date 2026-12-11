@@ -14,7 +14,7 @@ export function CopyPromptButton({
       value={build}
       label="Copiar prompt"
       successMessage="Prompt copiado"
-      loadFailed="Couldn't load the issues for the prompt. Try again."
+      loadFailed="No se han podido cargar los problemas para el prompt. Vuelve a intentarlo."
       {...props}
     />
   );

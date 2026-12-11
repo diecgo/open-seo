@@ -131,7 +131,7 @@ export function WrappedDeck({
             <button
               key={slide}
               type="button"
-              aria-label={`Slide ${slideIndex + 1} of ${slides.length}`}
+              aria-label={`Diapositiva ${slideIndex + 1} de ${slides.length}`}
               aria-current={slideIndex === index ? "step" : undefined}
               data-done={slideIndex < index || undefined}
               onClick={() => setIndex(slideIndex)}
@@ -161,14 +161,14 @@ export function WrappedDeck({
         <button
           type="button"
           className="wr-hit wr-hit-prev"
-          aria-label="Previous slide"
+          aria-label="Diapositiva anterior"
           disabled={index === 0}
           onClick={() => go(-1)}
         />
         <button
           type="button"
           className="wr-hit wr-hit-next"
-          aria-label="Next slide"
+          aria-label="Diapositiva siguiente"
           disabled={index === last}
           onClick={() => go(1)}
         />
@@ -179,7 +179,7 @@ export function WrappedDeck({
           <button
             type="button"
             className={cn(btnClass("quiet", "lg"), "o-icon-btn")}
-            aria-label="Previous slide"
+            aria-label="Diapositiva anterior"
             disabled={index === 0}
             onClick={() => go(-1)}
           >
@@ -190,13 +190,13 @@ export function WrappedDeck({
           </span>
           {index === last && onFinish ? (
             <Btn size="lg" variant="quiet" onClick={onFinish}>
-              Done
+              Hecho
             </Btn>
           ) : (
             <button
               type="button"
               className={cn(btnClass("quiet", "lg"), "o-icon-btn")}
-              aria-label="Next slide"
+              aria-label="Diapositiva siguiente"
               disabled={index === last}
               onClick={() => go(1)}
             >
@@ -233,7 +233,9 @@ export function WrappedDeck({
                 ),
               () => {
                 setPost((open) => (open === attempt ? null : open));
-                toast.error("The slide didn’t share. Try again.");
+                toast.error(
+                  "No se ha podido compartir la diapositiva. Vuelve a intentarlo.",
+                );
               },
             );
           }}
@@ -253,18 +255,18 @@ export function WrappedDeck({
 }
 
 const SOCIAL_ITEMS = [
-  { target: ShareTarget.X, label: "Share on X", icon: XLogoIcon },
+  { target: ShareTarget.X, label: "Compartir en X", icon: XLogoIcon },
   {
     target: ShareTarget.LinkedIn,
-    label: "Share on LinkedIn",
+    label: "Compartir en LinkedIn",
     icon: LinkedinLogoIcon,
   },
 ] as const;
 const FILE_ITEMS = [
-  { target: ShareTarget.Copy, label: "Copy image", icon: CopyIcon },
+  { target: ShareTarget.Copy, label: "Copiar imagen", icon: CopyIcon },
   {
     target: ShareTarget.Download,
-    label: "Download PNG",
+    label: "Descargar PNG",
     icon: DownloadSimpleIcon,
   },
 ] as const;
@@ -289,7 +291,11 @@ function ShareMenu({
       .then((message) => {
         if (message) toast.success(message);
       })
-      .catch(() => toast.error("The slide didn’t share. Try again."))
+      .catch(() =>
+        toast.error(
+          "No se ha podido compartir la diapositiva. Vuelve a intentarlo.",
+        ),
+      )
       .finally(() => setPending(false));
   }
 
@@ -306,7 +312,7 @@ function ShareMenu({
         }
       >
         {pending ? <Spinner size="xs" /> : <ShareNetworkIcon aria-hidden />}
-        Share
+        Compartir
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
@@ -332,7 +338,7 @@ function ShareMenu({
           {systemShare ? (
             <DropdownMenuItem onClick={() => run(ShareTarget.System)}>
               <ExportIcon aria-hidden />
-              More options…
+              Más opciones…
             </DropdownMenuItem>
           ) : null}
         </DropdownMenuGroup>

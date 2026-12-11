@@ -132,7 +132,7 @@ export function TrackerListPage({
       head={
         <PageHead
           title="Seguimiento de posiciones"
-          description="Where your site ranks on Google for the keywords you choose, checked on a schedule."
+          description="Dónde posiciona tu sitio en Google para las palabras clave que elijas, comprobado de forma programada."
           actions={
             isEmpty ? null : (
               <button
@@ -141,7 +141,7 @@ export function TrackerListPage({
                 onClick={onAddDomain}
               >
                 <PlusIcon aria-hidden />
-                Add domain
+                Añadir dominio
               </button>
             )
           }
@@ -158,7 +158,7 @@ export function TrackerListPage({
         <Notice
           tone="warn"
           icon={WarningIcon}
-          title={`${plural(planSkips, "scheduled check")} ${planSkips === 1 ? "was" : "were"} skipped.`}
+          title={`${planSkips === 1 ? "Se ha omitido" : "Se han omitido"} ${plural(planSkips, "comprobación programada", "comprobaciones programadas")}.`}
           action={
             <Link
               className="o-btn o-btn-secondary o-sm"
@@ -169,7 +169,7 @@ export function TrackerListPage({
             </Link>
           }
         >
-          Scheduled checks need a paid plan.
+          Las comprobaciones programadas requieren un plan de pago.
         </Notice>
       ) : null}
 
@@ -183,7 +183,7 @@ export function TrackerListPage({
             count={
               summaries
                 ? activeFilterCount > 0
-                  ? `${fmtInt(shown.length)} of ${fmtInt(all.length)}`
+                  ? `${fmtInt(shown.length)} de ${fmtInt(all.length)}`
                   : fmtInt(all.length)
                 : null
             }
@@ -205,7 +205,7 @@ export function TrackerListPage({
               <span>
                 {getStandardErrorMessage(
                   summariesQuery.error,
-                  "Couldn't refresh tracked domains.",
+                  "No se han podido actualizar los dominios seguidos.",
                 )}
               </span>
               <RetryButton
@@ -228,7 +228,7 @@ export function TrackerListPage({
               icon={WarningIcon}
               tone="bad"
               divider
-              title="Couldn't load tracked domains"
+              title="No se han podido cargar los dominios seguidos"
               actions={
                 <RetryButton
                   busy={summariesQuery.isFetching}
@@ -238,14 +238,14 @@ export function TrackerListPage({
             >
               {getStandardErrorMessage(
                 summariesQuery.error,
-                "Something went wrong. Try again in a moment.",
+                "Algo ha fallado. Vuelve a intentarlo en un momento.",
               )}
             </SectionMessage>
           ) : shown.length === 0 ? (
             <SectionMessage
               icon={MagnifyingGlassMinusIcon}
               divider
-              title="No tracked domains match"
+              title="Ningún dominio seguido coincide"
               actions={
                 <button
                   type="button"
@@ -256,7 +256,7 @@ export function TrackerListPage({
                 </button>
               }
             >
-              Try another search, device or country.
+              Prueba con otra búsqueda, dispositivo o país.
             </SectionMessage>
           ) : (
             <TrackerGrid

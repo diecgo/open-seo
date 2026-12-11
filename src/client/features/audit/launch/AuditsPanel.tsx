@@ -52,7 +52,7 @@ export function AuditsPanel({
         <SectionMessage
           icon={WarningIcon}
           tone="bad"
-          title="Couldn't load your audits"
+          title="No se han podido cargar tus auditorías"
           actions={
             <button
               type="button"
@@ -71,7 +71,7 @@ export function AuditsPanel({
         >
           {errorText(
             historyQuery.error,
-            "Something went wrong. Try again in a moment.",
+            "Algo ha fallado. Vuelve a intentarlo en un momento.",
           )}
         </SectionMessage>
       </section>
@@ -86,7 +86,7 @@ export function AuditsPanel({
   const columns: GridColumn<AuditRow>[] = [
     {
       id: "site",
-      header: "Site",
+      header: "Sitio",
       // Small enough that Site, Status and the row actions fit at 390px.
       width: "minmax(140px, 1fr)",
       cell: (audit) => {
@@ -124,7 +124,7 @@ export function AuditsPanel({
     {
       id: "lighthouse",
       header: "Lighthouse",
-      help: "Whether the audit ran Lighthouse checks",
+      help: "Si la auditoría ejecutó comprobaciones de Lighthouse",
       width: "112px",
       hideBelow: 640,
       cell: (audit) => <YesNo value={audit.ranLighthouse} />,
@@ -132,14 +132,14 @@ export function AuditsPanel({
     {
       id: "javascript",
       header: "Renderizar JavaScript",
-      help: "Whether the audit loaded pages in a browser to run their JavaScript",
+      help: "Si la auditoría cargó las páginas en un navegador para ejecutar su JavaScript",
       width: "148px",
       hideBelow: 720,
       cell: (audit) => <YesNo value={audit.renderedJavaScript} />,
     },
     {
       id: "started",
-      header: "Started",
+      header: "Inicio",
       width: "156px",
       align: "end",
       hideBelow: 520,
@@ -158,11 +158,11 @@ export function AuditsPanel({
     >
       <PanelHead
         id="audits-title"
-        title="Audits"
+        title="Auditorías"
         count={loading ? undefined : fmtInt(audits.length)}
       />
       <DataGrid
-        label="Audits"
+        label="Auditorías"
         columns={columns}
         rows={audits}
         getRowId={(audit) => audit.id}
@@ -180,7 +180,7 @@ export function AuditsPanel({
             <button
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn"
-              aria-label={`Delete the audit of ${extractHostname(audit.startUrl)}`}
+              aria-label={`Eliminar la auditoría de ${extractHostname(audit.startUrl)}`}
               title="Eliminar auditoría"
               onClick={() => setDeleting(audit)}
             >
@@ -215,14 +215,14 @@ function DeleteDialog({
   if (!audit) return null;
   return (
     <ConfirmAction
-      title="Delete this audit?"
+      title="¿Eliminar esta auditoría?"
       confirmLabel="Eliminar auditoría"
       onClose={onClose}
       onConfirm={() => onConfirm(audit)}
     >
       {audit.status === AuditStatus.Running
-        ? `The audit of ${extractHostname(audit.startUrl)} stops, and what it has found so far is deleted.`
-        : `The report for ${extractHostname(audit.startUrl)} from ${formatStartedAt(audit.startedAt)} is deleted for good.`}
+        ? `La auditoría de ${extractHostname(audit.startUrl)} se detendrá y se eliminará lo que haya encontrado hasta ahora.`
+        : `El informe de ${extractHostname(audit.startUrl)} del ${formatStartedAt(audit.startedAt)} se eliminará para siempre.`}
     </ConfirmAction>
   );
 }
@@ -230,28 +230,28 @@ function DeleteDialog({
 const CHECKS = [
   {
     icon: LinkBreakIcon,
-    title: "Broken pages and links",
-    text: "Error pages, broken internal links, and redirect chains and loops.",
+    title: "Páginas y enlaces rotos",
+    text: "Páginas de error, enlaces internos rotos y cadenas y bucles de redirecciones.",
   },
   {
     icon: TextTIcon,
-    title: "Titles and descriptions",
-    text: "Missing, duplicate, too long or too short, page by page.",
+    title: "Títulos y descripciones",
+    text: "Ausentes, duplicados, demasiado largos o cortos, página a página.",
   },
   {
     icon: FileMagnifyingGlassIcon,
-    title: "Indexing",
-    text: "Noindex pages, canonical conflicts, orphan pages and pages buried deep.",
+    title: "Indexación",
+    text: "Páginas noindex, conflictos de canonical, páginas huérfanas y páginas muy profundas.",
   },
   {
     icon: ScanIcon,
-    title: "Content",
-    text: "Thin and duplicate pages, heading order, images without alt text.",
+    title: "Contenido",
+    text: "Páginas con poco contenido o duplicadas, orden de encabezados e imágenes sin texto alternativo.",
   },
   {
     icon: GaugeIcon,
-    title: "Speed",
-    text: "Slow responses, and Lighthouse scores when you turn them on.",
+    title: "Velocidad",
+    text: "Respuestas lentas y puntuaciones de Lighthouse si las activas.",
   },
 ];
 
@@ -264,7 +264,7 @@ function FirstAudit() {
     >
       <div className="o-sub-head">
         <h2 className="o-sub-title" id="first-title">
-          What an audit checks
+          Qué comprueba una auditoría
         </h2>
       </div>
       <ul className="o-checks">

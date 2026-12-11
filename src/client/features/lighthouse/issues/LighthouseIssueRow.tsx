@@ -40,7 +40,7 @@ export function LighthouseIssueRow({
         {showCategory ? (
           <span className="o-lh-cat">{categoryLabel(issue.category)}</span>
         ) : null}
-        <span className="o-lh-impact o-tnum" title="Estimated savings">
+        <span className="o-lh-impact o-tnum" title="Ahorro estimado">
           {impact}
         </span>
         <span className="o-lh-chev" aria-hidden>
@@ -54,13 +54,13 @@ export function LighthouseIssueRow({
           ) : null}
           {issue.score != null ? (
             <p className="o-lh-score o-tnum">
-              Lighthouse audit score {issue.score}
+              Puntuación de la auditoría de Lighthouse: {issue.score}
             </p>
           ) : null}
           {issue.items.length > 0 ? (
             <>
               <h4>
-                Affected items
+                Elementos afectados
                 <span className="o-count o-tnum">{issue.items.length}</span>
               </h4>
               <ul className="o-lh-items">

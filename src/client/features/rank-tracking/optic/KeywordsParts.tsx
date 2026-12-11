@@ -60,11 +60,9 @@ export function MoreMenu({
             )}
             <span className="rt-menu-text">
               <span>
-                {refreshing
-                  ? "Updating keyword stats…"
-                  : "Actualizar métricas"}
+                {refreshing ? "Actualizando métricas…" : "Actualizar métricas"}
               </span>
-              <small>Volume, difficulty and CPC. Not positions.</small>
+              <small>Volumen, dificultad y CPC. No las posiciones.</small>
             </span>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -165,7 +163,10 @@ export function KeywordDock({
     <SelectionDock
       count={count}
       total={rows.length}
-      noun={{ one: "keyword selected", many: "keywords selected" }}
+      noun={{
+        one: "palabra clave seleccionada",
+        many: "palabras clave seleccionadas",
+      }}
       onSelectAll={() =>
         onSelect(new Set(rows.map((row) => row.trackingKeywordId)))
       }
@@ -173,7 +174,7 @@ export function KeywordDock({
     >
       <ExportMenu
         trigger="dock"
-        label={`Export ${count} selected ${count === 1 ? "keyword" : "keywords"}`}
+        label={`Exportar ${count} ${count === 1 ? "palabra clave seleccionada" : "palabras clave seleccionadas"}`}
         formats={["csv", "sheets"]}
         onExport={(format) => {
           if (format !== "excel") onExport(format);

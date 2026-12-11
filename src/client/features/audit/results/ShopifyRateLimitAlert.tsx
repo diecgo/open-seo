@@ -41,8 +41,8 @@ export function ShopifyRateLimitAlert({
       icon={<ShieldWarningIcon />}
       title={
         audit.status === AuditStatus.Refused
-          ? "Shopify refused our crawler, so this audit couldn't reach any pages"
-          : `Shopify refused our crawler on ${rateLimitedCount} ${rateLimitedCount === 1 ? "page" : "pages"}`
+          ? "Shopify ha rechazado nuestro rastreador, así que esta auditoría no ha podido acceder a ninguna página"
+          : `Shopify ha rechazado nuestro rastreador en ${rateLimitedCount} ${rateLimitedCount === 1 ? "página" : "páginas"}`
       }
       actions={
         <>
@@ -58,8 +58,8 @@ export function ShopifyRateLimitAlert({
               <ArrowClockwiseIcon aria-hidden />
             )}
             {renderOnRerun && !rendered
-              ? "Run again with Render JavaScript"
-              : "Run again"}
+              ? "Volver a lanzar con Renderizar JavaScript"
+              : "Volver a lanzar"}
           </button>
           {/* Only hosted plans pay for rendering, so only they see a price. */}
           {renderOnRerun && isHostedClientAuthMode() ? (
@@ -71,7 +71,7 @@ export function ShopifyRateLimitAlert({
       }
     >
       {renderOnRerun && !rendered
-        ? "Shopify lets a browser through where it limits a crawler, so rendering the pages usually gets them."
+        ? "Shopify deja pasar a un navegador donde limita a un rastreador, así que renderizar las páginas suele permitir obtenerlas."
         : null}
     </Notice>
   );

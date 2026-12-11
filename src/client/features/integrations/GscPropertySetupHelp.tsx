@@ -11,7 +11,7 @@ export function GscPropertySetupHelp({
     <Note>
       <h2 className="font-medium">No hemos encontrado tu sitio web</h2>
       <p className="break-words">
-        We checked{" "}
+        Hemos revisado{" "}
         {accounts
           .map(
             (account) =>
@@ -22,11 +22,8 @@ export function GscPropertySetupHelp({
         .
       </p>
       <p>
-        Add your site to Search Console, or ask whoever manages it to give
-        {accounts.length === 1
-          ? " this account"
-          : " one of these accounts"}{" "}
-        access.
+        Añade tu sitio a Search Console o pide a quien lo gestione que dé acceso
+        a{accounts.length === 1 ? " esta cuenta" : " una de estas cuentas"}.
       </p>
       <div className="flex flex-wrap gap-x-4 gap-y-2">
         <a
@@ -74,7 +71,7 @@ export function GscSetupActions({
   return (
     <>
       <Btn variant="primary" size="sm" onClick={onRetry} disabled={busy}>
-        Refresh
+        Actualizar
       </Btn>
       {!canSwitchAccount ? null : manageAccountsUrl ? (
         <a
@@ -83,7 +80,7 @@ export function GscSetupActions({
           rel="noopener noreferrer"
           className={btnClass("quiet", "sm")}
         >
-          Use a different Google account ↗
+          Usar otra cuenta de Google ↗
         </a>
       ) : (
         <Btn

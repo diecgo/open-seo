@@ -29,7 +29,7 @@ const verifyEmailSearchSchema = authRedirectSearchSchema.extend({
 
 export const Route = createFileRoute("/verify-email")({
   head: () => ({
-    ...pageHead("Verify email"),
+    ...pageHead("Verifica tu email"),
     links: wordmarkPreloadLinks,
   }),
   validateSearch: verifyEmailSearchSchema,
@@ -39,14 +39,14 @@ export const Route = createFileRoute("/verify-email")({
 function getVerificationErrorMessage(error: string | undefined) {
   switch ((error ?? "").toLowerCase()) {
     case "invalid_token":
-      return "This link is no longer valid. Request a new email to keep going.";
+      return "Este enlace ya no es válido. Pide otro email para continuar.";
     case "token_expired":
-      return "This link has expired. Request a new email to keep going.";
+      return "Este enlace ha caducado. Pide otro email para continuar.";
     case "user_not_found":
-      return "We couldn't find this account anymore. Try creating it again.";
+      return "Ya no encontramos esta cuenta. Prueba a crearla de nuevo.";
     default:
       return error
-        ? "We couldn't confirm this email. Request a new email and try again."
+        ? "No hemos podido confirmar este email. Pide otro y vuelve a intentarlo."
         : null;
   }
 }
@@ -66,8 +66,8 @@ function getVerifyEmailPageCopy({
 }) {
   if (!isHostedMode) {
     return {
-      title: "Verify email",
-      helperText: "Email confirmation isn't available right now.",
+      title: "Verifica tu email",
+      helperText: "Ahora mismo no se puede confirmar el email.",
     };
   }
 
@@ -75,22 +75,22 @@ function getVerifyEmailPageCopy({
   // reset link; the card below offers the way out.
   if (errorMessage) {
     return {
-      title: "We couldn't confirm your email",
+      title: "No hemos podido confirmar tu email",
       helperText: errorMessage,
     };
   }
 
   if (isRedirecting) {
     return {
-      title: "Email confirmed",
-      helperText: "You're all set. Taking you to your account now.",
+      title: "Email confirmado",
+      helperText: "Todo listo. Te llevamos a tu cuenta.",
     };
   }
 
   if (isPending) {
     return {
-      title: "Verify email",
-      helperText: "Checking your email confirmation.",
+      title: "Verifica tu email",
+      helperText: "Comprobando la confirmación de tu email.",
     };
   }
 
@@ -99,10 +99,10 @@ function getVerifyEmailPageCopy({
   // unverified hosted user would be bounced straight back by the verification
   // gate.
   return {
-    title: "Verify your email",
+    title: "Verifica tu email",
     helperText: email
-      ? `Click the link we sent to ${email} to verify your email.`
-      : "Check your inbox for the link to verify your email.",
+      ? `Haz clic en el enlace que hemos enviado a ${email} para verificar tu email.`
+      : "Busca en tu bandeja de entrada el enlace para verificar tu email.",
   };
 }
 
@@ -186,14 +186,16 @@ function VerifyEmailPage() {
         callbackURL: callbackURL.toString(),
       });
       if (result.error) {
-        toast.error(result.error.message || "We couldn't send another email.");
+        toast.error(
+          result.error.message || "No hemos podido enviar otro email.",
+        );
         return;
       }
       captureClientEvent("auth:verification_resend");
-      toast.success("A new email is on the way.");
+      toast.success("Te hemos enviado un email nuevo.");
     } catch {
       toast.error(
-        "We couldn't send another email right now. Please try again.",
+        "Ahora mismo no podemos enviar otro email. Vuelve a intentarlo.",
       );
     } finally {
       setIsResending(false);
@@ -212,7 +214,7 @@ function VerifyEmailPage() {
               search={getSignInSearch(redirectTo)}
               className="o-auth-link o-auth-link-quiet"
             >
-              Back to sign in
+              Volver a iniciar sesión
             </Link>
           </p>
         }
@@ -228,7 +230,7 @@ function VerifyEmailPage() {
             pending={isResending}
             onClick={() => void handleResend()}
           >
-            {isResending ? "Sending email..." : "Resend email"}
+            {isResending ? "Enviando email..." : "Reenviar email"}
           </Btn>
         ) : null}
       </AuthPageCard>

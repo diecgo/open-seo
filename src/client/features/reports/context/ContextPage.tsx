@@ -61,7 +61,7 @@ export function ContextPage({ projectId }: { projectId: string }) {
         <SectionMessage
           icon={WarningIcon}
           tone="bad"
-          title="Couldn't load the project context"
+          title="No se ha podido cargar el contexto del proyecto"
           actions={
             <button
               type="button"
@@ -78,7 +78,7 @@ export function ContextPage({ projectId }: { projectId: string }) {
             </button>
           }
         >
-          {getStandardErrorMessage(contextQuery.error, "Something went wrong.")}
+          {getStandardErrorMessage(contextQuery.error, "Algo ha fallado.")}
         </SectionMessage>
       </Panel>
     );
@@ -99,7 +99,7 @@ function Head() {
   return (
     <PageHead
       title="Contexto"
-      description="What your agents know about this project. They read it before they work and add what they learn."
+      description="Lo que saben tus agentes sobre este proyecto. Lo leen antes de trabajar y añaden lo que aprenden."
     />
   );
 }
@@ -204,11 +204,13 @@ function ContextForm({
   const outline: OutlineItem[] = [
     {
       anchor: "cx-business",
-      label: "The business",
+      label: "El negocio",
       fields: BUSINESS_KEYS.map((key) => ({
         anchor: key,
         label:
-          key === "brand" ? "Nombre de marca" : PROJECT_CONTEXT_SECTION_LABELS[key],
+          key === "brand"
+            ? "Nombre de marca"
+            : PROJECT_CONTEXT_SECTION_LABELS[key],
         state: filled(key),
       })),
     },
@@ -274,8 +276,8 @@ function ContextForm({
       </PageFrame>
       {confirmDiscard ? (
         <ConfirmAction
-          title={`Discard ${changed.length === 1 ? "this change" : `${changed.length} changes`}?`}
-          confirmLabel="Discard"
+          title={`¿Descartar ${changed.length === 1 ? "este cambio" : `${changed.length} cambios`}?`}
+          confirmLabel="Descartar"
           onClose={() => setConfirmDiscard(false)}
           onConfirm={() => {
             setDrafts({});
@@ -283,13 +285,13 @@ function ContextForm({
           }}
         >
           {changed.length > 1
-            ? `${new Intl.ListFormat("en", { type: "conjunction" }).format(
+            ? `${new Intl.ListFormat("es-ES", { type: "conjunction" }).format(
                 changed.map((key) =>
                   key === "brand"
                     ? "Nombre de marca"
                     : PROJECT_CONTEXT_SECTION_LABELS[key],
                 ),
-              )} go back to what is saved.`
+              )} vuelven a lo que está guardado.`
             : null}
         </ConfirmAction>
       ) : null}

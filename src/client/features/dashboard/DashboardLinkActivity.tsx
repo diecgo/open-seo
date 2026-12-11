@@ -46,9 +46,9 @@ export function DashboardLinkActivity({
       icon={<LinkIcon className="o-dash-src-ic" aria-hidden />}
       meta={
         <>
-          Found in the past week
+          Encontrados la última semana
           <InfoTip label="Sobre los enlaces nuevos">
-            <p>We show new linking sites first.</p>
+            <p>Primero mostramos los sitios que te enlazan por primera vez.</p>
             <p>Un enlace puede ser anterior a la fecha en que se encontró.</p>
           </InfoTip>
         </>
@@ -60,7 +60,7 @@ export function DashboardLinkActivity({
           search={{ tab: "backlinks" }}
           aria-label="Ver todos los enlaces entrantes nuevos"
         >
-          All backlinks
+          Todos los enlaces entrantes
         </PanelLink>
       }
     >
@@ -70,8 +70,11 @@ export function DashboardLinkActivity({
             <span className="o-ic o-warn">
               <WarningIcon aria-hidden />
             </span>
-            <h3>You're out of credits</h3>
-            <p>New backlinks are checked once a day, using a few credits.</p>
+            <h3>Te has quedado sin créditos</h3>
+            <p>
+              Los enlaces nuevos se comprueban una vez al día y consumen pocos
+              créditos.
+            </p>
             <div className="o-actions">
               <GetCreditsButton />
             </div>
@@ -81,10 +84,10 @@ export function DashboardLinkActivity({
             <span className="o-ic">
               <LinkIcon aria-hidden />
             </span>
-            <h3>No backlink data for {domain}</h3>
+            <h3>No hay datos de enlaces entrantes de {domain}</h3>
             <p>
-              The backlink index only covers public websites. Check the address
-              in project settings.
+              El índice de enlaces solo cubre sitios web públicos. Revisa la
+              dirección en los ajustes del proyecto.
             </p>
             <div className="o-actions">
               <button
@@ -106,7 +109,7 @@ export function DashboardLinkActivity({
           </div>
         ) : (
           <PanelError
-            title="Couldn't load new links"
+            title="No se han podido cargar los enlaces nuevos"
             error={query.error}
             icon={WarningIcon}
             retrying={query.isFetching}

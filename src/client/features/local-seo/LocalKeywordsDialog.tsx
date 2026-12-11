@@ -52,7 +52,9 @@ export function LocalKeywordsDialog({
   return (
     <GlassDialog
       className="o-area-local-seo"
-      title={keywords.length ? "Editar palabras clave" : "Añadir palabras clave"}
+      title={
+        keywords.length ? "Editar palabras clave" : "Añadir palabras clave"
+      }
       description="Cada comprobación busca todas las palabras clave en todos los puntos. Los resultados de las palabras clave quitadas se conservan."
       onClose={onClose}
       busy={save.isPending}
@@ -62,7 +64,7 @@ export function LocalKeywordsDialog({
         >
           {(count) =>
             count
-              ? `Each check: ${plural(count * points, "search", "searches")}.`
+              ? `Cada comprobación: ${plural(count * points, "búsqueda")}.`
               : null
           }
         </form.Subscribe>
@@ -75,7 +77,7 @@ export function LocalKeywordsDialog({
             disabled={save.isPending}
             onClick={onClose}
           >
-            Cancel
+            Cancelar
           </button>
           <button
             type="submit"

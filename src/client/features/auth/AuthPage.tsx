@@ -54,16 +54,16 @@ export function useAuthPageState(redirect: string | undefined) {
 export function TermsAgreementNotice({ action }: { action: string }) {
   return (
     <p className="o-auth-foot">
-      {action}, you agree to our{" "}
+      {action}, aceptas nuestros{" "}
       <a
         href={TERMS_URL}
         target="_blank"
         rel="noreferrer"
         className="o-auth-link"
       >
-        Terms
+        Términos
       </a>{" "}
-      and{" "}
+      y nuestra{" "}
       <a
         href={PRIVACY_URL}
         target="_blank"
@@ -81,7 +81,7 @@ type SocialAuth = ReturnType<typeof useSocialAuth>;
 
 export function AuthMethodChooser({
   googleLabel,
-  emailLabel = "Continue with email",
+  emailLabel = "Continuar con email",
   disabled,
   google,
   chatGpt,
@@ -111,7 +111,7 @@ export function AuthMethodChooser({
         disabled={disabled || anyBusy}
         icon={<GoogleLogo />}
       >
-        {google.isStarting ? "Opening Google..." : googleLabel}
+        {google.isStarting ? "Abriendo Google..." : googleLabel}
       </Btn>
 
       {chatGpt ? (
@@ -129,12 +129,12 @@ export function AuthMethodChooser({
           data-oai-siwc-button-client={CHATGPT_CLIENT_ID}
           icon={<ChatGptLogo />}
         >
-          {chatGpt.isStarting ? "Opening ChatGPT..." : "Continue with ChatGPT"}
+          {chatGpt.isStarting ? "Abriendo ChatGPT..." : "Continuar con ChatGPT"}
         </Btn>
       ) : null}
 
       <div role="separator" className="o-auth-or">
-        or
+        o
       </div>
 
       <Btn

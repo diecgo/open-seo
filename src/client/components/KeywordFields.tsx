@@ -100,7 +100,7 @@ export function KeywordFields({
           onChange([...value, ""]);
         }}
       >
-        Add keyword
+        Añadir palabra clave
       </Btn>
       {/* Under the list, where the theme puts every field's hint. */}
       {description && <FieldDescription>{description}</FieldDescription>}

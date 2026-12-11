@@ -89,8 +89,8 @@ export function IssueDetail({
         <div className="o-idetail-meta">
           <SeverityLabel severity={group.severity} />
           <span className="o-tnum">
-            {fmtInt(group.count)} of {fmtInt(pageCount)}{" "}
-            {pageCount === 1 ? "page" : "pages"}
+            {fmtInt(group.count)} de {fmtInt(pageCount)}{" "}
+            {pageCount === 1 ? "página" : "páginas"}
           </span>
         </div>
         <h3 id="issue-title">{group.title}</h3>
@@ -100,7 +100,7 @@ export function IssueDetail({
           <CopyPromptButton
             className="o-open"
             build={buildPrompt}
-            title="Copy a prompt for your AI coding agent to fix this issue on every affected page"
+            title="Copia un prompt para que tu agente de IA de programación corrija este problema en todas las páginas afectadas"
           />
         )}
         <span
@@ -117,7 +117,7 @@ export function IssueDetail({
       ) : null}
       {group.howToFix ? (
         <div className="o-fix">
-          <b>How to fix</b>
+          <b>Cómo corregirlo</b>
           <p>
             <Linked text={group.howToFix} />
           </p>
@@ -127,14 +127,14 @@ export function IssueDetail({
       <section className="o-affected" aria-labelledby="affected-title">
         <div className="o-sub-head">
           <h4 className="o-sub-title" id="affected-title">
-            Affected pages
+            Páginas afectadas
             <span className="o-count o-tnum">{fmtInt(group.count)}</span>
           </h4>
           <CopyButton
             variant="quiet"
-            label="Copy URLs"
-            successMessage={`Copied ${fmtInt(group.count)} ${group.count === 1 ? "URL" : "URLs"}`}
-            loadFailed="Couldn't load the URLs. Try again."
+            label="Copiar URLs"
+            successMessage={`${fmtInt(group.count)} ${group.count === 1 ? "URL copiada" : "URLs copiadas"}`}
+            loadFailed="No se han podido cargar las URLs. Vuelve a intentarlo."
             value={async () =>
               (await allRows()).map((row) => row.pageUrl).join("\n")
             }
@@ -145,7 +145,7 @@ export function IssueDetail({
         ) : query.isError && rows.length === 0 ? (
           <div className="o-error-strip o-inline-error" role="alert">
             <WarningIcon aria-hidden />
-            <span>Couldn't load the affected pages.</span>
+            <span>No se han podido cargar las páginas afectadas.</span>
             <button
               type="button"
               className="o-btn o-btn-secondary o-sm"
@@ -183,8 +183,8 @@ export function IssueDetail({
                   <button
                     type="button"
                     className="o-btn o-btn-quiet o-sm o-icon-btn o-url-act"
-                    aria-label={`Every issue on ${displayPath(row.pageUrl, canonicalHost)}`}
-                    title="Every issue on this page"
+                    aria-label={`Todos los problemas de ${displayPath(row.pageUrl, canonicalHost)}`}
+                    title="Todos los problemas de esta página"
                     onClick={() => onShowPage(row.pageUrl)}
                   >
                     <TreeStructureIcon aria-hidden />
@@ -203,7 +203,7 @@ export function IssueDetail({
               onClick={() => void query.fetchNextPage()}
             >
               {query.isFetchingNextPage ? <Spinner size="xs" /> : null}
-              Show more · {fmtInt(group.count - rows.length)} left
+              Mostrar más · quedan {fmtInt(group.count - rows.length)}
             </button>
           </div>
         ) : null}
@@ -214,7 +214,7 @@ export function IssueDetail({
 
 function AffectedGhost({ rows }: { rows: number }) {
   return (
-    <ul className="o-urls" aria-busy aria-label="Loading affected pages">
+    <ul className="o-urls" aria-busy aria-label="Cargando páginas afectadas">
       {Array.from({ length: Math.max(rows, 1) }, (_, index) => (
         <li key={index} aria-hidden>
           <div className="o-url-main">

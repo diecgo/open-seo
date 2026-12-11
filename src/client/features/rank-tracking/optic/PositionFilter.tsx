@@ -1,7 +1,7 @@
 import { rangeText } from "@/client/components/optic";
 
 export function positionText(min: string, max: string) {
-  if (max.trim() === "0") return "Not ranking";
+  if (max.trim() === "0") return "Sin posición";
   return rangeText(min, max, (n) => String(n));
 }
 
@@ -37,10 +37,17 @@ export function PositionFilter({
     { label: "11–20", min: "11", max: "20", n: count(11, 20) },
     // A tracker that looks at the top 20 can't see below it.
     ...(depth > 20
-      ? [{ label: "Below 20", min: "21", max: "", n: count(21, Infinity) }]
+      ? [
+          {
+            label: "Por debajo de 20",
+            min: "21",
+            max: "",
+            n: count(21, Infinity),
+          },
+        ]
       : []),
     {
-      label: "Not ranking",
+      label: "Sin posición",
       min: "",
       max: "0",
       n: Math.max(0, checked - ranked.length),
@@ -54,11 +61,11 @@ export function PositionFilter({
       <div className="o-fgroup-h">
         <b>{title}</b>
         <span className="o-hint o-tnum">
-          {active ? positionText(min, max) : "Any"}
+          {active ? positionText(min, max) : "Cualquiera"}
         </span>
         {active ? (
           <button type="button" onClick={() => onChange("", "")}>
-            Clear
+            Borrar
           </button>
         ) : null}
       </div>
@@ -87,8 +94,8 @@ export function PositionFilter({
           <input
             inputMode="numeric"
             value={notRanking ? "" : min}
-            placeholder="From"
-            aria-label={`${title}, from`}
+            placeholder="Desde"
+            aria-label={`${title}, desde`}
             onChange={(event) =>
               onChange(
                 event.target.value.replace(/\D/g, ""),
@@ -102,8 +109,8 @@ export function PositionFilter({
           <input
             inputMode="numeric"
             value={notRanking ? "" : max}
-            placeholder="To"
-            aria-label={`${title}, to`}
+            placeholder="Hasta"
+            aria-label={`${title}, hasta`}
             onChange={(event) =>
               onChange(
                 notRanking ? "" : min,

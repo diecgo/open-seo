@@ -21,20 +21,20 @@ export function CreditsCard() {
   return (
     <Panel className="o-ws-sum" labelledBy="billing-credits-title">
       <h2 className="o-ws-sum-label" id="billing-credits-title">
-        Credits
+        Créditos
       </h2>
       <p className="o-ws-sum-value">
         <span className="o-tnum">${totalRemaining.toFixed(2)}</span>
-        <small>remaining</small>
+        <small>restantes</small>
       </p>
       {isOutOfCredits ? (
         <p className="o-ws-sum-alert" data-tone="bad">
           <WarningCircleIcon aria-hidden />
           {isFreePlan
             ? "Has gastado tus créditos gratuitos. Mejora tu plan para continuar."
-            : `You’ve used this month’s credits. Buy more below to keep going${
+            : `Has gastado los créditos de este mes. Compra más abajo para seguir${
                 refillDate
-                  ? `o espera a que se recarguen el ${refillDate}`
+                  ? ` o espera a que se recarguen el ${refillDate}`
                   : ""
               }.`}
         </p>
@@ -42,14 +42,14 @@ export function CreditsCard() {
         <p className="o-ws-sum-alert" data-tone="warn">
           <WarningIcon aria-hidden />
           <span>
-            You&rsquo;re running low on credits.{" "}
+            Te quedan pocos créditos.{" "}
             {isFreePlan
               ? `Mejora tu plan para tener $${BASE_PLAN_OFFER.monthlyCreditsUsd} al mes.`
               : "Compra más créditos abajo."}
           </span>
         </p>
       ) : isFreePlan ? (
-        <p className="o-ws-sum-line">Your free credits don&rsquo;t refill.</p>
+        <p className="o-ws-sum-line">Tus créditos gratuitos no se recargan.</p>
       ) : null}
 
       {isFreePlan ? null : (
@@ -59,7 +59,7 @@ export function CreditsCard() {
             <dd className="o-tnum">
               ${monthlyRemaining.toFixed(2)}
               {monthlyCreditsUsd > 0 ? (
-                <span> of ${monthlyCreditsUsd.toFixed(2)}</span>
+                <span> de ${monthlyCreditsUsd.toFixed(2)}</span>
               ) : null}
             </dd>
           </div>
@@ -83,7 +83,7 @@ export function CreditsCard() {
             </div>
           ) : null}
           {refillDate ? (
-            <p className="o-ws-sum-note">Refills {refillDate}</p>
+            <p className="o-ws-sum-note">Se recargan el {refillDate}</p>
           ) : null}
           <div>
             <dt>Recargas</dt>

@@ -69,7 +69,7 @@ export function PlanChangeAction({
         variant={highlighted ? "primary" : "secondary"}
         onClick={onUpgrade}
       >
-        Upgrade
+        Mejorar
       </Btn>
     );
   }

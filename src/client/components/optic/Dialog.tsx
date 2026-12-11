@@ -166,7 +166,9 @@ export function ConfirmAction({
         {extra}
         {typeToConfirm !== undefined ? (
           <label className="o-dialog-type">
-            <span>{typeLabel ?? `Type ${typeToConfirm} to confirm`}</span>
+            <span>
+              {typeLabel ?? `Escribe ${typeToConfirm} para confirmar`}
+            </span>
             <input
               className="o-input"
               value={typed}
@@ -180,7 +182,7 @@ export function ConfirmAction({
         ) : null}
         <div className="o-dialog-actions">
           <Btn variant="quiet" disabled={pending} onClick={onClose}>
-            Cancel
+            Cancelar
           </Btn>
           <Btn
             variant={tone === "danger" ? "destroy" : "primary"}

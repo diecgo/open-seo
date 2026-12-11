@@ -96,8 +96,8 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
         </span>
         <h3 id="website-setup-title">Configura la visibilidad en IA</h3>
         <p>
-          Investigaremos tu marca y encontraremos los temas más relevantes
-          monitor.
+          Investigaremos tu marca y encontraremos los temas más relevantes que
+          vigilar.
         </p>
         <Field className="mt-4 max-w-[400px]">
           <FieldLabel htmlFor="project-website">URL de la web</FieldLabel>
@@ -111,7 +111,7 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
             required
             // Spaces alone pass `required`; the browser stops those too.
             pattern=".*\S.*"
-            title="Enter your website, like example.com"
+            title="Introduce tu web, como example.com"
           />
         </Field>
         {getErrorCode(researchMutation.error) === "INSUFFICIENT_CREDITS" ? (
@@ -122,8 +122,8 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
           researchMutation.isError && (
             <div className="mt-4">
               <Note tone="bad">
-                No hemos podido investigar esta web. Revisa la URL y los
-                ajustes del proveedor y vuelve a intentarlo.
+                No hemos podido investigar esta web. Revisa la URL y los ajustes
+                del proveedor y vuelve a intentarlo.
               </Note>
             </div>
           )
@@ -136,7 +136,7 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
           <span className="o-setup-note">
             {isEveryAppClientAuthMode()
               ? "La investigación y la primera ejecución de tus prompts usan las claves de DataForSEO y OpenRouter de tu gateway de Every App."
-              : "Research and a first run of your prompts use usage credits."}
+              : "La investigación y la primera ejecución de tus prompts consumen créditos."}
           </span>
         </div>
       </form>

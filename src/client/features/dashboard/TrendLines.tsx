@@ -18,7 +18,7 @@ function day(date: string, withYear = false) {
   // Local time: "2026-08-01" parsed as a date-only string is UTC midnight,
   // which would print as the previous day west of Greenwich.
   const [year, month, dayOfMonth] = date.split("-").map(Number);
-  return new Date(year, month - 1, dayOfMonth).toLocaleDateString(undefined, {
+  return new Date(year, month - 1, dayOfMonth).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
     year: withYear ? "numeric" : undefined,
@@ -85,7 +85,7 @@ export function TrendLines({
       className="o-dash-chart"
       tabIndex={0}
       role="img"
-      aria-label={`${label}, ${day(first.date)} to ${day(last.date)}.`}
+      aria-label={`${label}, del ${day(first.date)} al ${day(last.date)}.`}
       onKeyDown={(event) => {
         const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
         if (!step) return;

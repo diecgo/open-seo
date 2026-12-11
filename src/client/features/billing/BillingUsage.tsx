@@ -19,7 +19,7 @@ export function BillingUsage() {
       <div className="o-ws-usage">
         <LoadError
           error={usageQuery.error}
-          fallback="Failed to load usage."
+          fallback="No se ha podido cargar el uso."
           onRetry={() => void usageQuery.refetch()}
           retrying={usageQuery.isFetching}
         />
@@ -32,7 +32,7 @@ export function BillingUsage() {
         <div className="o-ws-usage-alert">
           <LoadError
             error={usageQuery.error}
-            fallback="Failed to refresh usage."
+            fallback="No se ha podido actualizar el uso."
             onRetry={() => void usageQuery.refetch()}
             retrying={usageQuery.isFetching}
           />
@@ -49,8 +49,12 @@ function UsageReport({ usage }: { usage: BillingUsageData }) {
   // Every section would be empty, so one empty state stands for all three.
   if (totalUsd === 0) {
     return (
-      <SectionMessage compact icon={ChartBarIcon} title="Aún no hay uso registrado">
-        Paid research shows up here by day, feature and project.
+      <SectionMessage
+        compact
+        icon={ChartBarIcon}
+        title="Aún no hay uso registrado"
+      >
+        Aquí verás la investigación de pago por día, función y proyecto.
       </SectionMessage>
     );
   }
@@ -67,13 +71,14 @@ function UsageReport({ usage }: { usage: BillingUsageData }) {
 
       {Date.now() < PROJECT_USAGE_COMPLETE_AT ? (
         <Note>
-          El desglose por proyecto empezó el 1 de noviembre, así que el uso anterior aparece como Workspace.
+          El desglose por proyecto empezó el 1 de noviembre, así que el uso
+          anterior aparece como Workspace.
         </Note>
       ) : null}
 
       <div className="o-ws-breakdowns">
-        <Breakdown title="By feature" rows={usage.features} />
-        <Breakdown title="By project" rows={usage.projects} />
+        <Breakdown title="Por función" rows={usage.features} />
+        <Breakdown title="Por proyecto" rows={usage.projects} />
       </div>
     </div>
   );
@@ -96,14 +101,14 @@ function UsageChart({ days }: { days: BillingUsageData["days"] }) {
           </>
         ) : (
           <>
-            Peak <b className="o-tnum">${max.toFixed(2)}</b> a day
+            Máximo: <b className="o-tnum">${max.toFixed(2)}</b> al día
           </>
         )}
       </p>
       <div
         className="o-ws-bars"
         role="img"
-        aria-label={`Daily spend over the last ${days.length} days, peaking at $${max.toFixed(2)}`}
+        aria-label={`Gasto diario de los últimos ${days.length} días, con un máximo de $${max.toFixed(2)}`}
         onMouseLeave={() => setActive(null)}
       >
         {days.map((day, index) => (

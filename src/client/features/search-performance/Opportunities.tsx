@@ -63,7 +63,7 @@ export function Opportunities({
     return filtered ? (
       <Message
         icon={MagnifyingGlassMinusIcon}
-        title="No opportunities match these filters"
+        title="Ninguna oportunidad coincide con estos filtros"
         actions={
           <button
             type="button"
@@ -75,10 +75,10 @@ export function Opportunities({
         }
       />
     ) : (
-      <Message icon={TargetIcon} title="No opportunities in these dates">
-        Opportunities are queries whose best page ranks 5 to 20, where a better
-        page could reach the top results. They appear here once Search Console
-        reports some.
+      <Message icon={TargetIcon} title="No hay oportunidades en estas fechas">
+        Las oportunidades son consultas cuya mejor página está entre la posición
+        5 y la 20, donde una página mejor podría llegar a los primeros
+        resultados. Aparecerán aquí cuando Search Console registre alguna.
       </Message>
     );
   }
@@ -86,14 +86,14 @@ export function Opportunities({
     return (
       <Message
         icon={MagnifyingGlassMinusIcon}
-        title="This page is past the end"
+        title="Esta página está más allá del final"
         actions={
           <button
             type="button"
             className="o-btn o-btn-secondary o-sm"
             onClick={() => onPage(1)}
           >
-            Go to the first page
+            Ir a la primera página
           </button>
         }
       />
@@ -102,9 +102,11 @@ export function Opportunities({
 
   return (
     <>
-      <p className="sp-tab-note">Queries where your best page ranks 5 to 20.</p>
+      <p className="sp-tab-note">
+        Consultas en las que tu mejor página está entre la posición 5 y la 20.
+      </p>
       <DataGrid
-        label="Opportunities"
+        label="Oportunidades"
         columns={columns}
         rows={pageRows}
         getRowId={(row) => row.query}
@@ -120,8 +122,8 @@ export function Opportunities({
       <Footer
         range={
           pageCount > 1
-            ? `${fmtInt(start + 1)}–${fmtInt(start + pageRows.length)} of ${fmtInt(rows.length)} opportunities`
-            : `${fmtInt(rows.length)} ${rows.length === 1 ? "opportunity" : "opportunities"}`
+            ? `${fmtInt(start + 1)}–${fmtInt(start + pageRows.length)} de ${fmtInt(rows.length)} oportunidades`
+            : `${fmtInt(rows.length)} ${rows.length === 1 ? "oportunidad" : "oportunidades"}`
         }
         pageSize={pageSize}
         onPageSize={onPageSize}

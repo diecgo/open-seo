@@ -39,11 +39,11 @@ export function CheckMeter({
     .reduce((total, scan) => total + (scan.summary?.completed ?? 0), 0);
   return (
     <JobMeter
-      label="Checking"
+      label="Comprobando"
       done={done}
       total={estimate.searches}
-      unit="searches"
-      title={`Checking ${plural(estimate.keywords, "keyword")} from ${plural(estimate.points, "point")}. Usually takes ${checkDurationLabel(estimate.keywords, estimate.points)}.`}
+      unit="búsquedas"
+      title={`Comprobando ${plural(estimate.keywords, "palabra clave", "palabras clave")} desde ${plural(estimate.points, "punto")}. Suele tardar ${checkDurationLabel(estimate.keywords, estimate.points)}.`}
     />
   );
 }
@@ -94,8 +94,8 @@ export function CheckDialog({
   return (
     <GlassDialog
       className="o-area-local-seo"
-      title={`Check ${plural(estimate.keywords, "keyword")}?`}
-      description={`We search Google Maps on mobile from every point of ${tracker.title}'s area.`}
+      title={`¿Comprobar ${plural(estimate.keywords, "palabra clave", "palabras clave")}?`}
+      description={`Buscamos en Google Maps desde el móvil en cada punto de la zona de ${tracker.title}.`}
       onClose={onClose}
       busy={start.isPending}
       actions={
@@ -106,7 +106,7 @@ export function CheckDialog({
             disabled={start.isPending}
             onClick={onClose}
           >
-            Cancel
+            Cancelar
           </button>
           {outOfCredits ? (
             <GetCreditsButton />
@@ -122,7 +122,7 @@ export function CheckDialog({
               ) : (
                 <PlayIcon aria-hidden />
               )}
-              Run check
+              Lanzar comprobación
             </button>
           )}
         </>
@@ -130,18 +130,18 @@ export function CheckDialog({
     >
       <dl className="o-ls-sum">
         <div>
-          <dt>Searches</dt>
+          <dt>Búsquedas</dt>
           <dd className="o-tnum">
-            {estimate.keywords} keywords × {estimate.points} points ={" "}
-            <b>{estimate.searches.toLocaleString()}</b>
+            {estimate.keywords} palabras clave × {estimate.points} puntos ={" "}
+            <b>{estimate.searches.toLocaleString("es-ES")}</b>
           </dd>
         </div>
         <div>
-          <dt>Takes</dt>
+          <dt>Duración</dt>
           <dd>{checkDurationLabel(estimate.keywords, estimate.points)}</dd>
         </div>
         <div>
-          <dt>Costs up to</dt>
+          <dt>Coste máximo</dt>
           <dd>
             <b className="o-tnum">{cost}</b>
           </dd>
@@ -153,7 +153,7 @@ export function CheckDialog({
           <span>
             {getStandardErrorMessage(
               start.error,
-              "The check couldn't start. Please try again.",
+              "No se ha podido iniciar la comprobación. Vuelve a intentarlo.",
             )}
           </span>
         </p>

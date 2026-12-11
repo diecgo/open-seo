@@ -145,7 +145,7 @@ export function TrackerPromptFields({
           icon={<PlusIcon aria-hidden />}
           onClick={() => update({ prompts: [...group.prompts, ""] })}
         >
-          Add prompt
+          Añadir prompt
         </Btn>
       </Field>
       {generate.isError && <AiQueryError error={generate.error} />}

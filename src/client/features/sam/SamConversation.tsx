@@ -190,7 +190,7 @@ export function SamConversation({
                   className="o-btn o-btn-quiet o-sm"
                   onClick={() => clearHistory()}
                 >
-                  Clear history (dev)
+                  Borrar historial (dev)
                 </button>,
                 devSlot,
               )
@@ -229,7 +229,7 @@ export function SamConversation({
             <div
               className="o-sam-typing"
               role="status"
-              aria-label="Sam is replying"
+              aria-label="Sam está respondiendo"
             >
               <i />
               <i />
@@ -247,7 +247,7 @@ export function SamConversation({
           {status === "error" ? (
             <div className="o-error-strip o-sam-strip" role="alert">
               <WarningIcon aria-hidden />
-              <span>Sam stopped before finishing this reply.</span>
+              <span>Sam se detuvo antes de terminar esta respuesta.</span>
               {lastUserMessage ? (
                 <button
                   type="button"
@@ -273,19 +273,19 @@ export function SamConversation({
           {connectionError ? (
             <div className="o-error-strip o-sam-strip" role="alert">
               <WarningIcon aria-hidden />
-              <span>Lost the connection to Sam.</span>
+              <span>Se perdió la conexión con Sam.</span>
               <button
                 type="button"
                 className="o-btn o-btn-secondary o-sm"
                 onClick={() => agent.reconnect()}
               >
-                Reconnect
+                Reconectar
               </button>
             </div>
           ) : isReconnecting ? (
             <p className="o-sam-note" role="status">
               <Spinner size="xs" />
-              Reconnecting…
+              Reconectando…
             </p>
           ) : null}
           <ChatComposer
@@ -317,11 +317,12 @@ function Welcome({
           <SparkleIcon />
         </span>
         <div>
-          <h2 id="sam-hello">Hey, I’m Sam</h2>
+          <h2 id="sam-hello">Hola, soy Sam</h2>
           <p>
-            Your in-app SEO agent. I can research keywords, size up competitors,
-            read your SERPs, backlinks, rank tracking and Search Console, and
-            turn it into next steps for this project.
+            Tu agente SEO dentro de la app. Puedo investigar palabras clave,
+            analizar a tus competidores, leer tus SERP, backlinks, seguimiento
+            de posiciones y Search Console, y convertirlo en próximos pasos para
+            este proyecto.
           </p>
         </div>
       </div>

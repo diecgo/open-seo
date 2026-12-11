@@ -61,7 +61,9 @@ export function ApiKeySettings() {
     queryFn: async () => {
       const result = await authClient.apiKey.list();
       if (result.error) {
-        throw new Error(result.error.message ?? "Failed to load API keys");
+        throw new Error(
+          result.error.message ?? "No se han podido cargar las claves API",
+        );
       }
       return result.data.apiKeys.map((key) => ({
         id: key.id,
@@ -80,7 +82,9 @@ export function ApiKeySettings() {
     mutationFn: async (keyName: string) => {
       const result = await authClient.apiKey.create({ name: keyName });
       if (result.error || !result.data?.key) {
-        throw new Error(result.error?.message ?? "Failed to create the key");
+        throw new Error(
+          result.error?.message ?? "No se ha podido crear la clave",
+        );
       }
       return result.data.key;
     },
@@ -95,7 +99,9 @@ export function ApiKeySettings() {
     mutationFn: async (keyId: string) => {
       const result = await authClient.apiKey.delete({ keyId });
       if (result.error) {
-        throw new Error(result.error.message ?? "Failed to revoke the key");
+        throw new Error(
+          result.error.message ?? "No se ha podido revocar la clave",
+        );
       }
     },
     onSuccess: () => {
@@ -162,7 +168,9 @@ export function ApiKeySettings() {
       width: "110px",
       hideBelow: 560,
       cell: (key) => (
-        <span className="o-ws-muted">{key.createdAt.toLocaleDateString()}</span>
+        <span className="o-ws-muted">
+          {key.createdAt.toLocaleDateString("es-ES")}
+        </span>
       ),
     },
     {
@@ -171,7 +179,9 @@ export function ApiKeySettings() {
       width: "110px",
       cell: (key) => (
         <span className="o-ws-muted">
-          {key.lastRequest ? key.lastRequest.toLocaleDateString() : "Nunca"}
+          {key.lastRequest
+            ? key.lastRequest.toLocaleDateString("es-ES")
+            : "Nunca"}
         </span>
       ),
     },
@@ -183,8 +193,8 @@ export function ApiKeySettings() {
       count={apiKeysQuery.data?.length || undefined}
       description={
         <>
-          For MCP clients where signing in with OAuth doesn&rsquo;t work, like
-          remote agents such as Hermes.{" "}
+          Para clientes MCP en los que no funciona iniciar sesión con OAuth,
+          como agentes remotos tipo Hermes.{" "}
           <a
             className="o-ws-link"
             href="https://openseo.so/docs/mcp"
@@ -208,7 +218,7 @@ export function ApiKeySettings() {
       flush
     >
       {apiKeysQuery.isPending ? (
-        <GhostMessage lines={1} label="Loading API keys" />
+        <GhostMessage lines={1} label="Cargando claves API" />
       ) : apiKeysQuery.data === undefined ? (
         <LoadError
           error={apiKeysQuery.error}
@@ -217,7 +227,7 @@ export function ApiKeySettings() {
           retrying={apiKeysQuery.isFetching}
         />
       ) : apiKeysQuery.data.length === 0 ? (
-        <SectionMessage compact icon={KeyIcon} title="No API keys yet" />
+        <SectionMessage compact icon={KeyIcon} title="Aún no hay claves API" />
       ) : (
         <DataGrid
           label="Claves API"
@@ -229,10 +239,13 @@ export function ApiKeySettings() {
             <button
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn o-ws-quiet-danger"
-              aria-label={`Revoke ${key.name || "API key"}`}
-              title="Revoke"
+              aria-label={`Revocar ${key.name || "clave API"}`}
+              title="Revocar"
               onClick={() =>
-                setRevoking({ id: key.id, name: key.name || "Clave sin nombre" })
+                setRevoking({
+                  id: key.id,
+                  name: key.name || "Clave sin nombre",
+                })
               }
             >
               <TrashIcon aria-hidden />
@@ -243,7 +256,7 @@ export function ApiKeySettings() {
 
       {revoking ? (
         <ConfirmAction
-          title={`Revoke “${revoking.name}”?`}
+          title={`¿Revocar «${revoking.name}»?`}
           confirmLabel="Revocar clave"
           pending={revokeMutation.isPending}
           onClose={() => setRevoking(null)}
@@ -262,8 +275,8 @@ export function ApiKeySettings() {
             onClose={closeCreateModal}
             description={
               <>
-                It won&rsquo;t be shown again. Send it as{" "}
-                <code>Authorization: Bearer</code> to{" "}
+                No se volverá a mostrar. Envíala como{" "}
+                <code>Authorization: Bearer</code> a{" "}
                 <code className="o-ws-break">{mcpUrl}</code>.
               </>
             }
@@ -282,7 +295,7 @@ export function ApiKeySettings() {
             </div>
             <div className="o-dialog-actions">
               <Btn variant="primary" onClick={closeCreateModal}>
-                Done
+                Hecho
               </Btn>
             </div>
           </GlassDialog>
@@ -291,7 +304,7 @@ export function ApiKeySettings() {
             title="Crear clave API"
             description={
               showOrganization
-                ? `This key works in ${activeOrganizationName}.`
+                ? `Esta clave funciona en ${activeOrganizationName}.`
                 : undefined
             }
             onClose={closeCreateModal}
@@ -313,7 +326,7 @@ export function ApiKeySettings() {
                 </form.AppField>
                 <div className="o-dialog-actions">
                   <Btn variant="quiet" onClick={closeCreateModal}>
-                    Cancel
+                    Cancelar
                   </Btn>
                   <form.Subscribe selector={(state) => state.isSubmitting}>
                     {(isSubmitting) => (
@@ -322,7 +335,7 @@ export function ApiKeySettings() {
                         variant="primary"
                         pending={isSubmitting}
                       >
-                        Create
+                        Crear
                       </Btn>
                     )}
                   </form.Subscribe>

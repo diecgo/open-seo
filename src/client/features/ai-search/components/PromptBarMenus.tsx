@@ -47,7 +47,7 @@ const COUNTRY_ITEMS: Array<{
   value: WebSearchCountrySelection;
   label: string;
 }> = [
-  { value: "default", label: "No country" },
+  { value: "default", label: "Sin país" },
   ...sortBy(
     WEB_SEARCH_COUNTRY_CODES.map((code) => ({
       value: code,
@@ -64,8 +64,9 @@ function countryNote(
 ) {
   if (!form.webSearch || form.webSearchCountryCode === "default") return null;
   if (blocked.includes(model))
-    return `Can't search from ${formatCountryLabel(form.webSearchCountryCode)}`;
-  if (ignoresWebSearchCountry(model)) return "Answers without the country";
+    return `No puede buscar desde ${formatCountryLabel(form.webSearchCountryCode)}`;
+  if (ignoresWebSearchCountry(model))
+    return "Responde sin tener en cuenta el país";
   return null;
 }
 
@@ -82,12 +83,12 @@ export function ModelsMenu({
 }) {
   const label =
     runnable.length === 0
-      ? "No model"
+      ? "Ningún modelo"
       : runnable.length === 1
         ? formatModelLabel(runnable[0])
         : runnable.length === PROMPT_EXPLORER_MODELS.length
-          ? "All models"
-          : `${runnable.length} models`;
+          ? "Todos los modelos"
+          : `${runnable.length} modelos`;
   const toggle = (model: PromptExplorerModel) =>
     update(
       "models",
@@ -103,7 +104,7 @@ export function ModelsMenu({
           <button
             type="button"
             className="o-btn o-btn-quiet pe-chip"
-            aria-label={`Models: ${runnable.map(formatModelLabel).join(", ") || "none"}`}
+            aria-label={`Modelos: ${runnable.map(formatModelLabel).join(", ") || "ninguno"}`}
           />
         }
       >
@@ -139,7 +140,7 @@ export function ModelsMenu({
                 aria-checked={on}
                 aria-disabled={last || undefined}
                 disabled={unavailable}
-                title={last ? "Keep at least one model" : undefined}
+                title={last ? "Deja al menos un modelo" : undefined}
                 onClick={() => {
                   if (!last) toggle(model);
                 }}
@@ -192,7 +193,7 @@ export function BrandField({
                 set ? "pe-chip-set" : "pe-chip-empty",
               )}
               aria-label={
-                set ? `Highlighted brand: ${value}` : "Highlight a brand"
+                set ? `Marca destacada: ${value}` : "Destacar una marca"
               }
             />
           }
@@ -207,8 +208,8 @@ export function BrandField({
           className="o-pop pe-pop gap-0"
         >
           <div className="o-pop-h">
-            <b>Highlight a brand</b>
-            <span>Optional</span>
+            <b>Destacar una marca</b>
+            <span>Opcional</span>
           </div>
           <div className="o-pop-field">
             <label className="o-field" htmlFor={id}>
@@ -216,7 +217,7 @@ export function BrandField({
               <input
                 id={id}
                 value={value}
-                placeholder="A brand name, like Ahrefs"
+                placeholder="Una marca, como Ahrefs"
                 autoComplete="off"
                 spellCheck={false}
                 onChange={(event) => onChange(event.target.value)}
@@ -231,7 +232,7 @@ export function BrandField({
           </div>
           {picks.length > 0 ? (
             <div className="o-pop-field">
-              <span className="o-pop-label">Suggestions</span>
+              <span className="o-pop-label">Sugerencias</span>
               <div className="pe-picks">
                 {picks.map((name, index) => (
                   <button
@@ -245,7 +246,7 @@ export function BrandField({
                   >
                     {name}
                     {index === 0 && suggestions[0] === name ? (
-                      <span className="pe-pick-note">yours</span>
+                      <span className="pe-pick-note">la tuya</span>
                     ) : null}
                   </button>
                 ))}
@@ -258,7 +259,7 @@ export function BrandField({
         <button
           type="button"
           className="o-clear"
-          aria-label="Clear brand"
+          aria-label="Borrar marca"
           onClick={() => onChange("")}
         >
           <XIcon aria-hidden />
@@ -299,7 +300,9 @@ export function AskOptions({
           <button
             type="button"
             className="o-btn o-btn-quiet"
-            aria-label={changed > 0 ? `Options, ${changed} changed` : "Opciones"}
+            aria-label={
+              changed > 0 ? `Opciones, ${changed} cambiadas` : "Opciones"
+            }
           />
         }
       >
@@ -314,12 +317,12 @@ export function AskOptions({
       >
         <div className="o-pop-h">
           <b>Opciones</b>
-          <span>Apply to your next ask</span>
+          <span>Se aplican a tu próxima pregunta</span>
         </div>
         <ToggleRow
           id={webId}
-          label="Let models search the web"
-          help="Answers can then cite their sources."
+          label="Permitir que los modelos busquen en la web"
+          help="Así, las respuestas pueden citar sus fuentes."
           checked={form.webSearch}
           onChange={(checked) => update("webSearch", checked)}
         />
@@ -329,7 +332,7 @@ export function AskOptions({
           data-disabled={form.webSearch ? undefined : ""}
         >
           <label className="o-pop-label" htmlFor={countryId}>
-            Search from a country
+            Buscar desde un país
           </label>
           <Combobox
             items={items}
@@ -351,7 +354,7 @@ export function AskOptions({
               className="w-full"
             />
             <ComboboxContent>
-              <ComboboxEmpty>No supported country matches.</ComboboxEmpty>
+              <ComboboxEmpty>Ningún país compatible coincide.</ComboboxEmpty>
               <ComboboxList>
                 {(item: (typeof COUNTRY_ITEMS)[number]) => (
                   <ComboboxItem key={item.value} value={item}>
@@ -363,7 +366,7 @@ export function AskOptions({
           </Combobox>
           {form.webSearch ? null : (
             <p className="pe-pop-hint">
-              Turn on web search to choose a country.
+              Activa la búsqueda web para elegir un país.
             </p>
           )}
         </div>

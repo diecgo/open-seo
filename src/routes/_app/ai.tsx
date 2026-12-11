@@ -42,16 +42,31 @@ const SKILLS = [
     "ai-prompt-research",
     "Descubre qué pregunta la gente a ChatGPT sobre tu mercado y a quién cita.",
   ],
-  ["keyword-research", "Finds keyword opportunities from a few seed topics."],
-  ["keyword-clustering", "Groups keywords by intent and maps them to pages."],
-  ["competitive-landscape", "Maps who wins in your market and why."],
+  [
+    "keyword-research",
+    "Encuentra oportunidades de palabras clave a partir de unos pocos temas semilla.",
+  ],
+  [
+    "keyword-clustering",
+    "Agrupa las palabras clave por intención y las asigna a páginas.",
+  ],
+  ["competitive-landscape", "Muestra quién gana en tu mercado y por qué."],
   [
     "competitor-analysis",
-    "Studies one competitor's keywords, content, and backlinks.",
+    "Estudia las palabras clave, el contenido y los backlinks de un competidor.",
   ],
-  ["link-prospecting", "Finds link prospects and drafts outreach."],
-  ["local-seo", "Audits a Google Business Profile and Maps visibility."],
-  ["seo-report", "Saves any of the above as a report on your Reports page."],
+  [
+    "link-prospecting",
+    "Encuentra oportunidades de enlaces y redacta los mensajes de contacto.",
+  ],
+  [
+    "local-seo",
+    "Audita un perfil de Google Business y la visibilidad en Maps.",
+  ],
+  [
+    "seo-report",
+    "Guarda cualquiera de los anteriores como informe en tu página de Informes.",
+  ],
 ];
 
 const aiSearchSchema = z.object({
@@ -111,7 +126,7 @@ function AiPage() {
 function CoachTip() {
   return (
     <p className="o-ws-foot-note">
-      Once connected, ask your agent to use{" "}
+      Una vez conectado, pide a tu agente que use{" "}
       <a
         href={COACH_DOCS_URL}
         target="_blank"
@@ -133,7 +148,7 @@ function AgentSetup() {
     <>
       <Section
         title="Conecta tu agente"
-        description="Paste the setup prompt into your agent to connect OpenSEO and install its SEO skills. It will guide you through any manual steps."
+        description="Pega el prompt de configuración en tu agente para conectar OpenSEO e instalar sus skills de SEO. Te guiará en los pasos manuales."
         footer={<CoachTip />}
       >
         <div className="o-ws-agent-setup">
@@ -162,7 +177,7 @@ function AgentSetup() {
 
       <Section
         title="Actualiza tus skills"
-        description="Already connected? Paste the update prompt into your agent to get the latest OpenSEO skills while preserving your connection settings and personal edits."
+        description="¿Ya está conectado? Pega el prompt de actualización en tu agente para tener las últimas skills de OpenSEO sin perder tu configuración de conexión ni tus cambios personales."
       >
         <div className="o-ws-agent-actions o-ws-agent-update">
           <CopyButton
@@ -184,14 +199,14 @@ function AgentSetup() {
         </div>
       </Section>
 
-      <Section title="Connection details">
-        <Row label="MCP server URL">
+      <Section title="Datos de conexión">
+        <Row label="URL del servidor MCP">
           <div className="o-ws-url">
             <code>{mcpUrl}</code>
             <CopyButton
               value={mcpUrl}
               successMessage="URL de MCP copiada"
-              label="Copy MCP URL"
+              label="Copiar URL de MCP"
               variant="quiet"
               iconOnly
               onCopy={() => captureClientEvent("mcp:setup_url_copy")}
@@ -201,10 +216,10 @@ function AgentSetup() {
         {getClientAuthMode() === "cloudflare_access" ? (
           <div className="o-ws-row-note">
             <Note>
-              This instance is behind Cloudflare Access, so MCP clients connect
-              through Managed OAuth on your Access application. If a client gets
-              a login page instead of connecting, check that Managed OAuth is
-              on.{" "}
+              Esta instancia está detrás de Cloudflare Access, así que los
+              clientes MCP se conectan mediante Managed OAuth en tu aplicación
+              de Access. Si un cliente ve una página de inicio de sesión en vez
+              de conectarse, comprueba que Managed OAuth está activado.{" "}
               <a
                 href="https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_CLOUDFLARE_OPERATIONS.md#through-cloudflare-access"
                 target="_blank"
@@ -229,12 +244,13 @@ function SkillsList() {
         <>
           {everyApp ? (
             <>
-              Install them with <code>npx skills add every-app/open-seo</code>.
+              Instálalas con <code>npx skills add every-app/open-seo</code>.
             </>
           ) : (
             "El prompt de configuración las instala."
           )}{" "}
-          Run one by name when you want a full report instead of a quick answer.
+          Ejecuta una por su nombre cuando quieras un informe completo en vez de
+          una respuesta rápida.
         </>
       }
       flush
@@ -271,16 +287,16 @@ function EveryAppAgentSetup() {
     <>
       <Section
         title="Conecta tu agente a Every App"
-        description="Every App has one address for your agent, and it covers OpenSEO and your other apps. Connect it once."
+        description="Every App tiene una sola dirección para tu agente, que cubre OpenSEO y tus otras apps. Conéctala una vez."
       >
         {gatewayUrl ? (
-          <Row label="MCP server URL">
+          <Row label="URL del servidor MCP">
             <div className="o-ws-url">
               <code>{gatewayUrl}/mcp</code>
               <CopyButton
                 value={`${gatewayUrl}/mcp`}
                 successMessage="URL de MCP copiada"
-                label="Copy MCP URL"
+                label="Copiar URL de MCP"
                 variant="quiet"
                 iconOnly
               />
@@ -291,10 +307,10 @@ function EveryAppAgentSetup() {
 
       <Section
         title="Instala las skills de SEO"
-        description="Run this in a terminal to add OpenSEO's skills to your agent. They use OpenSEO through your Every App connection."
+        description="Ejecuta esto en un terminal para añadir las skills de OpenSEO a tu agente. Usan OpenSEO a través de tu conexión con Every App."
         footer={<CoachTip />}
       >
-        <Row label="Command">
+        <Row label="Comando">
           <div className="o-ws-url">
             <code>{EVERY_APP_SKILLS_COMMAND}</code>
             <CopyButton

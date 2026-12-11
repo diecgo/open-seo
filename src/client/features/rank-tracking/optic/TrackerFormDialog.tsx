@@ -77,16 +77,16 @@ export function TrackerFormDialog(props: Props) {
     return (
       <Dialog open onOpenChange={(open) => (open ? null : onClose())}>
         <DialogContent className="o-area-rank-tracking rt-dialog gap-0 p-6 sm:max-w-lg">
-          <DialogTitle className="o-sr">Add domain</DialogTitle>
+          <DialogTitle className="o-sr">Añadir dominio</DialogTitle>
           <div className="rt-form-wait">
             {projectsQuery.isPending ? (
-              <Spinner label="Loading the project" />
+              <Spinner label="Cargando el proyecto" />
             ) : (
               <>
                 <p>
                   {getStandardErrorMessage(
                     projectsQuery.error,
-                    "Couldn't load the project.",
+                    "No se ha podido cargar el proyecto.",
                   )}
                 </p>
                 <button
@@ -212,17 +212,17 @@ function TrackerForm({
               <header className="rt-form-head">
                 <DialogTitle>
                   {isEdit
-                    ? "Tracker settings"
+                    ? "Ajustes del seguimiento"
                     : isAddLocation
-                      ? "Add a location"
-                      : "Add a domain to track"}
+                      ? "Añadir una ubicación"
+                      : "Añadir un dominio al seguimiento"}
                 </DialogTitle>
                 <DialogDescription className="o-dialog-body">
                   {isEdit
-                    ? `Changes apply from the next check of ${existingConfig.domain}.`
+                    ? `Los cambios se aplican desde la próxima comprobación de ${existingConfig.domain}.`
                     : isAddLocation && sourceConfig
-                      ? `Track ${sourceConfig.domain} in another city or country.`
-                      : "You choose the keywords next."}
+                      ? `Sigue ${sourceConfig.domain} en otra ciudad o país.`
+                      : "Después eliges las palabras clave."}
                 </DialogDescription>
               </header>
 
@@ -324,7 +324,7 @@ function TrackerForm({
                       label="Dispositivos"
                       hint={
                         field.state.value === "both"
-                          ? "Checking both devices uses twice the credits per keyword."
+                          ? "Comprobar ambos dispositivos usa el doble de créditos por palabra clave."
                           : undefined
                       }
                     >
@@ -336,7 +336,7 @@ function TrackerForm({
                         options={[
                           { value: "mobile", label: "Móvil" },
                           { value: "desktop", label: "Escritorio" },
-                          { value: "both", label: "Both" },
+                          { value: "both", label: "Ambos" },
                         ]}
                       />
                     </FieldRow>
@@ -360,12 +360,12 @@ function TrackerForm({
                 <form.Field name="serpDepth">
                   {(field) => (
                     <SelectRow
-                      label="Search depth"
+                      label="Profundidad de búsqueda"
                       id={`${id}-depth`}
                       items={DEPTH_ITEMS}
                       value={field.state.value}
                       onChange={field.handleChange}
-                      hint="Ten pages cost about 8× as much as one."
+                      hint="Diez páginas cuestan unas 8 veces más que una."
                     />
                   )}
                 </form.Field>
@@ -398,7 +398,7 @@ function TrackerForm({
                   onClick={onClose}
                   disabled={isSubmitting}
                 >
-                  Cancel
+                  Cancelar
                 </button>
                 <button
                   type="submit"
@@ -409,8 +409,8 @@ function TrackerForm({
                   {isEdit
                     ? "Guardar cambios"
                     : isAddLocation
-                      ? "Add location"
-                      : "Add domain"}
+                      ? "Añadir ubicación"
+                      : "Añadir dominio"}
                 </button>
               </footer>
             </form.Form>

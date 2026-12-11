@@ -148,7 +148,7 @@ export function GoogleConnectionCard({
       onClick={onDismiss}
       disabled={dismissing || changingConnection}
     >
-      Dismiss
+      Descartar
     </Btn>
   ) : null;
   const handleConnect = () => void linkAccount(window.location.href);
@@ -172,7 +172,7 @@ export function GoogleConnectionCard({
       <header className="o-ws-gcard-head">
         <Logo className="o-ws-gcard-logo" />
         <h2 className="o-panel-title" id={titleId}>
-          {start && !connected ? `Connect ${config.title}` : config.title}
+          {start && !connected ? `Conecta ${config.title}` : config.title}
         </h2>
         <ConnectionStatus
           hidden={connectionQuery.isPending || connectionUnavailable}
@@ -186,7 +186,7 @@ export function GoogleConnectionCard({
         {connectionQuery.isPending ? (
           <div
             role="status"
-            aria-label="Loading connection"
+            aria-label="Cargando conexión"
             className="o-ws-gcard-wait"
           >
             <span className="o-ghost" style={{ width: "62%" }} />
@@ -208,7 +208,7 @@ export function GoogleConnectionCard({
                 pending={connectionQuery.isFetching}
                 onClick={() => void connectionQuery.refetch()}
               >
-                Retry
+                Reintentar
               </Btn>
             </span>
           </div>
@@ -260,7 +260,7 @@ export function GoogleConnectionCard({
                       setPropertyMutation.reset();
                     }}
                   >
-                    Cancel
+                    Cancelar
                   </Btn>
                   {connected ? null : dismissButton}
                 </>
@@ -286,22 +286,23 @@ export function GoogleConnectionCard({
         <ConnectionChangeError error={changeError} />
         {connectionQuery.isSuccess && !needsGoogleOAuthSetup && !canManage ? (
           <p className="o-ws-gcard-hint">
-            Ask an organization owner or admin to change this project&rsquo;s
-            connection.
+            Pide a un propietario o administrador de la organización que cambie
+            la conexión de este proyecto.
           </p>
         ) : null}
       </div>
       {footer}
       {confirmingDisconnect ? (
         <ConfirmAction
-          title={`Disconnect ${config.name}?`}
+          title={`¿Desconectar ${config.name}?`}
           confirmLabel="Desconectar"
           pending={disconnectMutation.isPending}
           onClose={() => setConfirmingDisconnect(false)}
           onConfirm={() => disconnectMutation.mutate()}
         >
-          This project stops showing {config.name} data. Your Google account
-          stays linked, so you can choose the property again any time.
+          Este proyecto dejará de mostrar datos de {config.name}. Tu cuenta de
+          Google sigue vinculada, así que puedes volver a elegir la propiedad
+          cuando quieras.
         </ConfirmAction>
       ) : null}
     </Panel>

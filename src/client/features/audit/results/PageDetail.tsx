@@ -58,11 +58,11 @@ export function PageDetailSlot({
     return (
       <SectionMessage
         icon={CheckCircleIcon}
-        title="No issues on this page"
+        title="Esta página no tiene problemas"
         compact
       >
         {currentUrl
-          ? `${displayPath(currentUrl, canonicalHost)} passed every check.`
+          ? `${displayPath(currentUrl, canonicalHost)} ha superado todas las comprobaciones.`
           : null}
       </SectionMessage>
     );
@@ -160,7 +160,7 @@ function PageDetail({
           <span>Página</span>
           <span className="o-tnum">
             {fmtInt(page.issues.length)}{" "}
-            {page.issues.length === 1 ? "issue" : "issues"}
+            {page.issues.length === 1 ? "problema" : "problemas"}
           </span>
         </div>
         <h3 id="page-title" className="o-page-title" title={page.url}>
@@ -173,7 +173,7 @@ function PageDetail({
           rel="noreferrer"
         >
           <ArrowSquareOutIcon aria-hidden />
-          Open page
+          Abrir página
         </a>
       </header>
       {facts ? (
@@ -187,18 +187,18 @@ function PageDetail({
               />
             </Fact>
             <Fact label="Palabras">{fmtInt(facts.wordCount)}</Fact>
-            <Fact label="Response">{fmtMs(facts.responseTimeMs)}</Fact>
-            <Fact label="H1 headings">{fmtInt(facts.h1Count)}</Fact>
-            <Fact label="Images">
+            <Fact label="Respuesta">{fmtMs(facts.responseTimeMs)}</Fact>
+            <Fact label="Encabezados H1">{fmtInt(facts.h1Count)}</Fact>
+            <Fact label="Imágenes">
               {facts.imagesMissingAlt > 0
-                ? `${fmtInt(facts.imagesMissingAlt)} of ${fmtInt(facts.imagesTotal)} without alt`
+                ? `${fmtInt(facts.imagesMissingAlt)} de ${fmtInt(facts.imagesTotal)} sin alt`
                 : fmtInt(facts.imagesTotal)}
             </Fact>
-            <Fact label="Internal links">
+            <Fact label="Enlaces internos">
               {fmtInt(facts.internalLinkCount)}
             </Fact>
             <Fact label="Indexable">{facts.isIndexable ? "Sí" : "No"}</Fact>
-            <Fact label="In sitemap">{facts.inSitemap ? "Sí" : "No"}</Fact>
+            <Fact label="En el sitemap">{facts.inSitemap ? "Sí" : "No"}</Fact>
           </dl>
         </>
       ) : (
@@ -210,7 +210,7 @@ function PageDetail({
       <section className="o-affected" aria-labelledby="page-issues-title">
         <div className="o-sub-head">
           <h4 className="o-sub-title" id="page-issues-title">
-            Issues on this page
+            Problemas de esta página
             <span className="o-count o-tnum">{fmtInt(page.issues.length)}</span>
           </h4>
         </div>
@@ -232,7 +232,7 @@ function PageDetail({
                     <button
                       type="button"
                       className="o-pissue-t"
-                      title="See every page with this issue"
+                      title="Ver todas las páginas con este problema"
                       onClick={() => onShowIssue(issue.issueType)}
                     >
                       {descriptor?.title ?? issue.issueType}
@@ -243,8 +243,8 @@ function PageDetail({
                       variant="quiet"
                       className="o-pissue-copy"
                       build={buildPrompt(group)}
-                      ariaLabel={`Copy prompt: ${group.title}`}
-                      title={`Copy a prompt for your AI coding agent to fix this issue on all ${group.count.toLocaleString("es-ES")} affected ${group.count === 1 ? "page" : "pages"}`}
+                      ariaLabel={`Copiar prompt: ${group.title}`}
+                      title={`Copia un prompt para que tu agente de IA de programación corrija este problema en ${group.count === 1 ? "la página afectada" : `las ${group.count.toLocaleString("es-ES")} páginas afectadas`}`}
                     />
                   ) : null}
                 </div>
@@ -253,7 +253,7 @@ function PageDetail({
                   <details className="o-howto">
                     <summary>
                       <CaretRightIcon aria-hidden />
-                      How to fix
+                      Cómo corregirlo
                     </summary>
                     <p>
                       <Linked text={descriptor.howToFix} />

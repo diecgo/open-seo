@@ -187,7 +187,9 @@ function PinButton({
   pinned: boolean;
   onClick: () => void;
 }) {
-  const label = pinned ? "Dejar de fijar palabra clave" : "Fijar palabra clave arriba";
+  const label = pinned
+    ? "Dejar de fijar palabra clave"
+    : "Fijar palabra clave arriba";
   return (
     <Button
       variant="ghost"
@@ -260,7 +262,7 @@ function makeCompetitorsColumn(
         className="cursor-help text-xs font-medium tracking-wide uppercase text-muted-foreground"
         title={HEADER_TOOLTIPS.competitors}
       >
-        Competitors
+        Competidores
       </span>
     ),
     size: 240,

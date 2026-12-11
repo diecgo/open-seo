@@ -65,7 +65,7 @@ function RankTrackingConfigRoute() {
             <SectionMessage
               icon={WarningIcon}
               tone="bad"
-              title="Couldn't load this tracker"
+              title="No hemos podido cargar este seguimiento"
               actions={
                 <button
                   type="button"
@@ -84,24 +84,24 @@ function RankTrackingConfigRoute() {
             >
               {getStandardErrorMessage(
                 configsQuery.error,
-                "Something went wrong. Try again in a moment.",
+                "Algo ha fallado. Vuelve a intentarlo en un momento.",
               )}
             </SectionMessage>
           ) : (
             <SectionMessage
               icon={MagnifyingGlassMinusIcon}
-              title="This tracker isn't here"
+              title="Este seguimiento no está aquí"
               actions={
                 <Link
                   className="o-btn o-btn-secondary o-sm"
                   to="/p/$projectId/rank-tracking"
                   params={{ projectId }}
                 >
-                  Back to tracked domains
+                  Volver a los dominios seguidos
                 </Link>
               }
             >
-              It was archived, or it belongs to another project.
+              Se ha archivado o pertenece a otro proyecto.
             </SectionMessage>
           )}
         </Panel>

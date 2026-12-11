@@ -131,7 +131,10 @@ export function parseResearchTarget(
   try {
     parsed = new URL(withProtocol);
   } catch {
-    return { ok: false, message: "Enter a valid domain like example.com" };
+    return {
+      ok: false,
+      message: "Introduce un dominio válido, como example.com",
+    };
   }
 
   if (parsed.username || parsed.password) {
@@ -151,7 +154,10 @@ export function parseResearchTarget(
     !/^[a-z\d.-]+$/.test(hostname) ||
     !isValidDomainHost(hostname)
   ) {
-    return { ok: false, message: "Enter a valid domain like example.com" };
+    return {
+      ok: false,
+      message: "Introduce un dominio válido, como example.com",
+    };
   }
 
   // Query strings and fragments never create separate research scopes.

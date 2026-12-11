@@ -27,7 +27,7 @@ export const METRICS: Metric[] = [
     key: "clicks",
     label: "Clics",
     short: "Clics",
-    noun: "clicks",
+    noun: "clics",
     color: "var(--sp-clicks)",
     format: formatCount,
     axis: (value) => fmtCompact(value),
@@ -36,7 +36,7 @@ export const METRICS: Metric[] = [
     key: "impressions",
     label: "Impresiones",
     short: "Impresiones",
-    noun: "impressions",
+    noun: "impresiones",
     color: "var(--sp-impressions)",
     format: formatCount,
     axis: (value) => fmtCompact(value),
@@ -54,7 +54,7 @@ export const METRICS: Metric[] = [
     key: "position",
     label: "Posición media",
     short: "Posición",
-    noun: "position",
+    noun: "posición",
     color: "var(--sp-position)",
     format: formatPosition,
     axis: (value) => String(Math.round(value)),
@@ -94,13 +94,13 @@ export function metricChange(
     if (rounded === "0.0")
       return {
         better: null,
-        text: "Same",
-        title: `Same average position as the previous period (${formatPosition(previous)})`,
+        text: "Igual",
+        title: `Misma posición media que en el periodo anterior (${formatPosition(previous)})`,
       };
     return {
       better: places > 0,
       text: rounded,
-      title: `${places > 0 ? "Up" : "Down"} ${rounded} places from ${formatPosition(previous)}. Lower positions rank higher.`,
+      title: `${places > 0 ? "Sube" : "Baja"} ${rounded} puestos desde ${formatPosition(previous)}. Cuanto más bajo el número, mejor posición.`,
     };
   }
   const percent = ((current - previous) / previous) * 100;
@@ -110,12 +110,12 @@ export function metricChange(
     return {
       better: null,
       text: "0%",
-      title: `Same as the previous period (${was})`,
+      title: `Igual que en el periodo anterior (${was})`,
     };
   return {
     better: percent > 0,
     text: `${rounded}%`,
-    title: `${percent > 0 ? "Up" : "Down"} ${rounded}% from ${was} in the previous period`,
+    title: `${percent > 0 ? "Sube" : "Baja"} un ${rounded} % desde ${was} en el periodo anterior`,
   };
 }
 
@@ -142,7 +142,7 @@ export function ClickChange({ change }: { change: number | null }) {
     return (
       <span
         className="o-nil"
-        title="Not among the previous period's top rows, so its change is unknown"
+        title="No estaba entre las primeras filas del periodo anterior, así que no se conoce su cambio"
       >
         –
       </span>
@@ -178,16 +178,16 @@ export function PositionMove({
   const tone = better === null ? "flat" : better ? "good" : "bad";
   const title =
     from === null
-      ? `New: now at ${formatPosition(to ?? 0)}`
+      ? `Nueva: ahora en ${formatPosition(to ?? 0)}`
       : to === null
-        ? `Was at ${formatPosition(from)}, no impressions now`
+        ? `Estaba en ${formatPosition(from)}, ahora sin impresiones`
         : better === null
-          ? `Steady at ${formatPosition(to)}`
-          : `${better ? "Up" : "Down"} from ${formatPosition(from)} to ${formatPosition(to)}`;
+          ? `Estable en ${formatPosition(to)}`
+          : `${better ? "Sube" : "Baja"} de ${formatPosition(from)} a ${formatPosition(to)}`;
   return (
     <span className="sp-move" data-tone={tone} title={title}>
       <span className="sp-was">
-        {from === null ? "new" : formatPosition(from)}
+        {from === null ? "nueva" : formatPosition(from)}
       </span>
       <ArrowRightIcon aria-hidden />
       <span className="sp-now">{to === null ? "–" : formatPosition(to)}</span>

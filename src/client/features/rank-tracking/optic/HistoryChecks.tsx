@@ -112,7 +112,8 @@ export function CheckList({
     <section className="rt-history-list">
       <div className="o-sub-head">
         <h3 className="o-sub-title">
-          Every check<span className="o-hint">{checks.length}</span>
+          Todas las comprobaciones
+          <span className="o-hint">{checks.length}</span>
         </h3>
         <div className="rt-history-actions">
           <button
@@ -121,7 +122,7 @@ export function CheckList({
             onClick={copy}
           >
             <CopyIcon aria-hidden />
-            Copy
+            Copiar
           </button>
           <button
             type="button"
@@ -168,7 +169,7 @@ export function CheckList({
                             className="rt-pos-note"
                             title="Sin posición o resultados incompletos"
                           >
-                            Not in top {depth}
+                            Fuera del top {depth}
                           </span>
                         ) : (
                           r.position

@@ -39,7 +39,13 @@ async function withExportToast(run: () => Promise<void>) {
   }
 }
 
-const ISSUES_HEADERS = ["Gravedad", "Problema", "URL", "Detalles", "How To Fix"];
+const ISSUES_HEADERS = [
+  "Gravedad",
+  "Problema",
+  "URL",
+  "Detalles",
+  "Cómo corregirlo",
+];
 
 function issuesRows(issues: AuditIssueRow[]): CsvValue[][] {
   return issues.map((issue) => {
@@ -93,9 +99,9 @@ const PAGES_HEADERS = [
   "Título",
   "H1",
   "Palabras",
-  "Images",
-  "Missing Alt",
-  "Response Time (ms)",
+  "Imágenes",
+  "Sin alt",
+  "Tiempo de respuesta (ms)",
 ];
 
 function pagesRows(pages: AuditPageRow[]): CsvValue[][] {

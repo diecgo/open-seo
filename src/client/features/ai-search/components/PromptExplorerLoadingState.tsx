@@ -17,10 +17,10 @@ export function PromptExplorerLoadingState({
   return (
     <>
       <p className="o-sr" role="status">
-        Asking{" "}
+        Preguntando a{" "}
         {models.length === 1
           ? formatModelLabel(models[0])
-          : `${models.length} models`}
+          : `${models.length} modelos`}
       </p>
       {models.length > 1 ? (
         <section
@@ -30,7 +30,7 @@ export function PromptExplorerLoadingState({
         >
           <header className="o-res-head">
             <h2 className="o-panel-title">
-              Answers<span className="o-count">{models.length}</span>
+              Respuestas<span className="o-count">{models.length}</span>
             </h2>
           </header>
           <div className="o-tbl o-skeleton pe-ghost-grid" aria-hidden>

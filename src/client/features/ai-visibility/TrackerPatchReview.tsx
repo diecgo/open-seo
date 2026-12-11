@@ -81,7 +81,7 @@ export function TrackerPatchReview({
           {save.error && <AiQueryError error={save.error} />}
           <div className="o-dialog-actions">
             <Btn variant="quiet" disabled={save.isPending} onClick={onClose}>
-              Cancel
+              Cancelar
             </Btn>
             <Btn
               variant="primary"
@@ -137,7 +137,7 @@ export function PromptEditor({
       <TopicField topics={state.topics} value={topic} onChange={setTopic} />
       <div className="o-dialog-actions">
         <Btn variant="quiet" onClick={onClose}>
-          Cancel
+          Cancelar
         </Btn>
         <Btn
           variant="primary"

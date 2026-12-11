@@ -86,7 +86,7 @@ export function DashboardPage({
           <SectionMessage
             icon={WarningIcon}
             tone="bad"
-            title="Couldn't load your dashboard"
+            title="No se ha podido cargar tu panel"
             actions={
               <button
                 type="button"
@@ -98,10 +98,7 @@ export function DashboardPage({
               </button>
             }
           >
-            {getStandardErrorMessage(
-              activationQuery.error,
-              "Something went wrong.",
-            )}
+            {getStandardErrorMessage(activationQuery.error, "Algo ha fallado.")}
           </SectionMessage>
         </section>
       </DashboardFrame>
@@ -165,7 +162,7 @@ export function DashboardPage({
         <RefreshError
           message={getStandardErrorMessage(
             activationQuery.error,
-            "Couldn't refresh your dashboard.",
+            "No se ha podido actualizar tu panel.",
           )}
           retrying={activationQuery.isFetching}
           onRetry={() => void activationQuery.refetch()}
@@ -215,7 +212,11 @@ export function DashboardPage({
           </div>
         </>
       ) : tab === "keywords" ? (
-        <div role="tabpanel" aria-label="Palabras clave" className="o-dash-view">
+        <div
+          role="tabpanel"
+          aria-label="Palabras clave"
+          className="o-dash-view"
+        >
           <DashboardKeywords
             key={`${projectId}:${activation.domain}`}
             projectId={projectId}
@@ -224,7 +225,11 @@ export function DashboardPage({
           />
         </div>
       ) : (
-        <div role="tabpanel" aria-label="Enlaces entrantes" className="o-dash-view">
+        <div
+          role="tabpanel"
+          aria-label="Enlaces entrantes"
+          className="o-dash-view"
+        >
           {activation.domain ? (
             <DashboardBacklinks
               key={activation.domain}
@@ -246,8 +251,8 @@ export function DashboardPage({
                   </Link>
                 }
               >
-                Add your website to track new and lost backlinks and the sites
-                sending them.
+                Añade tu sitio web para seguir los enlaces entrantes nuevos y
+                perdidos y los sitios que los envían.
               </SectionMessage>
             </section>
           )}
@@ -350,7 +355,7 @@ function RefreshError({
   return (
     <div className="o-error-strip o-dash-strip" role="alert">
       <WarningIcon aria-hidden />
-      <span>{message} What you see may be out of date.</span>
+      <span>{message} Puede que lo que ves no esté actualizado.</span>
       <button
         type="button"
         className="o-btn o-btn-secondary o-sm"

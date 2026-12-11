@@ -70,7 +70,7 @@ export function WrappedPage({ projectId }: { projectId: string }) {
             <SectionMessage
               icon={WarningIcon}
               tone="bad"
-              title="SEO Wrapped didn’t load"
+              title="No se ha podido cargar SEO Wrapped"
               actions={
                 <Btn
                   size="sm"
@@ -81,10 +81,7 @@ export function WrappedPage({ projectId }: { projectId: string }) {
                 </Btn>
               }
             >
-              {getStandardErrorMessage(
-                deckQuery.error,
-                "Something went wrong.",
-              )}
+              {getStandardErrorMessage(deckQuery.error, "Algo ha fallado.")}
             </SectionMessage>
           </Panel>
         ) : (
@@ -114,7 +111,7 @@ function WrappedContent({
       <Panel>
         <SectionMessage
           icon={GiftIcon}
-          title="Nothing to wrap yet"
+          title="Aún no hay nada que resumir"
           actions={
             <Link
               className="o-btn o-btn-secondary o-sm"
@@ -125,7 +122,7 @@ function WrappedContent({
             </Link>
           }
         >
-          Search Console has no clicks for this site yet.
+          Search Console aún no tiene clics de este sitio.
         </SectionMessage>
       </Panel>
     );
@@ -145,11 +142,11 @@ function HowItsCounted({ deck }: { deck: WrappedDeckData }) {
         render={<button type="button" className="o-btn o-btn-quiet o-sm" />}
       >
         <InfoIcon aria-hidden />
-        How it’s counted
+        Cómo se calcula
       </PopoverTrigger>
       <PopoverContent align="end" className="wr-rule w-80">
         <p>
-          {periodLabel(deck.period)}, compared with {baselineLabel(deck.period)}
+          {periodLabel(deck.period)}, comparado con {baselineLabel(deck.period)}
           .
         </p>
       </PopoverContent>

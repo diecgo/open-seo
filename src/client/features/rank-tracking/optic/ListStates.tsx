@@ -40,16 +40,16 @@ export function CreditsSkipNotice({ count }: { count: number }) {
   const { autoReloadState } = useCreditBalance();
   const reason =
     autoReloadState === "budget_spent"
-      ? "your monthly auto-reload budget is spent"
-      : "you're out of credits";
+      ? "se ha agotado tu presupuesto mensual de recarga automática"
+      : "te has quedado sin créditos";
   return (
     <Notice
       tone="warn"
       icon={WarningIcon}
-      title={`${plural(count, "scheduled check")} ${count === 1 ? "was" : "were"} skipped`}
+      title={`${count === 1 ? "Se ha omitido" : "Se han omitido"} ${plural(count, "comprobación programada", "comprobaciones programadas")}`}
       action={<GetCreditsButton />}
     >
-      because {reason}.
+      porque {reason}.
     </Notice>
   );
 }
@@ -61,7 +61,7 @@ export function StartPanel({ onAddDomain }: { onAddDomain: () => void }) {
       <SectionMessage
         size="page"
         icon={TrendUpIcon}
-        title="Track where you rank on Google"
+        title="Sigue tus posiciones en Google"
         titleId="rt-start-title"
         actions={
           <button
@@ -70,23 +70,23 @@ export function StartPanel({ onAddDomain }: { onAddDomain: () => void }) {
             onClick={onAddDomain}
           >
             <PlusIcon aria-hidden />
-            Add domain
+            Añadir dominio
           </button>
         }
       />
       <StartSteps
         steps={[
           {
-            title: "Add a domain",
-            body: "Pick the country, city and devices to check.",
+            title: "Añade un dominio",
+            body: "Elige el país, la ciudad y los dispositivos que comprobar.",
           },
           {
-            title: "Choose keywords",
-            body: "We suggest the ones the site already ranks for.",
+            title: "Elige palabras clave",
+            body: "Te sugerimos las que ya posicionan para el sitio.",
           },
           {
-            title: "See what moved",
-            body: "Each check shows gains, drops and the full history.",
+            title: "Mira qué ha cambiado",
+            body: "Cada comprobación muestra subidas, bajadas y el historial completo.",
           },
         ]}
       />

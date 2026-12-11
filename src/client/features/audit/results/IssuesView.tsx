@@ -60,7 +60,11 @@ export function IssuesView({
 
   if (groups.length === 0) {
     return (
-      <SectionMessage icon={CheckCircleIcon} title="No issues found" divider />
+      <SectionMessage
+        icon={CheckCircleIcon}
+        title="No se han encontrado problemas"
+        divider
+      />
     );
   }
 
@@ -152,7 +156,7 @@ function GroupByMenu({
           <button type="button" className="o-btn o-btn-quiet o-sm o-groupby" />
         }
       >
-        <span className="o-groupby-k">Group by</span>
+        <span className="o-groupby-k">Agrupar por</span>
         {GROUPINGS.find((option) => option.value === value)?.label}
         <CaretDownIcon aria-hidden />
       </DropdownMenuTrigger>
@@ -188,7 +192,8 @@ function PageCount({
   if (!pages) return <span className="o-list-count">Páginas</span>;
   return (
     <span className="o-list-count o-tnum">
-      {fmtInt(pages.length)} {pages.length === 1 ? "page" : "pages"} with issues
+      {fmtInt(pages.length)}{" "}
+      {pages.length === 1 ? "página con problemas" : "páginas con problemas"}
     </span>
   );
 }
@@ -243,7 +248,7 @@ function IssueTypeList({
       ref={keys.ref}
       className="o-ilist"
       role="list"
-      aria-label="Issue types"
+      aria-label="Tipos de problema"
       onKeyDown={keys.onKeyDown}
     >
       {sections.map((section) => (
@@ -254,7 +259,7 @@ function IssueTypeList({
             </SeverityLabel>
             <span className="o-isec-n o-tnum">
               {fmtInt(section.groups.length)}{" "}
-              {section.groups.length === 1 ? "type" : "types"}
+              {section.groups.length === 1 ? "tipo" : "tipos"}
             </span>
           </h3>
           {section.groups.map((group) => {
@@ -275,10 +280,10 @@ function IssueTypeList({
                 <span className="o-irow-t">{group.title}</span>
                 <span
                   className="o-irow-n o-tnum"
-                  title={`${fmtInt(group.count)} of ${fmtInt(pageCount)} pages`}
+                  title={`${fmtInt(group.count)} de ${fmtInt(pageCount)} páginas`}
                 >
                   {fmtInt(group.count)}
-                  <span className="o-sr"> pages</span>
+                  <span className="o-sr"> páginas</span>
                 </span>
               </button>
             );
@@ -310,11 +315,11 @@ function PageList({
     return (
       <SectionMessage
         icon={TreeStructureIcon}
-        title="Too many issues to group here"
+        title="Hay demasiados problemas para agruparlos aquí"
         compact
       >
-        This audit found {fmtInt(issueCount)} issues. Export them to group by
-        page in a spreadsheet, or open a page's issues from the Pages tab.
+        Esta auditoría tiene {fmtInt(issueCount)} problemas. Expórtalos para
+        agruparlos por página en una hoja de cálculo o ábrelos en Páginas.
       </SectionMessage>
     );
   }
@@ -323,7 +328,7 @@ function PageList({
       <SectionMessage
         icon={WarningIcon}
         tone="bad"
-        title="Couldn't group the issues"
+        title="No se han podido agrupar los problemas"
         compact
         actions={
           <button
@@ -336,7 +341,7 @@ function PageList({
           </button>
         }
       >
-        {errorText(query.error, "Something went wrong.")}
+        {errorText(query.error, "Algo ha fallado.")}
       </SectionMessage>
     );
   }
@@ -344,7 +349,7 @@ function PageList({
     return (
       <div className="o-load-line" role="status">
         <Spinner />
-        <span>Grouping {fmtInt(issueCount)} issues by page</span>
+        <span>Agrupando {fmtInt(issueCount)} problemas por página</span>
       </div>
     );
   }
@@ -355,7 +360,7 @@ function PageList({
       ref={keys.ref}
       className="o-ilist"
       role="list"
-      aria-label="Pages with issues"
+      aria-label="Páginas con problemas"
       onKeyDown={keys.onKeyDown}
     >
       {pages.slice(0, shown).map((page) => (
@@ -385,7 +390,7 @@ function PageList({
             className="o-btn o-btn-quiet o-sm"
             onClick={() => setShown((count) => count + LIST_STEP)}
           >
-            Show {fmtInt(Math.min(LIST_STEP, pages.length - shown))} more of{" "}
+            Mostrar {fmtInt(Math.min(LIST_STEP, pages.length - shown))} más de{" "}
             {fmtInt(pages.length - shown)}
           </button>
         </div>

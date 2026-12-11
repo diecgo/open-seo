@@ -59,19 +59,19 @@ export function AnswerGrid({
       <div
         className="av-agrid"
         role="grid"
-        aria-label="Answers by AI model and run"
+        aria-label="Respuestas por modelo de IA y ejecución"
         style={cssVars({ "--runs": String(runs.length) })}
       >
         <div className="av-agrid-row av-agrid-head" role="row">
           <span role="columnheader">
-            <span className="o-sr">AI model</span>
+            <span className="o-sr">Modelo de IA</span>
           </span>
           {runs.map((run) => (
             <span
               key={run.id}
               role="columnheader"
               data-on={picked?.run.id === run.id ? "" : undefined}
-              title={`${aiDate(run.createdAt)}${run.trigger === "manual" ? " · Run now" : run.trigger === "baseline" ? " · First run" : ""}`}
+              title={`${aiDate(run.createdAt)}${run.trigger === "manual" ? " · Ejecutar ahora" : run.trigger === "baseline" ? " · Primera ejecución" : ""}`}
             >
               {aiDay(run.createdAt)}
             </span>
@@ -145,17 +145,17 @@ export function AnswerView({
             <ResultMark result={result} />
             {own?.mentioned
               ? own.cited
-                ? "Mentions and cites you"
-                : "Mentions you"
+                ? "Te menciona y te cita"
+                : "Te menciona"
               : own?.cited
-                ? "Cites you without mentioning you"
-                : "Doesn't mention you"}
+                ? "Te cita sin mencionarte"
+                : "No te menciona"}
           </span>
         ) : null}
       </header>
       {prompt && observation.prompt !== prompt.text ? (
         <p className="av-collected" data-ph-mask>
-          Asked as: {observation.prompt}
+          Preguntado como: {observation.prompt}
         </p>
       ) : null}
       {observation.status === "completed" ? (
@@ -168,14 +168,14 @@ export function AnswerView({
         <div className="o-msg o-msg-divider o-compact">
           <h3>
             {observation.status === "failed"
-              ? `${AI_ENGINE_LABELS[observation.engine]} didn't return this answer`
+              ? `${AI_ENGINE_LABELS[observation.engine]} no devolvió esta respuesta`
               : `${AI_ENGINE_LABELS[observation.engine]} · ${aiObservationStatusLabel(observation.status)}`}
           </h3>
           <p>
             {observation.error
               ? getStandardErrorMessage(new Error(observation.error))
-              : "This answer isn't available yet."}{" "}
-            It's left out of visibility rates.
+              : "Esta respuesta aún no está disponible."}{" "}
+            No se tiene en cuenta en los porcentajes de visibilidad.
           </p>
         </div>
       )}

@@ -25,7 +25,7 @@ export function PositionValue({
 }) {
   if (!result.checkedAt) {
     return (
-      <span className="rt-pos-note" title="Waiting for the first check">
+      <span className="rt-pos-note" title="Esperando la primera comprobación">
         Sin comprobar
       </span>
     );
@@ -34,9 +34,9 @@ export function PositionValue({
     return (
       <span
         className="rt-pos-note"
-        title={`Not in Google's top ${depth} on ${shortDate(result.checkedAt)}`}
+        title={`Fuera del top ${depth} de Google el ${shortDate(result.checkedAt)}`}
       >
-        Not in top {depth}
+        Fuera del top {depth}
       </span>
     );
   }
@@ -44,7 +44,7 @@ export function PositionValue({
     <span
       className="rt-pos"
       data-bucket={bucketOf(result.position)}
-      title={`Position ${result.position} on ${shortDate(result.checkedAt)}`}
+      title={`Posición ${result.position} el ${shortDate(result.checkedAt)}`}
     >
       <i aria-hidden />
       {result.position}
@@ -59,15 +59,15 @@ function changeTitle(
 ): string | undefined {
   switch (move.kind) {
     case "up":
-      return `Up ${move.by} from ${previous} since ${since}`;
+      return `Sube ${move.by}: estaba en la ${previous} ${since}`;
     case "down":
-      return `Down ${move.by} from ${previous} since ${since}`;
+      return `Baja ${move.by}: estaba en la ${previous} ${since}`;
     case "same":
-      return `No change since ${since}`;
+      return `Sin cambios desde ${since}`;
     case "new":
-      return `Not ranking ${since}, ranking now`;
+      return `Sin posición ${since}, ahora posiciona`;
     case "lost":
-      return `Was ${previous} ${since}, out of the results now`;
+      return `Estaba en la ${previous} ${since}, ahora fuera de los resultados`;
     default:
       return undefined;
   }
@@ -79,7 +79,7 @@ export function ChangeValue({
   since,
 }: {
   result: RankTrackingDeviceResult;
-  /** "last week", "yesterday": read as "since last week". */
+  /** "la semana pasada", "ayer": read as "desde la semana pasada". */
   since: string;
 }) {
   const move = movement(result);
@@ -98,7 +98,7 @@ export function MoveBadge({ move, title }: { move: Movement; title?: string }) {
         <span className="rt-move" data-dir="up" title={title}>
           <ArrowUpIcon aria-hidden />
           {move.by}
-          <span className="o-sr"> up</span>
+          <span className="o-sr"> sube</span>
         </span>
       );
     case "down":
@@ -106,25 +106,25 @@ export function MoveBadge({ move, title }: { move: Movement; title?: string }) {
         <span className="rt-move" data-dir="down" title={title}>
           <ArrowDownIcon aria-hidden />
           {move.by}
-          <span className="o-sr"> down</span>
+          <span className="o-sr"> baja</span>
         </span>
       );
     case "same":
       return (
         <span className="rt-move" data-dir="same" title={title}>
-          –<span className="o-sr">No change</span>
+          –<span className="o-sr">Sin cambios</span>
         </span>
       );
     case "new":
       return (
         <span className="rt-move rt-word" data-dir="up" title={title}>
-          New
+          Nueva
         </span>
       );
     case "lost":
       return (
         <span className="rt-move rt-word" data-dir="down" title={title}>
-          Lost
+          Perdida
         </span>
       );
     default:
@@ -188,7 +188,7 @@ export function RankingUrl({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      title={hidden ? "Google hid this page's address" : url}
+      title={hidden ? "Google ocultó la dirección de esta página" : url}
       onClick={(event) => event.stopPropagation()}
     >
       {hidden ? "Ver página" : toPath(url)}

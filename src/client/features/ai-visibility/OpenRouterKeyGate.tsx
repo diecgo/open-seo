@@ -37,17 +37,20 @@ export function OpenRouterKeyGate({
           <span className="o-ic o-warn">
             <KeyIcon aria-hidden />
           </span>
-          <h3 id="openrouter-key-title">Añade una clave de API de OpenRouter</h3>
+          <h3 id="openrouter-key-title">
+            Añade una clave de API de OpenRouter
+          </h3>
           <p>
-            AI visibility uses OpenRouter to research your brand and suggest the
-            prompts worth tracking, so you don&apos;t have to write them
-            yourself. The tracking results, what ChatGPT and other AI engines
-            actually answer, come from your DataForSEO account.
+            La visibilidad en IA usa OpenRouter para investigar tu marca y
+            sugerirte los prompts que merece la pena seguir, para que no tengas
+            que escribirlos tú. Los resultados del seguimiento, lo que responden
+            de verdad ChatGPT y otros modelos de IA, vienen de tu cuenta de
+            DataForSEO.
           </p>
           <p>
-            Create a key on OpenRouter, set it as{" "}
-            <code>OPENROUTER_API_KEY</code>, restart OpenSEO, then confirm here.
-            The{" "}
+            Crea una clave en OpenRouter, configúrala como{" "}
+            <code>OPENROUTER_API_KEY</code>, reinicia OpenSEO y confírmala aquí.
+            La{" "}
             <Link to="/help/openrouter-api-key">
               guía de configuración de la clave de API de OpenRouter
             </Link>{" "}
@@ -59,7 +62,7 @@ export function OpenRouterKeyGate({
               pending={access.isRefetching}
               onClick={access.onRetry}
             >
-              Confirm API key
+              Confirmar clave API
             </Btn>
             <a
               href="https://openrouter.ai/settings/keys"
@@ -67,7 +70,7 @@ export function OpenRouterKeyGate({
               rel="noreferrer"
               className={btnClass("secondary")}
             >
-              Open OpenRouter keys
+              Abrir claves de OpenRouter
             </a>
           </div>
         </div>

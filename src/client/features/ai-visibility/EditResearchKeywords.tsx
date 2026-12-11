@@ -86,7 +86,7 @@ function EditResearchKeywordsDialog({
       actions={
         <>
           <Btn variant="secondary" disabled={save.isPending} onClick={onClose}>
-            Cancel
+            Cancelar
           </Btn>
           <Btn
             type="submit"

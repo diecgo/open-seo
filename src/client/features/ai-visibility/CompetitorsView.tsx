@@ -94,13 +94,13 @@ export function CompetitorsView({
         </span>
         <h3>
           {competitors.length
-            ? `${competitors.length} ${competitors.length === 1 ? "competitor" : "competitors"} saved`
-            : "No competitors saved yet"}
+            ? `${competitors.length} ${competitors.length === 1 ? "competidor guardado" : "competidores guardados"}`
+            : "Aún no hay competidores guardados"}
         </h3>
         <p>
           {competitors.length
-            ? `${competitors.map((brand) => brand.name).join(", ")}. Run your prompts to see how often AI answers name and cite each one.`
-            : "Add the brands you compete with in project context, then run your prompts to compare."}
+            ? `${competitors.map((brand) => brand.name).join(", ")}. Ejecuta tus prompts para ver con qué frecuencia las respuestas de IA nombran y citan a cada uno.`
+            : "Añade las marcas con las que compites en el contexto del proyecto y ejecuta tus prompts para compararlas."}
         </p>
       </div>
     );
@@ -116,12 +116,14 @@ export function CompetitorsView({
     body = (
       <div className="o-msg o-msg-divider o-compact">
         <h3>
-          {collecting ? "Recopilando respuestas" : "No answers match this filter"}
+          {collecting
+            ? "Recopilando respuestas"
+            : "Ninguna respuesta coincide con este filtro"}
         </h3>
         <p>
           {collecting
-            ? "Brands appear here as answers arrive."
-            : "Choose more AI models to compare brands."}
+            ? "Las marcas aparecerán aquí a medida que lleguen las respuestas."
+            : "Elige más modelos de IA para comparar marcas."}
         </p>
       </div>
     );
@@ -130,25 +132,25 @@ export function CompetitorsView({
       <div
         className="o-tbl av-ctbl"
         role="table"
-        aria-label="Brands in AI answers"
+        aria-label="Marcas en las respuestas de IA"
         style={cssVars({ "--cols": tracks })}
       >
         <div className="o-thead" role="row">
           <Th>Marca</Th>
-          <Th help="This brand's share of every tracked brand's mentions">
-            Share of voice
+          <Th help="La cuota de esta marca en el total de menciones de las marcas seguidas">
+            Cuota de voz
           </Th>
-          <Th end help="Answers that name the brand">
-            Mentioned
+          <Th end help="Respuestas que nombran la marca">
+            Mencionada
           </Th>
           {columns.detail ? (
             <>
-              <Th end help="Answers that cite the brand's site">
-                Cited
+              <Th end help="Respuestas que citan la web de la marca">
+                Citada
               </Th>
               <Th
                 end
-                help="Where answers name the brand, on average (1 = first)"
+                help="En qué posición nombran las respuestas la marca, de media (1 = primera)"
               >
                 Posición media
               </Th>
@@ -158,7 +160,7 @@ export function CompetitorsView({
             <Th
               key={engine}
               end
-              help={`Mentioned in ${AI_ENGINE_LABELS[engine]}`}
+              help={`Mencionada en ${AI_ENGINE_LABELS[engine]}`}
             >
               <EngineMark engine={engine} />
               <span className="o-sr">{AI_ENGINE_LABELS[engine]}</span>
@@ -185,7 +187,7 @@ export function CompetitorsView({
     <Panel className="o-results av-view" labelledBy="av-view-title">
       <header className="o-res-head">
         <h2 className="o-sr" id="av-view-title">
-          Competitors
+          Competidores
         </h2>
         {views}
         <span className="o-grow" />
@@ -200,13 +202,13 @@ export function CompetitorsView({
       {runId && state.engines.length > 1 ? (
         <div className="av-toolbar">
           <EngineFilter
-            label="Filter AI models"
+            label="Filtrar modelos de IA"
             engines={state.engines}
             value={engines}
             onChange={setSelected}
           />
           <span className="av-toolbar-note">
-            Non-branded prompts in the latest run
+            Prompts sin marca de la última ejecución
           </span>
         </div>
       ) : null}
@@ -317,8 +319,8 @@ function BrandRow({
             style={cssVars({ "--v": String(value ?? 0) })}
             title={
               summary
-                ? `${AI_ENGINE_LABELS[engine]}: ${summary.mentions} of ${summary.answers} answers`
-                : `${AI_ENGINE_LABELS[engine]}: no answers`
+                ? `${AI_ENGINE_LABELS[engine]}: ${summary.mentions} de ${summary.answers} respuestas`
+                : `${AI_ENGINE_LABELS[engine]}: sin respuestas`
             }
           >
             {value == null ? <span className="o-nil">–</span> : `${value}%`}

@@ -48,7 +48,7 @@ export function Reader({
         <span className="pe-model-id">{entry.modelName}</span>
       ) : null}
       <span className="o-grow" />
-      {answered ? <span className="pe-when">Answered {answered}</span> : null}
+      {answered ? <span className="pe-when">Respondido {answered}</span> : null}
       {entry.status === "success" && entry.text.trim() ? (
         <button
           type="button"
@@ -56,7 +56,7 @@ export function Reader({
           onClick={() => void copyAnswer(label, entry.text)}
         >
           <CopyIcon aria-hidden />
-          Copy answer
+          Copiar respuesta
         </button>
       ) : null}
     </header>
@@ -73,7 +73,7 @@ export function Reader({
         <SectionMessage
           icon={skipped ? SkipForwardIcon : WarningIcon}
           tone={skipped ? "neutral" : "bad"}
-          title={skipped ? `${label} was skipped` : `${label} didn't answer`}
+          title={skipped ? `Se omitió ${label}` : `${label} no respondió`}
           divider
           actions={
             skipped ? null : (
@@ -88,7 +88,7 @@ export function Reader({
                 ) : (
                   <ArrowClockwiseIcon aria-hidden />
                 )}
-                Ask again
+                Volver a preguntar
               </button>
             )
           }
@@ -114,23 +114,23 @@ export function Reader({
           <MarkdownAnswer text={entry.text} />
         </div>
       </div>
-      <aside className="pe-reader-side" aria-label={`${label}'s sources`}>
+      <aside className="pe-reader-side" aria-label={`Fuentes de ${label}`}>
         <div className="o-sub-head">
           <h3 className="o-sub-title">
-            Sources
+            Fuentes
             <span className="o-hint o-tnum">{entry.citations.length}</span>
           </h3>
           {matches > 0 ? (
             <span className="pe-match-count">
-              {matches} match {brand}
+              {matches} coinciden con {brand}
             </span>
           ) : null}
         </div>
         {entry.citations.length === 0 ? (
           <p className="pe-side-empty">
             {entry.webSearch
-              ? `${label} searched the web but cited no sources.`
-              : `${label} answered from what it already knew, so it cites no sources.`}
+              ? `${label} buscó en la web, pero no citó ninguna fuente.`
+              : `${label} respondió con lo que ya sabía, así que no cita fuentes.`}
           </p>
         ) : (
           <ol className="o-serp-list pe-sources">
@@ -148,7 +148,7 @@ export function Reader({
           <>
             <div className="o-sub-head pe-side-gap">
               <h3 className="o-sub-title">
-                Searched for
+                Búsquedas realizadas
                 <span className="o-hint o-tnum">
                   {entry.fanOutQueries.length}
                 </span>
@@ -162,7 +162,7 @@ export function Reader({
                     to="/p/$projectId/keywords"
                     params={{ projectId }}
                     search={{ q: query }}
-                    title={`Research “${query}” in Keyword Research`}
+                    title={`Investigar «${query}» en Palabras clave`}
                   >
                     <MagnifyingGlassIcon aria-hidden />
                     <span className="o-url">{query}</span>
@@ -228,8 +228,8 @@ function SourceRow({
 async function copyAnswer(model: string, text: string) {
   try {
     await copyText(text);
-    toast.success(`Copied ${model}'s answer`);
+    toast.success(`Respuesta de ${model} copiada`);
   } catch {
-    toast.error("Couldn't copy to the clipboard");
+    toast.error("No se pudo copiar al portapapeles");
   }
 }

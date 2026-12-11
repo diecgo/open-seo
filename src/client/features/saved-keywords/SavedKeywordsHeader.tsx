@@ -33,15 +33,15 @@ export function SavedKeywordsHeadActions({
         onClick={onImport}
       >
         <UploadSimpleIcon aria-hidden />
-        Import
+        Importar
       </button>
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm"
         title={
           refreshing
-            ? "Updating stats…"
-            : "Fetch new volume, difficulty and CPC for every saved keyword"
+            ? "Actualizando métricas…"
+            : "Obtener de nuevo volumen, dificultad y CPC de todas las palabras guardadas"
         }
         // Busy, not disabled: the spinner stays at full strength.
         aria-busy={refreshing}
@@ -68,9 +68,9 @@ export function SavedKeywordsHeadActions({
               {total === 1 ? "keyword" : "keywords"}?
             </DialogTitle>
             <DialogDescription className="o-dialog-body">
-              Volume, difficulty and CPC are fetched again for every saved
-              keyword in this project, including any the filters hide. Each
-              keyword uses credits.
+              Se obtendrán de nuevo el volumen, la dificultad y el CPC de todas
+              las palabras guardadas de este proyecto, incluidas las que ocultan
+              los filtros. Cada palabra clave consume créditos.
             </DialogDescription>
           </div>
           <div className="o-dialog-actions o-sk-dialog-foot">
@@ -79,7 +79,7 @@ export function SavedKeywordsHeadActions({
               className="o-btn o-btn-quiet"
               onClick={() => setConfirming(false)}
             >
-              Cancel
+              Cancelar
             </button>
             <button
               type="button"

@@ -51,7 +51,7 @@ function columns(
             width: "112px",
             align: "end" as const,
             hideBelow: 420,
-            help: "Average position before and after. Lower is better.",
+            help: "Posición media antes y después. Cuanto más baja, mejor.",
             cell: (row: ChangeRow) => (
               <PositionMove from={row.prevPosition} to={row.position} />
             ),
@@ -109,7 +109,8 @@ export function WhatMoved({
     placeholderData: (previous, previousQuery) =>
       previousQuery?.queryKey[2] === dimension ? previous : undefined,
   });
-  const noun = dimension === "query" ? "queries" : "pages";
+  const noun = dimension === "query" ? "consulta" : "página";
+  const nounMany = dimension === "query" ? "Consultas" : "Páginas";
   const changes = query.data?.connected ? query.data : null;
 
   const side = (kind: "gained" | "lost", rows: ChangeRow[] | null) => (
@@ -140,11 +141,11 @@ export function WhatMoved({
         </div>
       ) : rows.length === 0 ? (
         <p className="sp-moved-empty">
-          No {noun} {kind === "gained" ? "gained" : "lost"} clicks.
+          Ninguna {noun} ha {kind === "gained" ? "ganado" : "perdido"} clics.
         </p>
       ) : (
         <DataGrid
-          label={`${noun} that ${kind === "gained" ? "gained" : "lost"} clicks`}
+          label={`${nounMany} que han ${kind === "gained" ? "ganado" : "perdido"} clics`}
           columns={columns(dimension, showPosition)}
           rows={rows}
           getRowId={(row) => row.key}
@@ -164,14 +165,14 @@ export function WhatMoved({
     >
       <header className="o-res-head">
         <h2 className="o-panel-title" id="sp-moved-title">
-          What moved
-          <span className="o-count">vs {comparedWith}</span>
+          Qué ha cambiado
+          <span className="o-count">frente a {comparedWith}</span>
         </h2>
         <span className="o-grow" />
-        {query.isFetching && changes ? <Spinner label="Updating" /> : null}
+        {query.isFetching && changes ? <Spinner label="Actualizando" /> : null}
         {hasQueries ? (
           <Seg
-            label="Show queries or pages"
+            label="Mostrar consultas o páginas"
             value={picked}
             onChange={setPicked}
             options={[
@@ -185,7 +186,10 @@ export function WhatMoved({
         <div className="o-error-strip" role="alert">
           <WarningIcon aria-hidden />
           <span>
-            {getStandardErrorMessage(query.error, "Couldn't load what moved.")}
+            {getStandardErrorMessage(
+              query.error,
+              "No se ha podido cargar qué ha cambiado.",
+            )}
           </span>
           <button
             type="button"

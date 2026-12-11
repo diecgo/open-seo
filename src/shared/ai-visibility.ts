@@ -368,7 +368,7 @@ function liveUnsupportedLocations(engine: AiModelApiEngine): number[] {
 
 /** "In progress" while a collection is unfinished. */
 export function aiObservationStatusLabel(status: AiObservationStatus): string {
-  return status === "pending" ? "In progress" : status;
+  return status === "pending" ? "En curso" : status;
 }
 
 /** An empty AI Overviews result means Google showed no overview. */

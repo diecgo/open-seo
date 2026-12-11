@@ -32,7 +32,7 @@ export function SelectionDock({
         data-glass="bar"
         data-off={selecting ? undefined : ""}
         role="toolbar"
-        aria-label="Selection"
+        aria-label="Selección"
         aria-hidden={selecting ? undefined : true}
       >
         <span className="o-count" aria-live="polite">

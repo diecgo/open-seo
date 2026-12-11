@@ -67,7 +67,7 @@ export function ResultsView({
       <Notices projectId={projectId} data={data} stoppedEarly={stoppedEarly} />
       <section
         className="o-panel o-results o-thick o-cast o-report"
-        aria-label="Audit results"
+        aria-label="Resultados de la auditoría"
       >
         <header className="o-res-head">
           <Seg
@@ -158,10 +158,10 @@ function ResultsExport({
 }) {
   const label =
     tab === "issues"
-      ? `All ${fmtInt(data.issueCount)} issues`
+      ? `Los ${fmtInt(data.issueCount)} problemas`
       : tab === "pages"
-        ? `All ${fmtInt(data.pageCount)} pages`
-        : `${fmtInt(data.lighthouse.length)} Lighthouse checks`;
+        ? `Las ${fmtInt(data.pageCount)} páginas`
+        : `${fmtInt(data.lighthouse.length)} comprobaciones de Lighthouse`;
   const empty =
     tab === "issues"
       ? data.issueCount === 0

@@ -138,13 +138,13 @@ export function KeywordTable({
             aria-pressed={row.pinned}
             aria-label={
               row.pinned
-                ? `Unpin ${row.keyword}`
-                : `Pin ${row.keyword} to the top`
+                ? `Dejar de fijar ${row.keyword}`
+                : `Fijar ${row.keyword} arriba`
             }
             title={
               row.pinned
-                ? "Pinned to the top. Click to unpin"
-                : "Pin to the top"
+                ? "Fijada arriba. Haz clic para dejar de fijarla"
+                : "Fijar arriba"
             }
             onClick={(event) => {
               event.stopPropagation();
@@ -165,7 +165,7 @@ export function KeywordTable({
       width: "128px",
       align: "end",
       sortable: true,
-      help: `Google position on the latest check. We look through the top ${depth}.`,
+      help: `Posición en Google en la última comprobación. Revisamos el top ${depth}.`,
       cell: (row) => <PositionValue result={row[device]} depth={depth} />,
     },
     {
@@ -173,12 +173,12 @@ export function KeywordTable({
       header: "Cambio",
       width: "84px",
       align: "end",
-      help: `Places gained or lost since ${since}`,
+      help: `Puestos ganados o perdidos desde ${since}`,
       cell: (row) => <ChangeValue result={row[device]} since={since} />,
     },
     {
       id: "url",
-      header: "Ranking page",
+      header: "Página posicionada",
       width: "minmax(160px, 1fr)",
       hideBelow: 760,
       cell: (row) => (
@@ -192,7 +192,7 @@ export function KeywordTable({
             header: "Competidores",
             width: "minmax(180px, 0.9fr)",
             hideBelow: 860,
-            help: "Where the project's competitors rank on the same Google results page",
+            help: "Dónde posicionan los competidores del proyecto en la misma página de resultados de Google",
             cell: (row: RankTrackingRow) => (
               <CompetitorPositions
                 competitors={row[device].competitors}
@@ -211,8 +211,8 @@ export function KeywordTable({
       sortable: true,
       hideBelow: 560,
       help: local
-        ? "Estimated monthly searches in the tracked city, from Google Ads"
-        : "Estimated monthly searches, from Google Ads",
+        ? "Búsquedas mensuales estimadas en la ciudad seguida, según Google Ads"
+        : "Búsquedas mensuales estimadas, según Google Ads",
       cell: (row) =>
         row.searchVolume == null ? (
           <span className="o-nil">–</span>
@@ -227,7 +227,7 @@ export function KeywordTable({
       align: "end",
       sortable: true,
       hideBelow: 900,
-      help: "Organic ranking difficulty, 0–100.",
+      help: "Dificultad para posicionar en orgánico, de 0 a 100.",
       cell: (row) => <Difficulty value={row.keywordDifficulty} />,
     },
     {
@@ -249,10 +249,10 @@ export function KeywordTable({
       ? [
           {
             id: "serp",
-            header: "SERP features",
+            header: "Elementos de la SERP",
             width: "minmax(112px, 0.7fr)",
             hideBelow: 1180,
-            help: "Special results on the page, like an AI Overview or People Also Ask",
+            help: "Resultados especiales de la página, como AI Overview o People Also Ask",
             cell: (row: RankTrackingRow) => (
               <SerpTags features={row[device].serpFeatures} />
             ),
@@ -263,7 +263,7 @@ export function KeywordTable({
 
   return (
     <DataGrid
-      label="Tracked keywords"
+      label="Palabras clave seguidas"
       columns={columns}
       rows={rows}
       getRowId={(row) => row.trackingKeywordId}
@@ -284,8 +284,8 @@ export function KeywordTable({
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={-1}
-          aria-label={`Search ${row.keyword} on Google`}
-          title="Search on Google with this tracker's country, city and language"
+          aria-label={`Buscar ${row.keyword} en Google`}
+          title="Buscar en Google con el país, la ciudad y el idioma de este seguimiento"
         >
           <ArrowSquareOutIcon aria-hidden />
         </a>

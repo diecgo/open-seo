@@ -30,7 +30,7 @@ export const LANGUAGE_ITEMS = SERP_LANGUAGE_OPTIONS.map((language) => ({
 export const DEPTH_ITEMS = Array.from({ length: 10 }, (_, i) => i + 1).map(
   (pages) => ({
     value: pagesToDepth(pages),
-    label: `Top ${pages * 10} results · ${pages} ${pages === 1 ? "page" : "pages"}`,
+    label: `Top ${pages * 10} resultados · ${pages} ${pages === 1 ? "página" : "páginas"}`,
   }),
 );
 
@@ -43,7 +43,7 @@ export function validate(values: FormValues) {
   }
   if (values.targetingMode === "local" && !values.locationName) {
     fields.locationName =
-      "Pick a city or region, or search from the whole country";
+      "Elige una ciudad o región, o busca desde todo el país";
   }
   return Object.keys(fields).length > 0 ? { fields } : undefined;
 }
@@ -119,22 +119,22 @@ export function TargetingField({
   usePrewarmSerpLocations(countryCode, mode === "local");
   return (
     <FieldRow
-      label="Where to search from"
+      label="Desde dónde buscar"
       error={error}
       hint={
         mode === "local"
           ? undefined
-          : "A city can understate rankings for searches without a place in them."
+          : "Una ciudad puede infravalorar las posiciones de búsquedas que no mencionan un lugar."
       }
     >
       <div className="rt-targeting">
         <Seg
-          label="Where to search from"
+          label="Desde dónde buscar"
           value={mode}
           onChange={onMode}
           options={[
-            { value: "national", label: "Whole country" },
-            { value: "local", label: "A city or region" },
+            { value: "national", label: "Todo el país" },
+            { value: "local", label: "Una ciudad o región" },
           ]}
         />
         {mode === "local" ? (
@@ -172,8 +172,8 @@ export function TargetingField({
 const SCHEDULES: { value: Schedule; label: string }[] = [
   { value: "daily", label: "Diaria" },
   { value: "weekly", label: "Semanal" },
-  { value: "monthly", label: "Mensuales" },
-  { value: "manual", label: "By hand" },
+  { value: "monthly", label: "Mensual" },
+  { value: "manual", label: "Manual" },
 ];
 
 export function ScheduleRow({
@@ -204,7 +204,7 @@ export function ScheduleRow({
       />
       {schedule === "manual" ? (
         <p className="rt-hint">
-          Positions are only checked when you press Check now.
+          Las posiciones solo se comprueban cuando pulsas «Comprobar ahora».
         </p>
       ) : (
         <>
@@ -214,7 +214,7 @@ export function ScheduleRow({
               <>
                 {" · "}
                 <button type="button" className="rt-link" onClick={onShowTime}>
-                  Change time
+                  Cambiar hora
                 </button>
               </>
             )}
@@ -230,7 +230,7 @@ export function ScheduleRow({
                   }}
                 >
                   <SelectTrigger
-                    aria-label="Day of the week"
+                    aria-label="Día de la semana"
                     className="rt-select"
                   >
                     <SelectValue />
@@ -265,7 +265,8 @@ export function ScheduleRow({
           ) : null}
           {schedule === "daily" ? (
             <p className="rt-hint" data-tone="warn">
-              Daily checks use 7× the credits of weekly ones.
+              Las comprobaciones diarias usan 7 veces más créditos que las
+              semanales.
             </p>
           ) : null}
         </>
@@ -294,7 +295,7 @@ export function DomainInputRow({
       label="Dominio"
       htmlFor={id}
       error={error}
-      hint="Subdomains count separately."
+      hint="Los subdominios cuentan por separado."
     >
       <span className="o-field" data-invalid={error ? "" : undefined}>
         <GlobeIcon aria-hidden />

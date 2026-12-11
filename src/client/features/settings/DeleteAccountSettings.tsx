@@ -10,7 +10,6 @@ import {
   getAccountDeletionStatus,
   requestAccountDeletion,
 } from "@/serverFunctions/account-deletion";
-import { formatDeletionDate } from "@/shared/account-deletion";
 import { Btn, ConfirmAction, GlassDialog } from "@/client/components/optic";
 import { Note, Row, Section } from "./optic/layout";
 
@@ -30,7 +29,7 @@ function billingText(charge: Status["billingToStop"][number]) {
     charge.autoReload ? "desactivaremos la recarga automática" : null,
   ]
     .filter(Boolean)
-    .join(" and ");
+    .join(" y ");
   return `“${charge.organizationName}”: ${stops}.`;
 }
 
@@ -60,8 +59,8 @@ export function DeleteAccountSettings() {
   return (
     <Section title="Eliminar cuenta">
       <Row
-        label="Delete your account"
-        description={`Permanently delete your account, and every workspace where you are the only member, with all its projects and data. You are signed out right away and the deletion happens ${status ? `${status.deletionDelayDays} days` : "two weeks"} later.`}
+        label="Eliminar tu cuenta"
+        description={`Elimina para siempre tu cuenta y todos los espacios de trabajo en los que eres el único miembro, con todos sus proyectos y datos. Se cerrará tu sesión al momento y la eliminación se hará ${status ? `${status.deletionDelayDays} días` : "dos semanas"} después.`}
       >
         <Btn
           variant="danger"
@@ -85,7 +84,7 @@ export function DeleteAccountSettings() {
             onConfirm={() => signOutAndRedirect()}
           >
             Por seguridad, cierra sesión y vuelve a iniciarla antes de eliminar
-            account.
+            tu cuenta.
           </ConfirmAction>
         ) : (
           <DeleteAccountDialog status={status} onClose={() => setOpen(false)} />
@@ -137,7 +136,7 @@ function DeleteAccountDialog({
       requestAccountDeletion({ data: { confirmEmail } }),
     onSuccess: ({ deleteAfter }) => {
       toast.success(
-        `Tu cuenta se eliminará el ${formatDeletionDate(deleteAfter)}.`,
+        `Tu cuenta se eliminará el ${new Date(deleteAfter).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`,
       );
       signOutAndRedirect();
     },
@@ -158,14 +157,14 @@ function DeleteAccountDialog({
       confirmLabel="Eliminar cuenta"
       pending={mutation.isPending}
       typeToConfirm={email}
-      typeLabel="Type your email to confirm"
+      typeLabel="Escribe tu email para confirmar"
       onClose={onClose}
       onConfirm={(typed) => mutation.mutate(typed)}
       extra={
         status.billingToStop.length > 0 ? (
           <Note tone="warn">
             <p>
-              <b>Deleting your account stops billing.</b>
+              <b>Al eliminar tu cuenta se detiene la facturación.</b>
             </p>
             <ul className="o-ws-bullets">
               {status.billingToStop.map((charge) => (
@@ -173,16 +172,16 @@ function DeleteAccountDialog({
               ))}
             </ul>
             <p>
-              A canceled plan doesn&apos;t renew, and you keep its credits until
-              la fecha de eliminación.
+              Un plan cancelado no se renueva y conservas sus créditos hasta la
+              fecha de eliminación.
             </p>
           </Note>
         ) : null
       }
     >
-      You&apos;ll be signed out now, and any paid plan and auto-reload on the
-      workspaces deleted with your account are canceled. This can&apos;t be
-      undone after the deletion date.
+      Se cerrará tu sesión ahora y se cancelarán los planes de pago y la recarga
+      automática de los espacios de trabajo que se eliminen con tu cuenta. No se
+      puede deshacer después de la fecha de eliminación.
     </ConfirmAction>
   );
 }

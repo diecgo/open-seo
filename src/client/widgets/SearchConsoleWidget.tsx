@@ -162,7 +162,7 @@ export function SearchConsoleWidget({
         <h1 className="text-2xl font-semibold">Search Console</h1>
         <p className="break-all text-sm text-muted-foreground">
           {data.siteUrl}
-          {isGenerativeAi ? " · Generative AI" : ""} · {data.startDate} to{" "}
+          {isGenerativeAi ? " · IA generativa" : ""} · {data.startDate} a{" "}
           {data.endDate}
         </p>
       </div>
@@ -178,7 +178,7 @@ export function SearchConsoleWidget({
           disabled={busy}
         >
           <ArrowLeftIcon />
-          Back to results
+          Volver a los resultados
         </Button>
       )}
       <div className="overflow-hidden rounded-xl border border-border bg-card">
@@ -190,10 +190,10 @@ export function SearchConsoleWidget({
                   Cerca del top
                 </TabsTrigger>
                 <TabsTrigger value={View.Queries} disabled={busy}>
-                  Queries
+                  Consultas
                 </TabsTrigger>
                 <TabsTrigger value={View.Pages} disabled={busy}>
-                  Pages
+                  Páginas
                 </TabsTrigger>
               </TabsList>
             </Tabs>
@@ -202,13 +202,13 @@ export function SearchConsoleWidget({
         <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
           <Input
             className="h-8 w-48"
-            aria-label="Filter returned rows"
-            placeholder="Filter returned rows…"
+            aria-label="Filtrar filas devueltas"
+            placeholder="Filtrar filas devueltas…"
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
           />
           <span className="text-xs text-muted-foreground">
-            {matching.length} of {rows.length} returned rows
+            {matching.length} de {rows.length} filas devueltas
           </span>
         </div>
         <SearchConsoleTable
@@ -223,8 +223,8 @@ export function SearchConsoleWidget({
         {!matching.length && (
           <p className="p-5 text-sm text-muted-foreground">
             {rows.length
-              ? "No rows match this filter."
-              : "No Search Console rows in this scope. Try another range or view."}
+              ? "Ninguna fila coincide con este filtro."
+              : "No hay filas de Search Console en este ámbito. Prueba otro periodo u otra vista."}
           </p>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border p-3">
@@ -284,13 +284,15 @@ export function SearchConsoleWidget({
       </div>
       {selection.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-3">
-          <span className="mr-auto text-sm">{selection.length} selected</span>
+          <span className="mr-auto text-sm">
+            {selection.length} seleccionadas
+          </span>
           <Button
             variant="ghost"
             disabled={busy}
             onClick={() => setSelected(new Set())}
           >
-            Clear
+            Borrar
           </Button>
           <Button
             variant="outline"
@@ -302,7 +304,8 @@ export function SearchConsoleWidget({
           </Button>
           {keywords.length > 100 && (
             <p className="w-full text-xs text-muted-foreground">
-              Select at most 100 unique queries to save at once.
+              Selecciona como máximo 100 consultas únicas para guardarlas de una
+              vez.
             </p>
           )}
         </div>
@@ -310,26 +313,26 @@ export function SearchConsoleWidget({
       {confirmSave && selection.length > 0 && (
         <div className="space-y-3 rounded-xl border border-border bg-card p-4">
           <p className="text-sm">
-            Save these queries to this project’s keywords? No tags or rank
-            tracking will be added.
+            ¿Guardar estas consultas en las palabras clave del proyecto? No se
+            añadirán etiquetas ni seguimiento de posiciones.
           </p>
           <div className="flex gap-2">
             <Button pending={busy} onClick={save}>
-              Confirm save ({keywords.length})
+              Confirmar ({keywords.length})
             </Button>
             <Button
               variant="ghost"
               disabled={busy}
               onClick={() => setConfirmSave(false)}
             >
-              Cancel
+              Cancelar
             </Button>
           </div>
         </div>
       )}
       {saved && (
         <p role="status" className="text-sm">
-          Keywords saved to OpenSEO.
+          Palabras clave guardadas en OpenSEO.
         </p>
       )}
       {rows.length > 0 && conversation && (
@@ -352,8 +355,8 @@ export function SearchConsoleWidget({
         >
           <ChatCenteredIcon />
           {conversation.clientName
-            ? `Ask ${conversation.clientName} for a plan`
-            : "Ask for a plan"}
+            ? `Pedir un plan a ${conversation.clientName}`
+            : "Pedir un plan"}
         </Button>
       )}
     </section>

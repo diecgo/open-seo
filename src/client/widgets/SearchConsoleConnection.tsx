@@ -26,16 +26,16 @@ export function SearchConsoleConnection({
       <div>
         <h1 className="text-xl font-semibold">
           {setupUrl
-            ? "Set up Google Search Console"
+            ? "Configura Google Search Console"
             : connection
               ? "Conecta Google Search Console"
-              : "Couldn’t load Search Console data"}
+              : "No se han podido cargar los datos de Search Console"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {setupUrl
-            ? "This self-hosted OpenSEO instance needs Google OAuth configuration before you can connect a property."
+            ? "Esta instancia autoalojada de OpenSEO necesita configurar Google OAuth antes de que puedas conectar una propiedad."
             : connection
-              ? "Connect Google and choose a Search Console property in OpenSEO. Then return here and check the connection. Your Google sign-in stays in OpenSEO."
+              ? "Conecta Google y elige una propiedad de Search Console en OpenSEO. Después vuelve aquí y comprueba la conexión. Tu inicio de sesión de Google se queda en OpenSEO."
               : host.snapshot?.text}
         </p>
       </div>
@@ -48,8 +48,8 @@ export function SearchConsoleConnection({
             {setupUrl
               ? "Instrucciones de configuración"
               : connection
-                ? "Connect in OpenSEO"
-                : "Check connection in OpenSEO"}
+                ? "Conectar en OpenSEO"
+                : "Comprobar la conexión en OpenSEO"}
             <ArrowSquareOutIcon />
           </Button>
         )}
@@ -59,7 +59,7 @@ export function SearchConsoleConnection({
           onClick={() => host.call(host.snapshot!.context)}
         >
           <ArrowClockwiseIcon />
-          {connection ? "Check connection" : "Reintentar"}
+          {connection ? "Comprobar conexión" : "Reintentar"}
         </Button>
       </div>
       {conversation && (
@@ -75,7 +75,7 @@ export function SearchConsoleConnection({
             }
           >
             <ChatCenteredIcon />
-            Research a keyword instead
+            Investigar una palabra clave
           </Button>
         </div>
       )}

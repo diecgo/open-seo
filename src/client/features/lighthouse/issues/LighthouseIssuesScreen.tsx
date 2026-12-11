@@ -106,7 +106,7 @@ export function LighthouseIssuesScreen({
                 Auditoría del sitio
               </Link>
             }
-            title="Lighthouse check"
+            title="Comprobación de Lighthouse"
           />
         }
       >
@@ -117,8 +117,8 @@ export function LighthouseIssuesScreen({
               tone="bad"
               title={
                 notFound
-                  ? "This Lighthouse check isn't available"
-                  : "Couldn't load this Lighthouse check"
+                  ? "Esta comprobación de Lighthouse no está disponible"
+                  : "No se ha podido cargar esta comprobación de Lighthouse"
               }
               actions={
                 // A missing result stays missing, so retry cannot help.
@@ -130,7 +130,7 @@ export function LighthouseIssuesScreen({
                     search={backSearch}
                   >
                     <ArrowLeftIcon aria-hidden />
-                    {auditId ? "Back to the audit" : "Todas las auditorías"}
+                    {auditId ? "Volver a la auditoría" : "Todas las auditorías"}
                   </Link>
                 ) : (
                   <button
@@ -150,10 +150,10 @@ export function LighthouseIssuesScreen({
               }
             >
               {notFound
-                ? "Its audit may have been deleted, or the check didn't finish."
+                ? "Puede que se haya eliminado su auditoría o que la comprobación no terminara."
                 : errorText(
                     issuesQuery.error,
-                    "Something went wrong. Try again in a moment.",
+                    "Algo ha fallado. Vuelve a intentarlo en un momento.",
                   )}
             </SectionMessage>
           </section>
@@ -172,7 +172,7 @@ export function LighthouseIssuesScreen({
             )}
             <section
               className="o-panel o-results o-thick o-cast"
-              aria-label="Lighthouse issues"
+              aria-label="Problemas de Lighthouse"
             >
               <LighthouseIssuesToolbar
                 category={category}
@@ -218,7 +218,7 @@ function SummaryGhost() {
     <section
       className="o-panel o-thick o-cast o-lh-sum"
       aria-busy
-      aria-label="Loading the Lighthouse check"
+      aria-label="Cargando la comprobación de Lighthouse"
     >
       <div className="o-lh-head">
         <div className="o-lh-ghost-meta">
@@ -284,7 +284,9 @@ function useLighthouseIssuesActions({
       toast.success("Descarga iniciada");
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "No se han podido exportar los datos";
+        error instanceof Error
+          ? error.message
+          : "No se han podido exportar los datos";
       toast.error(message);
     }
   };
@@ -309,7 +311,9 @@ function useLighthouseIssuesActions({
       toast.success(toastMessage);
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "No se han podido copiar los datos";
+        error instanceof Error
+          ? error.message
+          : "No se han podido copiar los datos";
       toast.error(message);
     }
   };

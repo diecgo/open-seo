@@ -90,12 +90,12 @@ export function SavedKeywordsBulkTagsModal({
   const addCount = adds + newNames.length;
   const summary =
     addCount > 0 && removes > 0
-      ? `Adds ${plural(addCount, "tag")}, removes ${fmtInt(removes)}`
+      ? `Añade ${plural(addCount, "etiqueta")}, quita ${fmtInt(removes)}`
       : addCount > 0
-        ? `Adds ${plural(addCount, "tag")}`
+        ? `Añade ${plural(addCount, "etiqueta")}`
         : removes > 0
-          ? `Removes ${plural(removes, "tag")}`
-          : "No changes yet";
+          ? `Quita ${plural(removes, "etiqueta")}`
+          : "Aún no hay cambios";
 
   const apply = () => {
     const addTags = [
@@ -135,8 +135,8 @@ export function SavedKeywordsBulkTagsModal({
             <input
               autoFocus
               value={query}
-              placeholder="Find or create a tag"
-              aria-label="Find or create a tag"
+              placeholder="Busca o crea una etiqueta"
+              aria-label="Busca o crea una etiqueta"
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key !== "Enter") return;
@@ -180,7 +180,7 @@ export function SavedKeywordsBulkTagsModal({
                 />
                 <i className="o-sk-dot" data-tag="new" aria-hidden />
                 <span className="o-sk-list-name">{name}</span>
-                <span className="o-sk-list-n o-sk-adds">New</span>
+                <span className="o-sk-list-n o-sk-adds">Nueva</span>
               </div>
             </li>
           ))}
@@ -196,7 +196,7 @@ export function SavedKeywordsBulkTagsModal({
                   className="o-sk-list-row"
                   title={
                     cover === "some"
-                      ? `On some of the selected keywords`
+                      ? `En algunas de las palabras clave seleccionadas`
                       : undefined
                   }
                   onClick={() => toggle(tag.id)}
@@ -225,8 +225,8 @@ export function SavedKeywordsBulkTagsModal({
           {visible.length === 0 && !canCreate && newNames.length === 0 ? (
             <li className="o-sk-list-empty">
               {availableTags.length === 0
-                ? "No tags yet. Type a name to create one."
-                : "No tags match. Clear the search to see them all."}
+                ? "Aún no hay etiquetas. Escribe un nombre para crear una."
+                : "Ninguna etiqueta coincide. Borra la búsqueda para verlas todas."}
             </li>
           ) : null}
         </ul>
@@ -235,7 +235,7 @@ export function SavedKeywordsBulkTagsModal({
             {summary}
           </span>
           <button type="button" className="o-btn o-btn-quiet" onClick={onClose}>
-            Cancel
+            Cancelar
           </button>
           <button
             type="button"
@@ -244,7 +244,7 @@ export function SavedKeywordsBulkTagsModal({
             onClick={apply}
           >
             {isPending ? <Spinner size="xs" /> : null}
-            Apply
+            Aplicar
           </button>
         </div>
       </DialogContent>

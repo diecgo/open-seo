@@ -68,10 +68,10 @@ export function OverviewPanel({
                 type="button"
                 className="o-btn o-btn-quiet o-sm"
                 onClick={() => onResearch(keyword.keyword)}
-                title="Research this keyword in a new tab"
+                title="Investigar esta palabra clave en una pestaña nueva"
               >
                 <MagnifyingGlassIcon aria-hidden />
-                Research this keyword
+                Investigar esta palabra clave
               </button>
             )}
           </div>
@@ -80,14 +80,14 @@ export function OverviewPanel({
             <p className="o-notice" role="status">
               <WarningIcon aria-hidden />
               <span>
-                No exact match for “{controller.searchedKeyword}”. These are the
-                closest related keywords.
+                No hay coincidencia exacta para «{controller.searchedKeyword}».
+                Estas son las palabras clave relacionadas más cercanas.
               </span>
             </p>
           ) : null}
           <dl className="o-metrics">
             <Metric
-              label={area ? `Monthly volume in ${area}` : "Monthly volume"}
+              label={area ? `Volumen mensual en ${area}` : "Volumen mensual"}
             >
               <span className="o-v">{fmtInt(keyword.searchVolume)}</span>
             </Metric>
@@ -95,7 +95,7 @@ export function OverviewPanel({
               {keyword.keywordDifficulty == null || !band ? (
                 <span
                   className="o-v o-nil"
-                  title="Not available for this keyword or country"
+                  title="No disponible para esta palabra clave o país"
                 >
                   –
                 </span>
@@ -114,7 +114,7 @@ export function OverviewPanel({
                 </>
               )}
             </Metric>
-            <Metric label="Cost per click">
+            <Metric label="Coste por clic">
               <span className={keyword.cpc == null ? "o-v o-nil" : "o-v"}>
                 {formatUsd(keyword.cpc, money)}
               </span>
@@ -132,13 +132,13 @@ export function OverviewPanel({
         <div className="o-trend-wrap">
           <div className="o-sub-head">
             <h3 className="o-sub-title">
-              Monthly searches
+              Búsquedas mensuales
               {range ? <span className="o-hint">{range}</span> : null}
             </h3>
           </div>
           <TrendChart
             trend={keyword.trend}
-            label={`Monthly searches for ${keyword.keyword}`}
+            label={`Búsquedas mensuales de ${keyword.keyword}`}
           />
         </div>
       </div>

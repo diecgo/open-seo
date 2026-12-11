@@ -170,7 +170,7 @@ export function AiResearchSetupGate({
           <WebsiteResearchProgress
             missingOverview={data.missingOverview}
             missingCompetitors={data.missingCompetitors}
-            note="You can leave the page."
+            note="Puedes salir de la página."
           />
         </GateFrame>
       );
@@ -236,8 +236,8 @@ export function AiResearchSetupGate({
               </button>
               <span className="o-setup-note">
                 {isEveryAppClientAuthMode()
-                  ? "Uses the DataForSEO and OpenRouter keys on your Every App gateway."
-                  : "Research and a first run of your prompts use usage credits."}
+                  ? "Usa las claves de DataForSEO y OpenRouter de tu gateway de Every App."
+                  : "La investigación y la primera ejecución de tus prompts consumen créditos."}
               </span>
             </div>
           </div>

@@ -88,14 +88,14 @@ export function Results({
       <header className="o-res-head">
         <h2 className="o-sr" id="sp-results-title">
           {tab === "striking"
-            ? "Opportunities"
+            ? "Oportunidades"
             : tab === "queries"
               ? "Consultas"
               : "Páginas"}
         </h2>
         {hasQueries ? (
           <Seg
-            label="Table"
+            label="Tabla"
             value={tab}
             onChange={onTab}
             options={[
@@ -103,7 +103,7 @@ export function Results({
                 value: "striking",
                 label: (
                   <span className="sp-tab-label">
-                    Opportunities
+                    Oportunidades
                     <span className="sp-tab-n">
                       {fmtInt(opportunities.length)}
                     </span>
@@ -116,7 +116,7 @@ export function Results({
           />
         ) : (
           <span className="o-panel-title" aria-hidden>
-            Pages
+            Páginas
           </span>
         )}
         <span className="o-grow" />
@@ -124,8 +124,8 @@ export function Results({
           disabled={stale || exporting || exportCount === 0}
           label={
             tab === "striking"
-              ? `Export ${fmtInt(opportunities.length)} ${opportunities.length === 1 ? "opportunity" : "opportunities"}`
-              : `Export ${tab === "queries" ? "queries" : "pages"}, up to 1,000`
+              ? `Exportar ${fmtInt(opportunities.length)} ${opportunities.length === 1 ? "oportunidad" : "oportunidades"}`
+              : `Exportar ${tab === "queries" ? "consultas" : "páginas"}, hasta 1000`
           }
           onExport={onExport}
         />

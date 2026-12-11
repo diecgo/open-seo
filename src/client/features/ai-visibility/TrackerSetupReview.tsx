@@ -37,7 +37,7 @@ export function TrackerSetupReview({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-(--o-ink-2)">
-        Review your changes before saving.{" "}
+        Revisa los cambios antes de guardar.{" "}
         {enabled
           ? "Estos ajustes se aplican a tu programación activa."
           : creating
@@ -94,13 +94,22 @@ export function TrackerSetupReview({
       )}
       <div className="av-review-box space-y-1">
         <p>
-          Each run collects <strong>{review.estimate.observations}</strong>{" "}
-          {review.estimate.observations === 1 ? "answer" : "answers"} for{" "}
+          Cada ejecución recopila{" "}
+          <strong>{review.estimate.observations}</strong>{" "}
+          {review.estimate.observations === 1 ? "respuesta" : "respuestas"} por{" "}
           <strong>{aiMoney(review.estimate.costUsd)}</strong>
         </p>
         <p>
-          <strong>{aiMoney(review.estimate.monthlyCostUsd)}</strong> estimated
-          per month if it runs {review.estimate.scheduleInterval}.
+          <strong>{aiMoney(review.estimate.monthlyCostUsd)}</strong> estimados
+          al mes si se ejecuta{" "}
+          {
+            {
+              daily: "cada día",
+              weekly: "cada semana",
+              monthly: "cada mes",
+            }[review.estimate.scheduleInterval]
+          }
+          .
         </p>
       </div>
       {!!error && <AiQueryError error={error} />}

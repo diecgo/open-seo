@@ -45,7 +45,7 @@ export function Ga4ConnectCard({
     return (
       <DashPanel
         id="traffic"
-        title="Organic traffic"
+        title="Tráfico orgánico"
         icon={<GoogleAnalyticsLogo className="size-4" />}
       >
         <div className="o-msg o-dash-fill">

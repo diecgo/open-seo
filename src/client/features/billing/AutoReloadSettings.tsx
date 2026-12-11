@@ -100,7 +100,11 @@ export function AutoReloadSettings() {
         queryKey: billingAccountQueryOptions().queryKey,
       });
       setEditing(false);
-      toast.success(input.enabled ? "Auto-reload is on" : "Auto-reload is off");
+      toast.success(
+        input.enabled
+          ? "Recarga automática activada"
+          : "Recarga automática desactivada",
+      );
     },
   });
   const saving = mutation.isPending && Boolean(mutation.variables?.enabled);
@@ -150,16 +154,16 @@ export function AutoReloadSettings() {
       summary={
         on ? (
           <>
-            <span className="font-medium text-foreground">On</span> &middot;
-            Adds ${on.amountUsd} when top-ups drop to $
-            {AUTO_RELOAD_THRESHOLD_USD} &middot; ${on.spentUsd.toFixed(2)} of $
-            {on.monthlyLimitUsd} monthly budget used
+            <span className="font-medium text-foreground">Activada</span>{" "}
+            &middot; Añade ${on.amountUsd} cuando las recargas bajan de $
+            {AUTO_RELOAD_THRESHOLD_USD} &middot; ${on.spentUsd.toFixed(2)} de $
+            {on.monthlyLimitUsd} de presupuesto mensual usado
             {refillDate ? `, se reinicia el ${refillDate}` : ""}
           </>
         ) : (
           <>
-            Off &middot; Buy more automatically when top-ups drop to $
-            {AUTO_RELOAD_THRESHOLD_USD}
+            Desactivada &middot; Compra más automáticamente cuando las recargas
+            bajen de ${AUTO_RELOAD_THRESHOLD_USD}
           </>
         )
       }
@@ -203,7 +207,7 @@ export function AutoReloadSettings() {
             />
           </div>
           <p className="o-ws-faint">
-            The budget caps what you spend on top-up credits each month,
+            El presupuesto limita lo que gastas en créditos de recarga cada mes,
             incluidos los que compras tú.
           </p>
 
@@ -228,7 +232,7 @@ export function AutoReloadSettings() {
               disabled={mutation.isPending}
               onClick={() => setEditing(false)}
             >
-              Cancel
+              Cancelar
             </Btn>
             {on ? (
               <Btn

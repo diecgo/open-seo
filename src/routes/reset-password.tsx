@@ -23,7 +23,7 @@ const resetPasswordSchema = z
     confirmPassword: z.string(),
   })
   .refine((value) => value.password === value.confirmPassword, {
-    message: "Passwords do not match.",
+    message: "Las contraseñas no coinciden.",
     path: ["confirmPassword"],
   });
 
@@ -34,7 +34,7 @@ const resetPasswordSearchSchema = authRedirectSearchSchema.extend({
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
-    ...pageHead("Reset password"),
+    ...pageHead("Restablecer contraseña"),
     links: wordmarkPreloadLinks,
   }),
   validateSearch: resetPasswordSearchSchema,
@@ -44,12 +44,12 @@ export const Route = createFileRoute("/reset-password")({
 function getResetPasswordErrorMessage(error: string | undefined) {
   switch ((error ?? "").toLowerCase()) {
     case "invalid_token":
-      return "This reset link is no longer valid. Request a new one to keep going.";
+      return "Este enlace ya no es válido. Pide otro para continuar.";
     case "token_expired":
-      return "This reset link has expired. Request a new one to keep going.";
+      return "Este enlace ha caducado. Pide otro para continuar.";
     default:
       return error
-        ? "This reset link can't be used anymore. Request a new one and try again."
+        ? "Este enlace ya no se puede usar. Pide otro y vuelve a intentarlo."
         : null;
   }
 }
@@ -67,31 +67,30 @@ function getResetPasswordPageCopy({
 }) {
   if (!isHostedMode) {
     return {
-      title: "Reset password",
-      helperText: "Password reset isn't available right now.",
+      title: "Restablecer contraseña",
+      helperText: "Ahora mismo no se puede restablecer la contraseña.",
     };
   }
 
   if (isComplete) {
     return {
-      title: "Password updated",
+      title: "Contraseña actualizada",
       helperText:
-        "Your password has been updated. Sign in with your new password.",
+        "Tu contraseña se ha actualizado. Inicia sesión con la nueva.",
     };
   }
 
   if (routeError || !hasToken) {
     return {
-      title: "Reset link expired",
+      title: "Enlace caducado",
       helperText:
-        routeError ||
-        "This reset link is no longer valid. Request a new one to keep going.",
+        routeError || "Este enlace ya no es válido. Pide otro para continuar.",
     };
   }
 
   return {
-    title: "Reset password",
-    helperText: "Choose a new password for your account.",
+    title: "Restablecer contraseña",
+    helperText: "Elige una contraseña nueva para tu cuenta.",
   };
 }
 
@@ -122,7 +121,7 @@ function ResetPasswordPage() {
             onSubmit: {
               form:
                 result.error.code === "INVALID_TOKEN" || !result.error.message
-                  ? "This reset link is no longer valid. Request a new one and try again."
+                  ? "Este enlace ya no es válido. Pide otro y vuelve a intentarlo."
                   : result.error.message,
               fields: {},
             },
@@ -132,7 +131,7 @@ function ResetPasswordPage() {
       } catch {
         formApi.setErrorMap({
           onSubmit: {
-            form: "We couldn't update your password right now. Please try again.",
+            form: "Ahora mismo no podemos actualizar tu contraseña. Vuelve a intentarlo.",
             fields: {},
           },
         });
@@ -182,7 +181,7 @@ function ResetPasswordPage() {
                   search={getSignInSearch(redirectTo)}
                   className={cn(btnClass("secondary", "lg"), "w-full")}
                 >
-                  Continue to sign in
+                  Ir a iniciar sesión
                 </Link>
               ) : routeError || !token ? (
                 <Link
@@ -190,7 +189,7 @@ function ResetPasswordPage() {
                   search={getSignInSearch(redirectTo)}
                   className={cn(btnClass("secondary", "lg"), "w-full")}
                 >
-                  Request a new reset link
+                  Pedir otro enlace
                 </Link>
               ) : (
                 <form.AppForm>
@@ -198,9 +197,9 @@ function ResetPasswordPage() {
                     <form.AppField name="password">
                       {(field) => (
                         <field.TextField
-                          label="New password"
+                          label="Contraseña nueva"
                           type="password"
-                          placeholder="New password..."
+                          placeholder="Contraseña nueva..."
                           autoComplete="new-password"
                           required
                         />
@@ -209,9 +208,9 @@ function ResetPasswordPage() {
                     <form.AppField name="confirmPassword">
                       {(field) => (
                         <field.TextField
-                          label="Confirm new password"
+                          label="Confirma la contraseña nueva"
                           type="password"
-                          placeholder="Confirm new password..."
+                          placeholder="Confirma la contraseña nueva..."
                           autoComplete="new-password"
                           required
                         />
@@ -228,8 +227,8 @@ function ResetPasswordPage() {
                       pending={isSubmitting}
                     >
                       {isSubmitting
-                        ? "Updating password..."
-                        : "Update password"}
+                        ? "Actualizando contraseña..."
+                        : "Actualizar contraseña"}
                     </Btn>
                   </form.Form>
                 </form.AppForm>

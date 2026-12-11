@@ -31,9 +31,9 @@ import { formatPeriod } from "./chartMath";
 import type { Report } from "./SearchPerformanceColumns";
 
 export const RANGE_LABELS: Record<SearchPerformanceDateRange, string> = {
-  last_7_days: "7 days",
-  last_28_days: "28 days",
-  last_3_months: "3 months",
+  last_7_days: "7 días",
+  last_28_days: "28 días",
+  last_3_months: "3 meses",
 };
 
 const FILTER_KEYS = [
@@ -93,14 +93,18 @@ function appliedChips(search: SearchPerformanceSearch): Chip[] {
   if (search.pageText)
     chips.push({
       id: "page",
-      name: search.pageMatch === "equals" ? "Page is" : "Page contains",
+      name:
+        search.pageMatch === "equals" ? "La página es" : "La página contiene",
       value: search.pageText,
       clear: { pageText: undefined, pageMatch: undefined },
     });
   if (search.queryText && hasQueries)
     chips.push({
       id: "query",
-      name: search.queryMatch === "equals" ? "Query is" : "Query contains",
+      name:
+        search.queryMatch === "equals"
+          ? "La consulta es"
+          : "La consulta contiene",
       value: search.queryText,
       clear: { queryText: undefined, queryMatch: undefined },
     });
@@ -153,7 +157,7 @@ export function ScopeBar({
   return (
     <div className="sp-scope o-lens o-thick o-cast" data-glass="bar">
       <Seg
-        label="Search scope"
+        label="Ámbito de búsqueda"
         value={scope}
         onChange={(next) =>
           onSearchChange({
@@ -185,14 +189,14 @@ export function ScopeBar({
       <div className="sp-chips">
         {chips.map((chip) => (
           <span key={chip.id} className="o-chip">
-            <button type="button" onClick={openSheet} title="Edit filters">
+            <button type="button" onClick={openSheet} title="Editar filtros">
               <span className="o-k">{chip.name}</span>
               <span className="sp-chip-v">{chip.value}</span>
             </button>
             <button
               type="button"
               className="o-x"
-              aria-label={`Remove ${chip.name.toLowerCase()} filter`}
+              aria-label={`Quitar el filtro «${chip.name}»`}
               onClick={() => onSearchChange({ page: undefined, ...chip.clear })}
             >
               <XIcon aria-hidden />
@@ -213,7 +217,7 @@ export function ScopeBar({
             }
           >
             <FunnelSimpleIcon aria-hidden />
-            {chips.length > 0 ? "Edit filters" : "Filter"}
+            {chips.length > 0 ? "Editar filtros" : "Filtrar"}
             {chips.length === 0 ? <span className="o-kbd">F</span> : null}
           </PopoverTrigger>
           <PopoverContent
@@ -236,13 +240,13 @@ export function ScopeBar({
       </div>
       <span className="o-grow" />
       <span className="sp-scope-end">
-        {fetching ? <Spinner label="Updating the report" /> : null}
+        {fetching ? <Spinner label="Actualizando el informe" /> : null}
         {report ? (
           <span className="sp-dates">
             {formatPeriod(report.range.startDate, report.range.endDate)}
             <span className="sp-vs">
               {" "}
-              vs{" "}
+              frente a{" "}
               {formatPeriod(
                 report.range.prevStartDate,
                 report.range.prevEndDate,

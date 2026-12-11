@@ -147,7 +147,7 @@ export function TrackerEditor({
     >
       {!adding && !review && (
         <p className="text-(--o-ink-2)">
-          Brand details and competitors come from{" "}
+          Los datos de la marca y los competidores vienen del{" "}
           <Link
             to="/p/$projectId/context"
             params={{ projectId }}
@@ -215,7 +215,7 @@ export function TrackerEditor({
                         onGeneratingChange={setGenerating}
                       />
                       <p className="text-xs text-(--o-ink-2)">
-                        Manage the active AI engines and country in{" "}
+                        Gestiona los modelos de IA activos y el país en{" "}
                         <button
                           type="button"
                           className="o-ws-link"

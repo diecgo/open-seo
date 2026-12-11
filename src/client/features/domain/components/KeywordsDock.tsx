@@ -48,7 +48,7 @@ export function KeywordsDock({
         type="button"
         className="o-btn o-btn-quiet"
         disabled={!canSave || saveMutation.isPending}
-        title={canSave ? undefined : "Nothing to save for this lookup"}
+        title={canSave ? undefined : "No hay nada que guardar en esta búsqueda"}
         onClick={() =>
           saveSelectedKeywords({
             selectedKeywords: new Set(selected.keys()),
@@ -68,7 +68,7 @@ export function KeywordsDock({
       </button>
       <ExportMenu
         trigger="dock"
-        label={`Export ${fmtInt(count)} selected ${count === 1 ? "keyword" : "keywords"}`}
+        label={`Exportar ${fmtInt(count)} ${count === 1 ? "palabra clave seleccionada" : "palabras clave seleccionadas"}`}
         onExport={(format) =>
           void exportRows({
             format,

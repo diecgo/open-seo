@@ -57,7 +57,7 @@ function marketLabel(
 ) {
   const country =
     LOCATION_OPTIONS.find((option) => option.code === project.locationCode)
-      ?.label ?? "Unknown market";
+      ?.label ?? "Mercado desconocido";
   const language = getLanguageOptions(project.locationCode).find(
     (option) => option.code === project.languageCode,
   )?.label;
@@ -108,7 +108,7 @@ function ProjectsPage() {
 const COLUMNS: GridColumn<ProjectSummary & { current: boolean }>[] = [
   {
     id: "name",
-    header: "Project",
+    header: "Proyecto",
     // The name column stops growing, so wide screens keep the site close.
     width: "minmax(150px, 380px)",
     cell: (project) => (
@@ -139,7 +139,7 @@ const COLUMNS: GridColumn<ProjectSummary & { current: boolean }>[] = [
           <span>{project.domain}</span>
         </span>
       ) : (
-        <span className="o-ws-faint">No website</span>
+        <span className="o-ws-faint">Sin web</span>
       ),
   },
   {
@@ -184,7 +184,7 @@ function ActiveProjects({
 
   return (
     <Section
-      title="Activo"
+      title="Activos"
       count={query.data ? projects.length : undefined}
       flush
       className="o-ws-projects"
@@ -196,7 +196,7 @@ function ActiveProjects({
               ref={filterRef}
               type="search"
               aria-label="Filtrar proyectos"
-              placeholder="Filter by name or website"
+              placeholder="Filtrar por nombre o web"
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
               onKeyDown={(event) => {
@@ -207,7 +207,7 @@ function ActiveProjects({
               <button
                 type="button"
                 className="o-ws-clear"
-                aria-label="Clear filter"
+                aria-label="Borrar filtro"
                 onClick={() => {
                   setFilter("");
                   filterRef.current?.focus();
@@ -221,11 +221,11 @@ function ActiveProjects({
       }
     >
       {query.isPending ? (
-        <GhostRows rows={6} label="Loading projects" />
+        <GhostRows rows={6} label="Cargando proyectos" />
       ) : query.data === undefined ? (
         <LoadError
           error={query.error}
-          fallback="We couldn't load your projects."
+          fallback="No hemos podido cargar tus proyectos."
           onRetry={() => void query.refetch()}
           retrying={query.isFetching}
         />
@@ -234,7 +234,7 @@ function ActiveProjects({
           {query.isError ? (
             <LoadError
               error={query.error}
-              fallback="We couldn't refresh your projects."
+              fallback="No hemos podido actualizar tus proyectos."
               onRetry={() => void query.refetch()}
               retrying={query.isFetching}
             />
@@ -244,10 +244,10 @@ function ActiveProjects({
               <SectionMessage
                 compact
                 icon={MagnifyingGlassMinusIcon}
-                title={`No projects match “${filter.trim()}”`}
+                title={`Ningún proyecto coincide con «${filter.trim()}»`}
                 actions={
                   <Btn size="sm" onClick={() => setFilter("")}>
-                    Clear filter
+                    Borrar filtro
                   </Btn>
                 }
               />
@@ -255,9 +255,9 @@ function ActiveProjects({
               <SectionMessage
                 compact
                 icon={FolderOpenIcon}
-                title="No active projects"
+                title="No hay proyectos activos"
               >
-                Create one to start tracking a site.
+                Crea uno para empezar a seguir un sitio.
               </SectionMessage>
             )
           ) : (
@@ -286,7 +286,7 @@ type ArchivedProject = Awaited<ReturnType<typeof getArchivedProjects>>[number];
 const ARCHIVED_COLUMNS: GridColumn<ArchivedProject>[] = [
   {
     id: "name",
-    header: "Project",
+    header: "Proyecto",
     width: "minmax(150px, 380px)",
     cell: (project) => <span className="o-ws-muted">{project.name}</span>,
   },
@@ -299,7 +299,7 @@ const ARCHIVED_COLUMNS: GridColumn<ArchivedProject>[] = [
       project.domain ? (
         <span className="o-ws-muted">{project.domain}</span>
       ) : (
-        <span className="o-ws-faint">No website</span>
+        <span className="o-ws-faint">Sin web</span>
       ),
   },
 ];
@@ -346,12 +346,12 @@ function ArchivedProjects() {
     <Section
       title="Archivados"
       count={archived.length}
-      description="Archived projects keep their data and stop scheduled checks."
+      description="Los proyectos archivados conservan sus datos y dejan de hacer comprobaciones programadas."
       flush
       className="o-ws-archived"
     >
       <DataGrid
-        label="Archived projects"
+        label="Proyectos archivados"
         columns={ARCHIVED_COLUMNS}
         rows={archived}
         getRowId={(project) => project.id}
@@ -368,7 +368,7 @@ function ArchivedProjects() {
               disabled={restoreMutation.isPending}
               onClick={() => restoreMutation.mutate(project.id)}
             >
-              Restore
+              Restaurar
             </Btn>
             <Btn
               size="sm"
@@ -376,22 +376,22 @@ function ArchivedProjects() {
               className="o-ws-quiet-danger"
               onClick={() => setDeleting(project)}
             >
-              Delete
+              Eliminar
             </Btn>
           </>
         )}
       />
       {deleting ? (
         <ConfirmAction
-          title={`Delete “${deleting.name}” for good?`}
+          title={`¿Eliminar «${deleting.name}» para siempre?`}
           confirmLabel="Eliminar para siempre"
           pending={deleteMutation.isPending}
           onClose={() => setDeleting(null)}
           onConfirm={() => deleteMutation.mutate(deleting.id)}
         >
-          This deletes the project and all of its data: audits, rank tracking,
-          saved keywords, reports, AI visibility, and chats. It can&apos;t be
-          undone.
+          Se eliminará el proyecto y todos sus datos: auditorías, seguimiento de
+          posiciones, palabras guardadas, informes, visibilidad en IA y chats.
+          No se puede deshacer.
         </ConfirmAction>
       ) : null}
     </Section>

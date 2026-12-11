@@ -55,7 +55,7 @@ export function BotProtectionAdvice({
       >
         LibreCrawl
       </a>{" "}
-      or{" "}
+      o{" "}
       <a
         href="https://www.screamingfrog.co.uk/seo-spider/"
         target="_blank"
@@ -69,15 +69,16 @@ export function BotProtectionAdvice({
   if (!rendered && canRender) {
     return (
       <>
-        Turn on Render JavaScript and run the audit again. To avoid the extra
-        cost, use a free desktop crawler like {desktopCrawlers}.
+        Activa Renderizar JavaScript y vuelve a lanzar la auditoría. Para evitar
+        el coste extra, usa un rastreador de escritorio gratuito como{" "}
+        {desktopCrawlers}.
       </>
     );
   }
   return (
     <>
-      {rendered ? "Rendering couldn't get past it. " : null}
-      Try a free desktop crawler like {desktopCrawlers}.
+      {rendered ? "El renderizado no ha podido superarla. " : null}
+      Prueba un rastreador de escritorio gratuito como {desktopCrawlers}.
     </>
   );
 }

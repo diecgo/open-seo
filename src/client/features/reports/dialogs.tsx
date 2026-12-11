@@ -34,14 +34,14 @@ export function DeleteReportDialog({
 }) {
   return (
     <ConfirmAction
-      title={`Delete “${title}”?`}
+      title={`¿Eliminar «${title}»?`}
       confirmLabel="Eliminar informe"
       pending={pending}
       onClose={onClose}
       onConfirm={onConfirm}
     >
-      The report and any public link to it are gone for good. This cannot be
-      undone.
+      El informe y cualquier enlace público a él desaparecen para siempre. No se
+      puede deshacer.
     </ConfirmAction>
   );
 }
@@ -97,7 +97,7 @@ export function ShareReportDialog({
       await copyText(url);
       toast.success("Enlace copiado");
     } catch {
-      toast.error("Couldn't copy to the clipboard");
+      toast.error("No se ha podido copiar al portapapeles");
     }
   };
 
@@ -113,7 +113,9 @@ export function ShareReportDialog({
         showCloseButton={false}
       >
         <div className="flex min-w-0 flex-col gap-1.5">
-          <DialogTitle className="o-rp-dlg-title">Share report</DialogTitle>
+          <DialogTitle className="o-rp-dlg-title">
+            Compartir informe
+          </DialogTitle>
           <DialogDescription className="o-dialog-body truncate">
             {report.title}
           </DialogDescription>
@@ -125,7 +127,7 @@ export function ShareReportDialog({
               <b id={`${id}-label`}>Enlace público</b>
               <small id={`${id}-help`}>
                 {shared
-                  ? "Anyone with the link can read it. No sign-in needed."
+                  ? "Cualquiera con el enlace puede leerlo. No hace falta iniciar sesión."
                   : "Solo los miembros de tu organización pueden abrirlo. Un enlace que ya estaba abierto puede seguir cargando hasta un minuto."}
               </small>
             </span>
@@ -174,7 +176,7 @@ export function ShareReportDialog({
               <p className="o-rp-share-note">
                 Muestra la última versión guardada. Oculto para los buscadores.
                 {report.sharedAt
-                  ? ` Link created ${formatRelativeTime(report.sharedAt)}.`
+                  ? ` Enlace creado ${formatRelativeTime(report.sharedAt)}.`
                   : ""}
               </p>
             </div>
@@ -194,7 +196,7 @@ export function ShareReportDialog({
 
         <div className="o-dialog-actions">
           <button type="button" className="o-btn o-btn-quiet" onClick={onClose}>
-            Done
+            Hecho
           </button>
         </div>
       </DialogContent>

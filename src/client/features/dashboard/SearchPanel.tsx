@@ -27,9 +27,9 @@ import {
 import { Legend, TrendLines } from "./TrendLines";
 
 const RANGES: { value: SearchPerformanceDateRange; label: string }[] = [
-  { value: "last_7_days", label: "7 days" },
-  { value: "last_28_days", label: "28 days" },
-  { value: "last_3_months", label: "3 months" },
+  { value: "last_7_days", label: "7 días" },
+  { value: "last_28_days", label: "28 días" },
+  { value: "last_3_months", label: "3 meses" },
 ];
 
 const SERIES = [
@@ -83,7 +83,7 @@ export function SearchPanel({
     );
   }
 
-  const vs = `vs the previous ${RANGES.find((range) => range.value === dateRange)?.label ?? "period"}`;
+  const vs = `frente a los ${RANGES.find((range) => range.value === dateRange)?.label ?? "días"} anteriores`;
 
   return (
     <DashPanel
@@ -105,7 +105,7 @@ export function SearchPanel({
             params={{ projectId }}
             search={{ range: dateRange }}
           >
-            GSC insights
+            Análisis de GSC
           </PanelLink>
         </>
       }
@@ -114,7 +114,7 @@ export function SearchPanel({
         <div className="o-dash-main">
           {reportQuery.isError && !report ? (
             <PanelError
-              title="Couldn't load Search Console data"
+              title="No se han podido cargar los datos de Search Console"
               error={reportQuery.error}
               icon={WarningIcon}
               retrying={reportQuery.isFetching}
@@ -152,10 +152,7 @@ export function SearchPanel({
                     label={vs}
                   />
                 </Stat>
-                <Stat
-                  label="CTR"
-                  value={formatCtr(report.totals.ctr)}
-                >
+                <Stat label="CTR" value={formatCtr(report.totals.ctr)}>
                   <Delta
                     change={
                       report.prevTotals.impressions > 0
@@ -200,7 +197,7 @@ export function SearchPanel({
                 <TrendLines
                   series={SERIES}
                   data={report.trend}
-                  label="Daily clicks and impressions from Google Search"
+                  label="Clics e impresiones diarios en la Búsqueda de Google"
                 />
               ) : (
                 <div className="o-dash-chart-empty">
@@ -247,10 +244,12 @@ function NewQueries({
           ) : null}
         </h3>
         <InfoTip label="Sobre las palabras clave nuevas">
-          <p>Búsquedas en las que tu sitio web ha aparecido hace poco en Google.</p>
           <p>
-            We saw these in the latest week of Search Console data, but not in
-            the previous four weeks.
+            Búsquedas en las que tu sitio web ha aparecido hace poco en Google.
+          </p>
+          <p>
+            Aparecen en la última semana de datos de Search Console, pero no en
+            las cuatro semanas anteriores.
           </p>
         </InfoTip>
       </div>
@@ -266,7 +265,7 @@ function NewQueries({
         </ul>
       ) : query.isError ? (
         <PanelError
-          title="Couldn't load new keywords"
+          title="No se han podido cargar las palabras clave nuevas"
           error={query.error}
           retrying={query.isFetching}
           onRetry={() => void query.refetch()}
@@ -282,7 +281,7 @@ function NewQueries({
               : "Aún no hay datos de búsqueda"}
           </h3>
           {data?.value.hasSearchData ? null : (
-            <p>Google hasn't reported searches for your website yet.</p>
+            <p>Google aún no ha registrado búsquedas de tu sitio web.</p>
           )}
         </div>
       ) : (
@@ -316,8 +315,8 @@ function NewQueries({
           aria-label="Ver todas las palabras clave nuevas"
         >
           {rows.length > 6
-            ? `All ${fmtInt(rows.length)} new keywords`
-            : "All keywords"}
+            ? `Las ${fmtInt(rows.length)} palabras clave nuevas`
+            : "Todas las palabras clave"}
         </PanelLink>
       </div>
     </aside>

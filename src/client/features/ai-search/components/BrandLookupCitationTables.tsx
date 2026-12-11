@@ -129,14 +129,14 @@ function CitedForCell({
             to="/p/$projectId/prompt-explorer"
             params={{ projectId }}
             search={{ q: keyword.question, hb: brand || undefined }}
-            title="Ask this prompt in Prompt Explorer"
+            title="Preguntar este prompt en el Explorador de prompts"
           >
             {keyword.question}
           </Link>
           {keyword.aiSearchVolume != null ? (
             <span
               className="bl-cited-vol"
-              title="AI search volume of this prompt"
+              title="Volumen de búsqueda en IA de este prompt"
             >
               {fmtInt(keyword.aiSearchVolume)}
             </span>
@@ -151,7 +151,7 @@ function CitedForCell({
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? "Show fewer" : `${hidden} more`}
+            {open ? "Ver menos" : `${hidden} más`}
           </button>
         </li>
       ) : null}
@@ -199,7 +199,7 @@ export function pageColumns({
       width: "100px",
       align: "end",
       sortable: true,
-      help: "How many AI answers cite this page, as the provider reports it.",
+      help: "Cuántas respuestas de IA citan esta página, según el proveedor.",
       hideBelow: 520,
       cell: (row) => count(row.mentions),
     },
@@ -209,7 +209,7 @@ export function pageColumns({
       width: "144px",
       align: "end",
       sortable: true,
-      help: "Estimated monthly prompt demand the provider reports for this cited page, across prompts where the searched brand or domain appears.",
+      help: "Demanda mensual estimada de prompts que indica el proveedor para esta página citada, en los prompts en los que aparece la marca o el dominio buscado.",
       cell: (row) => count(row.capturedVolume),
     },
   ];
@@ -229,7 +229,7 @@ export function queryColumns({
       id: "question",
       header: "Prompt",
       width: "minmax(220px, 1fr)",
-      help: "A sampled prompt whose AI answer cited the searched brand or domain in its text or sources. The prompt itself may not name the brand.",
+      help: "Un prompt de la muestra cuya respuesta de IA citó la marca o el dominio buscado en su texto o en sus fuentes. Puede que el prompt no nombre la marca.",
       cell: (row) => (
         <span className="bl-q">
           <Link
@@ -237,13 +237,13 @@ export function queryColumns({
             to="/p/$projectId/prompt-explorer"
             params={{ projectId }}
             search={{ q: row.question, hb: brand || undefined }}
-            title="Ask this prompt in Prompt Explorer"
+            title="Preguntar este prompt en el Explorador de prompts"
           >
             {row.question}
           </Link>
           {row.brandsMentioned.length > 0 ? (
             <span className="bl-q-sub">
-              Brands named: {row.brandsMentioned.slice(0, 5).join(", ")}
+              Marcas nombradas: {row.brandsMentioned.slice(0, 5).join(", ")}
             </span>
           ) : null}
         </span>

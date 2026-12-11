@@ -89,7 +89,7 @@ export function LoadingPanels({ keyword }: { keyword: string }) {
       </section>
       <section className="o-panel o-results o-thick o-cast" aria-busy>
         <header className="o-res-head">
-          <h2 className="o-panel-title">Keyword ideas</h2>
+          <h2 className="o-panel-title">Ideas de palabras clave</h2>
         </header>
         <p className="o-sr o-load-sr" role="status">
           Finding keyword ideas for “{keyword}”
@@ -193,8 +193,8 @@ export function ResearchError({
         </span>
         <h3>
           {outOfCredits
-            ? "You're out of credits"
-            : "This search didn't go through"}
+            ? "Te has quedado sin créditos"
+            : "Esta búsqueda no se ha podido completar"}
         </h3>
         <p>{message}</p>
         <div className="o-actions">
@@ -217,11 +217,13 @@ export function NoResults({
         <span className="o-ic">
           <GlobeIcon aria-hidden />
         </span>
-        <h3>Not enough keyword data for this search yet</h3>
+        <h3>
+          Aún no hay suficientes datos de palabras clave para esta búsqueda
+        </h3>
         <p>
-          We couldn't find keyword ideas for “{lastSearchKeyword}” in{" "}
-          {LOCATIONS[lastSearchLocationCode] || "this location"}. Try a broader
-          phrase, another country, or the Auto keyword source in Options.
+          No hemos encontrado ideas de palabras clave para «{lastSearchKeyword}»
+          en {LOCATIONS[lastSearchLocationCode] || "esta ubicación"}. Prueba una
+          frase más amplia, otro país o el origen «Automático» en Opciones.
         </p>
       </div>
     </section>

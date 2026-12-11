@@ -21,15 +21,15 @@ import {
 } from "@/client/features/audit/results/filterParts";
 
 const STATUS_CHOICES = [
-  { value: "all", label: "Any" },
+  { value: "all", label: "Cualquiera" },
   { value: "ok", label: "2xx" },
   { value: "redirect", label: "3xx" },
-  { value: "error", label: "4xx and 5xx" },
-  { value: "missing", label: "No status" },
+  { value: "error", label: "4xx y 5xx" },
+  { value: "missing", label: "Sin estado" },
 ] as const;
 
 const FETCH_CHOICES = [
-  { value: "all", label: "Any" },
+  { value: "all", label: "Cualquiera" },
   { value: "ok", label: "Leída" },
   { value: "error", label: "Fallida" },
   { value: "blocked", label: "Bloqueada" },
@@ -37,9 +37,9 @@ const FETCH_CHOICES = [
 ] as const;
 
 const ALT_CHOICES = [
-  { value: "all", label: "Any" },
-  { value: "yes", label: "Missing alt text" },
-  { value: "no", label: "All have alt text" },
+  { value: "all", label: "Cualquiera" },
+  { value: "yes", label: "Sin texto alternativo" },
+  { value: "no", label: "Todas con texto alternativo" },
 ] as const;
 
 function labelOf<T extends string>(
@@ -52,7 +52,7 @@ function labelOf<T extends string>(
 function rangeLabel(min: string, max: string, unit: string) {
   if (min && max) return `${min}–${max}${unit}`;
   if (min) return `${min}${unit}+`;
-  return `up to ${max}${unit}`;
+  return `hasta ${max}${unit}`;
 }
 
 export function chipsFor(
@@ -70,14 +70,14 @@ export function chipsFor(
   if (filters.fetchClass !== "all")
     chips.push({
       id: "fetch",
-      name: "Crawl",
+      name: "Rastreo",
       value: labelOf(FETCH_CHOICES, filters.fetchClass),
       clear: () => set({ fetchClass: "all" }),
     });
   if (filters.missingAlt !== "all")
     chips.push({
       id: "alt",
-      name: "Images",
+      name: "Imágenes",
       value: labelOf(ALT_CHOICES, filters.missingAlt),
       clear: () => set({ missingAlt: "all" }),
     });
@@ -91,7 +91,7 @@ export function chipsFor(
   if (filters.minResponseMs || filters.maxResponseMs)
     chips.push({
       id: "speed",
-      name: "Response",
+      name: "Respuesta",
       value: rangeLabel(filters.minResponseMs, filters.maxResponseMs, " ms"),
       clear: () => set({ minResponseMs: "", maxResponseMs: "" }),
     });
@@ -154,7 +154,7 @@ export function PagesFilterSheet({
         }
       >
         <FunnelSimpleIcon aria-hidden />
-        {hasChips ? "Edit filters" : "Filter"}
+        {hasChips ? "Editar filtros" : "Filtrar"}
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -162,8 +162,8 @@ export function PagesFilterSheet({
         className="o-pop o-area-audit-pop o-sheet gap-0"
       >
         <div className="o-pop-h">
-          <b>Filter pages</b>
-          <span>Applies when you close</span>
+          <b>Filtrar páginas</b>
+          <span>Se aplica al cerrar</span>
         </div>
         <div className="o-sheet-body">
           <ChoiceGroup
@@ -179,7 +179,7 @@ export function PagesFilterSheet({
             onChange={(fetchClass) => set({ fetchClass })}
           />
           <ChoiceGroup
-            title="Images"
+            title="Imágenes"
             choices={ALT_CHOICES}
             value={draft.missingAlt}
             onChange={(missingAlt) => set({ missingAlt })}
@@ -191,7 +191,7 @@ export function PagesFilterSheet({
             onChange={(minWords, maxWords) => set({ minWords, maxWords })}
           />
           <NumberRange
-            title="Response time"
+            title="Tiempo de respuesta"
             unit="ms"
             min={draft.minResponseMs}
             max={draft.maxResponseMs}
@@ -221,12 +221,12 @@ export function PagesFilterSheet({
             }}
           >
             {shown == null
-              ? "Show pages"
+              ? "Ver páginas"
               : shown === 0
-                ? "No pages match"
+                ? "Ninguna página coincide"
                 : shown === totalCount
-                  ? `Show all ${fmtInt(shown)} pages`
-                  : `Show ${fmtInt(shown)} of ${fmtInt(totalCount)} pages`}
+                  ? `Ver las ${fmtInt(shown)} páginas`
+                  : `Ver ${fmtInt(shown)} de ${fmtInt(totalCount)} páginas`}
           </button>
         </div>
       </PopoverContent>
@@ -241,7 +241,7 @@ export function PagesGhost() {
     <div
       className="o-tbl o-skeleton o-pages-ghost"
       aria-busy
-      aria-label="Loading pages"
+      aria-label="Cargando páginas"
     >
       {GHOST.map((width, index) => (
         <div key={index} className="o-row" aria-hidden>

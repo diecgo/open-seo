@@ -62,9 +62,9 @@ export function PromptStartPanels({
   const firstVisit = historyLoaded && history.length === 0;
   const brand = ownBrand ?? "";
   const examples = [
-    "What are the best tools to check backlinks?",
-    "Which project management app is best for a small agency?",
-    ...(ownBrand ? [`Is ${ownBrand} worth it?`] : []),
+    "¿Cuáles son las mejores herramientas para comprobar backlinks?",
+    "¿Qué app de gestión de proyectos es mejor para una agencia pequeña?",
+    ...(ownBrand ? [`¿Merece la pena ${ownBrand}?`] : []),
   ];
 
   return (
@@ -80,7 +80,7 @@ export function PromptStartPanels({
             ) : (
               <ClockCounterClockwiseIcon aria-hidden />
             )}
-            {firstVisit ? "Try a prompt" : "Búsquedas recientes"}
+            {firstVisit ? "Prueba un prompt" : "Búsquedas recientes"}
           </h2>
         </div>
         {firstVisit ? (
@@ -145,7 +145,7 @@ export function PromptStartPanels({
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn o-remove"
-                  aria-label={`Remove “${item.prompt}” from recent searches`}
+                  aria-label={`Quitar «${item.prompt}» de las búsquedas recientes`}
                   onClick={() => onRemove(item.timestamp)}
                 >
                   <XIcon aria-hidden />
@@ -167,7 +167,7 @@ export function PromptStartPanels({
               id="tracked-title"
             >
               <ListChecksIcon aria-hidden />
-              Prompts you track
+              Prompts que sigues
             </h2>
             <Link
               className="o-btn o-btn-quiet o-sm pe-head-link"
@@ -181,15 +181,15 @@ export function PromptStartPanels({
           {trackerQuery.isPending ? (
             <div className="o-serp-wait">
               <Spinner />
-              <p>Loading your tracked prompts</p>
+              <p>Cargando tus prompts seguidos</p>
             </div>
           ) : trackerQuery.isError ? (
             <div className="o-msg o-compact" role="alert">
-              <h3>Couldn't load your tracked prompts</h3>
+              <h3>No se pudieron cargar tus prompts seguidos</h3>
               <p>
                 {getStandardErrorMessage(
                   trackerQuery.error,
-                  "Something went wrong.",
+                  "Algo ha ido mal.",
                 )}
               </p>
               <div className="o-actions">

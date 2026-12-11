@@ -9,17 +9,17 @@ const FEATURES = [
   {
     icon: ChartLineIcon,
     title: "Rendimiento",
-    text: "Clicks, impressions, click-through rate and average position by day.",
+    text: "Clics, impresiones, CTR y posición media por día.",
   },
   {
     icon: ArrowsDownUpIcon,
-    title: "What moved",
-    text: "The queries and pages that gained or lost the most clicks.",
+    title: "Qué ha cambiado",
+    text: "Las consultas y páginas que más clics han ganado o perdido.",
   },
   {
     icon: TargetIcon,
-    title: "Opportunities",
-    text: "Queries where you rank 5 to 20, with the page to improve.",
+    title: "Oportunidades",
+    text: "Consultas en las que estás entre la posición 5 y la 20, con la página que conviene mejorar.",
   },
 ];
 
@@ -34,7 +34,7 @@ export function ConnectSearchConsole({ projectId }: { projectId: string }) {
       projectId={projectId}
       start
       footer={
-        <ul className="sp-start-features" aria-label="What you'll see here">
+        <ul className="sp-start-features" aria-label="Qué verás aquí">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <li key={title}>
               <Icon aria-hidden />

@@ -66,10 +66,10 @@ export function bucketOf(position: number | null): Bucket {
 }
 
 export const COMPARE_LABEL: Record<ComparePeriod, string> = {
-  "1d": "yesterday",
-  "7d": "last week",
-  "30d": "last month",
-  "90d": "90 days ago",
+  "1d": "ayer",
+  "7d": "la semana pasada",
+  "30d": "el mes pasado",
+  "90d": "hace 90 días",
 };
 
 type TrackerSummary = {

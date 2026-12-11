@@ -30,14 +30,18 @@ export function SavedKeywordsTagRail({
     );
   return (
     <div className="o-sk-rail">
-      <div className="o-sk-rail-tags" role="group" aria-label="Show tags">
+      <div
+        className="o-sk-rail-tags"
+        role="group"
+        aria-label="Mostrar etiquetas"
+      >
         <button
           type="button"
           className="o-sk-tag"
           aria-pressed={selectedIds.length === 0}
           onClick={() => onChange([])}
         >
-          All keywords
+          Todas las palabras clave
           {total != null ? <span className="o-n">{fmtInt(total)}</span> : null}
         </button>
         {tags.map((tag) => (

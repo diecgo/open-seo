@@ -72,7 +72,7 @@ export function WebsiteSetupReview({
               : "Edita tu marca y tus competidores"}
           </h1>
           <p className="o-setup-lede">
-            You can edit your{" "}
+            Puedes editar tu{" "}
             <Link to="/p/$projectId/context" params={{ projectId }}>
               contexto del proyecto
             </Link>{" "}
@@ -95,7 +95,8 @@ export function WebsiteSetupReview({
           </Field>
           {research.preserveCompetitors ? (
             <p className="o-setup-lede">
-              Usaremos los competidores que ya tienes guardados en el contexto del proyecto.
+              Usaremos los competidores que ya tienes guardados en el contexto
+              del proyecto.
             </p>
           ) : (
             <div className="o-setup-table">
@@ -161,8 +162,8 @@ export function WebsiteSetupReview({
           )}
           {error && (
             <Note tone="bad">
-              No hemos podido guardar tu proyecto. Revisa los nombres y las
-              webs de los competidores y vuelve a intentarlo.
+              No hemos podido guardar tu proyecto. Revisa los nombres y las webs
+              de los competidores y vuelve a intentarlo.
             </Note>
           )}
           <div className="flex items-center justify-between gap-3">
@@ -178,7 +179,7 @@ export function WebsiteSetupReview({
                 )
               }
             >
-              Continue
+              Continuar
             </Btn>
           </div>
         </fieldset>

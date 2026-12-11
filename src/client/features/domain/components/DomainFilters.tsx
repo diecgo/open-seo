@@ -17,7 +17,7 @@ type Key<T extends FilterValues> = Extract<keyof T, string>;
 
 export type TextFilter<T extends FilterValues> = {
   key: Key<T>;
-  /** Also the chip's name: "Includes", "Excludes". */
+  /** Also the chip's name: "Incluye", "Excluye". */
   chip: string;
   label: string;
   placeholder: string;
@@ -101,9 +101,9 @@ export function DomainFilters<T extends FilterValues>({
           }
         >
           <FunnelSimpleIcon aria-hidden />
-          Filters
+          Filtros
           {chips.length > 0 ? (
-            <span className="o-sr">, {chips.length} active</span>
+            <span className="o-sr">, {chips.length} activos</span>
           ) : (
             <span className="o-kbd" aria-hidden>
               F
@@ -222,9 +222,9 @@ function FilterSheet<T extends FilterValues>({
         <b>Afinar resultados de la tabla</b>
         <span
           className={overLimit ? "o-dom-budget o-over" : "o-dom-budget"}
-          title="Each word, and each minimum or maximum, is one condition."
+          title="Cada palabra, y cada mínimo o máximo, es una condición."
         >
-          {conditions} of {maxConditions} conditions
+          {conditions} de {maxConditions} condiciones
         </span>
       </div>
       <div className="o-filter-body" onKeyDown={onKeyDown}>
@@ -242,7 +242,7 @@ function FilterSheet<T extends FilterValues>({
                   <input
                     value={draft[field.key]}
                     placeholder={field.placeholder}
-                    aria-label={`${field.label}, separated by commas`}
+                    aria-label={`${field.label}, separados por comas`}
                     onChange={(event) =>
                       onChange({ [field.key]: event.target.value })
                     }
@@ -268,9 +268,9 @@ function FilterSheet<T extends FilterValues>({
         <p className="o-notice o-dom-over-note" role="status">
           <WarningIcon aria-hidden />
           <span>
-            That's {conditions} conditions; this scope allows {maxConditions}.
-            Each word, and each minimum or maximum, counts as one. Remove some
-            before applying.
+            Son {conditions} condiciones y este ámbito admite {maxConditions}.
+            Cada palabra, y cada mínimo o máximo, cuenta como una. Quita algunas
+            antes de aplicar.
           </span>
         </p>
       ) : null}
@@ -286,8 +286,8 @@ function FilterSheet<T extends FilterValues>({
         <span className="o-grow" />
         {unapplied > 0 ? (
           <span className="o-dom-unapplied" aria-live="polite">
-            {fmtInt(unapplied)} unapplied{" "}
-            {unapplied === 1 ? "change" : "changes"}
+            {fmtInt(unapplied)}{" "}
+            {unapplied === 1 ? "cambio sin aplicar" : "cambios sin aplicar"}
           </span>
         ) : null}
         <button
@@ -320,17 +320,16 @@ function RangeFields<T extends FilterValues>({
   onChange: (min: string, max: string) => void;
 }) {
   const active = min.trim() !== "" || max.trim() !== "";
-  const name = range.title.toLowerCase();
   return (
     <div className="o-fgroup">
       <div className="o-fgroup-h">
         <b>{range.title}</b>
         <span className="o-hint o-tnum">
-          {active ? rangeText(min, max, range.format) : "Any"}
+          {active ? rangeText(min, max, range.format) : "Cualquiera"}
         </span>
         {active ? (
           <button type="button" onClick={() => onChange("", "")}>
-            Clear
+            Borrar
           </button>
         ) : null}
       </div>
@@ -341,7 +340,7 @@ function RangeFields<T extends FilterValues>({
             inputMode="decimal"
             value={min}
             placeholder="Mín."
-            aria-label={`Minimum ${name}`}
+            aria-label={`${range.title}: mínimo`}
             onChange={(event) => onChange(clean(event.target.value), max)}
           />
         </span>
@@ -352,7 +351,7 @@ function RangeFields<T extends FilterValues>({
             inputMode="decimal"
             value={max}
             placeholder="Máx."
-            aria-label={`Maximum ${name}`}
+            aria-label={`${range.title}: máximo`}
             onChange={(event) => onChange(min, clean(event.target.value))}
           />
         </span>

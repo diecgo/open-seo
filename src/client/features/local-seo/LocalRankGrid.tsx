@@ -21,7 +21,7 @@ export function RankLegend({ points }: { points: LocalGridDisplayPoint[] }) {
     (point) => point.status === LocalPointStatus.Failed,
   );
   return (
-    <ul className="o-ls-legend" aria-label="Pin colours">
+    <ul className="o-ls-legend" aria-label="Colores de los marcadores">
       {RANK_BANDS.map(({ band, label }) => (
         <li key={band}>
           <i className="o-ls-swatch" data-band={band} aria-hidden />
@@ -31,7 +31,7 @@ export function RankLegend({ points }: { points: LocalGridDisplayPoint[] }) {
       {pending ? (
         <li>
           <i className="o-ls-swatch" data-state="pending" aria-hidden />
-          Pending
+          Pendiente
         </li>
       ) : null}
       {failed ? (

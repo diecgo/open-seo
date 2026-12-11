@@ -56,7 +56,7 @@ type Props = {
 const GATE_FEATURES = [
   {
     icon: ColumnsIcon,
-    title: "Four models side by side",
+    title: "Cuatro modelos, uno al lado del otro",
     body: "Lanza un prompt en ChatGPT, Claude, Gemini y Perplexity y compara las respuestas en una sola vista.",
   },
   {
@@ -67,7 +67,7 @@ const GATE_FEATURES = [
   {
     icon: SparkleIcon,
     title: "Comprueba las menciones de marca",
-    body: "Highlight a brand to see whether it shows up in the answer text or the cited sources.",
+    body: "Destaca una marca para ver si aparece en el texto de la respuesta o en las fuentes citadas.",
   },
 ];
 
@@ -89,7 +89,7 @@ export function PromptExplorerPage(props: Props) {
     <PlanGate
       projectId={props.projectId}
       feature="Explorador de prompts"
-      description="Ask one prompt across ChatGPT, Claude, Gemini, and Perplexity at the same time and compare their answers, including which sources each model cites."
+      description="Lanza un prompt en ChatGPT, Claude, Gemini y Perplexity a la vez y compara sus respuestas, incluidas las fuentes que cita cada modelo."
       features={GATE_FEATURES}
     >
       <PromptExplorer {...props} />
@@ -231,19 +231,19 @@ function PromptExplorer({
     event.preventDefault();
     const trimmed = form.prompt.trim();
     if (trimmed.length === 0) {
-      setValidationError("Enter a prompt to ask.");
+      setValidationError("Introduce un prompt para preguntar.");
       inputRef.current?.focus();
       return;
     }
     if (trimmed.length > PROMPT_EXPLORER_MAX_PROMPT_LENGTH) return;
     if (form.highlightBrand.trim().length > BRAND_LOOKUP_MAX_INPUT_LENGTH) {
       setValidationError(
-        `Keep the brand under ${BRAND_LOOKUP_MAX_INPUT_LENGTH} characters.`,
+        `La marca debe tener menos de ${BRAND_LOOKUP_MAX_INPUT_LENGTH} caracteres.`,
       );
       return;
     }
     if (form.models.length === 0) {
-      setValidationError("Choose at least one model.");
+      setValidationError("Elige al menos un modelo.");
       return;
     }
     setValidationError(null);
@@ -258,7 +258,7 @@ function PromptExplorer({
     hasActivePrompt && exploreQuery.isError
       ? getStandardErrorMessage(
           exploreQuery.error,
-          "We couldn't get answers for this prompt.",
+          "No hemos podido obtener respuestas para este prompt.",
         )
       : null;
   const result = hasActivePrompt ? exploreQuery.data : undefined;
@@ -297,7 +297,7 @@ function PromptExplorer({
         ) : (
           <PageHead
             title="Explorador de prompts"
-            description="Ask a prompt the way your customers would, and see what each AI model answers and cites."
+            description="Pregunta como lo harían tus clientes y mira qué responde y qué cita cada modelo de IA."
           />
         )
       }
@@ -332,9 +332,9 @@ function PromptExplorer({
         <>
           {errorMessage ? (
             <SearchError
-              title="The models couldn't be asked"
+              title="No se pudo preguntar a los modelos"
               error={exploreQuery.error}
-              message={`${errorMessage} Showing the earlier answers.`}
+              message={`${errorMessage} Mostrando las respuestas anteriores.`}
               onRetry={retry}
               retrying={exploreQuery.isFetching}
               inline
@@ -350,7 +350,7 @@ function PromptExplorer({
         </>
       ) : errorMessage ? (
         <SearchError
-          title="The models couldn't be asked"
+          title="No se pudo preguntar a los modelos"
           error={exploreQuery.error}
           message={errorMessage}
           onRetry={retry}

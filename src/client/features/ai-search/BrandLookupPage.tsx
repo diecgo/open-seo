@@ -58,7 +58,7 @@ const GATE_FEATURES = [
   {
     icon: TrendUpIcon,
     title: "Sigue tu visibilidad en IA",
-    body: "See estimated counts for ChatGPT and Google AI Overview answers that cite your brand, and the search demand behind them.",
+    body: "Consulta el número estimado de respuestas de ChatGPT y Google AI Overview que citan tu marca y la demanda de búsqueda que hay detrás.",
   },
   {
     icon: QuotesIcon,
@@ -82,7 +82,7 @@ export function BrandLookupPage(props: Props) {
     <PlanGate
       projectId={props.projectId}
       feature="Búsqueda de marca"
-      description="See how ChatGPT and Google AI Overview cite any brand or domain: total mentions, sample prompts where it appears, and the pages cited alongside it."
+      description="Mira cómo citan ChatGPT y Google AI Overview cualquier marca o dominio: menciones totales, ejemplos de prompts en los que aparece y las páginas citadas junto a ella."
       features={GATE_FEATURES}
     >
       <BrandLookup {...props} />
@@ -186,7 +186,7 @@ function BrandLookup({
           {
             query: ownDomain,
             competitors: trackedCompetitors.slice(0, MAX_COMPETITORS),
-            note: "Against the competitors you track",
+            note: "Frente a los competidores que sigues",
           },
         ]
       : []),
@@ -195,7 +195,7 @@ function BrandLookup({
           {
             query: ownName,
             competitors: [],
-            note: "Your brand name, as people write it",
+            note: "El nombre de tu marca, tal como lo escribe la gente",
           },
         ]
       : []),
@@ -239,7 +239,7 @@ function BrandLookup({
     if (trimmed.length === 0) {
       setValidationError({
         field: "query",
-        message: "Enter a brand name or domain.",
+        message: "Introduce una marca o un dominio.",
       });
       inputRef.current?.focus();
       return;
@@ -247,7 +247,7 @@ function BrandLookup({
     if (trimmed.length > BRAND_LOOKUP_MAX_INPUT_LENGTH) {
       setValidationError({
         field: "query",
-        message: `Keep it under ${BRAND_LOOKUP_MAX_INPUT_LENGTH} characters.`,
+        message: `Debe tener menos de ${BRAND_LOOKUP_MAX_INPUT_LENGTH} caracteres.`,
       });
       return;
     }
@@ -262,7 +262,7 @@ function BrandLookup({
     if (tooLong) {
       setValidationError({
         field: "competitors",
-        message: `Keep each competitor under ${BRAND_LOOKUP_MAX_INPUT_LENGTH} characters.`,
+        message: `Cada competidor debe tener menos de ${BRAND_LOOKUP_MAX_INPUT_LENGTH} caracteres.`,
       });
       return;
     }
@@ -274,7 +274,7 @@ function BrandLookup({
     if (matchesTarget) {
       setValidationError({
         field: "competitors",
-        message: `“${matchesTarget}” is the brand you're looking up. Remove it from competitors.`,
+        message: `«${matchesTarget}» es la marca que estás buscando. Quítala de los competidores.`,
       });
       return;
     }
@@ -285,7 +285,7 @@ function BrandLookup({
     ) {
       setValidationError({
         field: "query",
-        message: "Add a path to use Subfolder, like example.com/blog.",
+        message: "Añade una ruta para usar Subcarpeta, como example.com/blog.",
       });
       return;
     }
@@ -302,7 +302,7 @@ function BrandLookup({
     hasActiveQuery && lookupQuery.isError
       ? getStandardErrorMessage(
           lookupQuery.error,
-          "The lookup didn't go through.",
+          "La búsqueda no se ha completado.",
         )
       : null;
   const result = hasActiveQuery ? lookupQuery.data : undefined;
@@ -321,13 +321,13 @@ function BrandLookup({
               onClick={() => onSearchChange("", [], undefined)}
             >
               <ClockCounterClockwiseIcon aria-hidden />
-              Recent lookups
+              Búsquedas recientes
             </button>
           </header>
         ) : (
           <PageHead
             title="Búsqueda de marca"
-            description="See how often AI answers cite a brand or domain, for which prompts, and next to whom."
+            description="Mira con qué frecuencia las respuestas de IA citan una marca o dominio, en qué prompts y junto a quién."
           />
         )
       }
@@ -369,9 +369,9 @@ function BrandLookup({
         <>
           {errorMessage ? (
             <SearchError
-              title="This lookup didn't go through"
+              title="Esta búsqueda no se ha completado"
               error={lookupQuery.error}
-              message={`${errorMessage} Showing the earlier results.`}
+              message={`${errorMessage} Mostrando los resultados anteriores.`}
               onRetry={retry}
               retrying={lookupQuery.isFetching}
               inline
@@ -391,7 +391,7 @@ function BrandLookup({
         </>
       ) : errorMessage ? (
         <SearchError
-          title="This lookup didn't go through"
+          title="Esta búsqueda no se ha completado"
           error={lookupQuery.error}
           message={errorMessage}
           onRetry={retry}

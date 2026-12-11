@@ -15,9 +15,9 @@ export type OutlineItem = {
 };
 
 const FIELD_STATE_LABEL = {
-  filled: "Filled in",
+  filled: "Completado",
   empty: "Vacío",
-  unsaved: "Unsaved changes",
+  unsaved: "Cambios sin guardar",
 };
 
 function scrollTo(anchor: string) {
@@ -66,7 +66,7 @@ export function Outline({ items }: { items: OutlineItem[] }) {
   }, [anchors]);
 
   return (
-    <nav ref={navRef} className="o-cx-rail" aria-label="On this page">
+    <nav ref={navRef} className="o-cx-rail" aria-label="En esta página">
       <div ref={boxRef} className="o-cx-rail-box">
         <span ref={lozengeRef} className="o-lz o-thick o-cast" aria-hidden />
         <ul className="o-cx-rail-list">

@@ -17,7 +17,7 @@ export function SettingsTabs({ projectId }: { projectId: string }) {
         params={{ projectId }}
         activeProps={navLinkActive}
       >
-        Integrations
+        Integraciones
       </Link>
     </NavSeg>
   );

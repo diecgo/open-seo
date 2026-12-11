@@ -17,8 +17,7 @@ import { reportDocumentResponse, textResponse } from "@/shared/report-sandbox";
 // ids cannot be probed for existence. An archived project of the reader's own
 // organization gets its own message: the reader is already a member, so naming
 // it leaks nothing and "does not exist" would send them hunting.
-const NOT_FOUND_BODY =
-  "Este informe no existe o no tienes acceso a él.";
+const NOT_FOUND_BODY = "Este informe no existe o no tienes acceso a él.";
 
 const reportNotFound = () => textResponse(NOT_FOUND_BODY, 404);
 
@@ -36,7 +35,7 @@ async function handleReportRequest(
     // have no sign-in page to complete.
     if (asAppError(error)?.code !== "UNAUTHENTICATED") throw error;
     if (!usesBetterAuth(env.AUTH_MODE)) {
-      return textResponse("Sign in to read this report.", 401);
+      return textResponse("Inicia sesión para leer este informe.", 401);
     }
     // The most likely real entry: someone opening a report link in a browser
     // whose session expired.
@@ -75,7 +74,7 @@ async function handleReportRequest(
         );
     if (!archived) return reportNotFound();
     return textResponse(
-      `This project is archived, so its reports are hidden. Restore ${archived.name} to read them.`,
+      `Este proyecto está archivado, así que sus informes están ocultos. Restaura ${archived.name} para leerlos.`,
       404,
     );
   }

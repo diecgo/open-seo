@@ -42,7 +42,7 @@ function MetricTiles({
     <div
       className={cn("sp-tiles", compact && "sp-compact")}
       role="group"
-      aria-label="Metrics shown in the chart"
+      aria-label="Métricas mostradas en el gráfico"
       style={cssVars({ "--n": String(metrics.length) })}
     >
       {metrics.map((metric) => {
@@ -62,8 +62,8 @@ function MetricTiles({
               on && active.length === 1
                 ? undefined
                 : on
-                  ? `Hide ${metric.noun} from the chart`
-                  : `Show ${metric.noun} in the chart`
+                  ? `Ocultar ${metric.noun} del gráfico`
+                  : `Mostrar ${metric.noun} en el gráfico`
             }
           >
             <span className="sp-tile-k">
@@ -77,7 +77,7 @@ function MetricTiles({
               <Delta change={change} />
               {change ? (
                 <span className="sp-tile-was" aria-hidden>
-                  vs {metric.format(prevTotals[metric.key])}
+                  frente a {metric.format(prevTotals[metric.key])}
                 </span>
               ) : null}
             </span>
@@ -95,8 +95,8 @@ function chartTitle(active: MetricKey[]) {
   const list =
     nouns.length <= 1
       ? nouns[0]
-      : `${nouns.slice(0, -1).join(", ")} and ${nouns.at(-1)}`;
-  return `Daily ${list}`;
+      : `${nouns.slice(0, -1).join(", ")} y ${nouns.at(-1)}`;
+  return `${list.charAt(0).toUpperCase()}${list.slice(1)} por día`;
 }
 
 /**
@@ -180,8 +180,10 @@ export function Performance({
             className="sp-chart-empty"
             style={{ height: compact ? 180 : 220 }}
           >
-            <b>No search data for these dates</b>
-            <span>New sites and pages can take a few days to appear.</span>
+            <b>No hay datos de búsqueda para estas fechas</b>
+            <span>
+              Los sitios y páginas nuevos pueden tardar unos días en aparecer.
+            </span>
           </div>
         ) : (
           <PerformanceChart

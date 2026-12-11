@@ -73,8 +73,8 @@ function PageKey({ url }: { url: string }) {
           href={href}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Open ${url}`}
-          title="Open the page"
+          aria-label={`Abrir ${url}`}
+          title="Abrir la página"
           tabIndex={-1}
           onClick={(event) => event.stopPropagation()}
         >
@@ -118,7 +118,7 @@ export function dimensionColumns(
       width: "96px",
       align: "end",
       sortable: true,
-      help: "Clicks against the previous period of the same length",
+      help: "Clics frente al periodo anterior de la misma duración",
       cell: (row) => (
         <ClickChange
           change={row.prevClicks === null ? null : row.clicks - row.prevClicks}
@@ -141,7 +141,7 @@ export function dimensionColumns(
       align: "end",
       sortable: true,
       hideBelow: 680,
-      help: "Click-through rate: clicks divided by impressions",
+      help: "Porcentaje de clics: clics divididos entre impresiones",
       cell: (row) => formatCtr(row.ctr),
     },
     ...(showPosition
@@ -153,7 +153,7 @@ export function dimensionColumns(
             align: "end" as const,
             sortable: true,
             hideBelow: 460,
-            help: "Average position in Google's results. Lower is better: 1 is the top result.",
+            help: "Posición media en los resultados de Google. Cuanto más baja, mejor: 1 es el primer resultado.",
             cell: (row: SearchPerformanceTableRow) =>
               formatPosition(row.position),
           },
@@ -176,10 +176,10 @@ export function opportunityColumns(): GridColumn<OpportunityRow>[] {
     },
     {
       id: "page",
-      header: "Page to improve",
+      header: "Página que mejorar",
       width: "minmax(160px, 0.9fr)",
       hideBelow: 720,
-      help: "Your best-ranking page for the query",
+      help: "Tu página mejor posicionada para la consulta",
       cell: (row) => <PageLink url={row.page} />,
     },
     {
@@ -205,7 +205,7 @@ export function opportunityColumns(): GridColumn<OpportunityRow>[] {
       width: "84px",
       align: "end",
       sortable: true,
-      help: "Average position in Google's results. Lower is better: 1 is the top result.",
+      help: "Posición media en los resultados de Google. Cuanto más baja, mejor: 1 es el primer resultado.",
       cell: (row) => formatPosition(row.position),
     },
   ];

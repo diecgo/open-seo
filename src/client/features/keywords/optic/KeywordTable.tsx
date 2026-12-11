@@ -115,7 +115,7 @@ export function KeywordTable({
     <div
       className="o-tbl"
       role="table"
-      aria-label="Keyword ideas"
+      aria-label="Ideas de palabras clave"
       aria-rowcount={pageRows.length + 1}
     >
       <div className="o-thead" role="row">
@@ -123,8 +123,8 @@ export function KeywordTable({
           <Checkbox
             label={
               allOnPage
-                ? "Clear selection on this page"
-                : "Select all keywords on this page"
+                ? "Quitar la selección de esta página"
+                : "Seleccionar todas las palabras clave de esta página"
             }
             checked={allOnPage}
             indeterminate={selectedOnPage > 0 && !allOnPage}
@@ -140,13 +140,13 @@ export function KeywordTable({
         </span>
         <span role="columnheader">{header("keyword")}</span>
         <span role="columnheader">
-          {header("searchVolume", "", "Average monthly searches")}
+          {header("searchVolume", "", "Búsquedas mensuales medias")}
         </span>
         <span role="columnheader">
           {header(
             "keywordDifficulty",
             "",
-            "Organic ranking difficulty, 0–100. Higher means harder to reach Google's top 10.",
+            "Dificultad de posicionamiento orgánico, 0–100. Cuanto más alta, más cuesta entrar en el top 10 de Google.",
           )}
         </span>
         <span role="columnheader" className="o-c-cpc">
@@ -156,7 +156,7 @@ export function KeywordTable({
           {header(
             "competition",
             "",
-            "Paid-search competition from Google Ads, 0–1. Higher means more advertisers bidding.",
+            "Competencia de búsqueda de pago en Google Ads, 0–1. Cuanto más alta, más anunciantes pujan.",
           )}
         </span>
         <span role="columnheader" className="o-c-intent">
@@ -266,7 +266,7 @@ function KeywordRow({
       <i className="o-row-lens" aria-hidden />
       <span className="o-cell o-cb" role="cell">
         <Checkbox
-          label={`Select ${row.keyword}`}
+          label={`Seleccionar ${row.keyword}`}
           checked={checked}
           onChange={(next, event) => onToggle(next, event.shiftKey)}
         />
@@ -276,19 +276,19 @@ function KeywordRow({
           className={child ? "o-kw o-child" : "o-kw"}
           title={
             child
-              ? `${row.keyword}: shares its reported volume with “${row.parentKeyword}”. Shared volumes overlap.`
+              ? `${row.keyword}: comparte el volumen indicado con «${row.parentKeyword}». Los volúmenes compartidos se solapan.`
               : row.keyword
           }
         >
           <span>{row.keyword}</span>
           {serpLoading ? (
-            <Spinner size="xs" label="Loading search results" />
+            <Spinner size="xs" label="Cargando resultados de búsqueda" />
           ) : null}
         </span>
       </span>
       <span className="o-cell o-num" role="cell">
         {child ? (
-          <span className="o-shared">shared</span>
+          <span className="o-shared">compartido</span>
         ) : (
           fmtInt(row.searchVolume)
         )}
@@ -321,8 +321,8 @@ function KeywordRow({
         <button
           type="button"
           className="o-btn o-btn-quiet o-sm o-icon-btn"
-          aria-label={`Research ${row.keyword}`}
-          title="Research this keyword in a new tab"
+          aria-label={`Investigar ${row.keyword}`}
+          title="Investigar esta palabra clave en una pestaña nueva"
           tabIndex={-1}
           onClick={(event) => {
             event.stopPropagation();
@@ -334,8 +334,8 @@ function KeywordRow({
         <button
           type="button"
           className="o-btn o-btn-quiet o-sm o-icon-btn"
-          aria-label={`Copy ${row.keyword}`}
-          title="Copy keyword"
+          aria-label={`Copiar ${row.keyword}`}
+          title="Copiar palabra clave"
           tabIndex={-1}
           onClick={(event) => {
             event.stopPropagation();

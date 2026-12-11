@@ -31,12 +31,12 @@ const REASON_NOTES: Record<KeywordSuggestionReason, string | null> = {
 };
 
 const EXAMPLES = [
-  "keyword research tool",
-  "best * for small business",
-  "how to start a podcast",
+  "herramienta de palabras clave",
+  "mejor * para pequeñas empresas",
+  "cómo empezar un podcast",
 ];
 
-const relative = new Intl.RelativeTimeFormat("en", {
+const relative = new Intl.RelativeTimeFormat("es-ES", {
   numeric: "auto",
   style: "short",
 });
@@ -85,7 +85,7 @@ export function StartPanels({
             ) : (
               <ClockCounterClockwiseIcon aria-hidden />
             )}
-            {firstVisit ? "Try a search" : "Búsquedas recientes"}
+            {firstVisit ? "Prueba una búsqueda" : "Búsquedas recientes"}
           </h2>
         </div>
         {firstVisit ? (
@@ -140,7 +140,7 @@ export function StartPanels({
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn o-remove"
-                  aria-label={`Remove ${item.keyword} from recent searches`}
+                  aria-label={`Quitar ${item.keyword} de las búsquedas recientes`}
                   onClick={() => controller.removeHistoryItem(item.timestamp)}
                 >
                   <XIcon aria-hidden />
@@ -162,21 +162,21 @@ export function StartPanels({
               id="suggested-title"
             >
               <LightbulbIcon className="size-4 text-(--o-ink-3)" aria-hidden />
-              Suggested for your site
+              Sugerencias para tu web
             </h2>
           </div>
           {suggestionsQuery.isPending ? (
             <div className="o-serp-wait">
               <Spinner />
-              <p>Loading suggestions</p>
+              <p>Cargando sugerencias</p>
             </div>
           ) : suggestionsQuery.isError ? (
             <div className="o-msg o-compact" role="alert">
-              <h3>Couldn't load suggestions</h3>
+              <h3>No se han podido cargar las sugerencias</h3>
               <p>
                 {getStandardErrorMessage(
                   suggestionsQuery.error,
-                  "Something went wrong.",
+                  "Algo ha fallado.",
                 )}
               </p>
               <div className="o-actions">
@@ -258,7 +258,7 @@ function GenerateSuggestions({ projectId }: { projectId: string }) {
       {generate.isError ? (
         <p className="mt-2 text-(--o-bad)" role="alert">
           {outOfCredits
-            ? "You're out of credits."
+            ? "Te has quedado sin créditos."
             : "No hemos podido generar sugerencias. Comprueba que tu web carga y vuelve a intentarlo."}
         </p>
       ) : null}

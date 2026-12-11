@@ -63,7 +63,7 @@ export function NumberRange({
         <b id={id}>{title}</b>
         {min || max ? (
           <button type="button" onClick={() => onChange("", "")}>
-            Clear
+            Borrar
           </button>
         ) : null}
       </div>
@@ -74,7 +74,7 @@ export function NumberRange({
             step={step}
             value={min}
             placeholder="Mín."
-            aria-label={`${title}, at least`}
+            aria-label={`${title}, como mínimo`}
             onChange={(event) => onChange(clean(event.target.value), max)}
           />
           {unit ? <span className="o-unit">{unit}</span> : null}
@@ -88,7 +88,7 @@ export function NumberRange({
             step={step}
             value={max}
             placeholder="Máx."
-            aria-label={`${title}, at most`}
+            aria-label={`${title}, como máximo`}
             onChange={(event) => onChange(min, clean(event.target.value))}
           />
           {unit ? <span className="o-unit">{unit}</span> : null}
@@ -113,7 +113,7 @@ export function FilterChips({ chips }: { chips: FilterChip[] }) {
         <span key={chip.id} className="o-chip">
           <button
             type="button"
-            title="Edit filters"
+            title="Editar filtros"
             onClick={() =>
               document
                 .querySelector<HTMLButtonElement>(
@@ -128,7 +128,7 @@ export function FilterChips({ chips }: { chips: FilterChip[] }) {
           <button
             type="button"
             className="o-x"
-            aria-label={`Remove ${chip.name.toLowerCase()} filter`}
+            aria-label={`Quitar el filtro de ${chip.name.toLowerCase()}`}
             onClick={chip.clear}
           >
             <XIcon aria-hidden />

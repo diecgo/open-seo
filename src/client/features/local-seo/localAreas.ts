@@ -4,10 +4,10 @@ import { type DistanceUnit, formatDistance } from "@/shared/distance-unit";
 // Grid size and spacing as the area a customer would recognize. The width is
 // (gridSize - 1) × spacing, and each point is one paid search per keyword.
 export const LOCAL_AREAS = {
-  neighborhood: { name: "Neighborhood", gridSize: 3, spacingKm: 1 },
-  town: { name: "Town", gridSize: 3, spacingKm: 2 },
+  neighborhood: { name: "Barrio", gridSize: 3, spacingKm: 1 },
+  town: { name: "Localidad", gridSize: 3, spacingKm: 2 },
   city: { name: "Ciudad", gridSize: 5, spacingKm: 2 },
-  metro: { name: "Metro area", gridSize: 5, spacingKm: 5 },
+  metro: { name: "Área metropolitana", gridSize: 5, spacingKm: 5 },
 } as const;
 export type LocalArea = keyof typeof LOCAL_AREAS;
 
@@ -21,7 +21,7 @@ export function localAreaOptions(unit: DistanceUnit) {
     value,
     name: area.name,
     gridSize: area.gridSize,
-    width: `${formatDistance((area.gridSize - 1) * area.spacingKm, unit)} wide`,
+    width: `${formatDistance((area.gridSize - 1) * area.spacingKm, unit)} de ancho`,
     points: area.gridSize * area.gridSize,
   }));
 }

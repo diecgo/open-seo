@@ -31,7 +31,7 @@ export const PRO_PLAN_OFFER: PlanOffer = {
 
 export const MAX_PLAN_OFFER: PlanOffer = {
   planId: AUTUMN_MAX_PLAN_ID,
-  name: "Max Plan",
+  name: "Plan Max",
   priceUsd: 100,
   monthlyCreditsUsd: 120,
 };

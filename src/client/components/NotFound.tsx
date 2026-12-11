@@ -9,7 +9,7 @@ export function NotFound() {
         title="404"
         actions={
           <Link to="/" className={btnClass("primary")}>
-            Home
+            Inicio
           </Link>
         }
       >

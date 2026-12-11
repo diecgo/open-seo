@@ -117,7 +117,7 @@ export function TemplatesPage({
         <SectionMessage
           icon={WarningIcon}
           tone="bad"
-          title="Couldn't load your templates"
+          title="No se han podido cargar tus plantillas"
           actions={
             <button
               type="button"
@@ -134,10 +134,7 @@ export function TemplatesPage({
             </button>
           }
         >
-          {getStandardErrorMessage(
-            templatesQuery.error,
-            "Something went wrong.",
-          )}
+          {getStandardErrorMessage(templatesQuery.error, "Algo ha fallado.")}
         </SectionMessage>
       </Panel>
     );
@@ -150,7 +147,7 @@ export function TemplatesPage({
             title="Plantillas"
             count={
               templates.length > 0
-                ? `${templates.length} of ${REPORT_TEMPLATE_MAX_PER_PROJECT}`
+                ? `${templates.length} de ${REPORT_TEMPLATE_MAX_PER_PROJECT}`
                 : null
             }
           />
@@ -161,9 +158,9 @@ export function TemplatesPage({
               </span>
               <h3>Aún no hay plantillas</h3>
               <p>
-                A template is a brief for a kind of report you send often: who
-                it is for, which sections it has and how it sounds. Write your
-                first one in the editor.
+                Una plantilla es un briefing para un tipo de informe que envías
+                a menudo: para quién es, qué secciones tiene y qué tono usa.
+                Escribe la primera en el editor.
               </p>
             </div>
           ) : (
@@ -180,7 +177,7 @@ export function TemplatesPage({
                     <b>{template.name}</b>
                     <span>{template.description}</span>
                     <small>
-                      Updated {formatRelativeTime(template.updatedAt)}
+                      Actualizada {formatRelativeTime(template.updatedAt)}
                     </small>
                   </button>
                 </li>
@@ -190,15 +187,15 @@ export function TemplatesPage({
                   <span className="o-tp-item o-tp-draft" aria-current="true">
                     <i className="o-row-lens" aria-hidden />
                     <b>Nueva plantilla</b>
-                    <span>Not saved yet</span>
+                    <span>Aún sin guardar</span>
                   </span>
                 </li>
               ) : null}
             </ul>
           )}
           <p className="o-tp-note">
-            Your agent follows a template when you name it, or ask for the kind
-            of report it describes.
+            Tu agente sigue una plantilla cuando la nombras o cuando pides el
+            tipo de informe que describe.
           </p>
         </Panel>
 
@@ -241,7 +238,7 @@ export function TemplatesPage({
                   disabled={!templates || atCap || active === "new"}
                   title={
                     atCap
-                      ? `A project holds up to ${REPORT_TEMPLATE_MAX_PER_PROJECT} templates. Delete one to add another.`
+                      ? `Un proyecto admite hasta ${REPORT_TEMPLATE_MAX_PER_PROJECT} plantillas. Elimina una para añadir otra.`
                       : undefined
                   }
                   onClick={() => pick("new")}
@@ -259,8 +256,8 @@ export function TemplatesPage({
 
       {pendingPick !== null ? (
         <ConfirmAction
-          title="Discard your changes?"
-          confirmLabel="Discard changes"
+          title="¿Descartar tus cambios?"
+          confirmLabel="Descartar cambios"
           onClose={() => setPendingPick(null)}
           onConfirm={() => {
             setDirty(false);
@@ -272,14 +269,14 @@ export function TemplatesPage({
 
       {pendingDelete ? (
         <ConfirmAction
-          title={`Delete “${pendingDelete.name}”?`}
+          title={`¿Eliminar «${pendingDelete.name}»?`}
           confirmLabel="Eliminar plantilla"
           pending={deleteMutation.isPending}
           onClose={() => setPendingDelete(null)}
           onConfirm={() => deleteMutation.mutate(pendingDelete.id)}
         >
-          Agents can no longer follow it. Reports already written from it stay
-          as they are.
+          Los agentes ya no podrán seguirla. Los informes ya escritos con ella
+          se quedan como están.
         </ConfirmAction>
       ) : null}
     </div>

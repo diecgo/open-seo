@@ -20,7 +20,8 @@ async function handleAutumnRequest(request: Request) {
   ) {
     return Response.json(
       {
-        message: "Billing has changed. Reload the page and try again.",
+        message:
+          "La facturación ha cambiado. Recarga la página y vuelve a intentarlo.",
         code: "reload_required",
       },
       { status: 410 },

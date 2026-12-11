@@ -76,25 +76,26 @@ export function RunningView({
         : null;
     detail = (
       <>
-        <b className="o-tnum">{fmtInt(lighthouseDone)}</b> of{" "}
-        {fmtInt(status.lighthouseTotal)} checks
+        <b className="o-tnum">{fmtInt(lighthouseDone)}</b> de{" "}
+        {fmtInt(status.lighthouseTotal)} comprobaciones
         {status.lighthouseFailed > 0 ? (
           <>
             <span className="o-sep"> · </span>
             <span className="o-run-bad">
-              {fmtInt(status.lighthouseFailed)} failed
+              {fmtInt(status.lighthouseFailed)} fallidas
             </span>
           </>
         ) : null}
       </>
     );
   } else if (phase === "finalizing") {
-    title = "Preparing your report";
+    title = "Preparando tu informe";
     progress = null;
     detail = (
       <>
-        <b className="o-tnum">{fmtInt(status.pagesCrawled)}</b> pages crawled.
-        Checking links between them and grouping the issues.
+        <b className="o-tnum">{fmtInt(status.pagesCrawled)}</b> páginas
+        rastreadas. Comprobando los enlaces entre ellas y agrupando los
+        problemas.
       </>
     );
   } else if (phase === "crawling") {
@@ -103,23 +104,23 @@ export function RunningView({
       status.pagesTotal > 0 ? status.pagesCrawled / status.pagesTotal : null;
     detail = (
       <>
-        <b className="o-tnum">{fmtInt(status.pagesCrawled)}</b> of up to{" "}
-        {fmtInt(status.pagesTotal)} pages
+        <b className="o-tnum">{fmtInt(status.pagesCrawled)}</b> de hasta{" "}
+        {fmtInt(status.pagesTotal)} páginas
       </>
     );
   } else {
-    title = phase === "discovery" ? "Finding pages" : "Starting";
+    title = phase === "discovery" ? "Buscando páginas" : "Empezando";
     progress = null;
-    detail = "Reading the start page and sitemap for links to follow.";
+    detail = "Leyendo la página de inicio y el sitemap para encontrar enlaces.";
   }
 
   const steps: { id: Phase; label: string }[] = [
-    { id: "discovery", label: "Find pages" },
-    { id: "crawling", label: "Crawl" },
+    { id: "discovery", label: "Buscar páginas" },
+    { id: "crawling", label: "Rastreo" },
     ...(showLighthouse
       ? [{ id: "lighthouse" as const, label: "Lighthouse" }]
       : []),
-    { id: "finalizing", label: "Report" },
+    { id: "finalizing", label: "Informe" },
   ];
   const order: Phase[] = [
     "start",
@@ -143,7 +144,7 @@ export function RunningView({
           </h2>
           <span className="o-grow" />
           <span className="o-run-time o-tnum">
-            {fmtDuration(elapsed)} elapsed
+            {fmtDuration(elapsed)} transcurridos
           </span>
         </div>
         <p className="o-run-detail" aria-live="polite">
@@ -162,9 +163,9 @@ export function RunningView({
                 {step.label}
                 <span className="o-sr">
                   {state === "done"
-                    ? ", done"
+                    ? ", hecho"
                     : state === "now"
-                      ? ", in progress"
+                      ? ", en curso"
                       : ""}
                 </span>
               </li>
@@ -172,8 +173,8 @@ export function RunningView({
           })}
         </ol>
         <p className="o-run-leave">
-          You can leave this page. The audit keeps running, and you can come
-          back to it from Site Audit.
+          Puedes salir de esta página. La auditoría sigue en marcha y puedes
+          volver a ella desde Auditoría del sitio.
         </p>
       </section>
 
@@ -183,12 +184,12 @@ export function RunningView({
       >
         <PanelHead
           id="feed-title"
-          title="Latest pages"
+          title="Últimas páginas"
           count={feed.length > 0 ? fmtInt(status.pagesCrawled) : undefined}
           actions={
             feed[0] ? (
               <span className="o-hint o-tnum">
-                Updated{" "}
+                Actualizado{" "}
                 {new Date(feed[0].crawledAt).toLocaleTimeString("es-ES", {
                   hour: "numeric",
                   minute: "2-digit",
@@ -201,10 +202,10 @@ export function RunningView({
         {feed.length === 0 ? (
           <div className="o-load-line o-feed-wait" role="status">
             <Spinner />
-            <span>Pages show up here as they are crawled.</span>
+            <span>Las páginas aparecen aquí a medida que se rastrean.</span>
           </div>
         ) : (
-          <ul className="o-feed" aria-label="Latest pages crawled">
+          <ul className="o-feed" aria-label="Últimas páginas rastreadas">
             {feed.slice(0, FEED_ROWS).map((entry, index) => (
               <li
                 key={`${entry.url}-${entry.crawledAt}`}

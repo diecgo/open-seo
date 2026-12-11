@@ -119,12 +119,9 @@ export const Route = createRootRoute({
 function RootNotFound() {
   return (
     <AuthPageShell>
-      <AuthPageCard
-        title="404"
-        helperText="La página que buscas no existe."
-      >
+      <AuthPageCard title="404" helperText="La página que buscas no existe.">
         <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-          Home
+          Inicio
         </Link>
       </AuthPageCard>
     </AuthPageShell>

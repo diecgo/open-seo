@@ -194,13 +194,15 @@ export function KeywordsTab({
         onClear={resetFilters}
       />
       <span className="o-grow" />
-      {refetching ? <Spinner size="xs" label="Loading keywords" /> : null}
+      {refetching ? (
+        <Spinner size="xs" label="Cargando palabras clave" />
+      ) : null}
       <ExportMenu
         disabled={rows.length === 0}
-        label={`Export ${fmtInt(rows.length)} ${rows.length === 1 ? "keyword" : "keywords"} on this page`}
+        label={`Exportar ${fmtInt(rows.length)} ${rows.length === 1 ? "palabra clave" : "palabras clave"} de esta página`}
         onExport={exportAll}
         onCopy={() => exportAll("copy-json")}
-        copyLabel="Copy as JSON"
+        copyLabel="Copiar como JSON"
       />
     </header>
   );
@@ -210,7 +212,7 @@ export function KeywordsTab({
     body = query.isError ? (
       <FailedMessage
         error={query.error}
-        title="Couldn't load keywords"
+        title="No se han podido cargar las palabras clave"
         fallback="No se han podido cargar las palabras clave."
         onRetry={() => void query.refetch()}
         retrying={query.isFetching}
@@ -218,7 +220,7 @@ export function KeywordsTab({
     ) : (
       <TableLoading
         variant="keywords"
-        message={`Loading the keywords ${target} ranks for`}
+        message={`Cargando las palabras clave en las que posiciona ${target}`}
       />
     );
   } else if (rows.length === 0) {
@@ -228,7 +230,7 @@ export function KeywordsTab({
           <MagnifyingGlassMinusIcon aria-hidden />
         </span>
         <h3>Ninguna palabra clave coincide con estos filtros</h3>
-        <p>Try a wider range, or fewer words to include.</p>
+        <p>Prueba con un rango más amplio o con menos palabras que incluir.</p>
         <div className="o-actions">
           <button
             type="button"
@@ -244,8 +246,8 @@ export function KeywordsTab({
         <span className="o-ic">
           <MagnifyingGlassMinusIcon aria-hidden />
         </span>
-        <h3>No ranking keywords found</h3>
-        <p>Try a broader scope or another country.</p>
+        <h3>No se han encontrado palabras clave posicionadas</h3>
+        <p>Prueba con un ámbito más amplio o con otro país.</p>
       </div>
     );
   } else {
@@ -255,7 +257,7 @@ export function KeywordsTab({
           <FailedMessage
             inline
             error={query.error}
-            title="Couldn't load keywords"
+            title="No se han podido cargar las palabras clave"
             fallback="No se han podido cargar las palabras clave."
             onRetry={() => void query.refetch()}
             retrying={query.isFetching}
@@ -286,8 +288,8 @@ export function KeywordsTab({
                           loc: routeState.sentLocationCode,
                         }}
                         className="o-btn o-btn-quiet o-sm o-icon-btn"
-                        aria-label={`Research ${row.keyword}`}
-                        title="Research this keyword"
+                        aria-label={`Investigar ${row.keyword}`}
+                        title="Investigar esta palabra clave"
                         tabIndex={-1}
                       >
                         <MagnifyingGlassIcon aria-hidden />
@@ -295,8 +297,8 @@ export function KeywordsTab({
                       <button
                         type="button"
                         className="o-btn o-btn-quiet o-sm o-icon-btn"
-                        aria-label={`Copy ${row.keyword}`}
-                        title="Copy keyword"
+                        aria-label={`Copiar ${row.keyword}`}
+                        title="Copiar palabra clave"
                         tabIndex={-1}
                         onClick={() => void copyLines([row.keyword])}
                       >
@@ -308,7 +310,7 @@ export function KeywordsTab({
           />
         </div>
         <TableFoot
-          noun={{ one: "keyword", many: "keywords" }}
+          noun={{ one: "palabra clave", many: "palabras clave" }}
           page={routeState.page}
           pageSize={routeState.pageSize}
           totalCount={totalCount}

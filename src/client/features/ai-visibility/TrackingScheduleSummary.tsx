@@ -26,7 +26,7 @@ export function TrackingScheduleSummary({
             {scheduleLabel(tracker.scheduleInterval)}
             <span className="text-(--o-ink-2)">
               {" "}
-              · Next run {aiDate(tracker.nextCheckAt)}
+              · Próxima ejecución: {aiDate(tracker.nextCheckAt)}
             </span>
           </p>
           <div className="flex flex-wrap gap-2">
@@ -37,7 +37,7 @@ export function TrackingScheduleSummary({
               onClick={onPause}
             >
               <PauseIcon aria-hidden />
-              Pause
+              Pausar
             </button>
             <button
               type="button"
@@ -53,7 +53,8 @@ export function TrackingScheduleSummary({
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-(--o-r-ctl) bg-(--o-fill) px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--o-line)]">
           <p className="text-sm text-(--o-ink-2)">
-            Not scheduled. Prompts run only when you use Run now.
+            Sin programar. Los prompts solo se ejecutan cuando usas Ejecutar
+            ahora.
           </p>
           <button
             type="button"

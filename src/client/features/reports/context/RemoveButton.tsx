@@ -27,7 +27,7 @@ export function RemoveButton({
           className="o-btn o-btn-quiet o-sm"
           onClick={() => setConfirming(false)}
         >
-          Cancel
+          Cancelar
         </button>
         <button
           type="button"

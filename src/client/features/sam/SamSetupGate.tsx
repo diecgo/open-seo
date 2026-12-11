@@ -21,7 +21,7 @@ export function SamSetupGate({
     <SamGate
       icon={WrenchIcon}
       tone="warn"
-      title="Turn on AI features"
+      title="Activa las funciones de IA"
       actions={
         <>
           <button
@@ -31,7 +31,7 @@ export function SamSetupGate({
             onClick={onRetry}
           >
             {isRefetching ? <Spinner size="xs" /> : null}
-            Confirm API key
+            Confirmar clave API
           </button>
           <a
             className="o-btn o-btn-secondary"
@@ -39,7 +39,7 @@ export function SamSetupGate({
             target="_blank"
             rel="noreferrer"
           >
-            Open OpenRouter keys
+            Abrir claves de OpenRouter
             <ArrowSquareOutIcon aria-hidden />
           </a>
         </>
@@ -47,22 +47,22 @@ export function SamSetupGate({
     >
       {isEveryAppClientAuthMode() ? (
         <p>
-          Sam, OpenSEO&apos;s in-app AI agent, uses OpenRouter through your
-          Every App gateway. An admin creates a key on OpenRouter and sets it on
-          the gateway with{" "}
-          <code>pnpm everyapp secret set OPENROUTER_API_KEY</code>, then
-          confirms here.
+          Sam, el agente de IA de OpenSEO dentro de la app, usa OpenRouter a
+          través de tu gateway de Every App. Un administrador crea una clave en
+          OpenRouter y la configura en el gateway con{" "}
+          <code>pnpm everyapp secret set OPENROUTER_API_KEY</code>; después, la
+          confirma aquí.
         </p>
       ) : (
         <p>
-          Sam, OpenSEO&apos;s in-app AI agent, needs an OpenRouter API key.
-          Create a key on OpenRouter, set it as the{" "}
-          <code>OPENROUTER_API_KEY</code> environment variable, restart OpenSEO,
-          then confirm here.
+          Sam, el agente de IA de OpenSEO dentro de la app, necesita una clave
+          API de OpenRouter. Crea una clave en OpenRouter, configúrala como la
+          variable de entorno <code>OPENROUTER_API_KEY</code>, reinicia OpenSEO
+          y confírmala aquí.
         </p>
       )}
       <p className="o-sam-gate-note">
-        Step-by-step instructions for every deployment are in the{" "}
+        Tienes instrucciones paso a paso para cada tipo de despliegue en la{" "}
         <Link to="/help/openrouter-api-key">
           guía de configuración de la clave de API de OpenRouter
         </Link>

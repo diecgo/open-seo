@@ -110,15 +110,15 @@ export function PagesTable({
           <MagnifyingGlassIcon aria-hidden />
           <input
             value={search}
-            placeholder="Search URLs and titles"
-            aria-label="Search pages by URL or title"
+            placeholder="Buscar URLs y títulos"
+            aria-label="Buscar páginas por URL o título"
             onChange={(event) => setSearch(event.target.value)}
           />
           {search ? (
             <button
               type="button"
               className="o-clear"
-              aria-label="Clear search"
+              aria-label="Borrar búsqueda"
               onClick={() => setSearch("")}
             >
               <XIcon aria-hidden />
@@ -136,18 +136,21 @@ export function PagesTable({
         <span className="o-grow" />
         <span className="o-tools-count o-tnum" aria-live="polite">
           {pagesQuery.isFetching && !pagesQuery.isPending ? (
-            <Spinner size="xs" label="Updating" />
+            <Spinner size="xs" label="Actualizando" />
           ) : null}
           {filtered
-            ? `${fmtInt(filteredCount)} of ${fmtInt(totalCount)} pages`
-            : `${fmtInt(totalCount)} pages`}
+            ? `${fmtInt(filteredCount)} de ${fmtInt(totalCount)} páginas`
+            : `${fmtInt(totalCount)} páginas`}
         </span>
       </div>
 
       {pagesQuery.isError && rows.length > 0 ? (
         <div className="o-error-strip" role="alert">
           <WarningIcon aria-hidden />
-          <span>Couldn't update the pages. Showing the last results.</span>
+          <span>
+            No se han podido actualizar las páginas. Se muestran los últimos
+            resultados.
+          </span>
           <button
             type="button"
             className="o-btn o-btn-secondary o-sm"
@@ -164,7 +167,7 @@ export function PagesTable({
         <SectionMessage
           icon={WarningIcon}
           tone="bad"
-          title="Couldn't load the pages"
+          title="No se han podido cargar las páginas"
           divider
           actions={
             <button
@@ -182,12 +185,16 @@ export function PagesTable({
             </button>
           }
         >
-          {errorText(pagesQuery.error, "Something went wrong.")}
+          {errorText(pagesQuery.error, "Algo ha fallado.")}
         </SectionMessage>
       ) : rows.length === 0 ? (
         <SectionMessage
           icon={MagnifyingGlassMinusIcon}
-          title={filtered ? "No pages match" : "No se ha rastreado ninguna página"}
+          title={
+            filtered
+              ? "Ninguna página coincide"
+              : "No se ha rastreado ninguna página"
+          }
           divider
           actions={
             filtered ? (
@@ -199,7 +206,7 @@ export function PagesTable({
                   applyFilters({ ...EMPTY_PAGES_FILTERS });
                 }}
               >
-                Clear search and filters
+                Borrar búsqueda y filtros
               </button>
             ) : null
           }
@@ -231,8 +238,8 @@ export function PagesTable({
                   <button
                     type="button"
                     className="o-btn o-btn-quiet o-sm o-icon-btn"
-                    aria-label={`Every issue on ${displayPath(row.url, canonicalHost)}`}
-                    title="Every issue on this page"
+                    aria-label={`Todos los problemas de ${displayPath(row.url, canonicalHost)}`}
+                    title="Todos los problemas de esta página"
                     onClick={() => onShowPage(row.url)}
                   >
                     <TreeStructureIcon aria-hidden />
@@ -244,8 +251,8 @@ export function PagesTable({
           <footer className="o-res-foot">
             <span className="o-tnum">
               {pageCount > 1
-                ? `${fmtInt((page - 1) * PAGE_SIZE + 1)}–${fmtInt(Math.min(page * PAGE_SIZE, filteredCount))} of ${fmtInt(filteredCount)} pages`
-                : `${fmtInt(filteredCount)} ${filteredCount === 1 ? "page" : "pages"}`}
+                ? `${fmtInt((page - 1) * PAGE_SIZE + 1)}–${fmtInt(Math.min(page * PAGE_SIZE, filteredCount))} de ${fmtInt(filteredCount)} páginas`
+                : `${fmtInt(filteredCount)} ${filteredCount === 1 ? "página" : "páginas"}`}
             </span>
             <Pager page={page} pageCount={pageCount} onPage={setPage} />
           </footer>

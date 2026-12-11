@@ -41,7 +41,7 @@ const FINALIZING_TIMEOUT_MS = 30_000;
 const FINALIZING_POLL_MS = 1000;
 
 export const Route = createFileRoute("/_authenticated/subscribe")({
-  head: () => pageHead("Choose a plan"),
+  head: () => pageHead("Elige un plan"),
   // The loader fills the module-scoped query client, so keep it out of server
   // requests: one worker isolate must not cache another account's billing.
   ssr: false,
@@ -180,14 +180,14 @@ function SubscribePage() {
         const wanted = TIERS[requestedPlan].offer;
         toast.info(
           paidPlanId === wanted.planId
-            ? `You're already on the ${wanted.name}`
-            : `You're on the ${paidPlanName}`,
+            ? `Ya tienes el ${wanted.name}`
+            : `Tienes el ${paidPlanName}`,
           {
             id: "subscribe-plan-switch",
             description:
               paidPlanId === wanted.planId
                 ? undefined
-                : `To switch to the ${wanted.name}, email ${SUPPORT_EMAIL}.`,
+                : `Para cambiar al ${wanted.name}, escribe a ${SUPPORT_EMAIL}.`,
             duration: 10_000,
           },
         );
@@ -222,17 +222,17 @@ function SubscribePage() {
       <StatusScreen
         logo
         size="sm"
-        title="Finalizing your subscription…"
+        title="Finalizando tu suscripción…"
         pending
-        description="This usually takes a few seconds."
+        description="Suele tardar unos segundos."
         footer={
           <>
-            Taking longer?{" "}
+            ¿Tarda más de la cuenta?{" "}
             <a
               className="underline underline-offset-2 hover:text-foreground"
               href={`mailto:${SUPPORT_EMAIL}`}
             >
-              Email {SUPPORT_EMAIL}
+              Escribe a {SUPPORT_EMAIL}
             </a>
             .
           </>
@@ -245,7 +245,7 @@ function SubscribePage() {
     return (
       <StatusScreen logo title="Facturación no disponible" size="sm">
         <LoadError
-          fallback="We couldn't verify your billing status right now. Please try again."
+          fallback="Ahora mismo no podemos comprobar tu estado de facturación. Vuelve a intentarlo."
           onRetry={() => void accountQuery.refetch()}
           retrying={accountQuery.isFetching}
         />
@@ -290,7 +290,7 @@ function SubscribePage() {
             icon={<CaretLeftIcon aria-hidden />}
             onClick={() => void navigate({ to: "/", replace: true })}
           >
-            Back to app
+            Volver a la app
           </Btn>
         </div>
       ) : null}
@@ -301,15 +301,16 @@ function SubscribePage() {
           <Wordmark className="o-auth-logo" />
           <h1>
             {isChangingPlan
-              ? "Change your plan"
+              ? "Cambia tu plan"
               : isUpgradeFlow
                 ? "Mejora tu plan"
                 : firstName
-                  ? `Welcome to OpenSEO, ${firstName}!`
-                  : "Welcome to OpenSEO!"}
+                  ? `¡Te damos la bienvenida a OpenSEO, ${firstName}!`
+                  : "¡Te damos la bienvenida a OpenSEO!"}
           </h1>
           <p>
-            SEO on your terms. All your SEO tools in one place at a fair price.
+            SEO a tu manera. Todas tus herramientas SEO en un solo sitio, a un
+            precio justo.
           </p>
         </div>
 
@@ -318,14 +319,14 @@ function SubscribePage() {
           value={yearly ? "yearly" : "monthly"}
           onChange={(period) => setYearly(period === "yearly")}
           options={[
-            { value: "monthly", label: "Mensuales" },
+            { value: "monthly", label: "Mensual" },
             {
               value: "yearly",
               label: (
                 <span className="o-plan-period">
-                  Yearly
+                  Anual
                   <span className="o-ws-tag o-ws-tag-accent">
-                    2 months free
+                    2 meses gratis
                   </span>
                 </span>
               ),
@@ -368,7 +369,7 @@ function SubscribePage() {
                     disabled={attachingPlan !== null}
                     onClick={() => void handleSubscribe(tier)}
                   >
-                    {attachingPlan === tier ? "Redirecting..." : "Subscribe"}
+                    {attachingPlan === tier ? "Redirigiendo..." : "Suscribirse"}
                   </Btn>
                 )}
               </PlanOfferCard>
@@ -386,8 +387,8 @@ function SubscribePage() {
           {canManageBilling ? null : (
             <p className="o-auth-text">
               {isChangingPlan
-                ? "Only the organization owner can change the plan. Ask them if you need a bigger one."
-                : "Only the organization owner can subscribe. Ask them to upgrade this organization."}
+                ? "Solo el propietario de la organización puede cambiar el plan. Pídeselo si necesitas uno mayor."
+                : "Solo el propietario de la organización puede suscribirse. Pídele que mejore el plan de esta organización."}
             </p>
           )}
         </div>
@@ -400,15 +401,15 @@ function SubscribePage() {
           rel="noreferrer"
           onClick={() => captureClientEvent("billing:pricing_estimator_click")}
         >
-          How far do usage credits go? <span aria-hidden="true">&#8599;</span>
+          ¿Para cuánto dan los créditos? <span aria-hidden="true">&#8599;</span>
         </a>
         <span aria-hidden="true">&middot;</span>
         <span>Garantía de devolución de 30 días</span>
         <span aria-hidden="true">&middot;</span>
-        <span>Cancel anytime</span>
+        <span>Cancela cuando quieras</span>
         <span aria-hidden="true">&middot;</span>
         <span>
-          Questions? <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          ¿Dudas? <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
         </span>
       </p>
 

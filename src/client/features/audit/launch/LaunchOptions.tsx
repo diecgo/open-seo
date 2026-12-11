@@ -70,7 +70,7 @@ export function AuditScopePicker({ controller }: { controller: Controller }) {
     >
       <SelectPrimitive.Trigger
         className="o-btn o-btn-quiet o-audit-scope"
-        aria-label={`Crawl scope: ${RESEARCH_SCOPE_LABELS[value]}`}
+        aria-label={`Ámbito del rastreo: ${RESEARCH_SCOPE_LABELS[value]}`}
         title={RESEARCH_SCOPE_DESCRIPTIONS[value]}
       >
         <Icon aria-hidden />
@@ -125,12 +125,12 @@ export function PagesPicker({ controller }: { controller: Controller }) {
           <button
             type="button"
             className="o-btn o-btn-quiet"
-            aria-label={`Pages to crawl: ${pages}`}
+            aria-label={`Páginas que rastrear: ${pages}`}
           />
         }
       >
         <span className="o-tnum">{fmtInt(pages)}</span>
-        <span className="o-muted">pages</span>
+        <span className="o-muted">páginas</span>
         <CaretDownIcon aria-hidden />
       </PopoverTrigger>
       <PopoverContent
@@ -139,9 +139,9 @@ export function PagesPicker({ controller }: { controller: Controller }) {
         className="o-pop o-area-audit-pop gap-0"
       >
         <div className="o-pop-h">
-          <b>Pages to crawl</b>
+          <b>Páginas que rastrear</b>
           <span>
-            {fmtInt(MIN_PAGES)} to {fmtInt(maxPagesLimit)}
+            {fmtInt(MIN_PAGES)} a {fmtInt(maxPagesLimit)}
           </span>
         </div>
         <div className="o-pages-field">
@@ -168,9 +168,9 @@ export function PagesPicker({ controller }: { controller: Controller }) {
                 }
               }}
             />
-            <span className="o-unit">pages</span>
+            <span className="o-unit">páginas</span>
           </label>
-          <div className="o-presets" role="group" aria-label="Common sizes">
+          <div className="o-presets" role="group" aria-label="Tamaños">
             {presets.map((preset) => (
               <button
                 key={preset}
@@ -188,9 +188,9 @@ export function PagesPicker({ controller }: { controller: Controller }) {
           {maxPagesLimit < PAID_MAX_AUDIT_PAGES ? (
             <p className="o-pop-hint">
               <Link to={SUBSCRIBE_ROUTE} search={{ upgrade: true }}>
-                Upgrade
+                Mejora tu plan
               </Link>{" "}
-              to crawl up to {fmtInt(PAID_MAX_AUDIT_PAGES)}.
+              para rastrear hasta {fmtInt(PAID_MAX_AUDIT_PAGES)}.
             </p>
           ) : null}
         </div>
@@ -221,8 +221,8 @@ export function LaunchOptions({ controller }: { controller: Controller }) {
             className="o-btn o-btn-quiet"
             aria-label={
               changedCount > 0
-                ? `Audit options, ${changedCount} on`
-                : "Audit options"
+                ? `Opciones de auditoría, ${changedCount} activas`
+                : "Opciones de auditoría"
             }
           />
         }
@@ -239,14 +239,14 @@ export function LaunchOptions({ controller }: { controller: Controller }) {
         className="o-pop o-area-audit-pop o-options-pop gap-0"
       >
         <div className="o-pop-h">
-          <b>Audit options</b>
+          <b>Opciones de auditoría</b>
         </div>
         <launchForm.Field name="runLighthouse">
           {(field) => (
             <ToggleRow
               id={lighthouseId}
-              label="Lighthouse checks"
-              help="Speed, accessibility and SEO scores for up to 10 pages, one of each page type, on mobile and desktop."
+              label="Comprobaciones de Lighthouse"
+              help="Puntuaciones de velocidad, accesibilidad y SEO de hasta 10 páginas, una de cada tipo, en móvil y escritorio."
               checked={field.state.value}
               onChange={(checked) => field.handleChange(checked)}
             />
@@ -293,7 +293,8 @@ function RenderHelp({
   if (canRender === false && isEveryAppClientAuthMode()) {
     return (
       <>
-        Not set up on your Every App gateway yet. An owner or admin sets it with{" "}
+        Aún no está configurado en tu gateway de Every App. Un propietario o
+        administrador lo configura con{" "}
         <code>pnpm everyapp secret set CONTEXT_API_KEY</code>.
       </>
     );
@@ -301,8 +302,8 @@ function RenderHelp({
   if (canRender === false) {
     return (
       <>
-        This deployment has no browser, so rendering needs a Context.dev API
-        key. Set <code>CONTEXT_API_KEY</code>, restart OpenSEO, then reload.{" "}
+        No hay navegador: renderizar requiere una clave de API de Context.dev.
+        Configura <code>CONTEXT_API_KEY</code>, reinicia OpenSEO y recarga.{" "}
         <a
           href="https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_CLOUDFLARE_OPERATIONS.md#render-javascript-in-site-audits"
           target="_blank"
@@ -315,8 +316,8 @@ function RenderHelp({
   }
   return (
     <>
-      Loads each page in a browser before checking it, for sites that build
-      their pages with JavaScript. Slower.
+      Carga cada página en un navegador antes de comprobarla, para sitios que
+      generan sus páginas con JavaScript. Es más lento.
       {renderJavaScript && isHostedClientAuthMode()
         ? ` ${renderingEstimateText(clampMaxPagesInput(maxPagesInput, maxPagesLimit))}`
         : null}
@@ -333,7 +334,7 @@ function ExcludePaths({ form }: { form: LaunchForm }) {
         return (
           <div className="o-exclude">
             <label className="o-pop-label" htmlFor={id}>
-              Skip these paths
+              Omitir estas rutas
             </label>
             <textarea
               id={id}
@@ -353,9 +354,9 @@ function ExcludePaths({ form }: { form: LaunchForm }) {
               </p>
             ) : null}
             <p className="o-pop-hint" id={`${id}-hint`}>
-              One per line. <code>/blog/</code> skips everything under /blog/,
-              and <code>*</code> matches anything. Skipped pages don't count
-              toward the page limit.
+              Una por línea. <code>/blog/</code> omite todo lo que hay dentro de
+              /blog/, y <code>*</code> coincide con cualquier cosa. Las páginas
+              omitidas no cuentan para el límite de páginas.
             </p>
           </div>
         );

@@ -89,7 +89,7 @@ export function TrendChart({
   if (points.length === 0) {
     return (
       <div className="o-chart-empty">
-        No monthly search data for this keyword.
+        No hay datos de búsquedas mensuales para esta palabra clave.
       </div>
     );
   }
@@ -108,7 +108,7 @@ export function TrendChart({
       className="o-chart"
       tabIndex={0}
       role="img"
-      aria-label={`${label}, ${points[0]?.month} to ${points.at(-1)?.month}. Peak ${fmtInt(peak.value)} in ${peak.month}.`}
+      aria-label={`${label}, de ${points[0]?.month} a ${points.at(-1)?.month}. Máximo de ${fmtInt(peak.value)} en ${peak.month}.`}
       onKeyDown={(event) => {
         const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
         if (!step) return;
@@ -160,14 +160,14 @@ export function TrendChart({
                   <span className="o-t-m">{point.month}</span>
                   <span className="o-t-v">
                     {fmtInt(point.value)}
-                    <small>searches</small>
+                    <small>búsquedas</small>
                   </span>
                   <span className="o-t-d">
                     {change == null
-                      ? "First month shown"
+                      ? "Primer mes mostrado"
                       : change === 0
-                        ? `Same as ${previousLabel}`
-                        : `${change > 0 ? "+" : "−"}${fmtInt(Math.abs(change))}% vs ${previousLabel}`}
+                        ? `Igual que ${previousLabel}`
+                        : `${change > 0 ? "+" : "−"}${fmtInt(Math.abs(change))}% frente a ${previousLabel}`}
                   </span>
                 </>
               ) : null}

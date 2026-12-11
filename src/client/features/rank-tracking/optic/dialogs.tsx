@@ -18,16 +18,17 @@ export function RemoveDialog({
   onClose: () => void;
 }) {
   if (!open) return null;
-  const noun = count === 1 ? "keyword" : "keywords";
+  const noun = count === 1 ? "palabra clave" : "palabras clave";
   return (
     <ConfirmAction
-      title={`Stop tracking ${count} ${noun}?`}
-      confirmLabel={`Remove ${count} ${noun}`}
+      title={`¿Dejar de seguir ${count} ${noun}?`}
+      confirmLabel={`Quitar ${count} ${noun}`}
       pending={pending}
       onConfirm={onConfirm}
       onClose={onClose}
     >
-      They leave the table and future checks. Their ranking history is kept.
+      Salen de la tabla y de las próximas comprobaciones. Su historial de
+      posiciones se conserva.
     </ConfirmAction>
   );
 }
@@ -54,11 +55,11 @@ export function CheckDialog({
 }) {
   if (!open) return null;
   const dc = devicesCount(devices);
-  const noun = keywordCount === 1 ? "keyword" : "keywords";
+  const noun = keywordCount === 1 ? "palabra clave" : "palabras clave";
   return (
     <ConfirmAction
       className="o-area-rank-tracking"
-      title={`Check ${keywordCount} ${noun} now?`}
+      title={`¿Comprobar ahora ${keywordCount} ${noun}?`}
       confirmLabel="Iniciar comprobación"
       tone="default"
       pending={pending}
@@ -67,14 +68,15 @@ export function CheckDialog({
       extra={
         <dl className="rt-cost">
           <div>
-            <dt>Checks</dt>
+            <dt>Comprobaciones</dt>
             <dd>
-              {keywordCount} {noun} × {dc} {dc === 1 ? "device" : "devices"}
+              {keywordCount} {noun} × {dc}{" "}
+              {dc === 1 ? "dispositivo" : "dispositivos"}
             </dd>
           </div>
           {costUsd != null ? (
             <div>
-              <dt>Costs up to</dt>
+              <dt>Coste máximo</dt>
               <dd>${costUsd.toFixed(2)}</dd>
             </div>
           ) : null}
@@ -82,7 +84,7 @@ export function CheckDialog({
       }
     >
       {RANK_CHECK_DURATION_COPY}
-      {isScheduled ? " Your scheduled checks don't change." : null}
+      {isScheduled ? " Tus comprobaciones programadas no cambian." : null}
     </ConfirmAction>
   );
 }
@@ -107,9 +109,10 @@ export function RefreshStatsDialog({
       onConfirm={onConfirm}
       onClose={onClose}
     >
-      This fetches new volume, difficulty and CPC for all {fmtInt(keywordCount)}{" "}
-      tracked {keywordCount === 1 ? "keyword" : "keywords"}. Each keyword uses
-      credits. Positions don't change.
+      Obtiene nuevos datos de volumen, dificultad y CPC para{" "}
+      {keywordCount === 1 ? "la" : "las"} {fmtInt(keywordCount)}{" "}
+      {keywordCount === 1 ? "palabra clave seguida" : "palabras clave seguidas"}
+      . Cada palabra clave usa créditos. Las posiciones no cambian.
     </ConfirmAction>
   );
 }
@@ -128,14 +131,14 @@ export function ArchiveDialog({
   if (!target) return null;
   return (
     <ConfirmAction
-      title={`Archive ${target.domain}?`}
+      title={`¿Archivar ${target.domain}?`}
       confirmLabel="Archivar dominio"
       pending={pending}
       onConfirm={() => onConfirm(target.id)}
       onClose={onClose}
     >
-      Scheduled checks stop and the domain leaves this list. Its ranking history
-      is kept.
+      Las comprobaciones programadas se detienen y el dominio sale de esta
+      lista. Su historial de posiciones se conserva.
     </ConfirmAction>
   );
 }

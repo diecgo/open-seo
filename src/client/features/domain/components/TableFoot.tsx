@@ -67,15 +67,15 @@ export function TableFoot({
     <footer className="o-res-foot">
       <span className="o-tnum">
         {totalCount == null
-          ? `Page ${fmtInt(current)}`
+          ? `Página ${fmtInt(current)}`
           : pageCount === 1
             ? `${fmtInt(totalCount)} ${totalCount === 1 ? noun.one : noun.many}`
-            : `${fmtInt(start)}–${fmtInt(end)} of ${fmtInt(totalCount)} ${noun.many}`}
+            : `${fmtInt(start)}–${fmtInt(end)} de ${fmtInt(totalCount)} ${noun.many}`}
       </span>
       <div className="o-right">
         {showSizes ? (
           <>
-            <span>Rows</span>
+            <span>Filas</span>
             <Seg<number>
               size="sm"
               label="Filas por página"

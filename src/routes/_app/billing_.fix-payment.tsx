@@ -147,8 +147,8 @@ function FixPaymentPage() {
   if (accountQuery.isPending) {
     return (
       <Page title="Soluciona tu pago">
-        <Section title="Payment">
-          <GhostRows rows={1} label="Loading your billing details" />
+        <Section title="Pago">
+          <GhostRows rows={1} label="Cargando tus datos de facturación" />
         </Section>
       </Page>
     );
@@ -172,10 +172,10 @@ function FixPaymentPage() {
     return (
       <Page
         title="Comprobando tu pago…"
-        description="Stripe is retrying the charge with your updated card. This usually takes a few seconds."
+        description="Stripe está reintentando el cobro con tu tarjeta actualizada. Suele tardar unos segundos."
       >
         <div className="o-ws-checking">
-          <Spinner label="Waiting for Stripe" />
+          <Spinner label="Esperando a Stripe" />
         </div>
       </Page>
     );
@@ -210,23 +210,23 @@ function FixPaymentPage() {
     return (
       <Page
         title="Soluciona tu pago"
-        description="A payment for this organization didn’t go through. Only the organization owner can update the card, so please ask them to visit this page."
+        description="Un pago de esta organización no se ha completado. Solo el propietario de la organización puede actualizar la tarjeta, así que pídele que visite esta página."
       />
     );
   }
 
   return (
     <Page
-      title={returned ? "Still showing as unpaid" : "Soluciona tu pago"}
+      title={returned ? "Sigue apareciendo como impagado" : "Soluciona tu pago"}
       description={
         returned
           ? "Tu suscripción sigue marcada como vencida. Stripe puede tardar unos minutos en reintentar el cobro. Si has añadido una tarjeta nueva pero la factura sigue abierta en el portal, puedes pagarla allí directamente."
           : "Tu último pago no se ha completado. Suele pasar porque la tarjeta ha caducado o el banco ha rechazado el cobro. Todavía no se ha desactivado nada."
       }
     >
-      <Section title="Payment method">
+      <Section title="Método de pago">
         <Row
-          label="Card on file"
+          label="Tarjeta guardada"
           description="Añade una tarjeta válida en el portal de facturación. Será la predeterminada para las próximas renovaciones y podrás pagar la factura abierta en la misma pantalla."
         >
           <Btn
@@ -234,7 +234,9 @@ function FixPaymentPage() {
             pending={isOpeningPortal}
             onClick={() => void openPortal()}
           >
-            {isOpeningPortal ? "Opening Stripe…" : "Abrir portal de facturación"}
+            {isOpeningPortal
+              ? "Abriendo Stripe…"
+              : "Abrir portal de facturación"}
           </Btn>
         </Row>
         {error ? (

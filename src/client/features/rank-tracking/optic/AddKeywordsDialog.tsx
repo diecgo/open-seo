@@ -110,19 +110,21 @@ function AddKeywordsForm({
       <div className="rt-dialog-head">
         <DialogTitle>Añadir palabras clave</DialogTitle>
         <DialogDescription className="o-dialog-body">
-          To {config.domain}. They're checked on the next run.
+          A {config.domain}. Se comprueban en la próxima ejecución.
         </DialogDescription>
       </div>
       <div className="rt-field">
         <label className="rt-label" htmlFor={`${id}-kw`}>
-          Keywords
+          Palabras clave
         </label>
         <textarea
           id={`${id}-kw`}
           className="rt-textarea"
           rows={7}
           autoFocus
-          placeholder={"best running shoes\nrunning shoes for flat feet"}
+          placeholder={
+            "mejores zapatillas de running\nzapatillas para pie plano"
+          }
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => {
@@ -140,16 +142,16 @@ function AddKeywordsForm({
           data-tone={tooLong.length > 0 ? "bad" : undefined}
         >
           {tooLong.length > 0
-            ? `Keywords can be ${MAX_TRACKED_KEYWORD_LENGTH} characters at most. ${tooLong.length === 1 ? "One is" : `${tooLong.length} are`} longer.`
+            ? `Las palabras clave pueden tener ${MAX_TRACKED_KEYWORD_LENGTH} caracteres como máximo. ${tooLong.length === 1 ? "Una es más larga" : `${tooLong.length} son más largas`}.`
             : lines.length > 0
-              ? `${lines.length} ${lines.length === 1 ? "keyword" : "keywords"}, one per line.`
-              : "One per line."}
+              ? `${lines.length} ${lines.length === 1 ? "palabra clave" : "palabras clave"}, una por línea.`
+              : "Una por línea."}
         </p>
       </div>
       {/* The checkbox stops its own clicks, so the row toggles only once. */}
       <div
         className="rt-check-row"
-        title="Google can return different results for a capitalized brand name"
+        title="Google puede devolver resultados distintos para un nombre de marca con mayúsculas"
         onClick={() => setMatchCase((current) => !current)}
       >
         <Checkbox
@@ -159,20 +161,20 @@ function AddKeywordsForm({
         />
         <span>
           <b>Respetar mayúsculas</b>
-          <small>Track exactly as typed instead of lowercasing.</small>
+          <small>Seguir tal como se escribe, sin pasar a minúsculas.</small>
         </span>
       </div>
       {mutation.isError ? (
         <p className="rt-hint" data-tone="bad" role="alert">
           {getStandardErrorMessage(
             mutation.error,
-            "Couldn't add these keywords.",
+            "No se han podido añadir estas palabras clave.",
           )}
         </p>
       ) : null}
       <div className="o-dialog-actions">
         <button type="button" className="o-btn o-btn-quiet" onClick={onClose}>
-          Cancel
+          Cancelar
         </button>
         <button
           type="submit"
@@ -182,7 +184,9 @@ function AddKeywordsForm({
           }
         >
           {mutation.isPending ? <Spinner size="xs" /> : null}
-          {lines.length > 1 ? `Add ${lines.length} keywords` : "Add keyword"}
+          {lines.length > 1
+            ? `Añadir ${lines.length} palabras clave`
+            : "Añadir palabra clave"}
         </button>
       </div>
     </form>

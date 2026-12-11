@@ -69,11 +69,13 @@ export function PromptTrackingPage({
   if (failed)
     return (
       <PageFrame
-        head={<PageHead title="Seguimiento de prompts" description={DESCRIPTION} />}
+        head={
+          <PageHead title="Seguimiento de prompts" description={DESCRIPTION} />
+        }
       >
         <Panel>
           <AiLoadFailed
-            title="Prompt Tracking didn't load"
+            title="No se pudo cargar el seguimiento de prompts"
             error={failed.error}
             retry={() => void failed.refetch()}
             retrying={failed.isFetching}
@@ -135,7 +137,7 @@ function PromptTrackingContent({
     setEditingPrompt(null);
     setChange(null);
     if (run) setSelectedRun(run);
-    toast.success(run ? "Ejecución iniciada" : "Prompt tracking saved");
+    toast.success(run ? "Ejecución iniciada" : "Seguimiento guardado");
   };
   const pauseSchedule = useMutation({
     mutationFn: () =>
@@ -255,7 +257,7 @@ function PromptTrackingContent({
                 </button>
               }
             >
-              We run them on a schedule.
+              Los ejecutamos de forma programada.
             </SectionMessage>
           </Panel>
         ) : (
@@ -266,17 +268,18 @@ function PromptTrackingContent({
                   icon={ChatCenteredTextIcon}
                   title="Aún no hay respuestas"
                 >
-                  Use Run now to ask {engineList(state)} your{" "}
-                  {activePrompts.length}{" "}
-                  {activePrompts.length === 1 ? "prompt" : "prompts"} and see
-                  which answers name or cite you. Tracking settings can run them
-                  on a schedule.
+                  Usa Ejecutar ahora para preguntar a {engineList(state)}{" "}
+                  {activePrompts.length === 1
+                    ? "tu prompt"
+                    : `tus ${activePrompts.length} prompts`}{" "}
+                  y ver qué respuestas te nombran o te citan. Puedes programarlo
+                  en los ajustes de seguimiento.
                 </SectionMessage>
               </Panel>
             ) : (
               <TrackingOverview
                 projectId={projectId}
-                brand={ownBrand ? aiBrandLabel(ownBrand) : "Your brand"}
+                brand={ownBrand ? aiBrandLabel(ownBrand) : "Tu marca"}
                 collecting={busy}
                 share={share}
                 notices={

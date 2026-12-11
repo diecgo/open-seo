@@ -35,7 +35,7 @@ export function WizardFooter({
           icon={<ArrowLeftIcon aria-hidden />}
           onClick={onBack}
         >
-          Back
+          Atrás
         </Btn>
       ) : (
         <span />

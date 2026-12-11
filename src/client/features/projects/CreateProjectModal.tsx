@@ -129,7 +129,7 @@ export function CreateProjectModal({ onClose }: { onClose: () => void }) {
                 <field.TextField
                   label={
                     <>
-                      Website<span className="o-ws-opt">optional</span>
+                      Web<span className="o-ws-opt">opcional</span>
                     </>
                   }
                   description={
@@ -166,7 +166,7 @@ export function CreateProjectModal({ onClose }: { onClose: () => void }) {
               onClick={onClose}
               disabled={createMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Btn>
             <form.Subscribe selector={(state) => state.isSubmitting}>
               {(isSubmitting) => (

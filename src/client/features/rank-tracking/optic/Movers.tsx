@@ -33,26 +33,30 @@ export function MoversColumn({
     <div className="o-serp rt-movers">
       <div className="o-sub-head">
         <h3 className="o-sub-title">
-          Biggest moves
-          <span className="o-hint">since {since}</span>
+          Mayores cambios
+          <span className="o-hint">desde {since}</span>
         </h3>
       </div>
       <div className="o-serp-body">
         {!hasChecks ? (
           <p className="rt-movers-empty">
-            Moves show here once the keywords have been checked twice.
+            Los cambios aparecen aquí cuando las palabras clave se hayan
+            comprobado dos veces.
           </p>
         ) : !compared ? (
           <p className="rt-movers-empty">
-            Nothing to compare yet. Moves show after the next check.
+            Aún no hay nada que comparar. Los cambios aparecen tras la próxima
+            comprobación.
           </p>
         ) : none ? (
-          <p className="rt-movers-empty">No keyword moved since {since}.</p>
+          <p className="rt-movers-empty">
+            Ninguna palabra clave ha cambiado desde {since}.
+          </p>
         ) : (
           <>
             {gains.length > 0 ? (
               <MoverGroup
-                title="Up"
+                title="Suben"
                 movers={gains}
                 device={device}
                 depth={depth}
@@ -61,7 +65,7 @@ export function MoversColumn({
             ) : null}
             {drops.length > 0 ? (
               <MoverGroup
-                title="Down"
+                title="Bajan"
                 movers={drops}
                 device={device}
                 depth={depth}
@@ -100,7 +104,7 @@ function MoverGroup({
                 type="button"
                 className="rt-mover"
                 onClick={() => onOpenKeyword(row)}
-                title={`${row.keyword}: position history`}
+                title={`${row.keyword}: historial de posiciones`}
               >
                 <span className="rt-mover-move">
                   <MoveBadge move={move} />

@@ -46,7 +46,7 @@ export function LoadingPanels({
         aria-label="Mejores palabras clave"
       >
         <header className="o-res-head">{tabs}</header>
-        <TableLoading message={`Looking up “${target}”`} variant="keywords" />
+        <TableLoading message={`Buscando «${target}»`} variant="keywords" />
       </section>
     </>
   );
@@ -161,7 +161,7 @@ export function FailedMessage({
       <span className={outOfCredits ? "o-ic o-warn" : "o-ic o-bad"}>
         <WarningIcon aria-hidden />
       </span>
-      <h3>{outOfCredits ? "You're out of credits" : title}</h3>
+      <h3>{outOfCredits ? "Te has quedado sin créditos" : title}</h3>
       <p>{message}</p>
       <div className="o-actions">{action}</div>
     </div>

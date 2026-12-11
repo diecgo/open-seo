@@ -117,11 +117,11 @@ export function Delta({
   label?: string;
 }) {
   if (change == null)
-    return <span className="o-delta o-flat">No earlier data</span>;
+    return <span className="o-delta o-flat">Sin datos anteriores</span>;
   if (change === 0)
     return (
       <span className="o-delta o-flat" title={label}>
-        No change
+        Sin cambios
       </span>
     );
   const better = lowerIsBetter ? change < 0 : change > 0;
@@ -130,7 +130,7 @@ export function Delta({
   return (
     <span className={cn("o-delta", better ? "o-up" : "o-down")} title={label}>
       <Icon aria-hidden />
-      <span className="o-sr">{better ? "Improved" : "Worse"} by </span>
+      <span className="o-sr">{better ? "Mejora" : "Empeora"} en </span>
       {fmtDelta(Math.abs(change))}
       {unit}
     </span>
@@ -200,7 +200,7 @@ export function Freshness({
     <p role="status" className="o-dash-fresh">
       Mostrando resultados guardados
       {refreshError
-        ? `. ${getStandardErrorMessage(new Error(refreshError), "Could not update.")}`
+        ? `. ${getStandardErrorMessage(new Error(refreshError), "No se ha podido actualizar.")}`
         : ""}
       {refreshError === "INSUFFICIENT_CREDITS" ? (
         <Link to="/billing" className="o-dash-inline-link">
@@ -256,14 +256,14 @@ export function pathOf(url: string | null | undefined) {
 export function formatDay(timestamp: string): string {
   const date = parseDbTimestamp(timestamp);
   if (Number.isNaN(date.getTime())) return timestamp;
-  return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  return date.toLocaleDateString("es-ES", { month: "short", day: "numeric" });
 }
 
 /** "Nov 28" from a backlink date ("2026-11-28 08:00:00 +00:00"), read as a day. */
 export function formatSeenDay(value: string): string {
   const [year, month, day] = value.slice(0, 10).split("-").map(Number);
   if (!year || !month || !day) return value;
-  return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+  return new Date(year, month - 1, day).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
   });
@@ -311,7 +311,7 @@ export function PanelError({
       ) : null}
       <h3>{title}</h3>
       {error ? (
-        <p>{getStandardErrorMessage(error, "Something went wrong.")}</p>
+        <p>{getStandardErrorMessage(error, "Algo ha fallado.")}</p>
       ) : null}
       {onRetry ? (
         <div className="o-actions">

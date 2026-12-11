@@ -65,7 +65,7 @@ export function GoogleAccountRemovalDialog({
       title="¿Quitar la cuenta de Google?"
       description={
         <>
-          This removes the account’s {name} connection from OpenSEO. You can
+          Se quitará de OpenSEO la conexión de {name} de esta cuenta. Puedes
           volver a conectarla cuando quieras.
         </>
       }
@@ -74,7 +74,7 @@ export function GoogleAccountRemovalDialog({
       actions={
         <>
           <Btn variant="quiet" disabled={removal.isPending} onClick={onClose}>
-            Cancel
+            Cancelar
           </Btn>
           <Btn
             variant="destroy"
@@ -97,7 +97,7 @@ export function GoogleAccountRemovalDialog({
         ) : impact.isError ? (
           <div role="alert" className="flex flex-wrap items-center gap-2">
             <p className="text-destructive">
-              Couldn't check connected projects.
+              No se han podido comprobar los proyectos conectados.
             </p>
             <Btn
               variant="quiet"
@@ -109,11 +109,13 @@ export function GoogleAccountRemovalDialog({
           </div>
         ) : impact.data.projectCount > 0 ? (
           <p className="font-medium">
-            This will also disconnect {name} from {impact.data.projectCount}{" "}
-            project{impact.data.projectCount === 1 ? "" : "s"}.
+            También se desconectará {name} de {impact.data.projectCount}{" "}
+            {impact.data.projectCount === 1 ? "proyecto" : "proyectos"}.
           </p>
         ) : (
-          <p className="text-muted-foreground">No afectará a ningún proyecto.</p>
+          <p className="text-muted-foreground">
+            No afectará a ningún proyecto.
+          </p>
         )}
         {removal.isError ? (
           <p role="alert" className="text-destructive">

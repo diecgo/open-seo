@@ -16,7 +16,7 @@ const BUCKETS = [
   { key: "top3", label: "Top 3" },
   { key: "top4to10", label: "4–10" },
   { key: "top11to20", label: "11–20" },
-  { key: "notRanking", label: "Below 20" },
+  { key: "notRanking", label: "Por debajo de 20" },
   // Missing data, not a ranking: hatched, so it never reads as lost positions.
   { key: "notChecked", label: "Sin comprobar" },
 ] as const;
@@ -93,7 +93,7 @@ export function DistributionChart({
       role="img"
       aria-label={
         last
-          ? `${label}. Latest check, ${longDate(last.checkedAt)}: ${BUCKETS.map((b) => `${b.label} ${last[b.key]}`).join(", ")}.`
+          ? `${label}. Última comprobación, ${longDate(last.checkedAt)}: ${BUCKETS.map((b) => `${b.label} ${last[b.key]}`).join(", ")}.`
           : label
       }
       data-dense={dense ? "" : undefined}
@@ -185,15 +185,15 @@ export function DistributionChart({
 
 export function BucketLegend() {
   return (
-    <ul className="rt-legend" aria-label="Position bands">
+    <ul className="rt-legend" aria-label="Franjas de posiciones">
       {BUCKETS.map((bucket) => (
         <li
           key={bucket.key}
           title={
             bucket.key === "notChecked"
-              ? "No result from Google on this check"
+              ? "Google no devolvió resultado en esta comprobación"
               : bucket.key === "notRanking"
-                ? "Ranking below 20, or not in the results"
+                ? "Posición por debajo de 20 o fuera de los resultados"
                 : undefined
           }
         >

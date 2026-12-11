@@ -44,7 +44,7 @@ function useLighthouseAverages(lighthouse: AuditLighthouseRow[]) {
   }, [lighthouse]);
 }
 
-const BAND_WORD = { good: "Good", fair: "Needs work", poor: "Poor" } as const;
+const BAND_WORD = { good: "Buena", fair: "Mejorable", poor: "Mala" } as const;
 
 function ScoreMetric({
   label,
@@ -95,27 +95,27 @@ export function Overview({
     </span>,
     pathPrefix ? (
       <span key="scope">
-        Subfolder <code>{pathPrefix}/</code>
+        Subcarpeta <code>{pathPrefix}/</code>
       </span>
     ) : null,
-    `${fmtInt(audit.config.maxPages)}-page limit`,
-    took != null && took > 0 ? `took ${fmtDuration(took)}` : null,
-    audit.config.renderJavaScript ? "JavaScript rendered" : null,
+    `límite de ${fmtInt(audit.config.maxPages)} páginas`,
+    took != null && took > 0 ? `duró ${fmtDuration(took)}` : null,
+    audit.config.renderJavaScript ? "JavaScript renderizado" : null,
     lighthouse.checks > 0 ? (
       <span key="lh">
-        Lighthouse scores average{" "}
-        {fmtInt(lighthouse.checks - lighthouse.failed)} checks
+        Puntuaciones de Lighthouse: media de{" "}
+        {fmtInt(lighthouse.checks - lighthouse.failed)} comprobaciones
         {lighthouse.failed > 0 ? (
           <span className="o-bad-text">
             {" "}
-            ({fmtInt(lighthouse.failed)} failed)
+            ({fmtInt(lighthouse.failed)} fallidas)
           </span>
         ) : null}
       </span>
     ) : null,
     excludePaths.length > 0 ? (
       <span key="skip">
-        Skipped{" "}
+        Omitidas{" "}
         {excludePaths.map((path, index) => (
           <Fragment key={path}>
             {index > 0 ? ", " : null}
@@ -124,11 +124,11 @@ export function Overview({
         ))}
       </span>
     ) : null,
-    orphanSkipped ? "Orphan pages weren't checked" : null,
+    orphanSkipped ? "No se han comprobado las páginas huérfanas" : null,
   ].filter(Boolean);
 
   return (
-    <section className="o-panel o-thick o-cast o-audit-ov" aria-label="Summary">
+    <section className="o-panel o-thick o-cast o-audit-ov" aria-label="Resumen">
       <div className="o-ov-row">
         <dl className="o-metrics">
           <div className="o-metric">
@@ -136,13 +136,15 @@ export function Overview({
             <dd>
               <span className="o-v">{fmtInt(data.issueCount)}</span>
               <span className="o-u">
-                on {fmtInt(data.pageCount)}{" "}
-                {data.pageCount === 1 ? "page" : "pages"} crawled
+                en {fmtInt(data.pageCount)}{" "}
+                {data.pageCount === 1
+                  ? "página rastreada"
+                  : "páginas rastreadas"}
               </span>
             </dd>
           </div>
           <div className="o-metric">
-            <dt>Average response</dt>
+            <dt>Respuesta media</dt>
             <dd>
               <span className="o-v">
                 {data.pageCount > 0 ? fmtMs(data.averageResponseMs) : "–"}

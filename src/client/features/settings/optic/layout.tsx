@@ -257,7 +257,7 @@ export function LoadError({
             icon={<ArrowClockwiseIcon aria-hidden />}
             onClick={onRetry}
           >
-            Retry
+            Reintentar
           </Btn>
         ) : null
       }

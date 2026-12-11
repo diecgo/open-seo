@@ -96,7 +96,7 @@ export async function copyQueries(queries: string[]) {
       queries.map((query) => normalizeExportValue(query)).join("\n"),
     );
     toast.success(
-      `Copied ${queries.length} ${queries.length === 1 ? "keyword" : "keywords"}`,
+      `${queries.length} ${queries.length === 1 ? "palabra clave copiada" : "palabras clave copiadas"}`,
     );
   } catch {
     toast.error("No se ha podido copiar al portapapeles");

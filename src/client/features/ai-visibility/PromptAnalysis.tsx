@@ -101,8 +101,8 @@ export function PromptAnalysis({
           <h3>Aún no hay respuestas</h3>
           <p>
             {canRun
-              ? "Use Run now to collect what each AI model answers, who it names and what it cites."
-              : "This prompt has no answers. Resume it to collect them on the next run."}
+              ? "Usa Ejecutar ahora para recopilar qué responde cada modelo de IA, a quién nombra y qué cita."
+              : "Este prompt no tiene respuestas. Reanúdalo para recopilarlas en la próxima ejecución."}
           </p>
         </div>
       </Panel>
@@ -118,7 +118,7 @@ export function PromptAnalysis({
         <div className="av-psum-top">
           <div className="o-ov-head">
             <h2 className="o-sr" id="av-psum-title">
-              Answers in this period
+              Respuestas en este periodo
             </h2>
             <PromptDateRange value={period} onChange={setPeriod} />
           </div>
@@ -132,7 +132,7 @@ export function PromptAnalysis({
                   </span>
                   {own ? (
                     <span className="o-u">
-                      in {own.mentions} of {own.answers} answers
+                      en {own.mentions} de {own.answers} respuestas
                     </span>
                   ) : null}
                 </dd>
@@ -145,14 +145,14 @@ export function PromptAnalysis({
                   </span>
                   {own ? (
                     <span className="o-u">
-                      in {own.citations} of {own.answers} answers
+                      en {own.citations} de {own.answers} respuestas
                     </span>
                   ) : null}
                 </dd>
               </div>
               <div
                 className="o-metric"
-                title="Where answers mention you, on average (1 = mentioned first)"
+                title="En qué posición te mencionan las respuestas, de media (1 = mencionada primero)"
               >
                 <dt>Posición media</dt>
                 <dd>
@@ -161,7 +161,7 @@ export function PromptAnalysis({
                       <span className="o-v">
                         {(own.positionTotal / own.positionCount).toFixed(1)}
                       </span>
-                      <span className="o-u">when mentioned</span>
+                      <span className="o-u">cuando se menciona</span>
                     </>
                   ) : (
                     <span className="o-v o-nil">–</span>
@@ -169,7 +169,7 @@ export function PromptAnalysis({
                 </dd>
               </div>
               <div className="o-metric">
-                <dt>Share of voice</dt>
+                <dt>Cuota de voz</dt>
                 <dd>
                   <span className="o-v">
                     {own && totalMentions
@@ -177,7 +177,7 @@ export function PromptAnalysis({
                       : "–"}
                   </span>
                   {own && totalMentions ? (
-                    <span className="o-u">of brand mentions</span>
+                    <span className="o-u">de las menciones de marca</span>
                   ) : null}
                 </dd>
               </div>
@@ -187,7 +187,7 @@ export function PromptAnalysis({
         {executions.length ? (
           <div className="av-brands">
             <h3 className="o-sub-title">Marcas</h3>
-            <div role="table" aria-label="Brands in these answers">
+            <div role="table" aria-label="Marcas en estas respuestas">
               <div className="av-brands-row av-brands-th" role="row">
                 <span role="columnheader">Marca</span>
                 <span role="columnheader">Mencionada en</span>
@@ -198,7 +198,7 @@ export function PromptAnalysis({
                   key={brand.domain}
                   className="av-brands-row"
                   role="row"
-                  title={`Mentioned in ${brand.mentions} of ${brand.answers} answers, cited in ${brand.citations}`}
+                  title={`Mencionada en ${brand.mentions} de ${brand.answers} respuestas, citada en ${brand.citations}`}
                 >
                   <span className="av-brands-name" role="cell">
                     <Favicon domain={brand.domain} />
@@ -223,8 +223,8 @@ export function PromptAnalysis({
                 onClick={() => setAllBrands(!allBrands)}
               >
                 {allBrands
-                  ? "Show fewer"
-                  : `Show ${summaries.length - VISIBLE_BRANDS} more`}
+                  ? "Ver menos"
+                  : `Ver ${summaries.length - VISIBLE_BRANDS} más`}
               </button>
             ) : null}
           </div>
@@ -233,10 +233,10 @@ export function PromptAnalysis({
             <span className="o-ic">
               <ClockCounterClockwiseIcon aria-hidden />
             </span>
-            <h3>No answers in this period</h3>
+            <h3>No hay respuestas en este periodo</h3>
             <p>
               {periodIsValid(period)
-                ? "Choose a longer period to see this prompt's answers."
+                ? "Elige un periodo más largo para ver las respuestas de este prompt."
                 : "Elige una fecha de inicio igual o anterior a la de fin."}
             </p>
             <div className="o-actions">
@@ -245,7 +245,7 @@ export function PromptAnalysis({
                 className="o-btn o-btn-secondary o-sm"
                 onClick={() => setPeriod(promptPeriod(PromptRange.All))}
               >
-                Show all history
+                Ver todo el historial
               </button>
             </div>
           </div>
@@ -277,8 +277,8 @@ export function PromptAnalysis({
       ) : null}
       {history.truncated ? (
         <p className="av-foot-note">
-          History covers the latest 50 project runs. Older answers aren't in
-          these numbers.
+          El historial cubre las 50 últimas ejecuciones del proyecto. Las
+          respuestas más antiguas no se incluyen en estas cifras.
         </p>
       ) : null}
     </>

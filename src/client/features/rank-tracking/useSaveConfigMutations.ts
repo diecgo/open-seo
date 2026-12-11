@@ -62,21 +62,23 @@ export function useSaveConfigMutations(input: {
       const copiedFromSource = Boolean(fields.copyKeywordsFromConfigId);
       if (copiedFromSource && result.copiedKeywords > 0) {
         toast.success(
-          `Location added with ${result.copiedKeywords} keyword${result.copiedKeywords === 1 ? "" : "s"}`,
+          `Ubicación añadida con ${result.copiedKeywords} ${result.copiedKeywords === 1 ? "palabra clave" : "palabras clave"}`,
         );
       } else if (isAddLocation) {
-        toast.success("Location added");
+        toast.success("Ubicación añadida");
       } else {
         toast.success("Dominio añadido al seguimiento de posiciones");
       }
       if (result.overLimit) {
         const { notAdded, limit } = result.overLimit;
         toast.warning(
-          `${notAdded} keyword${notAdded === 1 ? "" : "s"} not copied. ${keywordLimitMessage(limit)}`,
+          `${notAdded} ${notAdded === 1 ? "palabra clave no copiada" : "palabras clave no copiadas"}. ${keywordLimitMessage(limit)}`,
         );
       }
       if (result.checkScheduledSoon) {
-        toast.info("The scheduled check within the hour covers these keywords");
+        toast.info(
+          "La comprobación programada de la próxima hora incluye estas palabras clave",
+        );
       }
       onCreated(result.id, { copiedFromSource });
     },

@@ -22,8 +22,8 @@ const FORMATS: Record<
   { label: string; icon: typeof DownloadSimpleIcon }
 > = {
   csv: { label: "Descargar CSV", icon: DownloadSimpleIcon },
-  excel: { label: "Download for Excel", icon: FileXlsIcon },
-  sheets: { label: "Open in Google Sheets", icon: TableIcon },
+  excel: { label: "Descargar para Excel", icon: FileXlsIcon },
+  sheets: { label: "Abrir en Google Sheets", icon: TableIcon },
 };
 
 /**
@@ -67,7 +67,7 @@ export function ExportMenu({
         <DownloadSimpleIcon aria-hidden />
         {trigger === "icon" ? null : (
           <span className={trigger === "dock" ? "o-t" : "o-export-label"}>
-            Export
+            Exportar
           </span>
         )}
         {trigger === "button" ? <CaretDownIcon aria-hidden /> : null}

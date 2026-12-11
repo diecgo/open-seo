@@ -268,20 +268,20 @@ export function SearchPerformancePage({
         head={
           <PageHead
             title="Search Console"
-            description="How people find this site on Google: clicks, impressions and rankings from Search Console."
+            description="Cómo encuentra la gente este sitio en Google: clics, impresiones y posiciones según Search Console."
             actions={
               property ? (
                 <Link
                   className="o-btn o-btn-quiet o-sm sp-property"
                   to="/p/$projectId/settings/integrations"
                   params={{ projectId }}
-                  title={`${propertyTitle}: change the Search Console property`}
+                  title={`${propertyTitle}: cambiar la propiedad de Search Console`}
                 >
                   <GoogleGlyph className="sp-glyph" />
                   <span className="sp-property-name">
                     {propertyLabel(property)}
                   </span>
-                  <span className="sp-property-change">Cambio</span>
+                  <span className="sp-property-change">Cambiar</span>
                 </Link>
               ) : null
             }
@@ -427,7 +427,7 @@ export function SearchPerformancePage({
         filterInput={filterInput}
         hasQueries={hasQueries}
         showPosition={showPosition}
-        periodLabel={`Last ${RANGE_LABELS[search.range ?? "last_28_days"]}`}
+        periodLabel={`Últimos ${RANGE_LABELS[search.range ?? "last_28_days"]}`}
         onClose={() => setDetail(null)}
       />
     </div>

@@ -105,13 +105,13 @@ function count(keywords: number) {
  * names the plans that allow more.
  */
 export function keywordLimitMessage(limit: number): string {
-  const reached = `This tracker is at its limit of ${count(limit)} keywords.`;
-  const max = `the Max plan ${count(MAX_KEYWORDS_PER_CONFIG)}`;
+  const reached = `Este seguimiento ha llegado a su límite de ${count(limit)} palabras clave.`;
+  const max = `el plan Max, ${count(MAX_KEYWORDS_PER_CONFIG)}`;
   if (limit < PRO_KEYWORDS_PER_CONFIG) {
-    return `${reached} The Pro plan allows ${count(PRO_KEYWORDS_PER_CONFIG)} per tracker and ${max}.`;
+    return `${reached} El plan Pro permite ${count(PRO_KEYWORDS_PER_CONFIG)} por seguimiento y ${max}.`;
   }
   if (limit < MAX_KEYWORDS_PER_CONFIG) {
-    return `${reached} The Max plan allows ${count(MAX_KEYWORDS_PER_CONFIG)} per tracker.`;
+    return `${reached} El plan Max permite ${count(MAX_KEYWORDS_PER_CONFIG)} por seguimiento.`;
   }
   return reached;
 }
@@ -448,7 +448,7 @@ export function scheduleLabel(
 ): string {
   if (interval === "daily") return "Diaria";
   if (interval === "weekly") return "Semanal";
-  if (interval === "monthly") return "Mensuales";
+  if (interval === "monthly") return "Mensual";
   return "Manual";
 }
 

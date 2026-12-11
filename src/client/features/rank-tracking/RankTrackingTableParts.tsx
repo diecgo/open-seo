@@ -83,7 +83,7 @@ export function DeviceRankCell({
         </span>
         <span className="text-muted-foreground/60">→</span>
         <span className="font-mono rounded px-1.5 py-0.5 text-xs font-semibold bg-destructive/15 text-destructive">
-          lost
+          perdida
         </span>
       </span>
     );
@@ -177,7 +177,9 @@ export function DeviceUrlCell({
         >
           Ver página
         </TooltipTrigger>
-        <TooltipContent>Google ocultó la dirección de esta página.</TooltipContent>
+        <TooltipContent>
+          Google ocultó la dirección de esta página.
+        </TooltipContent>
       </Tooltip>
     );
   }
@@ -216,8 +218,8 @@ export function csvChange(
   current: number | null,
   previous: number | null,
 ): number | string {
-  if (previous === null) return current !== null ? "new" : "";
-  if (current === null) return "lost";
+  if (previous === null) return current !== null ? "nueva" : "";
+  if (current === null) return "perdida";
   return previous - current;
 }
 

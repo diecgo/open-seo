@@ -130,7 +130,7 @@ export function SiteTable<T>({
         {!isLoading && !error && rows.length > 0 ? (
           <span className="o-count o-tnum">
             {active.length
-              ? `${fmtInt(filtered.length)} of ${fmtInt(rows.length)}`
+              ? `${fmtInt(filtered.length)} de ${fmtInt(rows.length)}`
               : fmtInt(rows.length)}
           </span>
         ) : null}
@@ -146,7 +146,7 @@ export function SiteTable<T>({
               <button
                 type="button"
                 className="o-x"
-                aria-label={`Remove ${filter.label.toLowerCase()} filter`}
+                aria-label={`Quitar el filtro ${filter.label.toLowerCase()}`}
                 onClick={() => {
                   setValues(without(filter, values));
                   setPage(1);
@@ -189,8 +189,8 @@ export function SiteTable<T>({
           <span className="o-ic">
             <MagnifyingGlassMinusIcon aria-hidden />
           </span>
-          <h3>No {noun.many} match these filters</h3>
-          <p>Try a wider range, or fewer filters.</p>
+          <h3>No hay {noun.many} que coincidan con estos filtros</h3>
+          <p>Prueba con un rango más amplio o con menos filtros.</p>
           <div className="o-actions">
             {active.map((filter) => (
               <button
@@ -199,7 +199,7 @@ export function SiteTable<T>({
                 className="o-btn o-btn-secondary o-sm"
                 onClick={() => setValues(without(filter, values))}
               >
-                Remove {filter.label.toLowerCase()} {summary(filter, values)}
+                Quitar {filter.label.toLowerCase()} {summary(filter, values)}
               </button>
             ))}
             <button
@@ -207,7 +207,7 @@ export function SiteTable<T>({
               className="o-btn o-btn-quiet o-sm"
               onClick={() => setValues({})}
             >
-              Clear all filters
+              Borrar todos los filtros
             </button>
           </div>
         </div>
@@ -227,7 +227,7 @@ export function SiteTable<T>({
           <footer className="o-res-foot">
             <span className="o-tnum">
               {pageCount > 1
-                ? `${fmtInt((current - 1) * PAGE_SIZE + 1)}–${fmtInt(Math.min(current * PAGE_SIZE, sorted.length))} of ${fmtInt(sorted.length)} ${plural(sorted.length)}`
+                ? `${fmtInt((current - 1) * PAGE_SIZE + 1)}–${fmtInt(Math.min(current * PAGE_SIZE, sorted.length))} de ${fmtInt(sorted.length)} ${plural(sorted.length)}`
                 : `${fmtInt(sorted.length)} ${plural(sorted.length)}`}
             </span>
             <Pager page={current} pageCount={pageCount} onPage={setPage} />

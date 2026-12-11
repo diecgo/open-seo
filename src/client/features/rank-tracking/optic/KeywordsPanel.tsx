@@ -107,11 +107,11 @@ export function KeywordsPanel({
     >
       <header className="o-res-head">
         <h2 className="o-panel-title" id="rt-kw-title">
-          Keywords
+          Palabras clave
           {status === "ready" ? (
             <span className="o-count">
               {filtered
-                ? `${fmtInt(rows.length)} of ${fmtInt(allRows.length)}`
+                ? `${fmtInt(rows.length)} de ${fmtInt(allRows.length)}`
                 : fmtInt(allRows.length)}
             </span>
           ) : null}
@@ -124,7 +124,7 @@ export function KeywordsPanel({
             onChange={onView}
             options={[
               { value: "table", label: "Última" },
-              { value: "history", label: "By check" },
+              { value: "history", label: "Por comprobación" },
             ]}
           />
         ) : null}
@@ -142,7 +142,7 @@ export function KeywordsPanel({
           <>
             <ExportMenu
               disabled={rows.length === 0}
-              label={`Export ${fmtInt(rows.length)} ${filtered ? "filtered " : ""}keywords`}
+              label={`Exportar ${fmtInt(rows.length)} palabras clave${filtered ? " filtradas" : ""}`}
               formats={["csv", "sheets"]}
               onExport={(format) => {
                 if (format !== "excel") onExport(format);
@@ -181,7 +181,7 @@ export function KeywordsPanel({
             </button>
           }
         >
-          Add the keywords you want to track for {config.domain}.
+          Añade las palabras clave que quieres seguir para {config.domain}.
         </SectionMessage>
       ) : rows.length === 0 ? (
         <NoMatches rows={allRows} filters={filters} onFilters={onFilters} />
@@ -213,13 +213,13 @@ export function KeywordsPanel({
           <footer className="o-res-foot">
             <span className="o-tnum">
               {pageCount > 1
-                ? `${fmtInt(start)}–${fmtInt(end)} of ${fmtInt(rows.length)} keywords`
-                : `${fmtInt(rows.length)} ${rows.length === 1 ? "keyword" : "keywords"}`}
+                ? `${fmtInt(start)}–${fmtInt(end)} de ${fmtInt(rows.length)} palabras clave`
+                : `${fmtInt(rows.length)} ${rows.length === 1 ? "palabra clave" : "palabras clave"}`}
             </span>
             <div className="o-right">
               {rows.length > PAGE_SIZES[0] ? (
                 <>
-                  <span>Rows</span>
+                  <span>Filas</span>
                   <Seg
                     size="sm"
                     label="Filas por página"
@@ -268,7 +268,7 @@ function NoMatches({
               className="o-btn o-btn-secondary o-sm"
               onClick={() => onFilters(clearedGroup(filters, best.group))}
             >
-              Remove {best.label}
+              Quitar {best.label}
             </button>
           ) : null}
           <button
@@ -276,14 +276,14 @@ function NoMatches({
             className="o-btn o-btn-quiet o-sm"
             onClick={() => onFilters(EMPTY_FILTERS)}
           >
-            Clear all filters
+            Quitar todos los filtros
           </button>
         </>
       }
     >
       {best
-        ? `Removing “${best.label}” brings back ${fmtInt(best.gain)} ${best.gain === 1 ? "keyword" : "keywords"}.`
-        : "Try a wider range, or fewer words to include."}
+        ? `Si quitas «${best.label}», vuelven ${fmtInt(best.gain)} ${best.gain === 1 ? "palabra clave" : "palabras clave"}.`
+        : "Prueba con un rango más amplio o con menos palabras que incluir."}
     </SectionMessage>
   );
 }

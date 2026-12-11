@@ -11,7 +11,7 @@ export type AuditCrawlScope = (typeof AUDIT_CRAWL_SCOPES)[number];
 export const auditCrawlScopeSchema = z.enum(AUDIT_CRAWL_SCOPES);
 
 export const AUDIT_SCOPE_SUBFOLDER_PATH_ERROR =
-  "Add a path to use Subfolder (e.g. example.com/blog)";
+  "Añade una ruta para usar Subcarpeta (p. ej., example.com/blog)";
 
 function parseAuditUrl(input: string): URL | null {
   const trimmed = input.trim();

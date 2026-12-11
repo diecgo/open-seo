@@ -52,14 +52,14 @@ export function HistoryMatrix({
       ref={scroller}
       className="o-ls-hist"
       role="table"
-      aria-label="Average rank per check"
+      aria-label="Posición media por comprobación"
       style={cssVars({
         "--hist-cols": `minmax(220px, 360px) repeat(${checks.length}, minmax(96px, 1fr))`,
       })}
     >
       <div className="o-ls-hist-row o-ls-hist-head" role="row">
         <span className="o-ls-hist-kw" role="columnheader">
-          Keyword
+          Palabra clave
         </span>
         {checks.map((check) => (
           <span
@@ -110,7 +110,7 @@ export function HistoryMatrix({
                   type="button"
                   aria-pressed={scan.id === selectedScanId}
                   className={cn(failed && "o-ls-hist-failed")}
-                  title={`${row.keyword}, ${checkTime(check.createdAt)}: open on the map`}
+                  title={`${row.keyword}, ${checkTime(check.createdAt)}: abrir en el mapa`}
                   onClick={() => onSelect(row.id, scan.id)}
                 >
                   {failed ? (

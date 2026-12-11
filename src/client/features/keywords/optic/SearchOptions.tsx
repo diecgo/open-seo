@@ -17,27 +17,26 @@ const MODE_ITEMS: { value: KeywordMode; label: string; help: string }[] = [
   {
     value: "auto",
     label: "Automático",
-    help: "Phrase matches and category ideas, blended",
+    help: "Concordancias de frase e ideas por categoría, combinadas",
   },
   {
     value: "suggestions",
     label: "Concordancia de frase",
-    help: "Keywords that contain your words",
+    help: "Palabras clave que contienen tus palabras",
   },
   {
     value: "ideas",
     label: "Ideas por categoría",
-    help: "Keywords from the same topic category",
+    help: "Palabras clave de la misma categoría temática",
   },
   {
     value: "related",
     label: "Búsquedas relacionadas",
-    help: "Searches Google shows as related",
+    help: "Búsquedas que Google muestra como relacionadas",
   },
 ];
 
-const GOOGLE_ADS_ONLY_NOTE =
-  "No disponible en países con datos de Google Ads.";
+const GOOGLE_ADS_ONLY_NOTE = "No disponible en países con datos de Google Ads.";
 
 /** The settings most people leave at their defaults. They apply to the next search. */
 export function SearchOptions({
@@ -76,8 +75,8 @@ export function SearchOptions({
                   className="o-btn o-btn-quiet"
                   aria-label={
                     changedCount > 0
-                      ? `Search options, ${changedCount} changed`
-                      : "Search options"
+                      ? `Opciones de búsqueda, ${changedCount} cambiadas`
+                      : "Opciones de búsqueda"
                   }
                 />
               }
@@ -90,17 +89,19 @@ export function SearchOptions({
             </PopoverTrigger>
             <PopoverContent align="end" sideOffset={10} className="o-pop gap-0">
               <div className="o-pop-h">
-                <b>Search options</b>
-                <span>Apply to your next search</span>
+                <b>Opciones de búsqueda</b>
+                <span>Se aplican en tu próxima búsqueda</span>
               </div>
 
               <div className="o-pop-field">
-                <span className="o-pop-label">Keyword ideas to fetch</span>
+                <span className="o-pop-label">
+                  Ideas de palabras clave que obtener
+                </span>
                 <controlsForm.Field name="resultLimit">
                   {(field) => (
                     <Seg
                       block
-                      label="Keyword ideas to fetch"
+                      label="Ideas de palabras clave que obtener"
                       value={field.state.value}
                       onChange={(limit) => field.handleChange(limit)}
                       options={RESULT_LIMITS.map((limit) => ({
@@ -114,7 +115,8 @@ export function SearchOptions({
 
               <div className="o-pop-field">
                 <span className="o-pop-label" id={`${clickstreamId}-source`}>
-                  Keyword source{labs ? "" : ` · ${GOOGLE_ADS_ONLY_NOTE}`}
+                  Origen de las palabras clave
+                  {labs ? "" : ` · ${GOOGLE_ADS_ONLY_NOTE}`}
                 </span>
                 <controlsForm.Field name="mode">
                   {(field) => (
@@ -160,8 +162,8 @@ export function SearchOptions({
                       !labs
                         ? GOOGLE_ADS_ONLY_NOTE
                         : local
-                          ? "Not available for local results."
-                          : "Google reports one combined volume for similar keywords. This estimates each keyword's own. Uses 2× the credits."
+                          ? "No disponible para resultados locales."
+                          : "Google da un único volumen combinado para palabras clave similares. Esto estima el de cada una. Consume el doble de créditos."
                     }
                     // The saved choice returns when the option applies again.
                     checked={labs && !local && field.state.value}
@@ -172,10 +174,10 @@ export function SearchOptions({
               </controlsForm.Field>
               <ToggleRow
                 id={groupId}
-                label="Group similar keywords"
+                label="Agrupar palabras clave similares"
                 help={
                   labs
-                    ? "Keywords that share one reported volume sit under the first of them."
+                    ? "Las palabras clave que comparten volumen se agrupan bajo la primera."
                     : GOOGLE_ADS_ONLY_NOTE
                 }
                 checked={labs && groupKeywords}

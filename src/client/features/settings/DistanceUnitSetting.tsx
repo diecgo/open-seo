@@ -7,8 +7,8 @@ import { distanceUnitQueryOptions } from "./distanceUnitQueries";
 import { Row } from "./optic/layout";
 
 const UNIT_OPTIONS = [
-  { value: DistanceUnit.Mi, label: "Miles" },
-  { value: DistanceUnit.Km, label: "Kilometers" },
+  { value: DistanceUnit.Mi, label: "Millas" },
+  { value: DistanceUnit.Km, label: "Kilómetros" },
 ];
 
 export function DistanceUnitSetting() {
@@ -19,17 +19,18 @@ export function DistanceUnitSetting() {
     onSuccess: (_, unit) => {
       queryClient.setQueryData(distanceUnitQueryOptions().queryKey, unit);
       toast.success(
-        `Distances now show in ${unit === DistanceUnit.Mi ? "miles" : "kilometers"}`,
+        `Ahora las distancias se muestran en ${unit === DistanceUnit.Mi ? "millas" : "kilómetros"}`,
       );
     },
-    onError: () => toast.error("We couldn't save your distance unit."),
+    onError: () =>
+      toast.error("No hemos podido guardar tu unidad de distancia."),
   });
 
   return (
-    <Row label="Distances">
+    <Row label="Distancias">
       {query.data ? (
         <Seg
-          label="Distance unit"
+          label="Unidad de distancia"
           options={UNIT_OPTIONS.map((option) => ({
             ...option,
             disabled: save.isPending,

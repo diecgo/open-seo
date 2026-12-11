@@ -93,7 +93,7 @@ export function TrackerTrackingFields({
                 )}
               </TooltipTrigger>
               <TooltipContent>
-                {capability.label} can't collect answers in {country}.
+                {capability.label} no puede recopilar respuestas en {country}.
               </TooltipContent>
             </Tooltip>
           );

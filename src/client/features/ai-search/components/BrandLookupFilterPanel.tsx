@@ -42,20 +42,20 @@ export function BrandLookupFilterPanel({
   return (
     <>
       <div className="o-pop-h">
-        <b>Filter {noun.title}</b>
-        <span>Applies when you close</span>
+        <b>Filtrar {noun.title}</b>
+        <span>Se aplica al cerrar</span>
       </div>
       <div className="o-filter-body">
         <div className="o-fgroup">
           <div className="o-terms">
             <label>
-              <span>Include words</span>
+              <span>Incluir palabras</span>
               <span className="o-field">
                 <MagnifyingGlassIcon aria-hidden />
                 <input
                   value={values.include}
                   placeholder={placeholders.include}
-                  aria-label="Include words, separated by commas"
+                  aria-label="Incluir palabras, separadas por comas"
                   onChange={(event) =>
                     onChange({ include: event.target.value })
                   }
@@ -63,13 +63,13 @@ export function BrandLookupFilterPanel({
               </span>
             </label>
             <label>
-              <span>Exclude words</span>
+              <span>Excluir palabras</span>
               <span className="o-field">
                 <MinusIcon aria-hidden />
                 <input
                   value={values.exclude}
                   placeholder={placeholders.exclude}
-                  aria-label="Exclude words, separated by commas"
+                  aria-label="Excluir palabras, separadas por comas"
                   onChange={(event) =>
                     onChange({ exclude: event.target.value })
                   }
@@ -98,7 +98,7 @@ export function BrandLookupFilterPanel({
                   ? formatPlatformLabel(
                       values.platform === "google" ? "google" : "chat_gpt",
                     )
-                  : "Any"}
+                  : "Cualquiera"}
               </span>
             </div>
             <Seg
@@ -133,10 +133,10 @@ export function BrandLookupFilterPanel({
           onClick={onApply}
         >
           {shown === 0
-            ? `No ${noun.many} match`
+            ? `No hay ${noun.many} que coincidan`
             : shown === total
-              ? `Show all ${fmtInt(shown)} ${shown === 1 ? noun.one : noun.many}`
-              : `Show ${fmtInt(shown)} of ${fmtInt(total)} ${noun.many}`}
+              ? `Mostrar ${fmtInt(shown)} ${shown === 1 ? noun.one : noun.many}`
+              : `Mostrar ${fmtInt(shown)} de ${fmtInt(total)} ${noun.many}`}
         </button>
       </div>
     </>

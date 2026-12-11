@@ -174,22 +174,22 @@ function Body({
   if (statusQuery.isError) {
     return (
       <LoadError
-        title="Couldn't open this audit"
-        message={errorText(statusQuery.error, "It may have been deleted.")}
+        title="No se ha podido abrir esta auditoría"
+        message={errorText(statusQuery.error, "Puede que se haya eliminado.")}
         retrying={statusQuery.isFetching}
         onRetry={() => void statusQuery.refetch()}
       />
     );
   }
-  if (!status) return <OpeningPanel label="Opening the audit" />;
+  if (!status) return <OpeningPanel label="Abriendo la auditoría" />;
   if (isRunning) return <RunningView projectId={projectId} status={status} />;
   if (resultsQuery.isError) {
     return (
       <LoadError
-        title="Couldn't load the results"
+        title="No se han podido cargar los resultados"
         message={errorText(
           resultsQuery.error,
-          "Something went wrong. Try again in a moment.",
+          "Algo ha fallado. Vuelve a intentarlo en un momento.",
         )}
         retrying={resultsQuery.isFetching}
         onRetry={() => void resultsQuery.refetch()}
@@ -197,7 +197,7 @@ function Body({
     );
   }
   const data = resultsQuery.data;
-  if (!data) return <OpeningPanel label="Loading the results" />;
+  if (!data) return <OpeningPanel label="Cargando los resultados" />;
 
   // A failed audit keeps the pages it crawled before it stopped.
   if (isFailed && data.pageCount === 0) {
@@ -256,7 +256,7 @@ function AuditPromptButton({
   return (
     <CopyPromptButton
       build={build}
-      title="Copy a prompt for your AI coding agent to fix this audit's issues"
+      title="Copia un prompt para que tu agente de IA de programación corrija los problemas de esta auditoría"
     />
   );
 }
@@ -278,7 +278,7 @@ function RerunButton({
       type="button"
       className="o-btn o-btn-secondary o-sm"
       disabled={rerun.isPending}
-      title="Start a new audit with the same settings"
+      title="Lanza una nueva auditoría con la misma configuración"
       onClick={() => rerun.mutate()}
     >
       {rerun.isPending ? (
@@ -286,7 +286,7 @@ function RerunButton({
       ) : (
         <ArrowClockwiseIcon aria-hidden />
       )}
-      <span className="o-t">Run again</span>
+      <span className="o-t">Volver a lanzar</span>
     </button>
   );
 }
@@ -355,16 +355,16 @@ function FailedEmpty({
       <SectionMessage
         icon={WarningIcon}
         tone="bad"
-        title="This audit stopped before it crawled any pages"
+        title="Esta auditoría se detuvo antes de rastrear ninguna página"
         actions={<RerunButton projectId={projectId} data={data} />}
       >
-        Run it again, or email{" "}
+        Vuelve a lanzarla o escribe a{" "}
         <a className="o-link" href={`mailto:${SUPPORT_EMAIL}`}>
           {SUPPORT_EMAIL}
         </a>{" "}
-        if this keeps happening.
+        si sigue pasando.
         {status.errorCode ? (
-          <span className="o-err-code">Code: {status.errorCode}</span>
+          <span className="o-err-code">Código: {status.errorCode}</span>
         ) : null}
       </SectionMessage>
     </section>

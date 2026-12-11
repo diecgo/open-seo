@@ -37,14 +37,14 @@ export function SummaryTiles({ deck }: { deck: WrappedDeckData }) {
     tiles.push(
       <Tile
         key="top10"
-        label="In the top 10"
+        label="En el top 10"
         value={fmtInt(rankings.top10Now)}
         change={describeChange(rankings.top10Now, rankings.top10Before)}
         spark={top10Series(rankings)}
       />,
       <Tile
         key="climbed"
-        label="Keywords ranking higher"
+        label="Palabras clave que suben"
         value={fmtInt(rankings.improved)}
       >
         <span className="wr-ratio" aria-hidden>
@@ -58,7 +58,7 @@ export function SummaryTiles({ deck }: { deck: WrappedDeckData }) {
             style={{ flexGrow: rankings.compared - rankings.improved }}
           />
         </span>
-        <small>of {fmtInt(rankings.compared)} tracked</small>
+        <small>de {fmtInt(rankings.compared)} con seguimiento</small>
       </Tile>,
     );
   }
@@ -67,7 +67,7 @@ export function SummaryTiles({ deck }: { deck: WrappedDeckData }) {
     tiles.push(
       <Tile
         key="activity"
-        label="Actions in OpenSEO"
+        label="Acciones en OpenSEO"
         value={fmtInt(activityTotal(activity))}
         spark={weeklyActivity(activity, deck.period)}
       />,

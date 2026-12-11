@@ -26,7 +26,7 @@ export function EditAccessModal({
       setMemberAccess({ data: { memberId: member.id, projectIds } }),
     onSuccess: () => {
       captureClientEvent("team:member_access_change");
-      toast.success("Access updated");
+      toast.success("Acceso actualizado");
       onSaved();
       onClose();
     },
@@ -41,7 +41,7 @@ export function EditAccessModal({
 
   return (
     <GlassDialog
-      title="Edit access"
+      title="Editar acceso"
       description={
         <span data-ph-mask>{member.user.name || member.user.email}</span>
       }
@@ -64,7 +64,7 @@ export function EditAccessModal({
               onClick={onClose}
               disabled={saveMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Btn>
             <form.Subscribe
               selector={(state) => [
@@ -79,7 +79,7 @@ export function EditAccessModal({
                   disabled={noProjectsPicked}
                   pending={isSubmitting}
                 >
-                  Save
+                  Guardar
                 </Btn>
               )}
             </form.Subscribe>

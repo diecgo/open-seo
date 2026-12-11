@@ -63,7 +63,7 @@ export function ResultsBody({
     return (
       <Message
         tone="warn"
-        title="Too many filters for one request"
+        title="Demasiados filtros para una sola petición"
         text={status.budgetError}
         actions={
           <button
@@ -71,14 +71,14 @@ export function ResultsBody({
             className="o-btn o-btn-secondary o-sm"
             onClick={openFilters}
           >
-            Edit filters
+            Editar filtros
           </button>
         }
       />
     );
   }
   if (status.loading) {
-    return <GhostRows tab={tab} label={`Loading ${noun.many}`} />;
+    return <GhostRows tab={tab} label={`Cargando ${noun.many}`} />;
   }
   const outOfCredits = getErrorCode(status.error) === "INSUFFICIENT_CREDITS";
   const retry = status.onRetry ? (
@@ -103,8 +103,8 @@ export function ResultsBody({
         tone={outOfCredits ? "warn" : "bad"}
         title={
           outOfCredits
-            ? "You're out of credits"
-            : `Couldn't load the ${noun.many}`
+            ? "Te has quedado sin créditos"
+            : `No se han podido cargar los resultados`
         }
         text={status.errorMessage}
         actions={outOfCredits ? <GetCreditsButton /> : retry}
@@ -115,8 +115,8 @@ export function ResultsBody({
     return filtered ? (
       <Message
         icon={MagnifyingGlassMinusIcon}
-        title={`No ${noun.many} match these filters`}
-        text="Try a wider range or fewer words."
+        title={`No hay ${noun.many} que coincidan con estos filtros`}
+        text="Prueba con un rango más amplio o con menos palabras."
         actions={
           <>
             <button
@@ -124,14 +124,14 @@ export function ResultsBody({
               className="o-btn o-btn-secondary o-sm"
               onClick={openFilters}
             >
-              Edit filters
+              Editar filtros
             </button>
             <button
               type="button"
               className="o-btn o-btn-quiet o-sm"
               onClick={onClearFilters}
             >
-              Clear all filters
+              Borrar todos los filtros
             </button>
           </>
         }
@@ -139,26 +139,26 @@ export function ResultsBody({
     ) : spamHidden ? (
       <Message
         icon={MagnifyingGlassMinusIcon}
-        title={`No ${noun.many} without likely spam`}
-        text={`Links with a spam score of ${DEFAULT_BACKLINKS_SPAM_THRESHOLD} or more are hidden.`}
+        title={`No hay ${noun.many} sin posible spam`}
+        text={`Se ocultan los enlaces con una puntuación de spam de ${DEFAULT_BACKLINKS_SPAM_THRESHOLD} o más.`}
         actions={
           <button
             type="button"
             className="o-btn o-btn-secondary o-sm"
             onClick={onShowSpam}
           >
-            Show likely spam
+            Mostrar posible spam
           </button>
         }
       />
     ) : (
       <Message
         icon={MagnifyingGlassMinusIcon}
-        title={`No ${noun.many} found`}
+        title={`No se han encontrado ${noun.many}`}
         text={
           tab === "pages"
-            ? "No page on this site has links from other sites yet."
-            : "The crawler hasn't found links to this site yet. New sites can take a few weeks to show up."
+            ? "Ninguna página de este sitio tiene aún enlaces desde otros sitios."
+            : "El rastreador aún no ha encontrado enlaces a este sitio. Los sitios nuevos pueden tardar unas semanas en aparecer."
         }
       />
     );
@@ -250,13 +250,13 @@ export function ResultsFooter({
   return (
     <footer className="o-res-foot">
       <span className="bl-foot-count o-tnum">
-        {refreshing ? <Spinner size="xs" label="Updating" /> : null}
+        {refreshing ? <Spinner size="xs" label="Actualizando" /> : null}
         {shown === 0
           ? totalCount != null
             ? `${fmtInt(totalCount)} ${plural(totalCount, noun)}`
             : ""
           : totalCount != null && totalCount > shown
-            ? `${fmtInt(start)}–${fmtInt(end)} of ${fmtInt(totalCount)} ${noun.many}`
+            ? `${fmtInt(start)}–${fmtInt(end)} de ${fmtInt(totalCount)} ${noun.many}`
             : totalCount == null && (hasMore || page > 1)
               ? `${fmtInt(start)}–${fmtInt(end)} ${noun.many}`
               : `${fmtInt(shown)} ${plural(shown, noun)}`}
@@ -264,7 +264,7 @@ export function ResultsFooter({
       <div className="o-right">
         {showSizes ? (
           <>
-            <span>Rows</span>
+            <span>Filas</span>
             <Seg
               size="sm"
               label="Filas por página"

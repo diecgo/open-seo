@@ -90,7 +90,7 @@ export function ScheduleField({
                 className="o-ws-link"
                 onClick={() => setShowScheduleTime(true)}
               >
-                change
+                cambiar
               </button>
             </>
           )}
@@ -135,7 +135,7 @@ export function ScheduleField({
             />
           </div>
           <FieldDescription>
-            In your local timezone: {browserTimeZoneLabel()}
+            En tu zona horaria local: {browserTimeZoneLabel()}
           </FieldDescription>
         </>
       )}

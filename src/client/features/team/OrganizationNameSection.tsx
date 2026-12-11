@@ -12,7 +12,7 @@ import { authClient } from "@/lib/auth-client";
 import { hasOrgPermission } from "@/lib/org-permissions";
 
 const nameSchema = z.object({
-  name: z.string().trim().min(1, "Enter an organization name."),
+  name: z.string().trim().min(1, "Introduce un nombre de organización."),
 });
 
 /** The active organization's name, for owners and admins to change. */
@@ -49,7 +49,8 @@ function NameForm({
       });
       if (result.error) {
         throw new Error(
-          result.error.message || "Failed to rename the organization",
+          result.error.message ||
+            "No se ha podido cambiar el nombre de la organización",
         );
       }
     },
@@ -57,7 +58,7 @@ function NameForm({
       await queryClient.invalidateQueries({
         queryKey: organizationContextQueryOptions().queryKey,
       });
-      toast.success("Organization renamed");
+      toast.success("Nombre de la organización cambiado");
     },
   });
 

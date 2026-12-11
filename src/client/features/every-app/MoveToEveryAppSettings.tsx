@@ -40,8 +40,8 @@ export function MoveToEveryAppSettings() {
         label="Pasar a Every App"
         description={
           <>
-            Get team sign-in and all your apps in one place. Every project,
-            history and chat moves over intact.{" "}
+            Inicio de sesión para tu equipo y todas tus apps en un solo sitio.
+            Todos los proyectos, el historial y los chats pasan intactos.{" "}
             <a
               className="o-ws-link"
               href="https://everyapp.com/docs/apps/openseo"
@@ -77,7 +77,7 @@ function MoveDialog({ onClose }: { onClose: () => void }) {
   return (
     <GlassDialog
       title="Pasar a Every App"
-      description="Copies your projects and their history to OpenSEO on your Gateway. Nothing is removed here."
+      description="Copia tus proyectos y su historial al OpenSEO de tu Gateway. Aquí no se elimina nada."
       // A click outside or Escape mustn't stop a move halfway.
       busy={moving}
       onClose={close}
@@ -136,7 +136,7 @@ function GatewaySetupSteps({ onReady }: { onReady: () => void }) {
       <Step title="Crea tu Gateway">
         <CommandBlock command="everyapp setup" />
         <p>
-          Needs{" "}
+          Necesita{" "}
           <a
             className="o-ws-link"
             href="https://dash.cloudflare.com/"
@@ -148,7 +148,7 @@ function GatewaySetupSteps({ onReady }: { onReady: () => void }) {
           y un dominio en Cloudflare DNS.
         </p>
       </Step>
-      <Step title="Come back here">
+      <Step title="Vuelve aquí">
         <Btn size="sm" className="o-ws-fit" onClick={onReady}>
           Mi Gateway está listo
         </Btn>
@@ -209,7 +209,7 @@ function MoveSteps({
 
 const PHASE_LABELS: Record<MovePhase, string> = {
   [MovePhase.Data]: "Pasando proyectos e historial",
-  [MovePhase.Chats]: "Moving Sam chats",
+  [MovePhase.Chats]: "Pasando los chats de Sam",
   [MovePhase.Files]: "Pasando archivos de auditorías y exportaciones",
 };
 
@@ -228,7 +228,7 @@ function MoveProgress({
         <span>{PHASE_LABELS[state.phase]}</span>
         {files ? (
           <span className="o-ws-faint o-tnum">
-            {state.done.toLocaleString()} files
+            {state.done.toLocaleString("es-ES")} archivos
           </span>
         ) : null}
       </div>
@@ -243,7 +243,9 @@ function MoveProgress({
       >
         <i style={share == null ? undefined : { width: `${share}%` }} />
       </div>
-      <p className="o-ws-faint">Mantén esta página abierta hasta que termine.</p>
+      <p className="o-ws-faint">
+        Mantén esta página abierta hasta que termine.
+      </p>
     </div>
   );
 }
@@ -254,15 +256,16 @@ function MoveDone({ origin }: { origin: string }) {
       <Note tone="ok">Tus datos ya están en Every App.</Note>
       <ul className="o-ws-bullets">
         <li>
-          Allí cada persona tendrá que volver a conectar Google para Search Console y Analytics.
+          Allí cada persona tendrá que volver a conectar Google para Search
+          Console y Analytics.
         </li>
         <li>
-          This install still runs scheduled checks. Turn it off once you're
-          happy with the move, or they'll run twice.
+          Esta instalación sigue ejecutando comprobaciones programadas. Apágala
+          cuando estés contento con la migración, o se ejecutarán dos veces.
         </li>
       </ul>
       <a className="o-ws-link" href={origin} target="_blank" rel="noreferrer">
-        Open OpenSEO on your Gateway
+        Abrir OpenSEO en tu Gateway
         <ArrowUpRightIcon aria-hidden />
       </a>
     </div>

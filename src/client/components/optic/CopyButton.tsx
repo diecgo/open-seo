@@ -36,7 +36,7 @@ export function CopyButton({
   value,
   successMessage,
   label = "Copiar",
-  loadFailed = "Couldn't load the text to copy. Try again.",
+  loadFailed = "No se ha podido cargar el texto para copiar. Vuelve a intentarlo.",
   variant = "secondary",
   size = "sm",
   iconOnly = false,
@@ -82,7 +82,9 @@ export function CopyButton({
           )
         : false;
       setState("idle");
-      toast.error(buildFailed ? loadFailed : "Couldn't copy to the clipboard");
+      toast.error(
+        buildFailed ? loadFailed : "No se ha podido copiar al portapapeles",
+      );
       return;
     }
     toast.success(successMessage);

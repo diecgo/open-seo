@@ -46,7 +46,7 @@ export function LaunchView({
         head={
           <PageHead
             title="Auditoría del sitio"
-            description="Crawl a site for broken pages, weak titles and pages search engines can't index, then fix the worst first."
+            description="Rastrea un sitio en busca de páginas rotas, títulos flojos y páginas que los buscadores no pueden indexar, y corrige primero lo más grave."
           />
         }
         band={<LaunchBar controller={controller} inputRef={inputRef} />}
@@ -88,7 +88,7 @@ function LargeCrawlDialog({
       title={
         priced
           ? `¿Renderizar hasta ${pageCount} páginas?`
-          : `Crawl up to ${pageCount} pages?`
+          : `¿Rastrear hasta ${pageCount} páginas?`
       }
       confirmLabel="Lanzar auditoría"
       tone="default"
@@ -103,8 +103,8 @@ function LargeCrawlDialog({
       }
     >
       {priced
-        ? `${RENDERING_COST_NOTE} Rendered audits can take longer than regular audits.`
-        : "A large audit can take a while. It keeps running if you leave this page."}
+        ? `${RENDERING_COST_NOTE} Las auditorías renderizadas pueden tardar más que las normales.`
+        : "Una auditoría grande puede tardar un rato. Sigue en marcha aunque salgas de esta página."}
     </ConfirmAction>
   );
 }

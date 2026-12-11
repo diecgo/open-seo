@@ -83,7 +83,9 @@ export function ImportKeywordsDialog({
     },
     onSuccess: (count) => {
       onClose();
-      toast.success(`Imported ${count} keyword${count === 1 ? "" : "s"}`);
+      toast.success(
+        `${count === 1 ? "Importada" : "Importadas"} ${count} ${count === 1 ? "palabra clave" : "palabras clave"}`,
+      );
     },
     // Saved chunks stay saved when a later step fails, so refresh either way.
     onSettled: () =>
@@ -94,7 +96,7 @@ export function ImportKeywordsDialog({
   const keywords = parseKeywordList(text);
   const tooMany = keywords.length > MAX_IMPORT_KEYWORDS;
   const canImport = !pending && keywords.length > 0 && !tooMany;
-  const noun = keywords.length === 1 ? "keyword" : "keywords";
+  const noun = keywords.length === 1 ? "palabra clave" : "palabras clave";
 
   return (
     <Dialog
@@ -112,14 +114,15 @@ export function ImportKeywordsDialog({
             Importar palabras clave
           </DialogTitle>
           <DialogDescription className="o-dialog-body">
-            Paste one keyword per line, or a CSV with keywords in the first
-            column. They’re saved for this project’s country and language.
+            Pega una palabra clave por línea o un CSV con las palabras clave en
+            la primera columna. Se guardan con el país y el idioma de este
+            proyecto.
           </DialogDescription>
         </div>
         <div className="o-sk-form">
           <div className="o-sk-form-field">
             <label className="o-sk-label" htmlFor={listId}>
-              Keywords
+              Palabras clave
             </label>
             <textarea
               id={listId}
@@ -127,22 +130,24 @@ export function ImportKeywordsDialog({
               rows={8}
               value={text}
               onChange={(event) => setText(event.target.value)}
-              placeholder={"best running shoes\nrunning shoes for flat feet"}
+              placeholder={
+                "mejores zapatillas de running\nzapatillas para pie plano"
+              }
             />
             <p
               className={tooMany ? "o-sk-field-hint o-bad" : "o-sk-field-hint"}
               aria-live="polite"
             >
               {tooMany
-                ? `${fmtInt(keywords.length)} keywords. Import up to ${fmtInt(MAX_IMPORT_KEYWORDS)} at a time.`
+                ? `${fmtInt(keywords.length)} palabras clave. Importa hasta ${fmtInt(MAX_IMPORT_KEYWORDS)} cada vez.`
                 : keywords.length === 0
-                  ? "Duplicates and a “keyword” header row are skipped."
-                  : `${fmtInt(keywords.length)} ${noun} to import`}
+                  ? "Se omiten los duplicados y la fila de cabecera «keyword»."
+                  : `${fmtInt(keywords.length)} ${noun} para importar`}
             </p>
           </div>
           <div className="o-sk-form-field">
             <label className="o-sk-label" htmlFor={tagId}>
-              Tag <span className="o-sk-optional">optional</span>
+              Etiqueta <span className="o-sk-optional">opcional</span>
             </label>
             <span className="o-field">
               <input
@@ -150,17 +155,17 @@ export function ImportKeywordsDialog({
                 value={tag}
                 maxLength={64}
                 onChange={(event) => setTag(event.target.value)}
-                placeholder="Client list"
+                placeholder="Lista del cliente"
               />
             </span>
           </div>
           <div className="o-toggle-row o-sk-toggle">
             <label htmlFor={statsId}>
-              <b>Fetch volume, difficulty and CPC now</b>
+              <b>Obtener ahora volumen, dificultad y CPC</b>
               <small id={statsNoteId}>
                 {fetchStats
-                  ? "Uses credits for each keyword."
-                  : "They’re saved without numbers until you update stats."}
+                  ? "Consume créditos por cada palabra clave."
+                  : "Se guardan sin datos hasta que actualices las métricas."}
               </small>
             </label>
             <Switch
@@ -178,7 +183,7 @@ export function ImportKeywordsDialog({
             disabled={pending}
             onClick={onClose}
           >
-            Cancel
+            Cancelar
           </button>
           <button
             type="button"
@@ -194,9 +199,9 @@ export function ImportKeywordsDialog({
           >
             {pending ? <Spinner size="xs" /> : null}
             {pending
-              ? "Importing"
+              ? "Importando"
               : keywords.length > 0 && !tooMany
-                ? `Import ${fmtInt(keywords.length)} ${noun}`
+                ? `Importar ${fmtInt(keywords.length)} ${noun}`
                 : "Importar"}
           </button>
         </div>

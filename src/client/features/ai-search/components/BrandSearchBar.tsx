@@ -98,7 +98,7 @@ export function BrandSearchBar({
     <form
       noValidate
       role="search"
-      aria-label="Brand lookup"
+      aria-label="Búsqueda de marca"
       onSubmit={onSubmit}
     >
       <div
@@ -114,8 +114,8 @@ export function BrandSearchBar({
             maxLength={BRAND_LOOKUP_MAX_INPUT_LENGTH}
             placeholder={
               isMobile
-                ? "A brand or domain"
-                : "Enter a brand name or domain, like ahrefs.com"
+                ? "Una marca o un dominio"
+                : "Introduce una marca o un dominio, como ahrefs.com"
             }
             aria-label="Marca o dominio"
             aria-invalid={queryError || undefined}
@@ -147,14 +147,14 @@ export function BrandSearchBar({
             className="bl-cost o-tnum"
             title={
               competitors.length > 0
-                ? `Estimated cost: $${LOOKUP_COST_USD.toFixed(2)} for the lookup, plus about $${COMPETITOR_COST_USD.toFixed(2)} to compare competitors.`
-                : `Estimated cost of one lookup. Comparing competitors adds about $${COMPETITOR_COST_USD.toFixed(2)}.`
+                ? `Coste estimado: $${LOOKUP_COST_USD.toFixed(2)} por la búsqueda, más unos $${COMPETITOR_COST_USD.toFixed(2)} por comparar competidores.`
+                : `Coste estimado de una búsqueda. Comparar competidores añade unos $${COMPETITOR_COST_USD.toFixed(2)}.`
             }
           >
-            Est. ${cost.toFixed(2)}
+            Aprox. ${cost.toFixed(2)}
           </span>
           <button type="submit" className="o-btn o-btn-primary">
-            Search
+            Buscar
           </button>
         </div>
       </div>
@@ -166,7 +166,7 @@ export function BrandSearchBar({
       ) : (
         // Phones have no room for the estimate in the bar.
         <p className="o-search-note bl-cost-note o-tnum">
-          Estimated cost ${cost.toFixed(2)}
+          Coste estimado ${cost.toFixed(2)}
         </p>
       )}
     </form>
@@ -195,7 +195,7 @@ function ScopeMenu({
           <button
             type="button"
             className="o-btn o-btn-quiet pe-chip bl-scope"
-            aria-label={`Scope: ${RESEARCH_SCOPE_LABELS[value]}`}
+            aria-label={`Ámbito: ${RESEARCH_SCOPE_LABELS[value]}`}
             title={disabledReason}
           />
         }
@@ -209,9 +209,9 @@ function ScopeMenu({
         className="o-pop pe-pop gap-0"
       >
         <div className="o-pop-h">
-          <b>Scope</b>
+          <b>Ámbito</b>
         </div>
-        <div className="o-radio-list" role="radiogroup" aria-label="Scope">
+        <div className="o-radio-list" role="radiogroup" aria-label="Ámbito">
           {RESEARCH_SCOPES.map((scope) => (
             <button
               key={scope}
@@ -310,15 +310,17 @@ function CompetitorsField({
               )}
               aria-label={
                 set
-                  ? `Competitors: ${value.join(", ")}`
-                  : "Add competitors to compare"
+                  ? `Competidores: ${value.join(", ")}`
+                  : "Añadir competidores para comparar"
               }
               title={set ? value.join(", ") : undefined}
             />
           }
         >
           <UsersIcon aria-hidden />
-          <span className="pe-chip-text">{set ? value[0] : "Competidores"}</span>
+          <span className="pe-chip-text">
+            {set ? value[0] : "Competidores"}
+          </span>
           {value.length > 1 ? (
             <span className="bl-chip-more o-tnum">+{value.length - 1}</span>
           ) : null}
@@ -330,9 +332,9 @@ function CompetitorsField({
           className="o-pop pe-pop bl-comp-pop gap-0"
         >
           <div className="o-pop-h">
-            <b>Compare with competitors</b>
+            <b>Comparar con competidores</b>
             <span className="o-tnum">
-              {value.length} of {MAX_COMPETITORS}
+              {value.length} de {MAX_COMPETITORS}
             </span>
           </div>
           {set ? (
@@ -345,7 +347,7 @@ function CompetitorsField({
                   <button
                     type="button"
                     className="o-x"
-                    aria-label={`Remove ${name}`}
+                    aria-label={`Quitar ${name}`}
                     onClick={() =>
                       onChange(value.filter((item) => item !== name))
                     }
@@ -369,8 +371,8 @@ function CompetitorsField({
                 disabled={full}
                 placeholder={
                   full
-                    ? "That's the most one lookup compares"
-                    : "A brand or domain, then Enter"
+                    ? "Es el máximo que compara una búsqueda"
+                    : "Una marca o un dominio y pulsa Intro"
                 }
                 autoComplete="off"
                 spellCheck={false}
@@ -398,12 +400,12 @@ function CompetitorsField({
               />
             </label>
             <p className="pe-pop-hint">
-              Adds about ${COMPETITOR_COST_USD.toFixed(2)} to the lookup.
+              Añade unos ${COMPETITOR_COST_USD.toFixed(2)} a la búsqueda.
             </p>
           </div>
           {picks.length > 0 && !full ? (
             <div className="o-pop-field">
-              <span className="o-pop-label">Competitors you track</span>
+              <span className="o-pop-label">Competidores que sigues</span>
               <div className="pe-picks">
                 {picks.map((name) => (
                   <button
@@ -424,7 +426,7 @@ function CompetitorsField({
         <button
           type="button"
           className="o-clear"
-          aria-label="Clear competitors"
+          aria-label="Borrar competidores"
           onClick={() => onChange([])}
         >
           <XIcon aria-hidden />

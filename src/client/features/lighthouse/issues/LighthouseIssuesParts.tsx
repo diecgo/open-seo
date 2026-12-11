@@ -153,7 +153,7 @@ export function LighthouseIssueList({
 }) {
   if (isLoading) {
     return (
-      <ul className="o-lh-list" aria-busy aria-label="Loading issues">
+      <ul className="o-lh-list" aria-busy aria-label="Cargando problemas">
         {[52, 38, 60, 44, 30].map((width, index) => (
           <li key={index} className="o-lh-item" aria-hidden>
             <div className="o-lh-row o-lh-ghost">
@@ -169,10 +169,10 @@ export function LighthouseIssueList({
     return (
       <SectionMessage
         icon={FileDashedIcon}
-        title="No issue details saved"
+        title="No se ha guardado el detalle de los problemas"
         divider
       >
-        Run the audit again to see them.
+        Vuelve a lanzar la auditoría para verlos.
       </SectionMessage>
     );
   }
@@ -180,13 +180,13 @@ export function LighthouseIssueList({
     return (
       <SectionMessage
         icon={CheckCircleIcon}
-        title="Nothing to fix here"
+        title="Aquí no hay nada que corregir"
         divider
       />
     );
   }
   return (
-    <ul className="o-lh-list" aria-label="Lighthouse issues">
+    <ul className="o-lh-list" aria-label="Problemas de Lighthouse">
       {issues.map((issue, issueIndex) => (
         <LighthouseIssueRow
           key={`${issue.category}-${issue.auditKey}-${issueIndex}`}

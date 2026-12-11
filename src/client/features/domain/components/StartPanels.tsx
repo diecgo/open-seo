@@ -24,22 +24,22 @@ const MAX_COMPETITORS = 3;
 const WHAT_YOU_GET = [
   {
     icon: TrendUpIcon,
-    title: "Organic traffic",
-    note: "Estimated visits a month from Google, and how many keywords rank",
+    title: "Tráfico orgánico",
+    note: "Visitas estimadas al mes desde Google y cuántas palabras clave posicionan",
   },
   {
     icon: KeyIcon,
     title: "Mejores palabras clave",
-    note: "Each keyword's rank, traffic, volume and ranking page",
+    note: "Posición, tráfico, volumen y página posicionada de cada palabra clave",
   },
   {
     icon: FileTextIcon,
-    title: "Top pages",
-    note: "The pages that bring the most traffic, and their keywords",
+    title: "Páginas principales",
+    note: "Las páginas que más tráfico traen y sus palabras clave",
   },
 ];
 
-const relative = new Intl.RelativeTimeFormat("en", {
+const relative = new Intl.RelativeTimeFormat("es-ES", {
   numeric: "auto",
   style: "short",
 });
@@ -106,7 +106,7 @@ export function StartPanels({
             ) : (
               <MagnifyingGlassIcon aria-hidden />
             )}
-            {hasHistory ? "Búsquedas recientes" : "What a lookup shows"}
+            {hasHistory ? "Búsquedas recientes" : "Qué muestra una búsqueda"}
           </h2>
         </div>
         {hasHistory ? (
@@ -139,7 +139,7 @@ export function StartPanels({
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn o-remove"
-                  aria-label={`Remove ${item.domain} from recent searches`}
+                  aria-label={`Quitar ${item.domain} de las búsquedas recientes`}
                   onClick={() => onRemoveHistory(item.timestamp)}
                 >
                   <XIcon aria-hidden />
@@ -173,7 +173,7 @@ export function StartPanels({
               id="dom-suggested-title"
             >
               <SparkleIcon aria-hidden />
-              Your site and competitors
+              Tu web y competidores
             </h2>
           </div>
           <ul className="o-tiles">

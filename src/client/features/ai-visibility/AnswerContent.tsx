@@ -76,8 +76,8 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
           <p className="o-notice av-notice av-notice-flat" role="status">
             <InfoIcon aria-hidden />
             <span>
-              {aiNoAnswerLabel(observation.engine)}. This collection is left out
-              of visibility rates.
+              {aiNoAnswerLabel(observation.engine)}. Esta recopilación no se
+              tiene en cuenta en los porcentajes de visibilidad.
             </span>
           </p>
         ) : null}
@@ -95,7 +95,7 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
           <p className="o-notice av-notice av-notice-flat" role="status">
             <WarningIcon aria-hidden />
             <span>
-              This answer was cut short. What it shows may be incomplete.
+              Esta respuesta se cortó. Puede que lo que muestra esté incompleto.
             </span>
           </p>
         ) : null}
@@ -112,8 +112,8 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
             <p className="av-plain">{answer.answerText}</p>
           ) : observation.answerStatus === "no_answer" ? null : (
             <p className="av-none">
-              No answer text was captured. That doesn't count against your
-              brand.
+              No se capturó el texto de la respuesta. Eso no cuenta en contra de
+              tu marca.
             </p>
           )}
         </div>
@@ -122,9 +122,9 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
         <aside className="av-evidence" aria-label="Datos de la respuesta">
           <section aria-labelledby="av-ans-brands">
             <h3 className="av-ev-h" id="av-ans-brands">
-              Brands in this answer
+              Marcas en esta respuesta
               <span className="o-hint">
-                {mentioned.length} of {observation.brands.length} mentioned
+                {mentioned.length} de {observation.brands.length} mencionadas
               </span>
             </h3>
             {brands.length ? (
@@ -147,12 +147,14 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
                 ))}
               </ul>
             ) : (
-              <p className="av-ev-empty">No brand results were captured.</p>
+              <p className="av-ev-empty">
+                No se capturaron resultados de marcas.
+              </p>
             )}
           </section>
           <section aria-labelledby="av-ans-sources">
             <h3 className="av-ev-h" id="av-ans-sources">
-              Sources
+              Fuentes
               <span className="o-hint">{answer.sources.length}</span>
             </h3>
             {answer.sources.length ? (
@@ -179,7 +181,7 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
                               className="av-ev-owner"
                               data-own={owner.own ? "" : undefined}
                             >
-                              {owner.own ? "Yours" : aiBrandLabel(owner)}
+                              {owner.own ? "Tuya" : aiBrandLabel(owner)}
                             </span>
                           ) : null}
                         </span>
@@ -204,8 +206,8 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
               </ol>
             ) : (
               <p className="av-ev-empty">
-                The answer cited no pages. It answered from what the model
-                already knew.
+                La respuesta no citó ninguna página. Respondió con lo que el
+                modelo ya sabía.
               </p>
             )}
           </section>
@@ -225,13 +227,13 @@ function BrandEvidence({
   position: number | null;
 }) {
   const status = !answered
-    ? "No answer"
+    ? "Sin respuesta"
     : brand.mentioned && brand.cited
-      ? "Mentioned and cited"
+      ? "Mencionada y citada"
       : brand.mentioned
         ? "Mencionada"
         : brand.cited
-          ? "Cited, not mentioned"
+          ? "Citada, no mencionada"
           : "No mencionada";
   return (
     <li
@@ -245,7 +247,9 @@ function BrandEvidence({
         {brand.own ? <span className="av-pill av-pill-you">Tú</span> : null}
       </span>
       <span className="av-ev-status">
-        {position ? <b title="Position in this answer">#{position}</b> : null}
+        {position ? (
+          <b title="Posición en esta respuesta">#{position}</b>
+        ) : null}
         {status}
       </span>
     </li>
@@ -365,7 +369,7 @@ const ANSWER_COMPONENTS = {
         href={url}
         target="_blank"
         rel="noreferrer noopener"
-        aria-label={`Source ${ref[1]}`}
+        aria-label={`Fuente ${ref[1]}`}
       >
         {ref[1]}
       </a>

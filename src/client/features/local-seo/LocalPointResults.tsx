@@ -64,16 +64,16 @@ export function LocalPointResults({
   return (
     <PointColumn hint={searchedFrom(point, center, unit)}>
       {point.status === LocalPointStatus.Pending ? (
-        <PointMessage title="Not searched yet">
-          Who Google Maps lists from this point appears here when its search
-          finishes.
+        <PointMessage title="Aún sin buscar">
+          Aquí aparecerán los negocios que muestra Google Maps desde este punto
+          cuando termine su búsqueda.
         </PointMessage>
       ) : point.status === LocalPointStatus.Failed ? (
-        <PointMessage title="This search failed">
-          No ranking was saved for this point.
+        <PointMessage title="Esta búsqueda ha fallado">
+          No se ha guardado ninguna posición para este punto.
         </PointMessage>
       ) : results.length === 0 ? (
-        <PointMessage title="No businesses listed here" />
+        <PointMessage title="No aparece ningún negocio aquí" />
       ) : (
         <div
           ref={scroller}
@@ -81,7 +81,7 @@ export function LocalPointResults({
           data-more={more ? "" : undefined}
           onScroll={syncMore}
         >
-          <ol className="o-ls-results" aria-label="Google Maps results">
+          <ol className="o-ls-results" aria-label="Resultados de Google Maps">
             {results.map((result) => {
               const own = isOwn(result);
               return (
@@ -107,8 +107,8 @@ export function LocalPointResults({
             <p className="o-ls-results-end">
               <b>{businessTitle}</b>{" "}
               {results.length >= LOCAL_RANK_DEPTH
-                ? `isn't in the top ${LOCAL_RANK_DEPTH} here.`
-                : `isn't among the ${results.length} listings returned here.`}
+                ? `no está en el top ${LOCAL_RANK_DEPTH} aquí.`
+                : `no está entre las ${results.length} fichas devueltas aquí.`}
             </p>
           )}
         </div>
@@ -129,7 +129,7 @@ export function PointColumn({
     <aside className="o-serp o-ls-point" aria-labelledby="ls-point-title">
       <div className="o-sub-head">
         <h3 className="o-sub-title" id="ls-point-title">
-          Results here
+          Resultados aquí
           {hint ? <span className="o-hint">{hint}</span> : null}
         </h3>
       </div>
@@ -194,7 +194,7 @@ function Rating({
   return (
     <span
       className="o-ls-rating"
-      title={`Rated ${rating} from ${fmtInt(reviews ?? 0)} reviews`}
+      title={`Valoración de ${rating} con ${fmtInt(reviews ?? 0)} reseñas`}
     >
       <StarIcon aria-hidden />
       <b className="o-tnum">{rating.toFixed(1)}</b>
@@ -203,7 +203,7 @@ function Rating({
   );
 }
 
-/** Where a point's search ran, e.g. "2 km north, 2 km west". */
+/** Where a point's search ran, e.g. "2 km al norte, 2 km al oeste". */
 function searchedFrom(
   point: LocalGridDisplayPoint,
   center: { latitude: number; longitude: number },
@@ -212,9 +212,9 @@ function searchedFrom(
   const { north, east } = localPointOffsetKm(center, point);
   const parts = [
     north &&
-      `${formatDistance(Math.abs(north), unit)} ${north > 0 ? "north" : "south"}`,
+      `${formatDistance(Math.abs(north), unit)} ${north > 0 ? "al norte" : "al sur"}`,
     east &&
-      `${formatDistance(Math.abs(east), unit)} ${east > 0 ? "east" : "west"}`,
+      `${formatDistance(Math.abs(east), unit)} ${east > 0 ? "al este" : "al oeste"}`,
   ].filter(Boolean);
-  return parts.length ? parts.join(", ") : "At the center";
+  return parts.length ? parts.join(", ") : "En el centro";
 }

@@ -99,7 +99,9 @@ export function InviteTeammateModal({
     <GlassDialog
       title="Invitar a un compañero"
       description={
-        sharesLink ? "You'll get a link to share with them." : undefined
+        sharesLink
+          ? "Recibirás un enlace para compartirlo con esa persona."
+          : undefined
       }
       busy={inviteMutation.isPending}
       onClose={onClose}
@@ -133,7 +135,7 @@ export function InviteTeammateModal({
               onClick={onClose}
               disabled={inviteMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Btn>
             <form.Subscribe
               selector={(state) => [

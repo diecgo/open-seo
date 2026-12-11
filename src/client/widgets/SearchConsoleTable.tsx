@@ -40,7 +40,7 @@ export function SearchConsoleTable({
       <TableHeader>
         <TableRow>
           {showSelection && <TableHead className="w-8" />}
-          <TableHead>{dimensions.join(" / ") || "Result"}</TableHead>
+          <TableHead>{dimensions.join(" / ") || "Resultado"}</TableHead>
           <TableHead className="text-right">Impresiones</TableHead>
           <TableHead className="text-right">Clics</TableHead>
           <TableHead className="text-right">CTR</TableHead>
@@ -57,7 +57,7 @@ export function SearchConsoleTable({
               <TableCell>
                 <Checkbox
                   checked={selected.has(row.index)}
-                  aria-label={`Select ${row.keys?.[queryIndex]}`}
+                  aria-label={`Seleccionar ${row.keys?.[queryIndex]}`}
                   onCheckedChange={(checked) =>
                     setSelected((current) => {
                       const next = new Set(current);

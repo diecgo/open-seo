@@ -75,7 +75,7 @@ export default function LocalCenterMap({
         position={[center.latitude, center.longitude]}
         icon={centerIcon}
         draggable
-        title="Grid center: drag to move"
+        title="Centro de la cuadrícula: arrástralo para moverlo"
         zIndexOffset={1000}
         eventHandlers={{
           dragend: () => {

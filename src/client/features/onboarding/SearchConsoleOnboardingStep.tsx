@@ -167,7 +167,7 @@ function GscConnect({
         />
       ) : connected ? (
         <Note tone="ok">
-          Connected to{" "}
+          Conectado a{" "}
           <span className="font-mono break-all">{connection?.property}</span>.
         </Note>
       ) : (
@@ -191,7 +191,9 @@ function GscConnect({
                   onSkip={onSkip}
                   skipLabel="Omitir por ahora"
                   continueLabel={
-                    setSiteMutation.isPending ? "Guardando…" : "Guardar y continuar"
+                    setSiteMutation.isPending
+                      ? "Guardando…"
+                      : "Guardar y continuar"
                   }
                   continueAction={save ? undefined : null}
                   continueDisabled={save?.disabled}

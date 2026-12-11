@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_app/help/dataforseo-api-key")({
 function DataforseoApiKeyHelpPage() {
   const requestStep = (
     <li>
-      Go to{" "}
+      Ve a{" "}
       <a
         className={helpLinkClassName}
         href={DATAFORSEO_API_ACCESS_URL}
@@ -31,7 +31,8 @@ function DataforseoApiKeyHelpPage() {
   );
   const encodeStep = (
     <li>
-      Codifica en Base64 tu usuario de DataForSEO y la contraseña de la API con este formato:
+      Codifica en Base64 tu usuario de DataForSEO y la contraseña de la API con
+      este formato:
       <CommandBlock command="printf '%s' 'YOUR_LOGIN:YOUR_PASSWORD' | base64" />
     </li>
   );
@@ -40,7 +41,7 @@ function DataforseoApiKeyHelpPage() {
       title="Configura tu clave API de DataForSEO"
       intro={
         <>
-          OpenSEO needs the <code>DATAFORSEO_API_KEY</code> secret before
+          OpenSEO necesita el secreto <code>DATAFORSEO_API_KEY</code> para que
           funcionen las palabras clave, los dominios y los datos SEO.
         </>
       }
@@ -51,7 +52,7 @@ function DataforseoApiKeyHelpPage() {
           {requestStep}
           {encodeStep}
           <li>
-            Save the output as the <code>DATAFORSEO_API_KEY</code> secret in
+            Guarda el resultado como secreto <code>DATAFORSEO_API_KEY</code> en
             tu entorno.
           </li>
         </>
@@ -67,7 +68,7 @@ function DataforseoApiKeyHelpPage() {
           </li>
           <li>Recarga OpenSEO: usará la clave en la siguiente petición.</li>
           <li>
-            No DataForSEO account? Create a team at{" "}
+            ¿No tienes cuenta de DataForSEO? Crea un equipo en{" "}
             <a
               className={helpLinkClassName}
               href={TREG_URL}
@@ -85,7 +86,7 @@ function DataforseoApiKeyHelpPage() {
       dashboardPasteStep="Pega el valor base64 del comando de terminal de arriba y guarda."
       terminalPromptHint={
         <>
-          Use the base64 value of <code>login:password</code> when prompted.
+          Usa el valor base64 de <code>login:password</code> cuando te lo pida.
         </>
       }
     />

@@ -55,9 +55,9 @@ function groupSummary(
 ): [string, string] {
   switch (group) {
     case "include":
-      return ["Includes", values.include];
+      return ["Incluye", values.include];
     case "exclude":
-      return ["Excludes", values.exclude];
+      return ["Excluye", values.exclude];
     case "volume":
       return [
         "Volumen",
@@ -78,7 +78,7 @@ function groupSummary(
       return [
         "Intención",
         intents.length > 2
-          ? `${intents.length} types`
+          ? `${intents.length} tipos`
           : intents.map((intent) => INTENT_LABEL[intent]).join(", "),
       ];
     }

@@ -107,9 +107,9 @@ function keyStep(
 export type GrowthMetric = "referringDomains" | "backlinks" | "rank";
 
 const GROWTH_UNIT: Record<GrowthMetric, string> = {
-  referringDomains: "referring domains",
-  backlinks: "backlinks",
-  rank: "of 100",
+  referringDomains: "dominios de referencia",
+  backlinks: "enlaces entrantes",
+  rank: "de 100",
 };
 
 /** A total at the end of each month, as bars with the value over each. */
@@ -131,7 +131,7 @@ export function GrowthChart({
   if (points.length === 0) {
     return (
       <div className="o-chart-empty bl-chart-empty">
-        No history for this site yet.
+        Aún no hay historial de este sitio.
       </div>
     );
   }
@@ -149,7 +149,7 @@ export function GrowthChart({
       data-metric={metric}
       tabIndex={0}
       role="img"
-      aria-label={`${label}, ${monthYearOf(points[0].date)} to ${last ? monthYearOf(last.date) : ""}. Now ${fmtInt(last?.value)}.`}
+      aria-label={`${label}, de ${monthYearOf(points[0].date)} a ${last ? monthYearOf(last.date) : ""}. Ahora: ${fmtInt(last?.value)}.`}
       onKeyDown={(event) => keyStep(event, active, points.length, place)}
       onBlur={clear}
       onMouseLeave={clear}
@@ -182,17 +182,17 @@ export function GrowthChart({
       <Tip on={Boolean(point)} at={at}>
         {point ? (
           <>
-            <span className="o-t-m">End of {monthYearOf(point.date)}</span>
+            <span className="o-t-m">Final de {monthYearOf(point.date)}</span>
             <span className="o-t-v">
               {fmtInt(point.value)}
               <small>{GROWTH_UNIT[metric]}</small>
             </span>
             <span className="o-t-d">
               {change == null
-                ? "First month shown"
+                ? "Primer mes mostrado"
                 : change === 0
-                  ? `Same as ${monthOf(previous?.date ?? "")}`
-                  : `${change > 0 ? "+" : "−"}${fmtInt(Math.abs(change))} vs ${monthOf(previous?.date ?? "")}`}
+                  ? `Igual que en ${monthOf(previous?.date ?? "")}`
+                  : `${change > 0 ? "+" : "−"}${fmtInt(Math.abs(change))} frente a ${monthOf(previous?.date ?? "")}`}
             </span>
           </>
         ) : null}
@@ -228,7 +228,7 @@ export function NewLostChart({
   if (points.length === 0) {
     return (
       <div className="o-chart-empty bl-chart-empty">
-        No history for this site yet.
+        Aún no hay historial de este sitio.
       </div>
     );
   }
@@ -237,7 +237,7 @@ export function NewLostChart({
   const total = Math.max(1, maxWon + maxLost);
   // Keep a sliver on each side, so a side with no bars still reads as zero.
   const wonShare = Math.min(0.9, Math.max(0.1, maxWon / total));
-  const noun = grain === "links" ? "links" : "domains";
+  const noun = grain === "links" ? "Enlaces" : "Dominios";
   const point = active >= 0 ? points[active] : undefined;
 
   return (
@@ -245,7 +245,7 @@ export function NewLostChart({
       className="o-chart bl-nl"
       tabIndex={0}
       role="img"
-      aria-label={`${noun} won and lost each month, ${monthYearOf(points[0].date)} to ${monthYearOf(points.at(-1)?.date ?? points[0].date)}.`}
+      aria-label={`${noun} ganados y perdidos cada mes, de ${monthYearOf(points[0].date)} a ${monthYearOf(points.at(-1)?.date ?? points[0].date)}.`}
       onKeyDown={(event) => keyStep(event, active, points.length, place)}
       onBlur={clear}
       onMouseLeave={clear}
@@ -290,11 +290,11 @@ export function NewLostChart({
             <span className="o-t-m">{monthYearOf(point.date)}</span>
             <span className="o-t-v bl-t-won">
               +{fmtInt(point.won)}
-              <small>won</small>
+              <small>ganados</small>
             </span>
             <span className="o-t-v bl-t-lost">
               −{fmtInt(point.lost)}
-              <small>lost</small>
+              <small>perdidos</small>
             </span>
           </>
         ) : null}

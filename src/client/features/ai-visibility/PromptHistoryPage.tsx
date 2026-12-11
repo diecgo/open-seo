@@ -124,7 +124,7 @@ export function PromptHistoryPage({
         ) : history.isError ? (
           <Panel>
             <AiLoadFailed
-              title="This prompt's answers didn't load"
+              title="No se cargaron las respuestas de este prompt"
               error={history.error}
               retry={() => void history.refetch()}
               retrying={history.isFetching}
@@ -161,7 +161,7 @@ export function PromptHistoryPage({
 }
 
 function PromptMeta({ prompt }: { prompt: AiPrompt | undefined }) {
-  if (!prompt) return <span className="av-status-dim">No longer tracked</span>;
+  if (!prompt) return <span className="av-status-dim">Ya no se sigue</span>;
   return (
     <>
       {prompt.branded ? <span className="av-pill">De marca</span> : null}
@@ -176,9 +176,9 @@ function RunLine({ run }: { run: AiRun }) {
   return (
     <span className="av-status" role="status">
       <span className="av-status-dim">
-        Run {run.status === "failed" ? "failed" : "finished"} · {run.completed}{" "}
-        of {run.expected} answers collected
-        {run.failed ? `, ${run.failed} failed` : ""}
+        Ejecución {run.status === "failed" ? "fallida" : "terminada"} ·{" "}
+        {run.completed} de {run.expected} respuestas recopiladas
+        {run.failed ? `, ${run.failed} fallidas` : ""}
       </span>
     </span>
   );

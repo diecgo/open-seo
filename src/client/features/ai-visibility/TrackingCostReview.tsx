@@ -168,7 +168,7 @@ export function TrackingCostReview({
       actions={
         <>
           <Btn variant="quiet" disabled={start.isPending} onClick={onClose}>
-            Cancel
+            Cancelar
           </Btn>
           <Btn
             variant="primary"
@@ -226,12 +226,12 @@ export function TrackingCostReview({
               </span>
               <FieldDescription>
                 {/* No per-answer price: engines cost different amounts. */}
-                {`${cost.observations} ${cost.observations === 1 ? "answer" : "answers"}${mode === "schedule" ? ` · about ${aiMoney(cost.monthlyCostUsd)} a month (${cost.checksPerMonth} ${cost.checksPerMonth === 1 ? "run" : "runs"})` : ` · live answers, ready in ${aiLiveRunDuration(cost.observations)}`}`}
+                {`${cost.observations} ${cost.observations === 1 ? "respuesta" : "respuestas"}${mode === "schedule" ? ` · unos ${aiMoney(cost.monthlyCostUsd)} al mes (${cost.checksPerMonth} ${cost.checksPerMonth === 1 ? "ejecución" : "ejecuciones"})` : ` · respuestas en directo, listas en ${aiLiveRunDuration(cost.observations)}`}`}
               </FieldDescription>
               {/* Pausing keeps the next check, so only a tracker never scheduled has none. */}
               {mode === "check" && tracker.nextCheckAt && (
                 <FieldDescription>
-                  Your scheduled tracking doesn't change.
+                  Tu seguimiento programado no cambia.
                 </FieldDescription>
               )}
             </Field>

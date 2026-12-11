@@ -221,11 +221,13 @@ function SavedKeywordsPage() {
         count: result.deletedCount,
       });
       toast.success(
-        `${result.deletedCount} keyword${result.deletedCount !== 1 ? "s" : ""} deleted`,
+        `${result.deletedCount} ${result.deletedCount !== 1 ? "palabras clave eliminadas" : "palabra clave eliminada"}`,
       );
     },
     onError: (error) => {
-      setRemoveError(getStandardErrorMessage(error, "Delete failed."));
+      setRemoveError(
+        getStandardErrorMessage(error, "No se ha podido eliminar."),
+      );
     },
   });
 
@@ -277,7 +279,7 @@ function SavedKeywordsPage() {
         head={
           <PageHead
             title="Palabras guardadas"
-            description="Keywords you saved from research or imported. Tag them into lists, then export the ones you’ll work on."
+            description="Palabras clave que guardaste en tus búsquedas o importaste. Etiquétalas en listas y exporta las que vayas a trabajar."
             actions={
               // Shown while the count loads, so phones don't push the panel
               // down when it arrives; an empty project has its own actions.
@@ -322,7 +324,7 @@ function SavedKeywordsPage() {
               ? {
                   message: getStandardErrorMessage(
                     savedKeywordsQuery.error,
-                    "Saved keywords didn't load.",
+                    "No se han podido cargar las palabras guardadas.",
                   ),
                   retry: () => void savedKeywordsQuery.refetch(),
                   retrying: savedKeywordsQuery.isFetching,

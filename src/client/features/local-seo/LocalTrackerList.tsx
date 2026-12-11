@@ -31,7 +31,7 @@ import { useDistanceUnit } from "./useDistanceUnit";
 type Tracker = Awaited<ReturnType<typeof listLocalTrackers>>[number];
 
 const DESCRIPTION =
-  "See where each business shows up on Google Maps, point by point across the area around it.";
+  "Descubre dónde aparece cada negocio en Google Maps, punto a punto, en la zona que lo rodea.";
 
 /** The tracked businesses, or how to start when there are none. */
 export function LocalTrackerList({
@@ -90,7 +90,7 @@ export function LocalTrackerList({
             <SectionMessage
               icon={WarningIcon}
               tone="bad"
-              title="Couldn't load your businesses"
+              title="No se han podido cargar tus negocios"
               divider
               actions={
                 <button
@@ -104,7 +104,7 @@ export function LocalTrackerList({
                 </button>
               }
             >
-              {getStandardErrorMessage(query.error, "Something went wrong.")}
+              {getStandardErrorMessage(query.error, "Algo ha fallado.")}
             </SectionMessage>
           ) : (
             <ul className="o-ls-list">
@@ -181,7 +181,7 @@ function TrackerRow({
 
 function ListGhost() {
   return (
-    <ul className="o-ls-list" aria-busy aria-label="Loading businesses">
+    <ul className="o-ls-list" aria-busy aria-label="Cargando negocios">
       {[180, 240, 150].map((width) => (
         <li key={width} className="o-ls-biz o-ls-biz-ghost">
           <span className="o-ls-biz-link">
@@ -209,7 +209,7 @@ function StartPanel({ onAdd }: { onAdd: () => void }) {
       <SectionMessage
         size="page"
         icon={MapPinIcon}
-        title="Track where you rank on Google Maps"
+        title="Sigue tu posición en Google Maps"
         titleId="ls-start-title"
         actions={
           <button type="button" className="o-btn o-btn-primary" onClick={onAdd}>
@@ -221,16 +221,16 @@ function StartPanel({ onAdd }: { onAdd: () => void }) {
       <StartSteps
         steps={[
           {
-            title: "Find the listing",
-            body: "Search the business name and its city.",
+            title: "Busca la ficha",
+            body: "Busca el nombre del negocio y su ciudad.",
           },
           {
-            title: "Choose keywords and an area",
-            body: "From a neighborhood to a whole metro area.",
+            title: "Elige palabras clave y una zona",
+            body: "Desde un barrio hasta toda un área metropolitana.",
           },
           {
             title: "Comprobar ahora",
-            body: "Each check runs one search per keyword at every point.",
+            body: "Cada comprobación hace una búsqueda por palabra clave en cada punto.",
           },
         ]}
       />
@@ -272,13 +272,14 @@ function DeleteDialog({
   });
   return (
     <ConfirmAction
-      title={`Delete ${tracker.title}?`}
+      title={`¿Eliminar ${tracker.title}?`}
       confirmLabel="Eliminar negocio"
       pending={remove.isPending}
       onClose={onClose}
       onConfirm={() => remove.mutate()}
     >
-      Its keywords and ranking history are deleted too. This can't be undone.
+      También se eliminan sus palabras clave y su historial de posiciones. No se
+      puede deshacer.
     </ConfirmAction>
   );
 }

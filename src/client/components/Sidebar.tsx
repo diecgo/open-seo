@@ -311,7 +311,7 @@ function AccountFooter({ ready }: { ready: boolean }) {
                     <DropdownMenuGroup>
                       <DropdownMenuLabel className="flex items-center gap-1.5">
                         <ArrowsLeftRightIcon className="size-3" />
-                        Organization
+                        Organización
                       </DropdownMenuLabel>
                       {organizations.map((organization) => (
                         <DropdownMenuItem
@@ -342,7 +342,7 @@ function AccountFooter({ ready }: { ready: boolean }) {
                   }
                 >
                   <GearSixIcon className="size-4" />
-                  Settings
+                  Ajustes
                 </DropdownMenuItem>
                 {isHostedClientAuthMode() ? (
                   <DropdownMenuItem
@@ -354,7 +354,7 @@ function AccountFooter({ ready }: { ready: boolean }) {
                     }
                   >
                     <CreditCardIcon className="size-4" />
-                    Billing
+                    Facturación
                   </DropdownMenuItem>
                 ) : null}
                 <DropdownMenuGroup>

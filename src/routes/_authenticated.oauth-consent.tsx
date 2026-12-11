@@ -131,7 +131,9 @@ function ConsentRequest({
         if (/^https?:/i.test(data.redirectTo)) return;
         setAppRedirectUrl(data.redirectTo);
       } else {
-        setError("Authorization response did not include a redirect URL.");
+        setError(
+          "La respuesta de autorización no incluía una URL de redirección.",
+        );
       }
     } catch {
       setError("No hemos podido conectar con OpenSEO. Inténtalo de nuevo.");
@@ -228,7 +230,7 @@ function ConsentRequest({
 
       {appRedirectUrl ? (
         <div className="space-y-3 text-center">
-          <p className="o-auth-text">Opening your app... Didn't open?</p>
+          <p className="o-auth-text">Abriendo tu app... ¿No se ha abierto?</p>
           <a
             href={appRedirectUrl}
             className={cn(btnClass("primary", "lg"), "w-full")}
@@ -246,7 +248,7 @@ function ConsentRequest({
             disabled={pendingAction !== null || switchWorkspace.isPending}
             onClick={() => void respond(true)}
           >
-            Allow
+            Permitir
           </Btn>
           <Btn
             size="lg"
@@ -255,7 +257,7 @@ function ConsentRequest({
             disabled={pendingAction !== null}
             onClick={() => void respond(false)}
           >
-            Deny
+            Denegar
           </Btn>
         </div>
       )}

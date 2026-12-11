@@ -4,7 +4,7 @@ import type { DomainActiveTab } from "@/client/features/domain/types";
 
 const TABS: { value: DomainActiveTab; label: string }[] = [
   { value: "keywords", label: "Mejores palabras clave" },
-  { value: "pages", label: "Top pages" },
+  { value: "pages", label: "Páginas principales" },
 ];
 
 /**

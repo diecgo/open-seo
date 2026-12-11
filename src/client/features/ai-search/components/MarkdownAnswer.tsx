@@ -16,7 +16,7 @@ export function MarkdownAnswer({ text }: { text: string }) {
 
   if (normalized.trim().length === 0 && thinking.length === 0) {
     return (
-      <p className="pe-empty-answer">The model returned an empty answer.</p>
+      <p className="pe-empty-answer">El modelo devolvió una respuesta vacía.</p>
     );
   }
 
@@ -26,7 +26,7 @@ export function MarkdownAnswer({ text }: { text: string }) {
         <details key={index} className="pe-think">
           <summary>
             <CaretRightIcon aria-hidden />
-            How it reasoned
+            Cómo razonó
           </summary>
           <pre>{block}</pre>
         </details>

@@ -6,7 +6,7 @@ import type { BtnVariant } from "@/client/components/optic/Button";
 export const AGENT_SETUP_DOCS_URL = "https://openseo.so/docs/agent-setup";
 
 export const AGENT_SETUP_DESCRIPTION =
-  "Copy the setup prompt and paste it into your agent. It configures OpenSEO for you.";
+  "Copia el prompt de configuración y pégalo en tu agente. Configura OpenSEO por ti.";
 
 export function AgentSetupPanel({
   prompt,

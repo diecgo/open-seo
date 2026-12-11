@@ -55,7 +55,7 @@ export function PromptResearchPage({
           <button
             type="button"
             className="o-x"
-            aria-label="Close this keyword and show all keywords"
+            aria-label="Cerrar esta palabra clave y mostrar todas"
             onClick={() =>
               void navigate({
                 to: "/p/$projectId/ai-visibility/research",
@@ -69,7 +69,10 @@ export function PromptResearchPage({
       }
     />
   ) : (
-    <PageHead title="Investigación de prompts" description={RESEARCH_DESCRIPTION} />
+    <PageHead
+      title="Investigación de prompts"
+      description={RESEARCH_DESCRIPTION}
+    />
   );
   const band = state?.configured ? (
     <KeywordSearch
@@ -85,7 +88,7 @@ export function PromptResearchPage({
       <PageFrame head={head}>
         <Panel>
           <AiLoadFailed
-            title="Prompt Research didn't load"
+            title="No se pudo cargar la investigación de prompts"
             error={trackerQuery.error}
             retry={() => void trackerQuery.refetch()}
             retrying={trackerQuery.isFetching}
@@ -156,7 +159,8 @@ function KeywordList({ projectId }: { projectId: string }) {
   else if (!query.data.keywords.length)
     body = (
       <p className="av-tiles-empty">
-        Add topics to your tracker or keywords here, or search a keyword above.
+        Añade temas a tu seguimiento o palabras clave aquí, o busca una palabra
+        clave arriba.
       </p>
     );
   else
@@ -175,7 +179,7 @@ function KeywordList({ projectId }: { projectId: string }) {
                 <b>{keyword}</b>
               </span>
               {query.data.trackedTopics.includes(keyword) ? (
-                <span className="o-note">Tracked topic</span>
+                <span className="o-note">Tema seguido</span>
               ) : null}
               <CaretRightIcon className="o-chev" aria-hidden />
             </Link>
@@ -187,7 +191,7 @@ function KeywordList({ projectId }: { projectId: string }) {
     <Panel className="av-kw-panel" labelledBy="av-kw-title">
       <div className="o-sub-head">
         <h2 className="o-sub-title" id="av-kw-title">
-          Your keywords
+          Tus palabras clave
           {data ? <span className="o-hint">{data.keywords.length}</span> : null}
         </h2>
         {data ? (
@@ -244,7 +248,7 @@ function KeywordSearch({
     <form
       noValidate
       role="search"
-      aria-label="Prompt research"
+      aria-label="Investigación de prompts"
       onSubmit={(event) => {
         event.preventDefault();
         if (!draft.trim()) {
@@ -272,7 +276,7 @@ function KeywordSearch({
               setDraft(event.target.value);
               setError(null);
             }}
-            placeholder="Enter a keyword, like payroll software"
+            placeholder="Introduce una palabra clave, como software de nóminas"
             aria-label="Palabra clave"
             aria-invalid={error ? true : undefined}
             aria-describedby={
@@ -285,7 +289,7 @@ function KeywordSearch({
         </label>
         <div className="o-search-tools">
           <button type="submit" className="o-btn o-btn-primary">
-            Research
+            Investigar
           </button>
         </div>
       </div>

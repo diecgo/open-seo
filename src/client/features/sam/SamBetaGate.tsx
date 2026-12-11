@@ -29,12 +29,15 @@ export function SamBetaGate({ onContinue }: { onContinue: () => void }) {
       }
     >
       <p>
-        Sam is the OpenSEO MCP and skills wrapped in a chat window. The agent
-        you already use, like Claude Code, ChatGPT, Grok Bot, or Hermes, runs
-        that same toolset on a much more capable harness. We recommend using
-        OpenSEO there.
+        Sam es el MCP y las skills de OpenSEO dentro de una ventana de chat. El
+        agente que ya usas, como Claude Code, ChatGPT, Grok Bot o Hermes,
+        ejecuta esas mismas herramientas en un entorno mucho más capaz. Te
+        recomendamos usar OpenSEO allí.
       </p>
-      <p>You can still use Sam, but it is early and has rough edges.</p>
+      <p>
+        Puedes usar Sam igualmente, pero está en una fase temprana y aún tiene
+        fallos.
+      </p>
     </SamGate>
   );
 }

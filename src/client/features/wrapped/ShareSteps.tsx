@@ -54,27 +54,27 @@ export function ShareSteps({
         className="wr-menu wr-share-steps w-72 gap-4 p-4"
       >
         <PopoverTitle className="text-base font-semibold">
-          Share on {network}
+          Compartir en {network}
         </PopoverTitle>
         <ol className="o-ws-steps">
           <Step
             done={copied !== null}
             title={
               copied === null
-                ? "Copying the slide…"
+                ? "Copiando la diapositiva…"
                 : copied
-                  ? "Slide copied"
-                  : "Slide downloaded"
+                  ? "Diapositiva copiada"
+                  : "Diapositiva descargada"
             }
           />
-          <Step title={`Open ${network}`}>
-            <p>Your post is already written.</p>
+          <Step title={`Abre ${network}`}>
+            <p>Tu publicación ya está escrita.</p>
           </Step>
           <Step
             title={
               copied === false
-                ? "Attach the downloaded slide"
-                : "Paste the slide into your post"
+                ? "Adjunta la diapositiva descargada"
+                : "Pega la diapositiva en tu publicación"
             }
           />
         </ol>
@@ -92,7 +92,7 @@ export function ShareSteps({
             onClose();
           }}
         >
-          Open {network}
+          Abrir {network}
           <ArrowSquareOutIcon aria-hidden />
         </Btn>
       </PopoverContent>

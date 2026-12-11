@@ -70,10 +70,12 @@ export function TrackRankingsMenu({
       });
       const skipped = queries.length - result.added;
       toast.success(
-        `Tracking ${result.added} new keyword${result.added === 1 ? "" : "s"}${skipped > 0 ? ` (${skipped} already tracked, too long, or over the limit)` : ""}`,
+        `${result.added === 1 ? "Siguiendo 1 palabra clave nueva" : `Siguiendo ${result.added} palabras clave nuevas`}${skipped > 0 ? ` (${skipped} ya en seguimiento, demasiado largas o por encima del límite)` : ""}`,
       );
       if (result.checkScheduledSoon) {
-        toast.info("The scheduled check within the hour covers these keywords");
+        toast.info(
+          "La comprobación programada de la próxima hora incluye estas palabras clave",
+        );
       }
       onAdded?.();
     },

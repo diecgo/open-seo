@@ -65,7 +65,9 @@ export function RankTrackerWidget({
     return first ? (
       <Skeleton className="h-24" />
     ) : (
-      <p className="text-sm text-muted-foreground">No rank trackers yet.</p>
+      <p className="text-sm text-muted-foreground">
+        Aún no hay seguimientos de posiciones.
+      </p>
     );
   }
   return (
@@ -142,7 +144,7 @@ function TrackerTable({
         <h1 className="text-2xl font-semibold">Seguimiento de posiciones</h1>
         <p className="break-all text-sm text-muted-foreground">
           {configLabel(config)}
-          {checkedAt ? ` · Checked ${formatRelativeTime(checkedAt)}` : ""}
+          {checkedAt ? ` · Comprobado ${formatRelativeTime(checkedAt)}` : ""}
         </p>
       </div>
       {(configs.length > 1 || config.devices === "both") && (
@@ -157,7 +159,7 @@ function TrackerTable({
               onValueChange={(value) => value && onOpen(value)}
             >
               <SelectTrigger
-                aria-label="Rank tracker"
+                aria-label="Seguimiento de posiciones"
                 className="w-72 max-w-full bg-card"
                 disabled={host.busy}
               >
@@ -195,7 +197,7 @@ function TrackerTable({
           results.rows.length > 0 ? (
             <>
               <p className="border-t border-border px-4 py-2 text-xs text-muted-foreground">
-                {results.rows.length} of {results.totalCount} keywords
+                {results.rows.length} de {results.totalCount} palabras clave
               </p>
               {results.rows.length > PAGE_SIZE ? (
                 <TablePagination

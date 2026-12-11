@@ -157,7 +157,7 @@ function WebsiteForm({
         <Collapsible>
           <CollapsibleTrigger className="o-ob-disclosure">
             <CaretDownIcon aria-hidden />
-            Choose default country &amp; language
+            Elegir país e idioma predeterminados
           </CollapsibleTrigger>
           <CollapsibleContent keepMounted className="pt-4">
             <form.Field name="market">

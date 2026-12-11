@@ -21,9 +21,9 @@ export type ShareOfVoice = { share: number; rank: number; brands: number };
 function notice(trend: AiTrend) {
   switch (trend.comparison) {
     case "incomplete":
-      return "Fewer than 90% of planned answers were collected in one period, so no change is shown.";
+      return "En uno de los periodos se recopilaron menos del 90 % de las respuestas previstas, así que no se muestra el cambio.";
     case "scope_changed":
-      return "No prompt and AI model has answers for the same market and brand in both periods. The tracked scope changed, so the periods can't be compared.";
+      return "Ninguna combinación de prompt y modelo de IA tiene respuestas para el mismo mercado y marca en ambos periodos. El ámbito seguido ha cambiado, así que los periodos no se pueden comparar.";
     default:
       return null;
   }
@@ -78,14 +78,14 @@ export function TrackingOverview({
             </h2>
             <span className="o-grow" />
             <Seg
-              label="Period"
+              label="Periodo"
               size="sm"
               value={days}
               onChange={setDays}
               options={[
-                { value: 7, label: "7 days" },
-                { value: 28, label: "28 days" },
-                { value: 90, label: "90 days" },
+                { value: 7, label: "7 días" },
+                { value: 28, label: "28 días" },
+                { value: 90, label: "90 días" },
               ]}
             />
           </div>
@@ -101,23 +101,23 @@ export function TrackingOverview({
             <dl className="o-metrics">
               <Metric
                 label="Menciones de marca"
-                help="How often answers name your brand, averaged over prompts and AI models."
+                help="Con qué frecuencia las respuestas nombran tu marca, de media entre prompts y modelos de IA."
                 value={trend ? rate(trend.mentions.current) : undefined}
                 change={trend?.mentions}
                 compared={compared}
               />
               <Metric
                 label="Citas propias"
-                help="How often answers cite a page on your site."
+                help="Con qué frecuencia las respuestas citan una página de tu web."
                 value={trend ? rate(trend.citations.current) : undefined}
                 change={trend?.citations}
                 compared={compared}
               />
               <div
                 className="o-metric"
-                title="Your share of every tracked brand's mentions in the latest run, non-branded prompts only."
+                title="Tu cuota del total de menciones de las marcas seguidas en la última ejecución, solo en prompts sin marca."
               >
-                <dt>Share of voice</dt>
+                <dt>Cuota de voz</dt>
                 <dd>
                   {share === undefined ? (
                     <span className="o-ghost av-ghost-v" />
@@ -125,7 +125,7 @@ export function TrackingOverview({
                     <>
                       <span className="o-v">{share.share}%</span>
                       <span className="o-u">
-                        #{share.rank} of {share.brands} · latest run
+                        #{share.rank} de {share.brands} · última ejecución
                       </span>
                     </>
                   ) : (
@@ -134,7 +134,7 @@ export function TrackingOverview({
                 </dd>
               </div>
               <div className="o-metric">
-                <dt>Answers collected</dt>
+                <dt>Respuestas recopiladas</dt>
                 <dd>
                   {trend && !trend.current.coverage.expected ? (
                     <span className="o-v o-nil">–</span>
@@ -144,7 +144,7 @@ export function TrackingOverview({
                         {trend.current.coverage.answered}
                       </span>
                       <span className="o-u">
-                        of {trend.current.coverage.expected}
+                        de {trend.current.coverage.expected}
                       </span>
                     </>
                   ) : (
@@ -191,22 +191,23 @@ export function TrackingOverview({
             </div>
           ) : query.isError ? (
             <div className="o-chart-empty av-chart-empty">
-              The trend isn't available right now.
+              La tendencia no está disponible ahora mismo.
             </div>
           ) : points.length ? (
             <>
               <VisibilityChart points={points} />
               {points.length === 1 ? (
                 <p className="av-chart-one">
-                  One run in this period. The line starts with the next run.
+                  Una ejecución en este periodo. La línea empieza con la
+                  siguiente.
                 </p>
               ) : null}
             </>
           ) : (
             <div className="o-chart-empty av-chart-empty">
               {collecting
-                ? "The first points appear when this run finishes."
-                : `No finished runs in the last ${days} days.`}
+                ? "Los primeros puntos aparecerán cuando termine esta ejecución."
+                : `No hay ejecuciones terminadas en los últimos ${days} días.`}
             </div>
           )}
         </div>
@@ -227,7 +228,7 @@ export function TrackingOverview({
       ) : byModel ? (
         <div className="av-models">
           <div className="o-sub-head">
-            <h3 className="o-sub-title">By AI model</h3>
+            <h3 className="o-sub-title">Por modelo de IA</h3>
             <span className="av-key av-key-sm" aria-hidden>
               {SERIES.map((series) => (
                 <span key={series.key} className={series.className}>
@@ -237,7 +238,10 @@ export function TrackingOverview({
               ))}
             </span>
           </div>
-          <ul className="av-models-list" aria-label="Rates by AI model">
+          <ul
+            className="av-models-list"
+            aria-label="Porcentajes por modelo de IA"
+          >
             {byModel.map((row) => (
               <li key={row.engine}>
                 <EngineName engine={row.engine} />
@@ -290,7 +294,7 @@ function Metric({
             {compared ? (
               <Delta change={change?.change ?? null} />
             ) : (
-              <span className="o-u">no earlier period</span>
+              <span className="o-u">sin periodo anterior</span>
             )}
           </>
         )}
@@ -315,7 +319,7 @@ function ModelBar({
   return (
     <span
       className={`av-model-bar ${className}`}
-      title={`${label}: ${value == null ? "no answers" : `${value}%`}`}
+      title={`${label}: ${value == null ? "sin respuestas" : `${value}%`}`}
     >
       <span className="av-model-track" aria-hidden>
         <i style={cssVars({ "--v": `${value ?? 0}%` })} />

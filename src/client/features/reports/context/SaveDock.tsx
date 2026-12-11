@@ -25,17 +25,18 @@ export function SaveDock({
         data-glass="bar"
         data-off={open ? undefined : ""}
         role="toolbar"
-        aria-label="Unsaved changes"
+        aria-label="Cambios sin guardar"
         aria-hidden={open ? undefined : true}
       >
         <span className="o-count" aria-live="polite">
           <i className="o-cx-dot" aria-hidden />
           <span>
             {pending ? (
-              "Saving"
+              "Guardando"
             ) : (
               <>
-                <b>{count}</b> unsaved {count === 1 ? "change" : "changes"}
+                <b>{count}</b>{" "}
+                {count === 1 ? "cambio sin guardar" : "cambios sin guardar"}
               </>
             )}
           </span>
@@ -48,14 +49,14 @@ export function SaveDock({
           tabIndex={open ? undefined : -1}
           onClick={onDiscard}
         >
-          Discard
+          Descartar
         </button>
         <button
           type="button"
           className="o-btn o-btn-primary"
           disabled={pending}
           tabIndex={open ? undefined : -1}
-          title="Save changes (⌘S)"
+          title="Guardar cambios (⌘S)"
           onClick={onSave}
         >
           {pending ? <Spinner size="xs" /> : null}

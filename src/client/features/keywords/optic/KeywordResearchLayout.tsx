@@ -96,7 +96,7 @@ export function KeywordResearchLayout({
           ) : (
             <PageHead
               title="Palabras clave"
-              description="Find keyword ideas, how often people search for them, and who ranks today."
+              description="Encuentra ideas de palabras clave, cuántas veces se buscan y quién posiciona hoy."
             />
           )
         }
@@ -163,7 +163,7 @@ function SaveDialog({
   const count = controller.selectedKeywordRows.length;
   return (
     <ConfirmAction
-      title={`Save ${fmtInt(count)} ${count === 1 ? "keyword" : "keywords"}`}
+      title={`Guardar ${fmtInt(count)} ${count === 1 ? "palabra clave" : "palabras clave"}`}
       confirmLabel="Guardar palabras clave"
       tone="default"
       pending={controller.savePending}
@@ -172,13 +172,13 @@ function SaveDialog({
       extra={
         controller.locationName ? (
           <p className="o-dialog-body">
-            Saved keywords show national numbers. The local volume for{" "}
-            {formatLocationLabel(controller.locationName)} isn't saved.
+            Las palabras guardadas muestran datos nacionales. El volumen local
+            de {formatLocationLabel(controller.locationName)} no se guarda.
           </p>
         ) : null
       }
     >
-      They go to Saved keywords in this project.
+      Se añaden a Palabras guardadas en este proyecto.
     </ConfirmAction>
   );
 }

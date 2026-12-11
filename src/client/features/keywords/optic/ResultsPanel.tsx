@@ -39,10 +39,10 @@ export function ResultsPanel({ controller, onResearch }: Props) {
     >
       <header className="o-res-head">
         <h2 className="o-panel-title" id="res-title">
-          Keyword ideas
+          Ideas de palabras clave
           <span className="o-count">
             {filtered
-              ? `${fmtInt(filteredRows.length)} of ${fmtInt(rows.length)}`
+              ? `${fmtInt(filteredRows.length)} de ${fmtInt(rows.length)}`
               : fmtInt(rows.length)}
           </span>
         </h2>
@@ -62,13 +62,13 @@ export function ResultsPanel({ controller, onResearch }: Props) {
           <footer className="o-res-foot">
             <span className="o-tnum">
               {pagination.pageRange.pageCount > 1
-                ? `${fmtInt(pagination.pageRange.start)}–${fmtInt(pagination.pageRange.end)} of ${fmtInt(filteredRows.length)} keywords`
-                : `${fmtInt(filteredRows.length)} keywords`}
+                ? `${fmtInt(pagination.pageRange.start)}–${fmtInt(pagination.pageRange.end)} de ${fmtInt(filteredRows.length)} palabras clave`
+                : `${fmtInt(filteredRows.length)} palabras clave`}
             </span>
             <div className="o-right">
               {filteredRows.length > KEYWORD_RESEARCH_PAGE_SIZES[0] ? (
                 <>
-                  <span>Rows</span>
+                  <span>Filas</span>
                   <Seg
                     size="sm"
                     label="Filas por página"
@@ -103,7 +103,7 @@ function ResultsExport({
   return (
     <ExportMenu
       disabled={count === 0}
-      label={`Export ${fmtInt(count)} ${controller.activeFilterCount > 0 ? "filtered " : ""}keywords`}
+      label={`Exportar ${fmtInt(count)} palabras clave${controller.activeFilterCount > 0 ? " filtradas" : ""}`}
       onExport={controller.exportAll}
       onCopy={() =>
         void copyLines(controller.filteredRows.map((row) => row.keyword))
@@ -132,8 +132,8 @@ function NoMatches({
       <h3>Ninguna palabra clave coincide con estos filtros</h3>
       <p>
         {best
-          ? `Removing “${best.label}” brings back ${fmtInt(best.gain)} ${best.gain === 1 ? "keyword" : "keywords"}.`
-          : "Try a wider range, or fewer words to include."}
+          ? `Si quitas «${best.label}», vuelven ${fmtInt(best.gain)} ${best.gain === 1 ? "palabra clave" : "palabras clave"}.`
+          : "Prueba con un rango más amplio o con menos palabras que incluir."}
       </p>
       <div className="o-actions">
         {best ? (
@@ -142,7 +142,7 @@ function NoMatches({
             className="o-btn o-btn-secondary o-sm"
             onClick={() => clearGroup(controller, best.group)}
           >
-            Remove {best.label}
+            Quitar {best.label}
           </button>
         ) : null}
         <button
@@ -150,7 +150,7 @@ function NoMatches({
           className="o-btn o-btn-quiet o-sm"
           onClick={controller.resetFilters}
         >
-          Clear all filters
+          Borrar todos los filtros
         </button>
       </div>
     </div>

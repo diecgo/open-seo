@@ -138,7 +138,7 @@ export function FilterControls<T>({
         render={<button type="button" className="o-btn o-btn-quiet o-sm" />}
       >
         <FunnelSimpleIcon aria-hidden />
-        {count > 0 ? "Edit filters" : "Filter"}
+        {count > 0 ? "Editar filtros" : "Filtrar"}
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -146,8 +146,8 @@ export function FilterControls<T>({
         className="o-filter-pop o-dash-filter-pop gap-0"
       >
         <div className="o-pop-h">
-          <b>Filter {noun.many}</b>
-          <span>Applies when you close</span>
+          <b>Filtrar {noun.many}</b>
+          <span>Se aplica al cerrar</span>
         </div>
         <div className="o-filter-body">
           {text.length ? (
@@ -156,13 +156,13 @@ export function FilterControls<T>({
                 {text.map((filter) =>
                   filter.kind === "text" ? (
                     <label key={filter.id}>
-                      <span>{filter.label} contains</span>
+                      <span>{filter.label} contiene</span>
                       <span className="o-field">
                         <MagnifyingGlassIcon aria-hidden />
                         <input
                           value={draft[filter.id] ?? ""}
                           placeholder={filter.placeholder}
-                          aria-label={`${filter.label} contains`}
+                          aria-label={`${filter.label} contiene`}
                           onChange={(event) =>
                             set({ [filter.id]: event.target.value })
                           }
@@ -204,7 +204,10 @@ export function FilterControls<T>({
                   block
                   value={draft[filter.id] ?? ""}
                   onChange={(value) => set({ [filter.id]: value })}
-                  options={[{ value: "", label: "Any" }, ...filter.options]}
+                  options={[
+                    { value: "", label: "Cualquiera" },
+                    ...filter.options,
+                  ]}
                 />
               </div>
             ) : null,
@@ -226,10 +229,10 @@ export function FilterControls<T>({
             onClick={apply}
           >
             {shown === 0
-              ? `No ${noun.many} match`
+              ? `No hay ${noun.many} que coincidan`
               : shown === rows.length
-                ? `Show all ${fmtInt(shown)} ${shown === 1 ? noun.one : noun.many}`
-                : `Show ${fmtInt(shown)} of ${fmtInt(rows.length)} ${noun.many}`}
+                ? `Mostrar ${fmtInt(shown)} ${shown === 1 ? noun.one : noun.many}`
+                : `Mostrar ${fmtInt(shown)} de ${fmtInt(rows.length)} ${noun.many}`}
           </button>
         </div>
       </PopoverContent>

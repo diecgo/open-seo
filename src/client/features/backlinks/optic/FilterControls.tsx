@@ -12,7 +12,7 @@ import { RangeField } from "./RangeField";
 import { filterChips, scaleProps, type FilterGroup } from "./filterGroups";
 
 /** The "hide likely spam" switch on the links view, kept in the URL. */
-const SPAM_CHIP = "Likely spam hidden";
+const SPAM_CHIP = "Posible spam oculto";
 
 /**
  * Applied filters as chips, and the Filter button that edits them in a sheet;
@@ -85,8 +85,8 @@ export function FilterControls<T extends Record<string, string>>({
       className="o-area-backlinks bl-filter-pop"
     >
       <div className="o-pop-h">
-        <b>Filter {noun}</b>
-        <span>Applies when you close</span>
+        <b>Filtrar {noun}</b>
+        <span>Se aplica al cerrar</span>
       </div>
       <div className="o-filter-body">
         {groups.map((group) => (
@@ -135,7 +135,7 @@ export function FilterControls<T extends Record<string, string>>({
             value={SPAM_CHIP}
             onEdit={openSheet}
             onRemove={() => onApply(values, false)}
-            removeLabel="Show likely spam too"
+            removeLabel="Mostrar también el posible spam"
           />
         ) : null}
         {chips.map((chip) => (
@@ -144,7 +144,7 @@ export function FilterControls<T extends Record<string, string>>({
             name={chip.name}
             value={chip.value}
             onEdit={openSheet}
-            removeLabel={`Remove ${(chip.name || chip.value).toLowerCase()} filter`}
+            removeLabel={`Quitar el filtro «${chip.name || chip.value}»`}
             onRemove={() =>
               onApply(
                 {
@@ -170,8 +170,8 @@ function BudgetNote({ used, max }: { used: number; max: number }) {
   if (over > 0) {
     return (
       <span className="bl-budget bl-bad" role="status">
-        {over} {over === 1 ? "condition" : "conditions"} too many. Each word and
-        each range counts as one; {max} fit.
+        {over === 1 ? "Sobra 1 condición" : `Sobran ${over} condiciones`}. Cada
+        palabra y cada rango cuentan como una; caben {max}.
       </span>
     );
   }
@@ -179,8 +179,8 @@ function BudgetNote({ used, max }: { used: number; max: number }) {
     return (
       <span className="bl-budget" role="status">
         {max - used === 0
-          ? "No filter conditions left"
-          : "1 filter condition left"}
+          ? "No quedan condiciones de filtro"
+          : "Queda 1 condición de filtro"}
       </span>
     );
   }
@@ -206,7 +206,7 @@ function Group<T extends Record<string, string>>({
       <div className="o-fgroup">
         <div className="o-fgroup-h">
           <b>{group.what}</b>
-          <span className="o-hint">Separate words with commas</span>
+          <span className="o-hint">Separa las palabras con comas</span>
           {set ? (
             <button
               type="button"
@@ -214,13 +214,13 @@ function Group<T extends Record<string, string>>({
                 patch({ [group.include]: "", [group.exclude]: "" })
               }
             >
-              Clear
+              Borrar
             </button>
           ) : null}
         </div>
         <div className="o-terms">
           <label>
-            <span>Contains any of</span>
+            <span>Contiene alguna de</span>
             <span className="o-field">
               <MagnifyingGlassIcon aria-hidden />
               <input
@@ -233,7 +233,7 @@ function Group<T extends Record<string, string>>({
             </span>
           </label>
           <label>
-            <span>Contains none of</span>
+            <span>No contiene ninguna de</span>
             <span className="o-field">
               <MinusIcon aria-hidden />
               <input
@@ -265,11 +265,11 @@ function Group<T extends Record<string, string>>({
   return (
     <div className="o-fgroup">
       <div className="o-fgroup-h">
-        <b>Which links</b>
+        <b>Qué enlaces</b>
       </div>
       <Seg
         block
-        label="Follow"
+        label="Seguimiento"
         value={linkType}
         onChange={(value) =>
           patch({
@@ -277,7 +277,7 @@ function Group<T extends Record<string, string>>({
           })
         }
         options={[
-          { value: "all", label: "Any" },
+          { value: "all", label: "Todos" },
           { value: "dofollow", label: "Follow" },
           { value: "nofollow", label: "Nofollow" },
         ]}
@@ -286,16 +286,16 @@ function Group<T extends Record<string, string>>({
         {spam ? (
           <ToggleRow
             id={`${id}-spam`}
-            label="Hide likely spam"
-            help={`Spam score ${DEFAULT_BACKLINKS_SPAM_THRESHOLD} or higher`}
+            label="Ocultar posible spam"
+            help={`Puntuación de spam de ${DEFAULT_BACKLINKS_SPAM_THRESHOLD} o más`}
             checked={spam.hidden}
             onChange={spam.onChange}
           />
         ) : null}
         <ToggleRow
           id={`${id}-lost`}
-          label="Hide lost links"
-          help="Links the crawler no longer finds"
+          label="Ocultar enlaces perdidos"
+          help="Enlaces que el rastreador ya no encuentra"
           checked={draft[group.hideLost] === "true"}
           onChange={(checked) =>
             patch({ [group.hideLost]: checked ? "true" : "" })
@@ -303,8 +303,8 @@ function Group<T extends Record<string, string>>({
         />
         <ToggleRow
           id={`${id}-broken`}
-          label="Hide broken links"
-          help="Links that point to a page that no longer loads"
+          label="Ocultar enlaces rotos"
+          help="Enlaces que apuntan a una página que ya no carga"
           checked={draft[group.hideBroken] === "true"}
           onChange={(checked) =>
             patch({ [group.hideBroken]: checked ? "true" : "" })

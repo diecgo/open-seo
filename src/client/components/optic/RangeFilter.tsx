@@ -81,11 +81,11 @@ export function RangeFilter({
       <div className="o-fgroup-h">
         <b>{title}</b>
         <span className="o-hint o-tnum">
-          {active ? rangeText(min, max, format) : "Any"}
+          {active ? rangeText(min, max, format) : "Cualquiera"}
         </span>
         {active ? (
           <button type="button" onClick={() => onChange("", "")}>
-            Clear
+            Borrar
           </button>
         ) : null}
       </div>
@@ -117,18 +117,18 @@ export function RangeFilter({
             <Slider.Thumb
               index={0}
               className="o-range-thumb"
-              getAriaLabel={() => `Minimum ${title.toLowerCase()}`}
+              getAriaLabel={() => `${title} mínimo`}
               getAriaValueText={(_, value) =>
-                value === 0 ? "No minimum" : format(stops[value])
+                value === 0 ? "Sin mínimo" : format(stops[value])
               }
             />
             <Slider.Thumb
               index={1}
               className="o-range-thumb"
-              getAriaLabel={() => `Maximum ${title.toLowerCase()}`}
+              getAriaLabel={() => `${title} máximo`}
               getAriaValueText={(_, value) =>
                 value === last && openEnded
-                  ? "No maximum"
+                  ? "Sin máximo"
                   : format(stops[value])
               }
             />
@@ -143,7 +143,7 @@ export function RangeFilter({
             value={min}
             step={step}
             placeholder="Mín."
-            aria-label={`Minimum ${title.toLowerCase()}`}
+            aria-label={`${title} mínimo`}
             onChange={(event) =>
               onChange(event.target.value.replace(/[^\d.]/g, ""), max)
             }
@@ -157,7 +157,7 @@ export function RangeFilter({
             value={max}
             step={step}
             placeholder="Máx."
-            aria-label={`Maximum ${title.toLowerCase()}`}
+            aria-label={`${title} máximo`}
             onChange={(event) =>
               onChange(min, event.target.value.replace(/[^\d.]/g, ""))
             }

@@ -40,11 +40,11 @@ export const TYPE_LABELS: Record<SearchPerformanceType, string> = {
   googleNews: "Google News",
 };
 export const SCOPE_LABELS: Record<SearchPerformanceScope, string> = {
-  overall: "All search",
-  generativeAi: "AI search",
+  overall: "Toda la búsqueda",
+  generativeAi: "Búsqueda con IA",
 };
 const AI_SEARCH_TOOLTIP =
-  "Results from Google AI Overviews & AI Mode, without a query or position";
+  "Resultados de AI Overviews y AI Mode de Google, sin consulta ni posición";
 
 export function AiSearchLabel() {
   return (
@@ -151,7 +151,7 @@ export function searchFromDraft(
 
 const MATCH_OPTIONS: { value: Match; label: string }[] = [
   { value: "contains", label: "Contiene" },
-  { value: "equals", label: "Exactly" },
+  { value: "equals", label: "Exacta" },
 ];
 
 /**
@@ -208,8 +208,8 @@ export function FilterSheet({
       }}
     >
       <div className="o-pop-h">
-        <b>Filter the report</b>
-        <span>Applies when you close</span>
+        <b>Filtrar el informe</b>
+        <span>Se aplica al cerrar</span>
       </div>
       <div className="sp-sheet-body">
         <div className="sp-frow">
@@ -226,11 +226,11 @@ export function FilterSheet({
           />
         </div>
         <div className="sp-frow">
-          <span className="sp-flabel">Scope</span>
+          <span className="sp-flabel">Ámbito</span>
           <div className="sp-fcontrol">
             <Seg
               block
-              label="Scope"
+              label="Ámbito"
               value={scope}
               onChange={(nextScope) => onChange({ scope: nextScope })}
               options={SEARCH_PERFORMANCE_SCOPES.map((option) => ({
@@ -246,7 +246,7 @@ export function FilterSheet({
             />
             {!supportsAi ? (
               <p className="sp-fhint">
-                Google doesn&rsquo;t report AI search data for Google News.
+                Google no ofrece datos de búsqueda con IA para Google News.
               </p>
             ) : null}
           </div>
@@ -260,7 +260,7 @@ export function FilterSheet({
               value={draft.device}
               onChange={(device) => onChange({ device })}
               options={[
-                { value: "all" as const, label: "Todas" },
+                { value: "all" as const, label: "Todos" },
                 ...GSC_DEVICES.map((device) => ({
                   value: device,
                   label: DEVICE_LABELS[device],
@@ -271,7 +271,7 @@ export function FilterSheet({
         ) : null}
         <div className="sp-frow">
           <span className="sp-flabel" id={`${id}-country`}>
-            Country
+            País
           </span>
           <Select
             items={countryItems}
@@ -291,7 +291,7 @@ export function FilterSheet({
                     <span>{item.label}</span>
                     {"clicks" in item ? (
                       <span className="sp-opt-n">
-                        {formatCount(item.clicks)} clicks
+                        {formatCount(item.clicks)} clics
                       </span>
                     ) : null}
                   </span>
@@ -306,7 +306,7 @@ export function FilterSheet({
             <div className="sp-fcontrol">
               <Seg
                 block
-                label="Branded queries"
+                label="Consultas de marca"
                 value={hasQuery ? "all" : draft.brand}
                 onChange={(brand) => onChange({ brand })}
                 options={[
@@ -320,8 +320,8 @@ export function FilterSheet({
               />
               {hasQuery ? (
                 <p className="sp-fhint">
-                  Google can't split a query filter by brand, so this is off
-                  while the query filter below is set.
+                  Google no separa por marca con un filtro de consulta: se
+                  desactiva mientras uses el de abajo.
                 </p>
               ) : null}
             </div>
@@ -334,7 +334,7 @@ export function FilterSheet({
           <span className="sp-flabel">URL de la página</span>
           <div className="sp-text-filter">
             <Seg
-              label="Page URL match"
+              label="Coincidencia de URL de la página"
               value={draft.pageMatch}
               onChange={(pageMatch) => onChange({ pageMatch })}
               options={MATCH_OPTIONS}
@@ -344,7 +344,7 @@ export function FilterSheet({
               <input
                 value={draft.pageText}
                 maxLength={4096}
-                placeholder="/blog or a full URL"
+                placeholder="/blog o una URL completa"
                 aria-label="Filtro de URL de la página"
                 onChange={(event) => onChange({ pageText: event.target.value })}
               />
@@ -366,7 +366,7 @@ export function FilterSheet({
                 <input
                   value={draft.queryText}
                   maxLength={4096}
-                  placeholder="A word or a whole query"
+                  placeholder="Una palabra o una consulta completa"
                   aria-label="Filtro de consulta"
                   onChange={(event) =>
                     onChange({ queryText: event.target.value })
@@ -377,10 +377,10 @@ export function FilterSheet({
           </div>
         ) : null}
         <p className="sp-fhint sp-fnote">
-          Contains ignores case and matches anywhere, including a subfolder.{" "}
+          «Contiene» ignora mayúsculas y coincide en cualquier parte.{" "}
           {hasQueries
-            ? "Exactly compares the full URL or query, including case."
-            : "Exactly compares the full URL, including case."}
+            ? "«Exacta» compara la URL o la consulta completa, con mayúsculas."
+            : "«Exacta» compara la URL completa, con mayúsculas."}
         </p>
       </div>
       <div className="o-filter-foot">

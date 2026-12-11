@@ -61,7 +61,7 @@ export function PromptDateRange({
   return (
     <div className="av-range">
       <Seg
-        label="Period"
+        label="Periodo"
         size="sm"
         value={value.preset}
         onChange={(preset) =>
@@ -72,11 +72,11 @@ export function PromptDateRange({
           )
         }
         options={[
-          { value: PromptRange.Last7, label: "7 days" },
-          { value: PromptRange.Last28, label: "28 days" },
-          { value: PromptRange.Last90, label: "90 days" },
+          { value: PromptRange.Last7, label: "7 días" },
+          { value: PromptRange.Last28, label: "28 días" },
+          { value: PromptRange.Last90, label: "90 días" },
           { value: PromptRange.All, label: "Todas" },
-          { value: PromptRange.Custom, label: "Custom" },
+          { value: PromptRange.Custom, label: "Personalizado" },
         ]}
       />
       {value.preset === PromptRange.Custom ? (

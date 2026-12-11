@@ -31,7 +31,7 @@ export function JobMeter({
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={done}
-      aria-valuetext={`${done.toLocaleString()} of ${total.toLocaleString()} ${unit} done`}
+      aria-valuetext={`Completado: ${done.toLocaleString("es-ES")} de ${total.toLocaleString("es-ES")} ${unit}`}
       title={title}
       style={cssVars({ "--o-done": `${percent}%` })}
     >

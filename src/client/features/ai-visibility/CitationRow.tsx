@@ -10,7 +10,7 @@ import {
 } from "@/shared/ai-visibility";
 
 const OWNER_LABEL: Record<AiSourceRow["ownership"], string> = {
-  own: "Yours",
+  own: "Tuya",
   competitor: "Competidor",
   other: "Tercero",
 };
@@ -97,7 +97,7 @@ export function SourceRow({
                 target="_blank"
                 rel="noreferrer noopener"
                 className="o-btn o-btn-quiet o-sm o-icon-btn av-ext"
-                aria-label={`Open ${name}`}
+                aria-label={`Abrir ${name}`}
                 onClick={(event) => event.stopPropagation()}
               >
                 <ArrowSquareOutIcon aria-hidden />
@@ -130,7 +130,7 @@ export function SourceRow({
               key={engine}
               className="o-cell o-num"
               role="cell"
-              title={`${AI_ENGINE_LABELS[engine]}: ${count ?? 0} ${count === 1 ? "answer" : "answers"}`}
+              title={`${AI_ENGINE_LABELS[engine]}: ${count ?? 0} ${count === 1 ? "respuesta" : "respuestas"}`}
             >
               {count && counted ? count : <span className="o-nil">–</span>}
             </span>
@@ -141,7 +141,7 @@ export function SourceRow({
         <div className="av-cited-in" role="row">
           <span role="cell">
             <span className="av-cited-h">
-              Cited in answers to {prompts.length}{" "}
+              Citada en respuestas a {prompts.length}{" "}
               {prompts.length === 1 ? "prompt" : "prompts"}
             </span>
             <ul>

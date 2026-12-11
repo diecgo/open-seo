@@ -58,7 +58,9 @@ export function PromptActionsMenu({
           onClick={onTogglePause}
         >
           {paused ? <PlayIcon /> : <PauseIcon />}
-          {paused ? `Reanudar ${kind === "topic" ? "tema" : "prompt"}` : `Pausar ${kind === "topic" ? "tema" : "prompt"}`}
+          {paused
+            ? `Reanudar ${kind === "topic" ? "tema" : "prompt"}`
+            : `Pausar ${kind === "topic" ? "tema" : "prompt"}`}
         </DropdownMenuItem>
         <DropdownMenuItem
           variant="destructive"
@@ -66,7 +68,7 @@ export function PromptActionsMenu({
           onClick={onArchive}
         >
           <ArchiveIcon />
-          Archive {kind}
+          Archivar {kind === "topic" ? "tema" : "prompt"}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

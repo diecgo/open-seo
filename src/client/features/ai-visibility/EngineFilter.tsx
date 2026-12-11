@@ -39,14 +39,14 @@ export function EngineFilter({
                 <EngineMark key={engine} engine={engine} />
               ))}
             </span>
-            All AI models
+            Todos los modelos de IA
           </>
         ) : value.length === 1 && value[0] ? (
           <EngineName engine={value[0]} />
         ) : value.length ? (
-          `${value.length} AI models`
+          `${value.length} modelos de IA`
         ) : (
-          "No AI models"
+          "Ningún modelo de IA"
         )}
         <CaretDownIcon aria-hidden />
       </DropdownMenuTrigger>

@@ -57,13 +57,13 @@ export function TransferOwnershipModal({
       onConfirm={() => transferMutation.mutate()}
     >
       <p>
-        <b data-ph-mask>{displayName}</b> becomes the owner of this organization
-        and manages its billing. You become an Admin and keep full access to
-        each project.
+        <b data-ph-mask>{displayName}</b> pasa a ser propietario de esta
+        organización y gestiona su facturación. Tú pasas a ser administrador y
+        mantienes acceso completo a cada proyecto.
       </p>
       <p>
-        Projects, data, and the subscription stay with the organization. Only
-        the new owner can transfer ownership again.
+        Los proyectos, los datos y la suscripción se quedan en la organización.
+        Solo el nuevo propietario puede volver a transferir la propiedad.
       </p>
     </ConfirmAction>
   );

@@ -68,7 +68,7 @@ export function SavedKeywordsTable({
       width: compact ? "72px" : "88px",
       align: "end",
       sortable: true,
-      help: "Average monthly searches",
+      help: "Búsquedas mensuales medias",
       cell: (row) =>
         row.searchVolume == null ? nil : fmtInt(row.searchVolume),
     },
@@ -78,7 +78,7 @@ export function SavedKeywordsTable({
       width: compact ? "64px" : "108px",
       align: "end",
       sortable: true,
-      help: "Organic ranking difficulty, 0–100. Higher means harder to reach Google's top 10.",
+      help: "Dificultad de posicionamiento orgánico, 0–100. Cuanto más alta, más cuesta entrar en el top 10 de Google.",
       cell: (row) => <Difficulty value={row.keywordDifficulty} />,
     },
     {
@@ -97,7 +97,7 @@ export function SavedKeywordsTable({
       width: "108px",
       align: "end",
       sortable: true,
-      help: "Paid-search competition from Google Ads, 0–1. Higher means more advertisers bidding.",
+      help: "Competencia de búsqueda de pago en Google Ads, 0–1. Cuanto más alta, más anunciantes pujan.",
       hideBelow: 1240,
       cell: (row) =>
         row.competition == null ? nil : fmtDecimal(row.competition),
@@ -118,11 +118,11 @@ export function SavedKeywordsTable({
       width: "84px",
       align: "end",
       sortable: true,
-      help: "When volume, difficulty and CPC were last fetched",
+      help: "Última vez que se obtuvieron volumen, dificultad y CPC",
       hideBelow: 1080,
       cell: (row) =>
         row.fetchedAt == null ? (
-          <span className="o-nil" title="Not fetched yet">
+          <span className="o-nil" title="Aún no se ha obtenido">
             –
           </span>
         ) : (
@@ -151,7 +151,7 @@ export function SavedKeywordsTable({
 
   return (
     <DataGrid
-      label="Saved keywords"
+      label="Palabras guardadas"
       columns={showTags ? columns : columns.filter((c) => c.id !== "tags")}
       rows={rows}
       getRowId={(row) => row.id}
@@ -170,8 +170,8 @@ export function SavedKeywordsTable({
                   params={{ projectId }}
                   search={{ q: row.keyword, loc: row.locationCode }}
                   className="o-btn o-btn-quiet o-sm o-icon-btn"
-                  aria-label={`Research ${row.keyword}`}
-                  title="Research this keyword"
+                  aria-label={`Investigar ${row.keyword}`}
+                  title="Investigar esta palabra clave"
                   tabIndex={-1}
                 >
                   <MagnifyingGlassIcon aria-hidden />
@@ -179,8 +179,8 @@ export function SavedKeywordsTable({
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn"
-                  aria-label={`Copy ${row.keyword}`}
-                  title="Copy keyword"
+                  aria-label={`Copiar ${row.keyword}`}
+                  title="Copiar palabra clave"
                   tabIndex={-1}
                   onClick={() => void copyLines([row.keyword])}
                 >

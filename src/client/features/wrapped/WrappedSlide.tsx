@@ -121,11 +121,11 @@ function SlideBody({
         <>
           <h2 className="wr-title">{headline(deck)}</h2>
           <p className="wr-lede">
-            Your {period.endDate.slice(0, 4)} SEO Wrapped
+            Tu SEO Wrapped de {period.endDate.slice(0, 4)}
             {/* "Default" is the auto-created project's placeholder name. */}
             {deck.project.name === "Default"
               ? "."
-              : ` for ${deck.project.name}.`}
+              : ` para ${deck.project.name}.`}
           </p>
         </>
       );
@@ -135,7 +135,7 @@ function SlideBody({
         <>
           <div className="wr-lead">
             <p className="wr-big">{fmtInt(search.clicks)}</p>
-            <p className="wr-label">clicks from Google</p>
+            <p className="wr-label">clics desde Google</p>
             <Change
               current={search.clicks}
               previous={search.prevClicks}
@@ -150,11 +150,11 @@ function SlideBody({
             />
             <Legend
               items={[
-                ["before", "Before"],
+                ["before", "Antes"],
                 ["now", periodName(period)],
                 [
                   "peak",
-                  `Best week ${fmtInt(Math.max(...fullWeeks(search.weeklyClicks, period)))}`,
+                  `Mejor semana: ${fmtInt(Math.max(...fullWeeks(search.weeklyClicks, period)))}`,
                 ],
               ]}
             />
@@ -175,7 +175,7 @@ function SlideBody({
         <>
           <div className="wr-lead">
             <p className="wr-big">{fmtCompact(search.impressions)}</p>
-            <p className="wr-label">times you showed up in Google</p>
+            <p className="wr-label">veces que apareciste en Google</p>
             <Change
               current={search.impressions}
               previous={search.prevImpressions}
@@ -222,11 +222,11 @@ function SlideBody({
             )}
             <p className="wr-label">
               {kind === WrappedSlideKind.Query
-                ? "was your breakout search"
-                : "was your fastest-growing page"}
+                ? "ha sido tu búsqueda revelación"
+                : "ha sido tu página con más crecimiento"}
             </p>
             <p className="wr-change" data-direction="up">
-              +{fmtInt(gain.clicks - gain.prevClicks)} clicks
+              +{fmtInt(gain.clicks - gain.prevClicks)} clics
             </p>
           </div>
           <figure className="wr-figure">
@@ -239,7 +239,7 @@ function SlideBody({
             />
             <div className="wr-compare">
               <span>
-                <small>Before</small>
+                <small>Antes</small>
                 {fmtInt(gain.prevClicks)}
               </span>
               <ArrowRightIcon aria-hidden />
@@ -262,7 +262,7 @@ function SlideBody({
             <ArrowRightIcon aria-hidden className="wr-big-arrow" />
             {rankings.top10Now}
           </p>
-          <p className="wr-label">keywords in Google’s top 10</p>
+          <p className="wr-label">palabras clave en el top 10 de Google</p>
           {trend.length > 1 ? (
             <figure className="wr-figure">
               <AreaTrend values={trend} height={104} />
@@ -291,7 +291,7 @@ function SlideBody({
       return (
         <>
           <p className="wr-big">{fmtInt(activityTotal(activity))}</p>
-          <p className="wr-label">actions you took in OpenSEO</p>
+          <p className="wr-label">acciones que hiciste en OpenSEO</p>
           <figure className="wr-figure">
             <ActivityCalendar
               days={activity.days}
@@ -300,15 +300,24 @@ function SlideBody({
             />
           </figure>
           <dl className="wr-tally">
-            <Tally count={activity.audits} label="Site audits">
+            <Tally count={activity.audits} label="Auditorías del sitio">
               {activity.pagesCrawled > 0
-                ? `${fmtCompact(activity.pagesCrawled)} pages`
+                ? `${fmtCompact(activity.pagesCrawled)} páginas`
                 : null}
             </Tally>
-            <Tally count={activity.rankChecks} label="Rank checks" />
-            <Tally count={activity.aiChecks} label="AI visibility checks" />
+            <Tally
+              count={activity.rankChecks}
+              label="Comprobaciones de posiciones"
+            />
+            <Tally
+              count={activity.aiChecks}
+              label="Comprobaciones de visibilidad en IA"
+            />
             <Tally count={activity.reports} label="Informes" />
-            <Tally count={activity.savedKeywords} label="Keywords saved" />
+            <Tally
+              count={activity.savedKeywords}
+              label="Palabras clave guardadas"
+            />
           </dl>
         </>
       );
@@ -316,7 +325,7 @@ function SlideBody({
       return (
         <>
           <h2 className="wr-heading">
-            {deck.project.domain ?? deck.project.name}, wrapped
+            {deck.project.domain ?? deck.project.name}: resumen del año
           </h2>
           <div className="wr-bento">
             <SummaryTiles deck={deck} />
@@ -337,12 +346,12 @@ function Change({
 }) {
   const change = describeChange(current, previous);
   if (change === null)
-    return <p className="wr-change">Up from none in {baselineLabel(period)}</p>;
+    return <p className="wr-change">Desde cero en {baselineLabel(period)}</p>;
   return (
     <p className="wr-change" data-direction={change.direction}>
       {change.direction === "flat"
-        ? `Level with ${baselineLabel(period)}`
-        : `${change.direction === "up" ? "Up" : "Down"} ${change.amount} on ${baselineLabel(period)}`}
+        ? `Igual que en ${baselineLabel(period)}`
+        : `${change.direction === "up" ? "Sube" : "Baja"} un ${change.amount} respecto a ${baselineLabel(period)}`}
     </p>
   );
 }

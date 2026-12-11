@@ -112,10 +112,10 @@ type RankedPoint = {
 };
 
 export function localPointLabel(point: RankedPoint) {
-  if (point.status === LocalPointStatus.Pending) return "Pending";
+  if (point.status === LocalPointStatus.Pending) return "Pendiente";
   if (point.status === LocalPointStatus.Failed) return "Búsqueda fallida";
   if (point.rank != null) return `#${point.rank}`;
   return (point.resultsCount ?? 0) >= LOCAL_RANK_DEPTH
-    ? "Not in returned top 20"
-    : `Not found · ${point.resultsCount ?? 0} listings returned`;
+    ? "Fuera del top 20 devuelto"
+    : `No encontrado · ${point.resultsCount ?? 0} fichas devueltas`;
 }

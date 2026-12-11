@@ -18,7 +18,7 @@ export async function copyText(text: string): Promise<void> {
   area.select();
   const copied = document.execCommand("copy");
   area.remove();
-  if (!copied) throw new Error("Couldn't copy to the clipboard.");
+  if (!copied) throw new Error("No se ha podido copiar al portapapeles.");
 }
 
 export async function copyTableToClipboard(

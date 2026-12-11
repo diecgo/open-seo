@@ -44,13 +44,13 @@ export function ChatComposer({
       onSubmit={handleSubmit}
     >
       <label className="o-q">
-        <span className="o-sr">Message Sam</span>
+        <span className="o-sr">Mensaje para Sam</span>
         <textarea
           value={value}
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={handleKey}
           rows={1}
-          placeholder="Ask Sam to research, analyze, or track anything…"
+          placeholder="Pide a Sam que investigue, analice o haga seguimiento de lo que quieras…"
         />
       </label>
       <div className="o-search-tools">
@@ -69,7 +69,7 @@ export function ChatComposer({
             type="submit"
             className="o-btn o-btn-primary o-icon-btn o-sam-send"
             aria-label="Enviar mensaje"
-            title="Send (Enter)"
+            title="Enviar (Intro)"
             disabled={!value.trim()}
           >
             <ArrowUpIcon aria-hidden />

@@ -11,7 +11,7 @@ export function Authority({
 }) {
   if (value == null) return <span className="o-nil">–</span>;
   return (
-    <span className="o-kd" title={`${label}: ${value} of 100`}>
+    <span className="o-kd" title={`${label}: ${value} de 100`}>
       <span className="o-mini" aria-hidden>
         <i style={{ width: `${Math.max(4, value)}%` }} />
       </span>
@@ -32,7 +32,7 @@ export function SpamScore({ value }: { value: number | null | undefined }) {
   return (
     <span
       className={likely ? "bl-spam o-tnum" : "o-tnum"}
-      title={likely ? "Likely spam" : undefined}
+      title={likely ? "Posible spam" : undefined}
     >
       {Math.round(value)}
     </span>
@@ -55,11 +55,11 @@ export function Count({
   );
 }
 
-const dayFormat = new Intl.DateTimeFormat(undefined, {
+const dayFormat = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
 });
-const dayYearFormat = new Intl.DateTimeFormat(undefined, {
+const dayYearFormat = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
   year: "numeric",

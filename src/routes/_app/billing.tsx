@@ -136,7 +136,10 @@ function BillingPage() {
   }
 
   return (
-    <WorkspacePage title="Facturación" description="Payments run through Stripe.">
+    <WorkspacePage
+      title="Facturación"
+      description="Los pagos se gestionan con Stripe."
+    >
       {accountQuery.isPending ? (
         <BillingSummarySkeleton withCredits={canManageBilling} />
       ) : !account ? (
@@ -151,7 +154,7 @@ function BillingPage() {
           {accountQuery.isError ? (
             <LoadError
               error={accountQuery.error}
-              fallback="Failed to refresh billing details."
+              fallback="No se han podido actualizar los datos de facturación."
               onRetry={() => void accountQuery.refetch()}
               retrying={accountQuery.isFetching}
             />
@@ -172,7 +175,8 @@ function BillingPage() {
                 </p>
               ) : canManageBilling ? (
                 <p className="o-ws-sum-line">
-                  Upgrade to access every feature and more credits each month.
+                  Mejora tu plan para acceder a todas las funciones y tener más
+                  créditos cada mes.
                 </p>
               ) : null}
               {!canManageBilling ? (
@@ -205,7 +209,7 @@ function BillingPage() {
                         }
                       >
                         {pendingAction === "plan"
-                          ? "Redirecting to Stripe…"
+                          ? "Redirigiendo a Stripe…"
                           : "Gestionar suscripción"}
                       </Btn>
                     </>
@@ -220,7 +224,7 @@ function BillingPage() {
           {/* Buying is owner-only and needs a paid plan; free plans see what
               one adds, so the base plan's credits aren't read as a cap. */}
           {canManageBilling ? (
-            <Section title="Get more credits">
+            <Section title="Consigue más créditos">
               <BillingRow
                 label="Créditos de recarga"
                 summary={
@@ -272,7 +276,7 @@ function BillingPage() {
                         }
                       >
                         {pendingAction === "topUp"
-                          ? "Redirecting to Stripe…"
+                          ? "Redirigiendo a Stripe…"
                           : `Comprar $${parsedTopUpAmount} en créditos`}
                       </Btn>
                       <Btn
@@ -284,17 +288,17 @@ function BillingPage() {
                           setError((e) => (e?.action === "topUp" ? null : e));
                         }}
                       >
-                        Cancel
+                        Cancelar
                       </Btn>
                     </div>
                     {showTopUpError ? (
                       <p className="o-ws-hint o-ws-error">
-                        Enter between ${TOP_UP_MIN_USD}–${TOP_UP_MAX_USD}.
+                        Introduce entre ${TOP_UP_MIN_USD} y ${TOP_UP_MAX_USD}.
                       </p>
                     ) : budgetSpent ? (
                       <p className="o-ws-hint">
-                        You&rsquo;ve hit your monthly auto-reload budget. Raise
-                        it below to buy more.
+                        Has llegado al presupuesto mensual de recarga
+                        automática. Súbelo abajo para comprar más.
                       </p>
                     ) : null}
                     {actionError("topUp")}
@@ -349,7 +353,7 @@ function BillingSummarySkeleton({ withCredits }: { withCredits: boolean }) {
     <>
       <BillingPairSkeleton />
       {withCredits ? (
-        <Section title="Get more credits">
+        <Section title="Consigue más créditos">
           {[
             { label: "Créditos de recarga", lines: [72, 40] },
             { label: "Recarga automática", lines: [80] },

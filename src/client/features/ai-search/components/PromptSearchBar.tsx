@@ -64,7 +64,7 @@ export function PromptSearchBar({
   const error =
     validationError ??
     (overLimit
-      ? `Prompts can be up to ${PROMPT_EXPLORER_MAX_PROMPT_LENGTH} characters. This one is ${length}.`
+      ? `Los prompts pueden tener hasta ${PROMPT_EXPLORER_MAX_PROMPT_LENGTH} caracteres. Este tiene ${length}.`
       : null);
 
   return (
@@ -88,8 +88,8 @@ export function PromptSearchBar({
             maxLength={PROMPT_EXPLORER_MAX_PROMPT_LENGTH + 50}
             placeholder={
               isMobile
-                ? "What would a customer ask AI?"
-                : "Ask what your customers ask AI, like “which CRM suits a small agency?”"
+                ? "¿Qué le preguntaría un cliente a la IA?"
+                : "Pregunta lo que tus clientes preguntan a la IA, como «¿qué CRM le va bien a una agencia pequeña?»"
             }
             aria-label="Prompt"
             aria-invalid={error ? true : undefined}
@@ -130,11 +130,11 @@ export function PromptSearchBar({
             disabled={runnable.length === 0}
             title={
               runnable.length === 0
-                ? "None of the chosen models can use this country"
+                ? "Ninguno de los modelos elegidos puede usar este país"
                 : undefined
             }
           >
-            Ask
+            Preguntar
           </button>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function PromptSearchBar({
         </p>
       ) : nearLimit ? (
         <p className="o-search-note pe-count" aria-live="polite">
-          {length} of {PROMPT_EXPLORER_MAX_PROMPT_LENGTH} characters
+          {length} de {PROMPT_EXPLORER_MAX_PROMPT_LENGTH} caracteres
         </p>
       ) : null}
     </form>

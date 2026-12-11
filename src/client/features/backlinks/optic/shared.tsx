@@ -6,19 +6,19 @@ import {
 } from "@/types/schemas/backlinks";
 
 export const AUTHORITY_HELP =
-  "DataForSEO's score, 0–100, from the links pointing to it.";
+  "Puntuación de DataForSEO, de 0 a 100, según los enlaces que apuntan aquí.";
 
-export const SPAM_HELP = `${DEFAULT_BACKLINKS_SPAM_THRESHOLD} or higher is likely spam.`;
+export const SPAM_HELP = `A partir de ${DEFAULT_BACKLINKS_SPAM_THRESHOLD} es posible spam.`;
 
 /** What one row of each view is, for counts, exports and messages. */
 export const ROW_NOUN: Record<
   BacklinksTab | "allLinks",
   { one: string; many: string }
 > = {
-  backlinks: { one: "linking domain", many: "linking domains" },
-  allLinks: { one: "link", many: "links" },
-  domains: { one: "referring domain", many: "referring domains" },
-  pages: { one: "page", many: "pages" },
+  backlinks: { one: "dominio que enlaza", many: "dominios que enlazan" },
+  allLinks: { one: "enlace", many: "enlaces" },
+  domains: { one: "dominio de referencia", many: "dominios de referencia" },
+  pages: { one: "página", many: "páginas" },
 };
 
 export function rowNoun(tab: BacklinksTab, allLinks: boolean) {

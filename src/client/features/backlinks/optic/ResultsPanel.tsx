@@ -31,9 +31,9 @@ import { plural, rowNoun } from "./shared";
 import { ResultsBody, ResultsFooter, type ResultsStatus } from "./ResultsBody";
 
 const VIEW_LABEL: Record<BacklinksTab, string> = {
-  backlinks: "Links",
+  backlinks: "Enlaces",
   domains: "Dominios de referencia",
-  pages: "Top pages",
+  pages: "Páginas principales",
 };
 
 /**
@@ -118,7 +118,7 @@ export function ResultsPanel({
         </h2>
         <div className="bl-head-main">
           <Seg
-            label="Show"
+            label="Mostrar"
             value={tab}
             onChange={onTabChange}
             options={views.map((view) => ({
@@ -133,7 +133,7 @@ export function ResultsPanel({
           {tab === "backlinks" ? (
             <Seg
               size="sm"
-              label="Links per domain"
+              label="Enlaces por dominio"
               value={allLinks ? "all" : "one"}
               onChange={(value) => onAllLinksChange(value === "all")}
               options={[
@@ -144,7 +144,7 @@ export function ResultsPanel({
           ) : null}
           <ExportMenu
             disabled={shown === 0}
-            label={`Export ${fmtInt(shown)} ${plural(shown, noun)} on this page`}
+            label={`Exportar ${fmtInt(shown)} ${plural(shown, noun)} de esta página`}
             onExport={(format) =>
               void exportRows({
                 format,
@@ -162,10 +162,10 @@ export function ResultsPanel({
                   ),
                 tab === "pages"
                   ? { one: "URL", many: "URLs" }
-                  : { one: "domain", many: "domains" },
+                  : { one: "dominio", many: "dominios" },
               )
             }
-            copyLabel={tab === "pages" ? "Copy URLs" : "Copy domains"}
+            copyLabel={tab === "pages" ? "Copiar URLs" : "Copiar dominios"}
           />
         </div>
       </header>
@@ -182,7 +182,7 @@ export function ResultsPanel({
       {tab === "backlinks" ? (
         <FilterControls
           key="backlinks"
-          noun="links"
+          noun="enlaces"
           groups={LINK_GROUPS}
           values={filters.backlinks.values}
           empty={EMPTY_BACKLINKS_FILTERS}
@@ -197,7 +197,7 @@ export function ResultsPanel({
       ) : tab === "domains" ? (
         <FilterControls
           key="domains"
-          noun="referring domains"
+          noun="dominios de referencia"
           groups={DOMAIN_GROUPS}
           values={filters.domains.values}
           empty={EMPTY_REFERRING_DOMAINS_FILTERS}
@@ -211,7 +211,7 @@ export function ResultsPanel({
       ) : (
         <FilterControls
           key="pages"
-          noun="top pages"
+          noun="páginas principales"
           groups={PAGE_GROUPS}
           values={filters.pages.values}
           empty={EMPTY_TOP_PAGES_FILTERS}

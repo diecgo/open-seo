@@ -44,7 +44,7 @@ function metricText(
   value: LighthouseMetrics[keyof LighthouseMetrics],
 ) {
   if (key === "serverResponseTime" && value.numericValue != null)
-    return `${Math.round(value.numericValue).toLocaleString()} ms`;
+    return `${Math.round(value.numericValue).toLocaleString("es-ES")} ms`;
   return value.displayValue;
 }
 
@@ -88,7 +88,9 @@ export function LighthouseIssuesSummary({
             )}
             {strategy === "mobile" ? "Móvil" : "Escritorio"}
           </span>
-          <span className="o-tnum">Checked {formatStartedAt(scannedAt)}</span>
+          <span className="o-tnum">
+            Comprobado el {formatStartedAt(scannedAt)}
+          </span>
         </div>
         <h2 id="lh-title" title={finalUrl}>
           {path}
@@ -100,7 +102,7 @@ export function LighthouseIssuesSummary({
           rel="noreferrer"
         >
           <ArrowSquareOutIcon aria-hidden />
-          Open page
+          Abrir página
         </a>
       </header>
       {scores || metricItems.length > 0 ? (
@@ -110,7 +112,7 @@ export function LighthouseIssuesSummary({
               <ScoreRing label="Rendimiento" score={scores.performance} />
               <ScoreRing label="Accesibilidad" score={scores.accessibility} />
               <ScoreRing
-                label="Best practices"
+                label="Buenas prácticas"
                 score={scores["best-practices"]}
               />
               <ScoreRing label="SEO" score={scores.seo} />

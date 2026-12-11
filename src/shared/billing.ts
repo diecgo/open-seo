@@ -7,8 +7,8 @@ export const SUBSCRIBE_ROUTE = "/subscribe";
 // validateSearch reads them, and route options aren't code-split: importing
 // the component would pull its chart into the entry chunk.
 export const BILLING_TABS = [
-  { value: "usage", label: "Usage" },
-  { value: "invoices", label: "Invoices" },
+  { value: "usage", label: "Uso" },
+  { value: "invoices", label: "Facturas" },
 ] as const;
 export type BillingTab = (typeof BILLING_TABS)[number]["value"];
 
@@ -126,7 +126,8 @@ export const autoReloadSettingsSchema = z
       .max(AUTO_RELOAD_MAX_MONTHLY_USD),
   })
   .refine((settings) => settings.monthlyLimitUsd >= settings.amountUsd, {
-    message: "The monthly budget must be at least the reload amount.",
+    message:
+      "El presupuesto mensual debe ser al menos igual al importe de recarga.",
     path: ["monthlyLimitUsd"],
   });
 export type AutoReloadSettings = z.infer<typeof autoReloadSettingsSchema>;

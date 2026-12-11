@@ -20,18 +20,19 @@ export function GoogleOAuthSetupWarning({
         <InfoIcon aria-hidden />
         <div className="o-ws-note-text">
           <p>
-            <b>Add Google to Every App first.</b> An owner or admin does this
-            once: create a Google OAuth client with the redirect URI{" "}
+            <b>Primero añade Google a Every App.</b> Un propietario o
+            administrador lo hace una vez: crea un cliente OAuth de Google con
+            la URI de redirección{" "}
             <code>
               https://&lt;your gateway&gt;/connect/google-workspace/callback
             </code>
             , y pega su ID de cliente y su secreto en Every App, en Manage
-            workspace → Providers, or run{" "}
+            workspace → Providers, o ejecuta{" "}
             <code>
               pnpm everyapp secret set GOOGLE_WORKSPACE_CLIENT_ID
               GOOGLE_WORKSPACE_CLIENT_SECRET
             </code>
-            . Then connect {integrationName} here.
+            . Después conecta {integrationName} aquí.
           </p>
           <p>
             <SafeExternalLink
@@ -49,9 +50,9 @@ export function GoogleOAuthSetupWarning({
       <WarningIcon aria-hidden />
       <div className="o-ws-note-text">
         <p>
-          <b>Google OAuth client not configured.</b> Add your Google client ID
-          and secret to this OpenSEO deployment before connecting{" "}
-          {integrationName}.
+          <b>El cliente OAuth de Google no está configurado.</b> Añade el ID de
+          cliente y el secreto de Google a este despliegue de OpenSEO antes de
+          conectar {integrationName}.
         </p>
         <p>
           <SafeExternalLink

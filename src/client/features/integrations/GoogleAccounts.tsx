@@ -41,7 +41,9 @@ export function accountStatus(
       : "No se han podido cargar las propiedades";
   }
   if (account.properties.length === 0) {
-    return provider === "gsc" ? "No se han encontrado sitios web" : "No se han encontrado propiedades";
+    return provider === "gsc"
+      ? "No se han encontrado sitios web"
+      : "No se han encontrado propiedades";
   }
   return null;
 }
@@ -149,7 +151,7 @@ function AddAccountButton({
           rel="noopener noreferrer"
           className={cn(btnClass("quiet", "sm"), "-ml-2.5")}
         >
-          Change Google account ↗
+          Cambiar de cuenta de Google ↗
         </a>
       </div>
     );
@@ -237,7 +239,7 @@ function AccountRow({
             onClick={onRemove}
             aria-label={`Quitar ${label}`}
           >
-            Remove
+            Quitar
           </Btn>
         ) : null}
       </span>

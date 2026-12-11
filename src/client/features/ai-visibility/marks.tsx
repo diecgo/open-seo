@@ -40,21 +40,21 @@ export function answerResult(
 export function answerResultLabel(engine: AiEngine, result: AnswerResult) {
   switch (result) {
     case "mentioned-cited":
-      return "Mentioned and cited";
+      return "Mencionada y citada";
     case "mentioned":
-      return "Mentioned, not cited";
+      return "Mencionada, no citada";
     case "cited":
-      return "Cited, not mentioned";
+      return "Citada, no mencionada";
     case "absent":
       return "No mencionada";
     case "no-answer":
       return aiNoAnswerLabel(engine);
     case "failed":
-      return "Collection failed";
+      return "Falló la recopilación";
     case "pending":
-      return "Collecting";
+      return "Recopilando";
     case "none":
-      return "Not collected";
+      return "Sin recopilar";
   }
 }
 
@@ -78,10 +78,10 @@ export function ResultMark({ result }: { result: AnswerResult }) {
 /** The marks' key, for a table footer. */
 export function ResultLegend() {
   const items: [AnswerResult, string][] = [
-    ["mentioned-cited", "Mentioned and cited"],
+    ["mentioned-cited", "Mencionada y citada"],
     ["mentioned", "Mencionada"],
     ["absent", "No mencionada"],
-    ["no-answer", "No answer"],
+    ["no-answer", "Sin respuesta"],
   ];
   return (
     <span className="av-legend">
@@ -157,7 +157,7 @@ export function Delta({
     <span
       className="av-delta"
       data-dir={dir}
-      title={`${dir === "down" ? "Down" : dir === "up" ? "Up" : "No change"} ${Math.abs(rounded).toFixed(1)} percentage points on the period before`}
+      title={`${dir === "down" ? "Baja" : dir === "up" ? "Sube" : "Sin cambios:"} ${Math.abs(rounded).toFixed(1)} puntos porcentuales respecto al periodo anterior`}
     >
       {dir === "up" ? "+" : dir === "down" ? "−" : "±"}
       {Math.abs(rounded).toFixed(1)}

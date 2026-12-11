@@ -79,7 +79,7 @@ function Comparison({
   const columns: GridColumn<PromptExplorerModelResult>[] = [
     {
       id: "model",
-      header: "Model",
+      header: "Modelo",
       width: "minmax(150px, 1fr)",
       cell: (entry) => (
         <span className="pe-model">
@@ -92,7 +92,7 @@ function Comparison({
           ) : entry.errorCode === "UNSUPPORTED_COUNTRY" ? (
             <span className="pe-state">Omitido</span>
           ) : (
-            <span className="pe-state pe-bad">Didn't answer</span>
+            <span className="pe-state pe-bad">No respondió</span>
           )}
         </span>
       ),
@@ -103,14 +103,14 @@ function Comparison({
             id: "brand",
             header: "Marca mencionada",
             width: "minmax(100px, 200px)",
-            help: `Whether the answer's text mentions ${brand}`,
+            help: `Si el texto de la respuesta menciona ${brand}`,
             cell: (entry: PromptExplorerModelResult) =>
               entry.status !== "success" || entry.brandMentioned == null ? (
                 <span className="o-nil">–</span>
               ) : entry.brandMentioned ? (
                 <span className="pe-yes">
                   <CheckIcon aria-hidden />
-                  Yes
+                  Sí
                 </span>
               ) : (
                 <span className="pe-no">No</span>
@@ -127,9 +127,9 @@ function Comparison({
         entry.status !== "success" ? (
           <span className="o-nil">–</span>
         ) : entry.webSearch ? (
-          "Searched"
+          "Buscó"
         ) : (
-          <span className="pe-no">Didn't search</span>
+          <span className="pe-no">No buscó</span>
         ),
     },
     {
@@ -157,10 +157,10 @@ function Comparison({
         id="answers-title"
         title="Respuestas"
         count={result.results.length}
-        actions={<span className="pe-when">Answered {answered}</span>}
+        actions={<span className="pe-when">Respondido {answered}</span>}
       />
       <DataGrid
-        label="Answers by model"
+        label="Respuestas por modelo"
         columns={columns}
         rows={result.results}
         getRowId={(entry) => entry.model}

@@ -15,8 +15,9 @@ export function OverBudgetNote({
     <p className="o-notice o-dom-budget-note" role="status">
       <WarningIcon aria-hidden />
       <span>
-        Your saved filters need {conditions} conditions and this scope allows{" "}
-        {maxConditions}, so they aren't applied. Open Filters to trim them.
+        Tus filtros guardados necesitan {conditions} condiciones y este ámbito
+        admite {maxConditions}, así que no se aplican. Abre Filtros para
+        reducirlos.
       </span>
     </p>
   );

@@ -48,14 +48,14 @@ export function Notices({
         key="stopped"
         tone="bad"
         icon={<WarningIcon />}
-        title={`This audit stopped early, after ${fmtInt(data.pageCount)} ${data.pageCount === 1 ? "page" : "pages"}`}
+        title={`Esta auditoría se detuvo antes de tiempo, tras ${fmtInt(data.pageCount)} ${data.pageCount === 1 ? "página" : "páginas"}`}
       >
-        The results cover everything it crawled before it stopped. Run it again,
-        or email{" "}
+        Los resultados incluyen todo lo que rastreó antes de detenerse. Vuelve a
+        lanzarla o escribe a{" "}
         <a className="o-link" href={`mailto:${SUPPORT_EMAIL}`}>
           {SUPPORT_EMAIL}
         </a>{" "}
-        if this keeps happening.
+        si sigue pasando.
       </Notice>,
     );
   }
@@ -81,8 +81,8 @@ export function Notices({
         icon={<ShieldWarningIcon />}
         title={
           audit.status === AuditStatus.Refused && rateLimitedCount === 0
-            ? "This site's bot protection blocked our crawler"
-            : `Bot protection blocked our crawler on ${fmtInt(blockedCount)} ${blockedCount === 1 ? "page" : "pages"}`
+            ? "La protección antibots de este sitio ha bloqueado nuestro rastreador"
+            : `La protección antibots ha bloqueado nuestro rastreador en ${fmtInt(blockedCount)} ${blockedCount === 1 ? "página" : "páginas"}`
         }
       >
         <BotProtectionAdvice projectId={projectId} rendered={rendered} />
@@ -96,14 +96,15 @@ export function Notices({
         icon={<ShieldWarningIcon />}
         title={
           crawlStopped
-            ? "The crawl stopped early because of the site's rate limit"
-            : `The site rate limited us on ${fmtInt(rateLimitedCount)} ${rateLimitedCount === 1 ? "page" : "pages"}`
+            ? "El rastreo se detuvo antes de tiempo por el límite de frecuencia del sitio"
+            : `El sitio nos ha limitado por frecuencia en ${fmtInt(rateLimitedCount)} ${rateLimitedCount === 1 ? "página" : "páginas"}`
         }
       >
         {crawlStopped
-          ? "The site kept refusing pages, so some URLs were left unvisited and this report is incomplete. "
-          : "Pages that answered 429 Too Many Requests couldn't be audited. "}
-        Run it again after the limit resets, or ask the site owner to allow the{" "}
+          ? "El sitio siguió rechazando páginas, así que algunas URLs se quedaron sin visitar y este informe está incompleto. "
+          : "No se han podido auditar las páginas que devolvieron 429 Too Many Requests. "}
+        Vuelve a lanzarla cuando se restablezca el límite o pide al propietario
+        del sitio que permita el{" "}
         <a
           className="o-link"
           href="https://openseo.so/docs/crawler"
@@ -121,7 +122,7 @@ export function Notices({
       <Notice
         key="shells"
         icon={<FileCodeIcon />}
-        title="Some pages may need JavaScript to show their content"
+        title="Puede que algunas páginas necesiten JavaScript para mostrar su contenido"
       >
         {rendered
           ? "Seguían cargando después del renderizado, así que no hemos podido comprobarlas."
@@ -134,7 +135,7 @@ export function Notices({
       <Notice
         key="unread"
         icon={<FileCodeIcon />}
-        title={`We couldn't read ${fmtInt(unreadCount)} ${unreadCount === 1 ? "page" : "pages"}`}
+        title={`No hemos podido leer ${fmtInt(unreadCount)} ${unreadCount === 1 ? "página" : "páginas"}`}
       >
         Para verlas, abre Páginas y filtra Resultado del rastreo por Fallida.
       </Notice>,
@@ -144,7 +145,7 @@ export function Notices({
   return (
     <section
       className="o-panel o-thick o-cast o-notices"
-      aria-label="Notes on this report"
+      aria-label="Notas sobre este informe"
     >
       {rows}
     </section>

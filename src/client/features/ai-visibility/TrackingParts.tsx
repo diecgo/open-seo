@@ -14,14 +14,14 @@ import type { ShareOfVoice } from "./TrackingOverview";
 import { AiQueryError, aiDate, isRunPending } from "./shared";
 
 export const DESCRIPTION =
-  "See how often AI answers name and cite your business, and who they name instead.";
+  "Mira con qué frecuencia las respuestas de IA nombran y citan tu negocio, y a quién nombran en tu lugar.";
 
-/** "ChatGPT and Gemini", "ChatGPT, Gemini and Perplexity". */
+/** "ChatGPT y Gemini", "ChatGPT, Gemini y Perplexity". */
 export function engineList(state: AiTrackerState) {
   const names = state.engines.map((engine) => AI_ENGINE_LABELS[engine]);
   return names.length > 1
-    ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
-    : (names[0] ?? "AI models");
+    ? `${names.slice(0, -1).join(", ")} y ${names.at(-1)}`
+    : (names[0] ?? "modelos de IA");
 }
 
 export function shareOfVoice(
@@ -59,7 +59,7 @@ export function RunNowAction({
         label="Recopilando respuestas"
         done={run.completed + run.failed}
         total={run.expected}
-        unit="answers"
+        unit="respuestas"
       />
     );
   return (
@@ -112,23 +112,25 @@ export function StatusLine({
       <span>
         {tracker?.enabled
           ? `Seguimiento ${scheduleLabel(tracker.scheduleInterval).toLowerCase()}`
-          : "Not scheduled"}
+          : "Sin programar"}
       </span>
       {tracker?.enabled ? (
         <span className="av-status-dim av-then">
-          {runDue ? "Run due" : `Próxima ejecución: ${aiDate(tracker.nextCheckAt)}`}
+          {runDue
+            ? "Ejecución pendiente"
+            : `Próxima ejecución: ${aiDate(tracker.nextCheckAt)}`}
         </span>
       ) : null}
       {run ? (
         <span className="av-status-dim av-then">
-          Updated {aiDate(run.completedAt ?? run.createdAt)}
+          Actualizado: {aiDate(run.completedAt ?? run.createdAt)}
         </span>
       ) : null}
       {run?.status === "failed" || run?.status === "partial" ? (
         <span className="av-status-warn av-then">
           {run.status === "failed"
-            ? "The last run failed"
-            : `${run.failed} ${run.failed === 1 ? "answer" : "answers"} failed in the last run`}
+            ? "La última ejecución falló"
+            : `${run.failed} ${run.failed === 1 ? "respuesta falló" : "respuestas fallaron"} en la última ejecución`}
         </span>
       ) : null}
     </span>
@@ -138,7 +140,9 @@ export function StatusLine({
 export function TrackingSkeleton() {
   return (
     <PageFrame
-      head={<PageHead title="Seguimiento de prompts" description={DESCRIPTION} />}
+      head={
+        <PageHead title="Seguimiento de prompts" description={DESCRIPTION} />
+      }
     >
       <section
         className="o-panel o-thick o-cast o-overview av-overview"
@@ -211,8 +215,8 @@ export function RunNotices({
           <WarningIcon aria-hidden />
           <span>
             {skipReason === "INSUFFICIENT_CREDITS"
-              ? "The last scheduled run was skipped: you were out of credits."
-              : `The last scheduled run was skipped: ${skipReason}`}
+              ? "Se omitió la última ejecución programada: te habías quedado sin créditos."
+              : `Se omitió la última ejecución programada: ${skipReason}`}
           </span>
           {skipReason === "INSUFFICIENT_CREDITS" ? <GetCreditsButton /> : null}
         </p>

@@ -64,7 +64,7 @@ export function PageHead({
     return (
       <header className="o-trail-head">
         <div className="o-trail">
-          <nav className="o-crumbs" aria-label="Breadcrumb">
+          <nav className="o-crumbs" aria-label="Ruta de navegación">
             {parent}
             <CaretRightIcon aria-hidden />
           </nav>

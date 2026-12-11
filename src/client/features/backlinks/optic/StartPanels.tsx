@@ -22,7 +22,7 @@ import { Favicon } from "@/client/components/optic";
 
 const MAX_COMPETITORS = 3;
 
-const relative = new Intl.RelativeTimeFormat("en", {
+const relative = new Intl.RelativeTimeFormat("es-ES", {
   numeric: "auto",
   style: "short",
 });
@@ -55,18 +55,18 @@ function useSuggestedSites(projectId: string) {
 const WHAT_YOU_GET = [
   {
     icon: LinkIcon,
-    title: "Who links to a site",
-    note: "Every linking site and link, with authority and anchor text",
+    title: "Quién enlaza a un sitio",
+    note: "Cada sitio y enlace que apunta a él, con su autoridad y texto ancla",
   },
   {
     icon: TrendUpIcon,
-    title: "Links won and lost",
-    note: "A year of growth, month by month",
+    title: "Enlaces ganados y perdidos",
+    note: "Un año de crecimiento, mes a mes",
   },
   {
     icon: SparkleIcon,
-    title: "Pages that earn links",
-    note: "The site's most linked pages, to learn from or reclaim",
+    title: "Páginas que consiguen enlaces",
+    note: "Las páginas más enlazadas del sitio, para aprender de ellas o recuperarlas",
   },
 ];
 
@@ -103,7 +103,7 @@ export function StartPanels({
             ) : (
               <ClockCounterClockwiseIcon aria-hidden />
             )}
-            {firstVisit ? "What a lookup shows" : "Recent lookups"}
+            {firstVisit ? "Qué muestra una búsqueda" : "Búsquedas recientes"}
           </h2>
         </div>
         {firstVisit ? (
@@ -141,7 +141,7 @@ export function StartPanels({
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn o-remove"
-                  aria-label={`Remove ${item.target} from recent lookups`}
+                  aria-label={`Quitar ${item.target} de las búsquedas recientes`}
                   onClick={() => onRemove(item.timestamp)}
                 >
                   <XIcon aria-hidden />
@@ -160,7 +160,7 @@ export function StartPanels({
           <div className="o-sub-head">
             <h2 className="o-sub-title bl-title-ic" id="bl-suggested-title">
               <SparkleIcon aria-hidden />
-              Your site and competitors
+              Tu web y competidores
             </h2>
           </div>
           <ul className="o-tiles">

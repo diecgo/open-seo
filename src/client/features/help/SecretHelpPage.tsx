@@ -56,9 +56,11 @@ export function SecretHelpPage({
   return (
     <WorkspacePage title={title} description={everyApp ? everyAppIntro : intro}>
       <Section
-        title="Get the key"
+        title="Consigue la clave"
         description={
-          everyApp ? "¿No eres propietario ni administrador? Envía esta página a uno." : undefined
+          everyApp
+            ? "¿No eres propietario ni administrador? Envía esta página a uno."
+            : undefined
         }
       >
         <ol className="o-ws-steps o-ws-help-steps">
@@ -67,23 +69,23 @@ export function SecretHelpPage({
       </Section>
 
       {everyApp ? null : (
-        <Section title="Add it to Cloudflare Workers">
+        <Section title="Añádela en Cloudflare Workers">
           <ol className="o-ws-steps o-ws-help-steps">
             <li>
-              In Cloudflare, go to <code>Compute</code> →{" "}
-              <code>Workers &amp; Pages</code> and open your OpenSEO Worker.
+              En Cloudflare, ve a <code>Compute</code> →{" "}
+              <code>Workers &amp; Pages</code> y abre tu Worker de OpenSEO.
             </li>
             <li>
-              Open <code>Ajustes</code>.
+              Abre <code>Settings</code>.
             </li>
             <li>
-              Go to <code>Variables &amp; Secrets</code> and add a new secret
-              named <code>{secretName}</code>.
+              Ve a <code>Variables &amp; Secrets</code> y añade un secreto nuevo
+              llamado <code>{secretName}</code>.
             </li>
             <li>{dashboardPasteStep}</li>
           </ol>
           <div className="o-ws-help-alt">
-            <p>Or set the same secret from your terminal:</p>
+            <p>O configura el mismo secreto desde el terminal:</p>
             <CommandBlock command={`npx wrangler secret put ${secretName}`} />
             <p className="o-ws-faint">{terminalPromptHint}</p>
           </div>

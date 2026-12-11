@@ -70,7 +70,7 @@ export function BrandLookupLoadingState({ query }: { query: string }) {
           <h2 className="o-panel-title">Prompts</h2>
         </header>
         <p className="o-sr o-load-sr" role="status">
-          Looking up “{query}” in ChatGPT and Google AI Overview
+          Buscando «{query}» en ChatGPT y Google AI Overview
         </p>
         <div className="o-tbl o-skeleton bl-ghost-grid" aria-hidden>
           {ROW_WIDTHS.map((width, index) => (

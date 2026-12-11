@@ -37,8 +37,8 @@ export function PlanOfferCard({
         {/* The credits are what sets the plans apart, so they sit with
             the price instead of at the end of the list. */}
         <p className="o-plan-price">
-          <b>${priceUsd.toLocaleString()}</b>
-          <span>/{period}</span>
+          <b>${priceUsd.toLocaleString("es-ES")}</b>
+          <span>/{period === "year" ? "año" : "mes"}</span>
         </p>
         <p className="o-plan-credits">{monthlyCreditsFeature(offer)}</p>
       </div>

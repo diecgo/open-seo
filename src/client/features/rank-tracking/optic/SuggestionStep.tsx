@@ -131,7 +131,7 @@ export function SuggestionStep({
   if (!labsSupported) {
     return (
       <StepMessage
-        title="Add keywords by hand"
+        title="Añade palabras clave a mano"
         icon={<MagnifyingGlassMinusIcon aria-hidden />}
         action={
           <button
@@ -139,24 +139,24 @@ export function SuggestionStep({
             className="o-btn o-btn-primary"
             onClick={onClose}
           >
-            Continue
+            Continuar
           </button>
         }
       >
-        Keyword suggestions aren't available for this country. Continue, then
-        add the keywords you want to track.
+        No hay sugerencias de palabras clave para este país. Continúa y luego
+        añade las palabras clave que quieras seguir.
       </StepMessage>
     );
   }
   if (suggestionsQuery.isPending) {
     return (
       <>
-        <Head title="Finding the keywords you rank for" />
+        <Head title="Buscando las palabras clave por las que posicionas" />
         <div className="rt-step-wait" role="status">
           <Spinner />
           <span>
-            Looking up where {domain} ranks today
-            <span className="rt-dim"> · usually a few seconds</span>
+            Buscando dónde posiciona {domain} hoy
+            <span className="rt-dim"> · suele tardar unos segundos</span>
           </span>
         </div>
       </>
@@ -165,7 +165,7 @@ export function SuggestionStep({
   if (suggestionsQuery.isError) {
     return (
       <StepMessage
-        title="Couldn't fetch keyword suggestions"
+        title="No se han podido obtener sugerencias de palabras clave"
         tone="bad"
         icon={<WarningIcon aria-hidden />}
         action={
@@ -174,11 +174,11 @@ export function SuggestionStep({
             className="o-btn o-btn-primary"
             onClick={onClose}
           >
-            Skip
+            Omitir
           </button>
         }
       >
-        Skip this step and add keywords by hand from the tracker.
+        Omite este paso y añade palabras clave a mano desde el seguimiento.
       </StepMessage>
     );
   }
@@ -193,12 +193,12 @@ export function SuggestionStep({
             className="o-btn o-btn-primary"
             onClick={onClose}
           >
-            Continue
+            Continuar
           </button>
         }
       >
-        We couldn't find keywords {domain} ranks for yet. Continue, then add the
-        keywords you want to track.
+        Aún no hemos encontrado palabras clave por las que posicione {domain}.
+        Continúa y luego añade las palabras clave que quieras seguir.
       </StepMessage>
     );
   }
@@ -232,7 +232,7 @@ export function SuggestionStep({
       width: "96px",
       align: "end",
       sortable: true,
-      help: "Monthly searches",
+      help: "Búsquedas mensuales",
       cell: (row) =>
         row.searchVolume == null ? (
           <span className="o-nil">–</span>
@@ -246,7 +246,7 @@ export function SuggestionStep({
       width: "96px",
       align: "end",
       sortable: true,
-      help: "Estimated monthly visits from this keyword",
+      help: "Visitas mensuales estimadas desde esta palabra clave",
       cell: (row) =>
         row.traffic == null ? (
           <span className="o-nil">–</span>
@@ -260,7 +260,7 @@ export function SuggestionStep({
     <>
       <Head
         title="Elige las palabras clave que seguir"
-        description={`${domain} ranks for ${fmtInt(data.length)} ${data.length === 1 ? "keyword" : "keywords"}. The ${Math.min(PRE_SELECT_COUNT, data.length)} that bring the most traffic are picked.`}
+        description={`${domain} posiciona por ${fmtInt(data.length)} ${data.length === 1 ? "palabra clave" : "palabras clave"}. Hemos marcado las ${Math.min(PRE_SELECT_COUNT, data.length)} que más tráfico traen.`}
       />
       <div
         ref={scrollRef}
@@ -268,7 +268,7 @@ export function SuggestionStep({
         data-more={more ? "" : undefined}
       >
         <DataGrid
-          label="Keyword suggestions"
+          label="Sugerencias de palabras clave"
           columns={columns}
           rows={rows}
           getRowId={(row) => row.keyword}
@@ -308,10 +308,10 @@ export function SuggestionStep({
       ) : null}
       <footer className="rt-form-foot rt-step-foot">
         <span className="rt-step-count">
-          {fmtInt(selected.size)} of {fmtInt(data.length)} selected
+          {fmtInt(selected.size)} de {fmtInt(data.length)} seleccionadas
         </span>
         <button type="button" className="o-btn o-btn-quiet" onClick={onClose}>
-          Skip
+          Omitir
         </button>
         <button
           type="button"
@@ -321,8 +321,8 @@ export function SuggestionStep({
         >
           {addMutation.isPending ? <Spinner size="xs" /> : null}
           {selected.size === 1
-            ? "Track 1 keyword"
-            : `Track ${fmtInt(selected.size)} keywords`}
+            ? "Seguir 1 palabra clave"
+            : `Seguir ${fmtInt(selected.size)} palabras clave`}
         </button>
       </footer>
     </>

@@ -96,13 +96,13 @@ export function SamChat({
   }
 
   if (access.status === "checking") {
-    return <SamPending label="Checking AI setup" />;
+    return <SamPending label="Comprobando la configuración de IA" />;
   }
 
   if (access.status === "error") {
     return (
       <SamError
-        title="Couldn't check AI setup"
+        title="No se pudo comprobar la configuración de IA"
         error={access.error}
         fallback="No se pudo cargar el estado de configuración del agente de IA."
         onRetry={access.onRetry}
@@ -129,7 +129,7 @@ export function SamChat({
     if (sessionsQuery.isError && !sessionsQuery.data) {
       return (
         <SamError
-          title="Couldn't load your chats"
+          title="No se pudieron cargar tus chats"
           error={sessionsQuery.error}
           fallback="No se pudieron cargar tus chats."
           onRetry={() => void sessionsQuery.refetch()}
@@ -140,14 +140,14 @@ export function SamChat({
     if (createError) {
       return (
         <SamError
-          title="Couldn't start a new chat"
+          title="No se pudo iniciar un chat nuevo"
           error={createError}
           fallback="No se pudo iniciar un chat nuevo."
           onRetry={startChat}
         />
       );
     }
-    return <SamPending label="Opening your chat" />;
+    return <SamPending label="Abriendo tu chat" />;
   }
 
   // Never open a chat the list has not confirmed. Wait for the list and the
@@ -157,12 +157,12 @@ export function SamChat({
       sessionsQuery.data !== undefined &&
       recheckedSessionId === activeSessionId;
     if (sessionsQuery.isFetching || (!confirmed && !sessionsQuery.isError)) {
-      return <SamPending label="Opening your chat" />;
+      return <SamPending label="Abriendo tu chat" />;
     }
     if (sessionsQuery.isError) {
       return (
         <SamError
-          title="Couldn't load your chats"
+          title="No se pudieron cargar tus chats"
           error={sessionsQuery.error}
           fallback="No se pudieron cargar tus chats."
           onRetry={() => void refetchSessions()}
@@ -174,7 +174,7 @@ export function SamChat({
         <Panel>
           <SectionMessage
             icon={ChatCenteredSlashIcon}
-            title="This chat isn't here"
+            title="Este chat no está aquí"
             actions={
               <button
                 type="button"
@@ -185,7 +185,7 @@ export function SamChat({
               </button>
             }
           >
-            It was archived, or it does not exist.
+            Se archivó o no existe.
           </SectionMessage>
         </Panel>
       </SamScreen>
@@ -221,7 +221,7 @@ export function SamChat({
           fallback={
             <div className="o-sam-wait o-sam-fill" role="status">
               <Spinner />
-              <span>Loading the conversation</span>
+              <span>Cargando la conversación</span>
             </div>
           }
         >

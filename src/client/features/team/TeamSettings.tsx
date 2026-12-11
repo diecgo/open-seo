@@ -85,7 +85,7 @@ export function TeamSettings() {
       const invitation = pendingInvitations.find(
         (pending) => pending.id === invitationId,
       );
-      if (!invitation) throw new Error("The invitation is no longer pending");
+      if (!invitation) throw new Error("La invitación ya no está pendiente");
       return sendTeamInvitation({
         data: { email: invitation.email, projectIds: invitation.projectIds },
       });
@@ -107,7 +107,9 @@ export function TeamSettings() {
         memberIdOrEmail: memberId,
       });
       if (result.error) {
-        throw new Error(result.error.message || "Failed to remove the member");
+        throw new Error(
+          result.error.message || "No se ha podido quitar al miembro",
+        );
       }
     },
     onSuccess: () => {
@@ -199,14 +201,15 @@ export function TeamSettings() {
     >
       {orgContextQuery.isSuccess && !canManageTeam ? (
         <Note>
-          Ask an organization owner or admin to invite or remove teammates.
+          Pide a un propietario o administrador de la organización que invite o
+          quite compañeros.
         </Note>
       ) : null}
       {loadError}
 
       {failedQuery &&
       failedQuery.data === undefined ? null : teamQuery.isPending ? (
-        <GhostRows rows={3} label="Loading your team" />
+        <GhostRows rows={3} label="Cargando tu equipo" />
       ) : (
         <DataGrid
           label="Miembros"
@@ -242,7 +245,7 @@ export function TeamSettings() {
 
       {removeTarget ? (
         <ConfirmAction
-          title={`Remove ${removeTarget.user.email} from this organization?`}
+          title={`¿Quitar a ${removeTarget.user.email} de esta organización?`}
           confirmLabel="Quitar miembro"
           onClose={() => setRemoveTarget(null)}
           onConfirm={() => {
@@ -257,7 +260,7 @@ export function TeamSettings() {
 
       {cancelTarget ? (
         <ConfirmAction
-          title={`Cancel the invitation to ${cancelTarget.email}?`}
+          title={`¿Cancelar la invitación a ${cancelTarget.email}?`}
           confirmLabel="Cancelar invitación"
           onClose={() => setCancelTarget(null)}
           onConfirm={() => {
@@ -265,7 +268,8 @@ export function TeamSettings() {
             cancelInvitationMutation.mutate(cancelTarget.id);
           }}
         >
-          Their link stops working. You can invite them again any time.
+          Su enlace dejará de funcionar. Puedes volver a invitarle cuando
+          quieras.
         </ConfirmAction>
       ) : null}
 

@@ -9,12 +9,12 @@ const ROLE_CHOICES = [
     value: "admin",
     title: "Administrador",
     description:
-      "Can access every project, invite teammates, and add projects.",
+      "Puede acceder a todos los proyectos, invitar a compañeros y añadir proyectos.",
   },
   {
     value: "member",
     title: "Miembro",
-    description: "Can access only selected projects.",
+    description: "Solo puede acceder a los proyectos seleccionados.",
   },
 ] as const;
 
@@ -115,7 +115,7 @@ export function ProjectAccessPicker({
               <MagnifyingGlassIcon aria-hidden />
               <input
                 type="search"
-                aria-label="Search projects"
+                aria-label="Buscar proyectos"
                 placeholder="Buscar proyecto…"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -124,7 +124,9 @@ export function ProjectAccessPicker({
           ) : null}
           <div className="o-ws-picklist">
             {shownProjects.length === 0 ? (
-              <p className="o-ws-faint o-ws-pick-empty">No matching projects</p>
+              <p className="o-ws-faint o-ws-pick-empty">
+                Ningún proyecto coincide
+              </p>
             ) : (
               <PickBox
                 checked={shownPicked === shownProjects.length}
@@ -138,8 +140,8 @@ export function ProjectAccessPicker({
                 }}
               >
                 <span className="o-ws-pick-all">
-                  Select all
-                  {query ? " shown" : ""}
+                  Seleccionar todos
+                  {query ? " los mostrados" : ""}
                 </span>
               </PickBox>
             )}
@@ -164,8 +166,8 @@ export function ProjectAccessPicker({
           </div>
           <p className="o-ws-hint">
             {value.length === 0
-              ? "Pick at least one project."
-              : `${value.length} of ${allProjects.length} selected`}
+              ? "Elige al menos un proyecto."
+              : `${value.length} de ${allProjects.length} seleccionados`}
           </p>
         </div>
       )}

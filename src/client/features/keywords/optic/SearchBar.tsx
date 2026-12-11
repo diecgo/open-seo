@@ -29,7 +29,7 @@ export function SearchBar({ controller, inputRef }: Props) {
     <form
       noValidate
       role="search"
-      aria-label="Keyword research"
+      aria-label="Investigación de palabras clave"
       onSubmit={handleSearchSubmit}
     >
       <controlsForm.Field name="keyword">
@@ -54,7 +54,7 @@ export function SearchBar({ controller, inputRef }: Props) {
                     value={field.state.value}
                     placeholder={
                       isMobile
-                        ? "A keyword, or a pattern like best * tools"
+                        ? "Una palabra clave o un patrón como mejores * herramientas"
                         : "Introduce una palabra clave o un patrón como mejor * para perros"
                     }
                     aria-label="Palabras clave"
@@ -81,7 +81,7 @@ export function SearchBar({ controller, inputRef }: Props) {
                   <span className="o-vsep" aria-hidden />
                   <SearchOptions controller={controller} />
                   <button type="submit" className="o-btn o-btn-primary">
-                    Search
+                    Buscar
                   </button>
                 </div>
               </div>
@@ -104,8 +104,8 @@ export function SearchBar({ controller, inputRef }: Props) {
           isLabsLocationCode(locationCode) ? null : (
             <p className="o-search-note" role="status">
               <InfoIcon aria-hidden />
-              Keyword data for this country comes from Google Ads. Volume, CPC
-              and trends are available. Difficulty and intent are not.
+              Los datos de palabras clave de este país vienen de Google Ads. Hay
+              volumen, CPC y tendencias, pero no dificultad ni intención.
             </p>
           )
         }
@@ -175,7 +175,7 @@ function CityField({
     <div
       className="flex min-w-0 items-center"
       onFocus={() => setFocused(true)}
-      title="Search volume for one city, county or region. Leave empty for the whole country."
+      title="Volumen de búsqueda de una ciudad, provincia o región. Déjalo vacío para todo el país."
     >
       <SerpLocationChip
         value={value}

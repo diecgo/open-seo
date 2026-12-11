@@ -81,7 +81,7 @@ export function PromptsView({
     <Panel className="o-results av-view" labelledBy="av-view-title">
       <header className="o-res-head">
         <h2 className="o-sr" id="av-view-title">
-          Tracked prompts
+          Prompts seguidos
         </h2>
         {views}
         <span className="o-grow" />
@@ -135,12 +135,12 @@ export function PromptsView({
       />
       <footer className="o-res-foot">
         <span>
-          {shownCount < prompts.length ? `${shownCount} of ` : ""}
+          {shownCount < prompts.length ? `${shownCount} de ` : ""}
           {prompts.length} {prompts.length === 1 ? "prompt" : "prompts"}
           {collecting
-            ? " · collecting the latest answers"
+            ? " · recopilando las últimas respuestas"
             : currentRun
-              ? ` · answers from ${aiDate(currentRun.completedAt ?? currentRun.createdAt)}`
+              ? ` · respuestas del ${aiDate(currentRun.completedAt ?? currentRun.createdAt)}`
               : null}
         </span>
         <ResultLegend />
@@ -188,7 +188,9 @@ function ExportAnswersMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-60 p-1.5">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Export the latest run's answers</DropdownMenuLabel>
+          <DropdownMenuLabel>
+            Exportar las respuestas de la última ejecución
+          </DropdownMenuLabel>
           <DropdownMenuItem onClick={() => exportMutation.mutate("csv")}>
             <DownloadSimpleIcon aria-hidden />
             Descargar CSV

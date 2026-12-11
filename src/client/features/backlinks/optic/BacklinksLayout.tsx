@@ -100,14 +100,14 @@ export function BacklinksLayout({
                   onClick={onShowRecent}
                 >
                   <ClockCounterClockwiseIcon aria-hidden />
-                  Recent lookups
+                  Búsquedas recientes
                 </button>
               }
             />
           ) : (
             <PageHead
               title="Enlaces entrantes"
-              description="See who links to a site, the links it won and lost, and which of its pages earn them."
+              description="Mira quién enlaza a un sitio, los enlaces que ha ganado y perdido, y qué páginas los consiguen."
             />
           )
         }
@@ -132,7 +132,9 @@ export function BacklinksLayout({
         ) : !overview.data ? (
           <LookupError
             error={overview.error}
-            message={overview.errorMessage ?? "Vuelve a intentarlo en un momento."}
+            message={
+              overview.errorMessage ?? "Vuelve a intentarlo en un momento."
+            }
             onRetry={overview.onRetry}
             retrying={overview.retrying}
           />

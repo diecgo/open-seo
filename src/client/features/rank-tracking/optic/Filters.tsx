@@ -60,9 +60,9 @@ function groupSummary(
 ): [string, string] {
   switch (group) {
     case "include":
-      return ["Includes", v.include];
+      return ["Incluye", v.include];
     case "exclude":
-      return ["Excludes", v.exclude];
+      return ["Excluye", v.exclude];
     case "desktop":
       return ["Escritorio", positionText(v.minDesktopPos, v.maxDesktopPos)];
     case "mobile":
@@ -201,20 +201,20 @@ function FilterPanel({
   return (
     <>
       <div className="o-pop-h">
-        <b>Filter keywords</b>
-        <span>Applies when you close</span>
+        <b>Filtrar palabras clave</b>
+        <span>Se aplica al cerrar</span>
       </div>
       <div className="o-filter-body">
         <div className="o-fgroup">
           <div className="o-terms">
             <label>
-              <span>Include words</span>
+              <span>Incluir palabras</span>
               <span className="o-field">
                 <MagnifyingGlassIcon aria-hidden />
                 <input
                   value={values.include}
-                  placeholder="audit, checker"
-                  aria-label="Include words, separated by commas"
+                  placeholder="auditoría, comprobador"
+                  aria-label="Palabras que incluir, separadas por comas"
                   onChange={(event) =>
                     onChange({ include: event.target.value })
                   }
@@ -222,13 +222,13 @@ function FilterPanel({
               </span>
             </label>
             <label>
-              <span>Exclude words</span>
+              <span>Excluir palabras</span>
               <span className="o-field">
                 <MinusIcon aria-hidden />
                 <input
                   value={values.exclude}
-                  placeholder="free, jobs"
-                  aria-label="Exclude words, separated by commas"
+                  placeholder="gratis, empleo"
+                  aria-label="Palabras que excluir, separadas por comas"
                   onChange={(event) =>
                     onChange({ exclude: event.target.value })
                   }
@@ -275,7 +275,7 @@ function FilterPanel({
           format={(n) => fmtCompact(n)}
           onChange={(min, max) => onChange({ minVolume: min, maxVolume: max })}
           presets={[
-            { label: "Under 1K", min: "", max: "999" },
+            { label: "Menos de 1K", min: "", max: "999" },
             { label: "100+", min: "100", max: "" },
             { label: "1K+", min: "1000", max: "" },
             { label: "10K+", min: "10000", max: "" },
@@ -290,14 +290,14 @@ function FilterPanel({
           format={(n) => String(n)}
           onChange={(min, max) => onChange({ minKd: min, maxKd: max })}
           presets={[
-            { label: "Easy", min: "", max: "29" },
-            { label: "Medium", min: "30", max: "49" },
-            { label: "Hard", min: "50", max: "69" },
-            { label: "Very hard", min: "70", max: "" },
+            { label: "Fácil", min: "", max: "29" },
+            { label: "Media", min: "30", max: "49" },
+            { label: "Difícil", min: "50", max: "69" },
+            { label: "Muy difícil", min: "70", max: "" },
           ]}
         />
         <RangeFilter
-          title="Cost per click"
+          title="Coste por clic"
           {...cpcRangeFormat(money)}
           stops={CPC_STOPS}
           openEnded
@@ -326,10 +326,10 @@ function FilterPanel({
           onClick={onApply}
         >
           {shown === 0
-            ? "No keywords match"
+            ? "Ninguna palabra clave coincide"
             : shown === rows.length
-              ? `Show all ${fmtInt(shown)} keywords`
-              : `Show ${fmtInt(shown)} of ${fmtInt(rows.length)} keywords`}
+              ? `Ver las ${fmtInt(shown)} palabras clave`
+              : `Ver ${fmtInt(shown)} de ${fmtInt(rows.length)} palabras clave`}
         </button>
       </div>
     </>

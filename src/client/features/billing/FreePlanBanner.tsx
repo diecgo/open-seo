@@ -107,13 +107,14 @@ function PlanBanner() {
   // Credits may be in the balance, but the budget holds them back; buying
   // more would not help, only raising it does.
   if (isPausedByBudget && autoReload) {
-    const until = refillDate ? ` until ${refillDate}` : "";
+    const until = refillDate ? ` hasta el ${refillDate}` : "";
     return (
       <AppBanner variant="warning">
         {canManageBilling ? (
           <>
-            You&rsquo;ve hit your ${autoReload.monthlyLimitUsd} monthly
-            auto-reload budget, so credits are paused{until}.{" "}
+            Has llegado a tu presupuesto mensual de recarga automática de $
+            {autoReload.monthlyLimitUsd}, así que los créditos están en pausa
+            {until}.{" "}
             <Link to={BILLING_ROUTE} className="o-ws-link">
               Sube tu presupuesto
             </Link>{" "}
@@ -121,8 +122,9 @@ function PlanBanner() {
           </>
         ) : (
           <>
-            Your organization hit its monthly auto-reload budget, so credits are
-            paused{until}. Ask the owner to raise it.
+            Tu organización ha llegado a su presupuesto mensual de recarga
+            automática, así que los créditos están en pausa{until}. Pide al
+            propietario que lo suba.
           </>
         )}
       </AppBanner>
@@ -150,7 +152,7 @@ function PlanBanner() {
             ? "Tu organización se ha quedado sin créditos y su tarjeta ha sido rechazada."
             : "Tu organización ha gastado sus créditos."
           : "A tu organización le quedan pocos créditos."}{" "}
-        Ask your organization owner to{" "}
+        Pide al propietario de tu organización que{" "}
         {autoReloadState === "card_failed" ? "la actualice" : "añada más"}.
       </AppBanner>
     );
@@ -171,13 +173,13 @@ function PlanBanner() {
       <AppBanner variant="destructive">
         {isFreePlan ? (
           <>
-            You&rsquo;ve used your free credits. {creditsActionLink} to get $
-            {BASE_PLAN_OFFER.monthlyCreditsUsd} of credits every month.
+            Has gastado tus créditos gratuitos. {creditsActionLink} para tener $
+            {BASE_PLAN_OFFER.monthlyCreditsUsd} en créditos cada mes.
           </>
         ) : autoReloadState === "card_failed" ? (
           <>
-            You&rsquo;re out of credits and auto-reload couldn&rsquo;t charge
-            your card.{" "}
+            Te has quedado sin créditos y la recarga automática no ha podido
+            cobrar en tu tarjeta.{" "}
             <Link to={BILLING_ROUTE} className="o-ws-link">
               Actualiza tu tarjeta
             </Link>{" "}
@@ -185,14 +187,14 @@ function PlanBanner() {
           </>
         ) : autoReloadState === "failed" ? (
           <>
-            You&rsquo;re out of credits and auto-reload couldn&rsquo;t buy more.{" "}
-            {creditsActionLink} to keep going.
+            Te has quedado sin créditos y la recarga automática no ha podido
+            comprar más. {creditsActionLink} para seguir.
           </>
         ) : (
           <>
-            You&rsquo;ve used this month&rsquo;s credits. {creditsActionLink} to
+            Has gastado los créditos de este mes. {creditsActionLink} para
             seguir
-            {refillDate ? `o espera a que se recarguen el ${refillDate}` : ""}.
+            {refillDate ? ` o espera a que se recarguen el ${refillDate}` : ""}.
           </>
         )}
       </AppBanner>
@@ -202,7 +204,7 @@ function PlanBanner() {
   if (isLowCredits) {
     return (
       <AppBanner variant="warning">
-        You&rsquo;re running low on credits. {creditsActionLink} to keep using
+        Te quedan pocos créditos. {creditsActionLink} para seguir usando
         OpenSEO.
       </AppBanner>
     );
@@ -211,7 +213,7 @@ function PlanBanner() {
   if (isFreePlan) {
     return (
       <AppBanner variant="info">
-        We hope you&rsquo;re enjoying OpenSEO!{" "}
+        ¡Esperamos que estés disfrutando de OpenSEO!{" "}
         <Link
           to={SUBSCRIBE_ROUTE}
           search={{ upgrade: true }}
@@ -219,7 +221,7 @@ function PlanBanner() {
         >
           Mejora tu plan cuando quieras
         </Link>{" "}
-        or{" "}
+        o{" "}
         <Link to="/support" className="o-ws-link">
           escríbenos si tienes dudas
         </Link>

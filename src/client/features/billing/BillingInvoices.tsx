@@ -28,7 +28,7 @@ const dateFormat: Intl.DateTimeFormatOptions = {
 };
 
 function formatDate(epochMs: number) {
-  return new Date(epochMs).toLocaleDateString(undefined, dateFormat);
+  return new Date(epochMs).toLocaleDateString("es-ES", dateFormat);
 }
 
 function formatAmount(total: number, currency: string) {
@@ -147,7 +147,7 @@ function InvoiceEmailsToggle({
       <Row
         label="Enviarme un recibo por email de cada factura"
         htmlFor={switchId}
-        description="Stripe sends the receipt to the billing email on your account after each payment."
+        description="Stripe envía el recibo al email de facturación de tu cuenta después de cada pago."
         error={
           mutation.isError
             ? getStandardErrorMessage(
@@ -172,7 +172,7 @@ function InvoiceTable() {
   const invoicesQuery = useQuery(invoicesQueryOptions);
 
   if (invoicesQuery.isPending) {
-    return <GhostRows rows={3} label="Loading invoices" />;
+    return <GhostRows rows={3} label="Cargando facturas" />;
   }
 
   if (invoicesQuery.isError) {
@@ -199,7 +199,7 @@ function InvoiceTable() {
   return (
     <>
       <DataGrid
-        label="Invoices"
+        label="Facturas"
         columns={COLUMNS}
         rows={invoices}
         getRowId={(invoice) => invoice.id}

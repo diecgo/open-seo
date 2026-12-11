@@ -71,9 +71,9 @@ export function SerpColumn({
     >
       <div className="o-sub-head">
         <h3 className="o-sub-title" id="serp-title">
-          Top results
+          Primeros resultados
           {hasItems ? (
-            <span className="o-hint o-tnum">{items.length} organic</span>
+            <span className="o-hint o-tnum">{items.length} orgánicos</span>
           ) : null}
         </h3>
         {hasItems ? (
@@ -83,7 +83,7 @@ export function SerpColumn({
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn"
-                  aria-label="Export top results"
+                  aria-label="Exportar primeros resultados"
                 />
               }
             >
@@ -114,7 +114,7 @@ export function SerpColumn({
                   >
                     {format === "csv"
                       ? "Descargar CSV"
-                      : "Open in Google Sheets"}
+                      : "Abrir en Google Sheets"}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuGroup>
@@ -142,11 +142,11 @@ export function SerpColumn({
           <SerpWaiting deep={loadingMore} />
         ) : items.length === 0 ? (
           <div className="o-msg o-compact">
-            <h3>No results to show yet</h3>
+            <h3>Aún no hay resultados que mostrar</h3>
             <p>
               {keyword
-                ? "Google returned no organic results for this keyword."
-                : "Pick a keyword to see who ranks for it."}
+                ? "Google no ha devuelto resultados orgánicos para esta palabra clave."
+                : "Elige una palabra clave para ver quién posiciona con ella."}
             </p>
           </div>
         ) : (
@@ -187,7 +187,7 @@ export function SerpColumn({
               <button
                 type="button"
                 className="o-btn o-btn-quiet o-sm o-icon-btn"
-                aria-label="Previous results"
+                aria-label="Resultados anteriores"
                 disabled={page === 0}
                 onClick={() => setSerpPage(page - 1)}
               >
@@ -198,7 +198,7 @@ export function SerpColumn({
               <button
                 type="button"
                 className="o-btn o-btn-quiet o-sm o-icon-btn"
-                aria-label="Next results"
+                aria-label="Resultados siguientes"
                 onClick={() => setSerpPage(page + 1)}
               >
                 <CaretRightIcon aria-hidden />
@@ -210,7 +210,7 @@ export function SerpColumn({
                 className="o-btn o-btn-secondary o-sm"
                 disabled={loadingMore}
                 onClick={() => setSerpPage(page + 1)}
-                title="Fetches the top 100 results: a new, larger request that uses more credits."
+                title="Obtiene los 100 primeros resultados: una petición nueva y más grande que consume más créditos."
               >
                 {loadingMore ? <Spinner size="xs" /> : null}
                 Cargar top 100
@@ -219,7 +219,7 @@ export function SerpColumn({
               <button
                 type="button"
                 className="o-btn o-btn-quiet o-sm o-icon-btn"
-                aria-label="Next results"
+                aria-label="Resultados siguientes"
                 disabled
               >
                 <CaretRightIcon aria-hidden />
@@ -276,8 +276,8 @@ function SerpWaiting({ deep }: { deep: boolean }) {
         <Spinner />
         <p>
           {deep
-            ? "Fetching the top 100 results. This can take up to a minute."
-            : "Fetching live search results. This can take up to a minute."}
+            ? "Obteniendo los 100 primeros resultados. Puede tardar hasta un minuto."
+            : "Obteniendo resultados de búsqueda en directo. Puede tardar hasta un minuto."}
         </p>
       </div>
       {[64, 48, 72, 40, 56, 68, 44, 60].map((width, index) => (
@@ -311,8 +311,8 @@ function SerpProblem({
       </span>
       <h3>
         {outOfCredits
-          ? "You're out of credits"
-          : "Couldn't load search results"}
+          ? "Te has quedado sin créditos"
+          : "No se han podido cargar los resultados de búsqueda"}
       </h3>
       <p>{error}</p>
       <div className="o-actions">

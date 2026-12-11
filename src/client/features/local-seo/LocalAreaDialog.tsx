@@ -65,14 +65,14 @@ export function LocalAreaDialog({
     <GlassDialog
       className="o-area-local-seo"
       title="Cambiar zona"
-      description="New checks search this area. Earlier results keep the points they searched."
+      description="Las nuevas comprobaciones buscarán en esta zona. Los resultados anteriores conservan los puntos que usaron."
       onClose={onClose}
       busy={save.isPending}
       note={
         <form.Subscribe selector={(state) => state.values.area}>
           {(area) =>
             area && keywordCount
-              ? `Each check: ${plural(keywordCount * LOCAL_AREAS[area].gridSize ** 2, "search", "searches")}.`
+              ? `Cada comprobación: ${plural(keywordCount * LOCAL_AREAS[area].gridSize ** 2, "búsqueda")}.`
               : null
           }
         </form.Subscribe>
@@ -85,7 +85,7 @@ export function LocalAreaDialog({
             disabled={save.isPending}
             onClick={onClose}
           >
-            Cancel
+            Cancelar
           </button>
           <form.Subscribe
             selector={(state) => !state.values.area || state.isDefaultValue}
@@ -137,7 +137,10 @@ export function LocalAreaDialog({
         <p className="o-error-strip o-ls-strip" role="alert">
           <WarningIcon aria-hidden />
           <span>
-            {getStandardErrorMessage(save.error, "No se ha podido guardar esta zona.")}
+            {getStandardErrorMessage(
+              save.error,
+              "No se ha podido guardar esta zona.",
+            )}
           </span>
         </p>
       ) : null}

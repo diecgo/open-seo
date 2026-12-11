@@ -77,7 +77,7 @@ export function PromptFilters({
           <button
             type="button"
             className="av-field-clear"
-            aria-label="Clear search"
+            aria-label="Borrar búsqueda"
             onClick={() => onSearch("")}
           >
             <XIcon aria-hidden />
@@ -85,7 +85,7 @@ export function PromptFilters({
         ) : null}
       </label>
       <Seg
-        label="Branded prompts"
+        label="Prompts de marca"
         value={branded}
         onChange={onBranded}
         options={[
@@ -215,11 +215,11 @@ export function PromptTable({
         <span className="o-ic">
           <MagnifyingGlassIcon aria-hidden />
         </span>
-        <h3>No prompts match</h3>
+        <h3>No hay prompts que coincidan</h3>
         <p>
           {search
-            ? `Nothing tracked contains “${search}”.`
-            : "No tracked prompts match this filter."}
+            ? `Ningún prompt seguido contiene «${search}».`
+            : "Ningún prompt seguido coincide con este filtro."}
         </p>
         <div className="o-actions">
           <button
@@ -261,7 +261,7 @@ export function PromptTable({
         ref={boxRef}
         className="o-tbl av-ptbl"
         role="table"
-        aria-label="Tracked prompts"
+        aria-label="Prompts seguidos"
         style={cssVars({ "--cols": tracks })}
       >
         <div className="o-thead" role="row">
@@ -284,21 +284,21 @@ export function PromptTable({
           ))}
           {header(
             "mentioned",
-            width >= 560 ? "Mencionada" : "Named",
-            "Share of answers in the latest run that name your brand",
+            width >= 560 ? "Mencionada" : "Nombrada",
+            "Porcentaje de respuestas de la última ejecución que nombran tu marca",
           )}
           {columns.cited
             ? header(
                 "cited",
                 "Citada",
-                "Share of answers in the latest run that cite your site",
+                "Porcentaje de respuestas de la última ejecución que citan tu web",
               )
             : null}
           {columns.competitors
             ? header(
                 "competitors",
                 "Competidores",
-                "Competitors the latest answers name",
+                "Competidores que nombran las últimas respuestas",
               )
             : null}
           <span role="columnheader">
@@ -392,7 +392,7 @@ export function PromptTable({
           {archiving.kind === "topic"
             ? `Se dejará de seguir todos los prompts de "${archiving.name}".`
             : `Se dejará de seguir "${archiving.name}".`}{" "}
-          You can't view archived prompts yet. Their answer history is kept and
+          Aún no puedes ver los prompts archivados. Su historial de respuestas
           se conserva y vuelve si añades el mismo prompt de nuevo.
         </ConfirmAction>
       )}

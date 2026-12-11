@@ -23,7 +23,7 @@ import { DomainLevelBadge } from "./DomainLevelBadge";
 import { ago, ModelIcon } from "./marks";
 
 const DOMAIN_LEVEL_TIP =
-  "AI search providers report mentions per domain, not per page. This number covers the whole domain; the cited pages below are limited to your scope.";
+  "Los proveedores de búsqueda con IA informan de las menciones por dominio, no por página. Esta cifra cubre todo el dominio; las páginas citadas de abajo se limitan a tu ámbito.";
 
 type Platform = BrandLookupResult["perPlatform"][number];
 
@@ -60,7 +60,7 @@ export function BrandLookupResults({
           <SectionMessage
             icon={WarningIcon}
             tone="warn"
-            title="AI mention data isn't available right now"
+            title="Los datos de menciones en IA no están disponibles ahora mismo"
             actions={
               <button
                 type="button"
@@ -77,13 +77,14 @@ export function BrandLookupResults({
               </button>
             }
           >
-            We couldn&apos;t reach ChatGPT or Google AI Overview data for{" "}
-            {result.resolvedTarget}. Try again in a few minutes.
+            No hemos podido obtener los datos de ChatGPT ni de Google AI
+            Overview para {result.resolvedTarget}. Vuelve a intentarlo en unos
+            minutos.
           </SectionMessage>
         ) : (
           <SectionMessage
             icon={InfoIcon}
-            title={`No AI mentions found for ${result.resolvedTarget}`}
+            title={`No se encontraron menciones en IA de ${result.resolvedTarget}`}
             actions={
               <button
                 type="button"
@@ -91,13 +92,13 @@ export function BrandLookupResults({
                 onClick={onSearchAgain}
               >
                 <MagnifyingGlassIcon aria-hidden />
-                Look up another brand
+                Buscar otra marca
               </button>
             }
           >
             {failed.length > 0
-              ? `${failed.map((p) => formatPlatformLabel(p.platform)).join(" and ")} ${failed.length === 1 ? "was" : "were"} unavailable, so some mentions may be missing.`
-              : "Neither ChatGPT nor Google AI Overview cites it in the answers the provider samples."}
+              ? `${failed.map((p) => formatPlatformLabel(p.platform)).join(" y ")} no ${failed.length === 1 ? "estaba disponible" : "estaban disponibles"}, así que pueden faltar algunas menciones.`
+              : "Ni ChatGPT ni Google AI Overview la citan en las respuestas de la muestra del proveedor."}
           </SectionMessage>
         )}
       </section>
@@ -142,7 +143,9 @@ function Overview({
               {result.resolvedTarget}
             </h2>
             <span className="o-tag">
-              {result.detectedTargetType === "domain" ? "Dominio" : "Nombre de marca"}
+              {result.detectedTargetType === "domain"
+                ? "Dominio"
+                : "Nombre de marca"}
               {result.scope ? (
                 <>
                   <span className="bl-tag-sep" aria-hidden>
@@ -157,13 +160,13 @@ function Overview({
             ) : null}
             <span className="o-grow" />
             <span className="pe-when">
-              Updated {ago(new Date(result.fetchedAt).getTime())}
+              Actualizado {ago(new Date(result.fetchedAt).getTime())}
             </span>
           </div>
           <dl className="o-metrics">
             <Metric
-              label="AI mentions"
-              help="AI answers that mention the brand or cite its website."
+              label="Menciones en IA"
+              help="Respuestas de IA que mencionan la marca o citan su web."
               value={result.totalMentions}
               split={result.perPlatform.map((p) => ({
                 platform: p,
@@ -172,7 +175,7 @@ function Overview({
             />
             <Metric
               label="Volumen de búsqueda en IA"
-              help="Estimated monthly searches for prompts where the brand appears in AI answers."
+              help="Búsquedas mensuales estimadas de prompts en los que la marca aparece en respuestas de IA."
               value={result.totalAiSearchVolume}
               split={result.perPlatform.map((p) => ({
                 platform: p,
@@ -181,7 +184,7 @@ function Overview({
             />
             {target && sov ? (
               <div className="o-metric">
-                <dt>Share of voice</dt>
+                <dt>Cuota de voz</dt>
                 <dd>
                   <span
                     className={target.sharePct == null ? "o-v o-nil" : "o-v"}
@@ -193,8 +196,8 @@ function Overview({
                 </dd>
                 <p className="bl-split">
                   {rank === 1
-                    ? `Leads ${sov.entries.length - 1} ${sov.entries.length === 2 ? "competitor" : "competitors"}`
-                    : `${ordinal(rank ?? 0)} of ${sov.entries.length}, behind ${sov.entries[0]?.label}`}
+                    ? `Por delante de ${sov.entries.length - 1} ${sov.entries.length === 2 ? "competidor" : "competidores"}`
+                    : `${ordinal(rank ?? 0)} de ${sov.entries.length}, por detrás de ${sov.entries[0]?.label}`}
                 </p>
               </div>
             ) : null}
@@ -203,25 +206,27 @@ function Overview({
         <div className="o-trend-wrap">
           <div className="o-sub-head">
             <h3 className="o-sub-title">
-              Search demand by month
+              Demanda de búsqueda por mes
               {range ? <span className="o-hint">{range}</span> : null}
             </h3>
           </div>
           {trend.length > 0 ? (
             <TrendChart
               trend={trend}
-              label={`Monthly searches for prompts whose answers cite ${result.resolvedTarget}`}
+              label={`Búsquedas mensuales de prompts cuyas respuestas citan ${result.resolvedTarget}`}
             />
           ) : (
-            <div className="o-chart-empty">No monthly data for this lookup</div>
+            <div className="o-chart-empty">
+              No hay datos mensuales para esta búsqueda
+            </div>
           )}
           <p className="bl-trend-note">
-            Monthly searches for the sampled prompts whose AI answers cite{" "}
-            {result.resolvedTarget}.
+            Búsquedas mensuales de los prompts de la muestra cuyas respuestas de
+            IA citan {result.resolvedTarget}.
           </p>
         </div>
       </div>
-      <aside className="bl-ov-side" aria-label="Share of voice">
+      <aside className="bl-ov-side" aria-label="Cuota de voz">
         {sov ? (
           <BrandLookupShareOfVoice
             shareOfVoice={sov}
@@ -267,7 +272,7 @@ function Metric({
             <ModelIcon k={platform.platform} />
             {platform.platform === "chat_gpt" ? "ChatGPT" : "Google"}{" "}
             {platform.status === "error" ? (
-              <em className="bl-bad">unavailable</em>
+              <em className="bl-bad">no disponible</em>
             ) : (
               <b className="o-tnum">{fmtInt(part)}</b>
             )}
@@ -284,27 +289,22 @@ function CompareInvite({ onAdd }: { onAdd: () => void }): ReactNode {
       <span className="bl-invite-ic">
         <UsersIcon aria-hidden />
       </span>
-      <h3>Compare with competitors</h3>
+      <h3>Compara con tus competidores</h3>
       <p>
-        Add up to five brands or domains to see your share of AI mentions next
-        to theirs.
+        Añade hasta cinco marcas o dominios para ver tu cuota de menciones en IA
+        frente a la suya.
       </p>
       <button
         type="button"
         className="o-btn o-btn-secondary o-sm"
         onClick={onAdd}
       >
-        Add competitors
+        Añadir competidores
       </button>
     </div>
   );
 }
 
 function ordinal(n: number) {
-  const suffix =
-    n % 100 >= 11 && n % 100 <= 13
-      ? "th"
-      : (({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ??
-        "th");
-  return `${n}${suffix}`;
+  return `${n}.º`;
 }

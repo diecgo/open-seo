@@ -142,7 +142,7 @@ export const googleProviders: Record<GoogleProvider, ProviderConfig> = {
     name: "Search Console",
     pitch: {
       icon: MagnifyingGlassIcon,
-      title: "See how people find you on Google",
+      title: "Mira cómo te encuentra la gente en Google",
     },
     Logo: GoogleSearchConsoleLogo,
     docsUrl: GSC_SELF_HOSTED_SETUP_DOCS_URL,

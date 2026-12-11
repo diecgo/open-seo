@@ -64,17 +64,18 @@ function StripeProjectsLoginPage() {
     return (
       <AuthPageShell>
         <AuthPageCard
-          title="This link has expired"
-          helperText="Sign-in links work once and last ten minutes."
+          title="Este enlace ha caducado"
+          helperText="Los enlaces de inicio de sesión sirven una vez y duran diez minutos."
         >
           <Note>
-            Run <code>stripe projects open openseo</code> again for a new one.
+            Vuelve a ejecutar <code>stripe projects open openseo</code> para
+            obtener otro.
           </Note>
           <Link
             to="/sign-in"
             className={cn(btnClass("secondary", "lg"), "w-full")}
           >
-            Sign in another way
+            Iniciar sesión de otra forma
           </Link>
         </AuthPageCard>
       </AuthPageShell>
@@ -84,8 +85,8 @@ function StripeProjectsLoginPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Sign in to OpenSEO"
-        helperText={`You opened this from Stripe Projects. You'll be signed in as ${account.email}.`}
+        title="Inicia sesión en OpenSEO"
+        helperText={`Has abierto esto desde Stripe Projects. Iniciarás sesión como ${account.email}.`}
       >
         <Btn
           variant="primary"
@@ -94,9 +95,9 @@ function StripeProjectsLoginPage() {
           disabled={pending}
           onClick={signIn}
         >
-          Continue as {account.email}
+          Continuar como {account.email}
         </Btn>
-        <p className="o-auth-foot">Not your account? Close this page.</p>
+        <p className="o-auth-foot">¿No es tu cuenta? Cierra esta página.</p>
       </AuthPageCard>
     </AuthPageShell>
   );

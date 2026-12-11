@@ -77,20 +77,18 @@ export function LockedMarketRow({
   const language =
     SERP_LANGUAGE_OPTIONS.find((option) => option.code === config.languageCode)
       ?.label ?? config.languageCode;
-  const searchArea = config.locationName
-    ? marketLabel(config)
-    : "Whole country";
+  const searchArea = config.locationName ? marketLabel(config) : "Todo el país";
 
   return (
     <FieldRow
-      label="Location & language"
+      label="Ubicación e idioma"
       hint={
         onAddLocation ? (
           <>
             <button type="button" className="rt-link" onClick={onAddLocation}>
-              Add a new location
+              Añade una nueva ubicación
             </button>{" "}
-            to track somewhere else.
+            para seguir otro lugar.
           </>
         ) : undefined
       }
@@ -111,7 +109,7 @@ export function LockedMarketRow({
           <dd>{language}</dd>
         </div>
         <div>
-          <dt>Where to search from</dt>
+          <dt>Desde dónde buscar</dt>
           <dd title={config.locationName ?? undefined}>{searchArea}</dd>
         </div>
       </dl>
@@ -130,15 +128,15 @@ export function CopyKeywordsRow({
   checked: boolean;
   onChange: (checked: boolean) => void;
 }) {
-  const label = `Copy ${plural(keywordCount, "keyword")} from ${marketLabel(sourceConfig)}`;
+  const label = `Copiar ${plural(keywordCount, "palabra clave", "palabras clave")} de ${marketLabel(sourceConfig)}`;
   return (
     <div className="rt-check-row" onClick={() => onChange(!checked)}>
       <Checkbox label={label} checked={checked} onChange={onChange} />
       <span>
         <b>{label}</b>
         <small>
-          Keep the same keywords and pins, with local search volumes for this
-          location.
+          Mantén las mismas palabras clave y las fijadas, con volúmenes de
+          búsqueda locales para esta ubicación.
         </small>
       </span>
     </div>
@@ -172,24 +170,27 @@ export function CostEstimate({
     <dl className="rt-cost rt-cost-form">
       {copiedCost !== null && keywordCount ? (
         <div>
-          <dt>{plural(keywordCount, "keyword")}, each check</dt>
-          <dd>up to ${formatUsd(copiedCost)}</dd>
+          <dt>
+            {plural(keywordCount, "palabra clave", "palabras clave")}, por
+            comprobación
+          </dt>
+          <dd>hasta ${formatUsd(copiedCost)}</dd>
         </div>
       ) : (
         <div>
-          <dt>Each keyword, each check</dt>
-          <dd>up to ${perKeyword.toFixed(4)}</dd>
+          <dt>Por palabra clave y comprobación</dt>
+          <dd>hasta ${perKeyword.toFixed(4)}</dd>
         </div>
       )}
       {schedule !== "manual" ? (
         <div>
           <dt>
             {copiedCost !== null && keywordCount
-              ? `${plural(keywordCount, "keyword")}, a month`
-              : "50 keywords, a month"}
+              ? `${plural(keywordCount, "palabra clave", "palabras clave")}, al mes`
+              : "50 palabras clave, al mes"}
           </dt>
           <dd>
-            up to ${formatUsd((copiedCost ?? perKeyword * 50) * checksPerMonth)}
+            hasta ${formatUsd((copiedCost ?? perKeyword * 50) * checksPerMonth)}
           </dd>
         </div>
       ) : null}

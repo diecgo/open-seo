@@ -21,7 +21,7 @@ export function OnboardingCard({
       <Panel as="main" className="o-ob-card">
         {/* Each step is named under its bar, so how far there is to go is
             readable without hovering. Phones show the count instead. */}
-        <nav className="o-ob-steps" aria-label="Onboarding steps">
+        <nav className="o-ob-steps" aria-label="Pasos de bienvenida">
           {steps.map((label, index) => (
             <button
               key={label}
@@ -37,7 +37,7 @@ export function OnboardingCard({
           ))}
         </nav>
         <p className="o-ob-count" aria-hidden>
-          Step {step} of {steps.length}
+          Paso {step} de {steps.length}
         </p>
         {children}
       </Panel>

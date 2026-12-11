@@ -22,16 +22,16 @@ export function CurrencySetting() {
       await queryClient.invalidateQueries({
         queryKey: currencyQueryOptions().queryKey,
       });
-      toast.success(`CPC now shows in ${CURRENCY_NAMES[currency]}`);
+      toast.success(`Ahora el CPC se muestra en ${CURRENCY_NAMES[currency]}`);
     },
-    onError: () => toast.error("We couldn't save your currency."),
+    onError: () => toast.error("No hemos podido guardar tu moneda."),
   });
 
   return (
-    <Row label="Currency">
+    <Row label="Moneda">
       {query.data ? (
         <Seg
-          label="Currency"
+          label="Moneda"
           options={CURRENCY_OPTIONS.map((option) => ({
             ...option,
             disabled: save.isPending,

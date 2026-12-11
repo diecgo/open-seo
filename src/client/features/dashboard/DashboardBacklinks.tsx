@@ -50,7 +50,8 @@ export function DashboardBacklinks({
     retry: false,
   });
   const outOfCredits = getErrorCode(query.error) === "INSUFFICIENT_CREDITS";
-  const dateLabel = kind === "lost" ? "Última comprobación" : "First found";
+  const dateLabel =
+    kind === "lost" ? "Última comprobación" : "Primera detección";
   const dateOf = (row: Backlink) =>
     (kind === "lost" ? row.lastSeen : row.firstSeen) ?? null;
 
@@ -108,7 +109,7 @@ export function DashboardBacklinks({
       width: "112px",
       align: "end",
       hideBelow: 520,
-      help: "How strong the linking site is, from 0 to 1,000.",
+      help: "Fuerza del sitio que enlaza, de 0 a 1.000.",
       cell: (row) => fmtInt(row.domainFromRank),
       sortValue: (row) => row.domainFromRank,
     },
@@ -118,7 +119,7 @@ export function DashboardBacklinks({
       width: "104px",
       align: "end",
       hideBelow: 760,
-      help: "How likely the link is to be spam, from 0 to 100.",
+      help: "Probabilidad de que el enlace sea spam, de 0 a 100.",
       cell: (row) => fmtInt(row.spamScore),
       sortValue: (row) => row.spamScore,
     },
@@ -144,14 +145,14 @@ export function DashboardBacklinks({
       label: "Página de referencia",
       kind: "text",
       get: (row) => `${row.domainFrom ?? ""} ${row.urlFrom ?? ""}`,
-      placeholder: "blog, news",
+      placeholder: "blog, noticias",
     },
     {
       id: "anchor",
       label: "Texto ancla",
       kind: "text",
       get: (row) => row.anchor ?? "",
-      placeholder: "brand name",
+      placeholder: "nombre de marca",
     },
     {
       id: "urlTo",
@@ -180,7 +181,7 @@ export function DashboardBacklinks({
       stops: SPAM_STOPS,
       format: (n) => String(n),
       presets: [
-        { label: "Under 30", min: "", max: "29" },
+        { label: "Menos de 30", min: "", max: "29" },
         { label: "30+", min: "30", max: "" },
       ],
     },
@@ -200,12 +201,12 @@ export function DashboardBacklinks({
   return (
     <SiteTable
       label="Enlaces entrantes"
-      noun={{ one: "link", many: "links" }}
+      noun={{ one: "enlace", many: "enlaces" }}
       resetKey={kind}
       views={
         <Seg
           size="sm"
-          label="Backlink list"
+          label="Lista de enlaces entrantes"
           value={kind}
           onChange={setKind}
           options={[...KINDS]}
@@ -232,15 +233,18 @@ export function DashboardBacklinks({
               <span className="o-ic o-warn">
                 <WarningIcon aria-hidden />
               </span>
-              <h3>You're out of credits</h3>
-              <p>Backlink lists are refreshed once a day, using credits.</p>
+              <h3>Te has quedado sin créditos</h3>
+              <p>
+                Las listas de enlaces entrantes se actualizan una vez al día y
+                consumen créditos.
+              </p>
               <div className="o-actions">
                 <GetCreditsButton />
               </div>
             </div>
           ) : (
             <PanelError
-              title="Couldn't load backlinks"
+              title="No se han podido cargar los enlaces entrantes"
               error={query.error}
               icon={WarningIcon}
               retrying={query.isFetching}

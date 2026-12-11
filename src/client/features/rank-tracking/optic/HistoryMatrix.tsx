@@ -99,7 +99,7 @@ export function HistoryMatrix({
       width: `${CHANGE_COL}px`,
       align: "end",
       help: first
-        ? `Places gained or lost since ${shortDate(first.checkedAt)}`
+        ? `Puestos ganados o perdidos desde el ${shortDate(first.checkedAt)}`
         : undefined,
       cell: (row) => {
         const byRun = byKeyword.get(row.trackingKeywordId);
@@ -119,7 +119,7 @@ export function HistoryMatrix({
               competitors: [],
               checkedAt: to.checkedAt,
             })}
-            title={`${from.position ?? `Not in top ${depth}`} on ${shortDate(from.checkedAt)}, ${to.position ?? `not in top ${depth}`} on ${shortDate(to.checkedAt)}`}
+            title={`${from.position ?? `Fuera del top ${depth}`} el ${shortDate(from.checkedAt)}, ${to.position ?? `fuera del top ${depth}`} el ${shortDate(to.checkedAt)}`}
           />
         );
       },
@@ -152,18 +152,18 @@ export function HistoryMatrix({
             <b className="rt-mx" data-bucket="beyond">
               34
             </b>{" "}
-            Below 20
+            Por debajo de 20
           </span>
         ) : null}
         <span>
-          <b className="rt-mx rt-mx-nil">–</b> Not in top {depth}
+          <b className="rt-mx rt-mx-nil">–</b> Fuera del top {depth}
         </span>
         <span>
-          <ProhibitIcon aria-hidden /> No result from Google
+          <ProhibitIcon aria-hidden /> Sin resultado de Google
         </span>
       </p>
       <DataGrid
-        label="Positions by check"
+        label="Posiciones por comprobación"
         columns={columns}
         rows={rows}
         getRowId={(row) => row.trackingKeywordId}
@@ -185,14 +185,17 @@ function MatrixCell({
   if (!cell) return null;
   if (!cell.checked) {
     return (
-      <span className="rt-mx-icon" title="No result from Google on this check">
+      <span
+        className="rt-mx-icon"
+        title="Google no devolvió resultado en esta comprobación"
+      >
         <ProhibitIcon aria-label="Sin comprobar" />
       </span>
     );
   }
   if (cell.position === null) {
     return (
-      <span className="rt-mx rt-mx-nil" title={`Not in the top ${depth}`}>
+      <span className="rt-mx rt-mx-nil" title={`Fuera del top ${depth}`}>
         –
       </span>
     );

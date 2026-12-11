@@ -116,7 +116,7 @@ function useCreditsOffer(surface: "card" | "button") {
     );
   } else if (autoReloadState === "budget_spent" && autoReload) {
     // Buying credits would not help: the budget counts those too.
-    message = `You've hit your $${autoReload.monthlyLimitUsd} monthly auto-reload budget, so credits are paused${refillDate ? ` until ${refillDate}` : ""}. Raise it to keep going.`;
+    message = `Has llegado a tu presupuesto mensual de recarga automática de $${autoReload.monthlyLimitUsd}, así que los créditos están en pausa${refillDate ? ` hasta el ${refillDate}` : ""}. Súbelo para seguir.`;
     action = (
       <Link to={BILLING_ROUTE} className={CREDITS_BUTTON}>
         Subir presupuesto

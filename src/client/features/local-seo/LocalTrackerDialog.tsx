@@ -91,8 +91,14 @@ function ListingLookup({
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: z.object({
-        query: z.string().trim().min(2, "Enter the business name.").max(200),
-        locationName: z.string().min(1, "Pick the city the business is in."),
+        query: z
+          .string()
+          .trim()
+          .min(2, "Escribe el nombre del negocio.")
+          .max(200),
+        locationName: z
+          .string()
+          .min(1, "Elige la ciudad donde está el negocio."),
       }),
     },
     onSubmit: async ({ value }) => {
@@ -106,8 +112,8 @@ function ListingLookup({
       <GlassDialog
         className="o-area-local-seo"
         size="wide"
-        title="Which listing is yours?"
-        description={`${listings.length} Google Maps listings match.`}
+        title="¿Cuál es tu ficha?"
+        description={`${listings.length} fichas de Google Maps coinciden.`}
         onClose={onClose}
         actions={
           <>
@@ -152,7 +158,7 @@ function ListingLookup({
   return (
     <GlassDialog
       className="o-area-local-seo"
-      title="Add a business"
+      title="Añadir un negocio"
       onClose={onClose}
       note={
         lookup.isPending
@@ -162,7 +168,7 @@ function ListingLookup({
       actions={
         <>
           <button type="button" className="o-btn o-btn-quiet" onClick={onClose}>
-            Cancel
+            Cancelar
           </button>
           <button
             type="submit"
@@ -225,7 +231,7 @@ function ListingLookup({
         <p className="o-error-strip o-ls-strip" role="alert">
           <WarningIcon aria-hidden />
           <span>
-            <b>Couldn't look up this business.</b>{" "}
+            <b>No se ha podido buscar este negocio.</b>{" "}
             {getStandardErrorMessage(
               lookup.error,
               "Vuelve a intentarlo en un momento.",
@@ -237,8 +243,8 @@ function ListingLookup({
         <p className="o-notice o-ls-strip">
           <MagnifyingGlassMinusIcon aria-hidden />
           <span>
-            No Google Maps listing found. Check that the name matches the
-            listing and the city is right.
+            No se ha encontrado ninguna ficha de Google Maps. Comprueba que el
+            nombre coincide con la ficha y que la ciudad es correcta.
           </span>
         </p>
       ) : null}
@@ -293,7 +299,7 @@ function TrackerSettings({
     <GlassDialog
       className="o-area-local-seo"
       size="wide"
-      title="Set up tracking"
+      title="Configurar seguimiento"
       description={
         <>
           <b className="o-ls-biz-name">{business.title}</b>
@@ -311,8 +317,8 @@ function TrackerSettings({
         >
           {({ keywords, points }) =>
             keywords
-              ? `Each check runs ${plural(keywords, "keyword")} × ${points} points = ${plural(keywords * points, "search", "searches")}.`
-              : "Add keywords now or later. Nothing is checked until you run a check."
+              ? `Cada comprobación hace ${plural(keywords, "palabra clave", "palabras clave")} × ${points} puntos = ${plural(keywords * points, "búsqueda")}.`
+              : "Añade palabras clave ahora o más tarde. No se comprueba nada hasta que lances una comprobación."
           }
         </form.Subscribe>
       }
@@ -324,7 +330,7 @@ function TrackerSettings({
             disabled={create.isPending}
             onClick={onClose}
           >
-            Cancel
+            Cancelar
           </button>
           <button
             type="submit"
@@ -346,7 +352,7 @@ function TrackerSettings({
                 <KeywordList
                   label="Palabras clave que seguir"
                   placeholder="p. ej. pizza a domicilio"
-                  description="The searches customers use to find this business."
+                  description="Las búsquedas que usan los clientes para encontrar este negocio."
                   max={MAX_LOCAL_KEYWORDS}
                   maxLength={MAX_LOCAL_KEYWORD_LENGTH}
                   value={field.state.value}
@@ -376,7 +382,7 @@ function TrackerSettings({
                       note={
                         business.address
                           ? undefined
-                          : "This listing has no public address, so Google's location for it may differ."
+                          : "Esta ficha no tiene dirección pública, así que la ubicación que usa Google puede ser otra."
                       }
                     />
                   )}

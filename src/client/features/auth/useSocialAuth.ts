@@ -55,7 +55,7 @@ export function useSocialAuth(
     setIsStarting(false);
   }
 
-  const fallbackMessage = `${PROVIDER_LABELS[provider]} ${isSignUp ? "sign up" : "sign in"} is not available right now.`;
+  const fallbackMessage = `Ahora mismo no se puede ${isSignUp ? "crear la cuenta" : "iniciar sesión"} con ${PROVIDER_LABELS[provider]}.`;
 
   return { isStarting, error, start, clearError: () => setError(null) };
 }

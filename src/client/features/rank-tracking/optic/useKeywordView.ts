@@ -173,9 +173,11 @@ export function useKeywordsAdded(
       );
     }
     if (result.checkScheduledSoon) {
-      toast.info("The scheduled check within the hour covers these keywords");
+      toast.info(
+        "La comprobación programada de la próxima hora incluye estas palabras clave",
+      );
     } else if (!result.checkTriggered && result.added > 0 && paid) {
-      toast.info("Use “Check now” to check these keywords");
+      toast.info("Usa «Comprobar ahora» para comprobar estas palabras clave");
     }
   };
 }

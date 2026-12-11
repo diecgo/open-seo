@@ -18,12 +18,12 @@ export const RANK_BANDS: { band: RankBand; label: string }[] = [
 ];
 
 export function plural(count: number, one: string, many = `${one}s`) {
-  return `${count.toLocaleString()} ${count === 1 ? one : many}`;
+  return `${count.toLocaleString("es-ES")} ${count === 1 ? one : many}`;
 }
 
-/** "Nov 30, 2:41 PM" */
+/** "30 nov, 14:41" */
 export function checkTime(iso: string) {
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString("es-ES", {
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -31,9 +31,9 @@ export function checkTime(iso: string) {
   });
 }
 
-/** "Nov 30" */
+/** "30 nov" */
 export function checkDay(iso: string) {
-  return new Date(iso).toLocaleDateString(undefined, {
+  return new Date(iso).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
   });

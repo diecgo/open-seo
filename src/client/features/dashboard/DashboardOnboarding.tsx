@@ -67,8 +67,8 @@ export function DashboardOnboarding({
         <div>
           <h2 className="o-panel-title">Primeros pasos</h2>
           <p>
-            Investiga competidores y palabras clave, audita tu sitio y conecta tus
-            tools.
+            Investiga competidores y palabras clave, audita tu sitio y conecta
+            tus tools.
           </p>
         </div>
         <div className="o-dash-progress-sum">
@@ -164,7 +164,7 @@ export function DashboardOnboarding({
                         }
                       >
                         <ArrowCounterClockwiseIcon aria-hidden />
-                        Restore
+                        Restaurar
                       </button>
                     </li>
                   ))}

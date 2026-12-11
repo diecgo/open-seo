@@ -55,7 +55,7 @@ export function LocationSwitcher({
             type="button"
             className="o-btn o-btn-quiet rt-loc-btn"
             title={config.locationName ?? marketLabel(config)}
-            aria-label={`Location: ${currentLocationLabel}. Switch or add location`}
+            aria-label={`Ubicación: ${currentLocationLabel}. Cambiar o añadir ubicación`}
           />
         }
       >
@@ -70,7 +70,7 @@ export function LocationSwitcher({
       >
         {domainLocations.map((other) => {
           const subtitleParts: string[] = [];
-          if (!other.locationName) subtitleParts.push("Whole country");
+          if (!other.locationName) subtitleParts.push("Todo el país");
           if (needsLanguage(other)) {
             subtitleParts.push(languageLabel(other.languageCode));
           }
@@ -110,7 +110,7 @@ export function LocationSwitcher({
         <DropdownMenuSeparator />
         <DropdownMenuItem className="rt-loc-add" onClick={onAddLocation}>
           <PlusIcon aria-hidden />
-          Add location
+          Añadir ubicación
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

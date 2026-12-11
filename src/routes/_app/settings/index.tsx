@@ -102,7 +102,7 @@ function EveryAppSettings() {
     <Section title="Every App">
       <Row
         label="Cuenta y equipo"
-        description="Your account, teammates and AI connections are managed on Every App."
+        description="Tu cuenta, tu equipo y tus conexiones de IA se gestionan en Every App."
       >
         {account?.gatewayUrl ? (
           <a className={btnClass("secondary", "sm")} href={account.gatewayUrl}>

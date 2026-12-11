@@ -33,9 +33,9 @@ export const SEVERITY_META: Record<
   IssueSeverity,
   { label: string; plural: string; color: string }
 > = {
-  critical: { label: "Crítico", plural: "Crítico", color: "var(--o-bad)" },
-  warning: { label: "Aviso", plural: "Warnings", color: "var(--o-warn)" },
-  info: { label: "Notice", plural: "Notices", color: "var(--o-info)" },
+  critical: { label: "Crítico", plural: "Críticos", color: "var(--o-bad)" },
+  warning: { label: "Aviso", plural: "Avisos", color: "var(--o-warn)" },
+  info: { label: "Nota", plural: "Notas", color: "var(--o-info)" },
 };
 
 /** A coloured dot and the severity's name. */
@@ -93,7 +93,7 @@ export function HttpCode({
         data-tone="bad"
         title="La descarga o el renderizado ha fallado, así que no se han comprobado los problemas de contenido de esta página."
       >
-        Failed
+        Fallida
       </span>
     );
   }
@@ -122,9 +122,9 @@ export function scoreBand(score: number | null | undefined): ScoreBand | null {
 }
 
 const BAND_WORD: Record<ScoreBand, string> = {
-  good: "Good",
-  fair: "Needs work",
-  poor: "Poor",
+  good: "Buena",
+  fair: "Mejorable",
+  poor: "Mala",
 };
 
 /** A Lighthouse score in a table cell. */
@@ -184,7 +184,7 @@ export function ScoreRing({
       <figcaption>
         {label}
         <span className="o-sr">
-          {band ? `, ${BAND_WORD[band].toLowerCase()}` : ", no score"}
+          {band ? `, ${BAND_WORD[band].toLowerCase()}` : ", sin puntuación"}
         </span>
       </figcaption>
     </figure>
@@ -235,9 +235,9 @@ const ACTIONS: Record<
   ExportAction,
   { label: string; icon: typeof DownloadSimpleIcon }
 > = {
-  sheets: { label: "Open in Google Sheets", icon: TableIcon },
+  sheets: { label: "Abrir en Google Sheets", icon: TableIcon },
   csv: { label: "Descargar CSV", icon: DownloadSimpleIcon },
-  excel: { label: "Download for Excel", icon: FileXlsIcon },
+  excel: { label: "Descargar para Excel", icon: FileXlsIcon },
   json: { label: "Descargar JSON", icon: BracketsCurlyIcon },
   "copy-json": { label: "Copiar JSON", icon: CopyIcon },
 };

@@ -263,7 +263,7 @@ export function TrackerPage({
             <SectionMessage
               icon={WarningIcon}
               tone="bad"
-              title="Couldn't load the rankings"
+              title="No se han podido cargar las posiciones"
               actions={
                 <button
                   type="button"
@@ -282,7 +282,7 @@ export function TrackerPage({
             >
               {getStandardErrorMessage(
                 resultsQuery.error,
-                "Something went wrong. Try again in a moment.",
+                "Algo ha fallado. Vuelve a intentarlo en un momento.",
               )}
             </SectionMessage>
           </section>
@@ -340,7 +340,7 @@ export function TrackerPage({
               refetchError={
                 resultsQuery.isError && resultsQuery.data ? (
                   <RefetchErrorStrip
-                    message={`${getStandardErrorMessage(resultsQuery.error, "Couldn't refresh the rankings.")} Showing the last loaded results.`}
+                    message={`${getStandardErrorMessage(resultsQuery.error, "No se han podido actualizar las posiciones.")} Se muestran los últimos resultados cargados.`}
                     retrying={resultsQuery.isFetching}
                     onRetry={() => void resultsQuery.refetch()}
                   />

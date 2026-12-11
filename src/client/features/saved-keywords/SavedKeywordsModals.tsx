@@ -15,11 +15,11 @@ export function DeleteSavedKeywordsModal({
   onClose: () => void;
   onConfirm: () => void;
 }) {
-  const noun = selectedCount === 1 ? "keyword" : "keywords";
+  const noun = selectedCount === 1 ? "palabra clave" : "palabras clave";
   return (
     <ConfirmAction
-      title={`Delete ${fmtInt(selectedCount)} ${noun}?`}
-      confirmLabel={`Delete ${fmtInt(selectedCount)} ${noun}`}
+      title={`¿Eliminar ${fmtInt(selectedCount)} ${noun}?`}
+      confirmLabel={`Eliminar ${fmtInt(selectedCount)} ${noun}`}
       pending={isPending}
       onClose={onClose}
       onConfirm={onConfirm}
@@ -32,9 +32,10 @@ export function DeleteSavedKeywordsModal({
         ) : null
       }
     >
-      {selectedCount === 1 ? "It leaves" : "They leave"} this project’s saved
-      keywords, along with {selectedCount === 1 ? "its" : "their"} tags. You can
-      save {selectedCount === 1 ? "it" : "them"} again from Keyword Research.
+      {selectedCount === 1 ? "Sale" : "Salen"} de las palabras guardadas de este
+      proyecto, junto con sus etiquetas. Puedes volver a{" "}
+      {selectedCount === 1 ? "guardarla" : "guardarlas"} desde la página
+      Palabras clave.
     </ConfirmAction>
   );
 }

@@ -36,12 +36,12 @@ export function PlanGate({
             <span className="o-plan-gate-ic">
               <LockIcon aria-hidden />
             </span>
-            <h2 id="gate-title">Unlock {feature}</h2>
+            <h2 id="gate-title">Desbloquea {feature}</h2>
             <p>{description}</p>
             <p>
-              It runs on costlier AI data, so it&apos;s part of the{" "}
-              {BASE_PLAN_OFFER.name}: ${BASE_PLAN_OFFER.priceUsd} a month, with
-              ${BASE_PLAN_OFFER.monthlyCreditsUsd} of usage credits included.
+              Usa datos de IA más caros, así que forma parte del{" "}
+              {BASE_PLAN_OFFER.name}: ${BASE_PLAN_OFFER.priceUsd} al mes, con $
+              {BASE_PLAN_OFFER.monthlyCreditsUsd} en créditos de uso incluidos.
             </p>
             <div className="o-plan-gate-actions">
               <Link

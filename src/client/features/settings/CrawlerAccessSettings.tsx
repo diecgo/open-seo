@@ -19,7 +19,8 @@ import {
 import { isCrawlerAccessExpired } from "@/shared/crawler-access";
 import { LoadError, Section } from "./optic/layout";
 
-const formatDate = (value: string) => new Date(value).toLocaleDateString();
+const formatDate = (value: string) =>
+  new Date(value).toLocaleDateString("es-ES");
 
 type Credential = Awaited<ReturnType<typeof listCrawlerCredentials>>[number];
 
@@ -53,12 +54,14 @@ const COLUMNS: GridColumn<Credential>[] = [
     cell: (credential) =>
       isCrawlerAccessExpired(credential.expiresAt) ? (
         <span className="o-ws-status" data-tone="bad">
-          Expired
+          Caducado
           {credential.expiresAt ? ` ${formatDate(credential.expiresAt)}` : ""}
         </span>
       ) : (
         <span className="o-ws-muted">
-          {credential.expiresAt ? formatDate(credential.expiresAt) : "Desconocida"}
+          {credential.expiresAt
+            ? formatDate(credential.expiresAt)
+            : "Desconocida"}
         </span>
       ),
   },
@@ -98,7 +101,7 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
   return (
     <Section
       title="Shopify"
-      description="Let the audit crawler through Shopify's bot protection."
+      description="Deja pasar al rastreador de auditorías por la protección contra bots de Shopify."
       actions={
         <Btn size="sm" onClick={() => setIsAdding((value) => !value)}>
           {isAdding ? "Cancelar" : "Conectar"}
@@ -111,9 +114,9 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
           {isAdding ? (
             <div className="o-ws-shopify-form">
               <p className="o-ws-muted">
-                Paste the signature you created in Shopify admin under Online
-                Store → Preferences → Crawler access. Every audit of that domain
-                in your organization sends it with each request.
+                Pega la firma que creaste en el admin de Shopify, en Online
+                Store → Preferences → Crawler access. Todas las auditorías de
+                ese dominio en tu organización la envían en cada petición.
               </p>
               <CrawlerAccessForm
                 projectId={projectId}
@@ -125,13 +128,13 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
           {credentialsQuery.isError ? (
             <LoadError
               error={credentialsQuery.error}
-              fallback="We couldn't load your crawler access."
+              fallback="No hemos podido cargar el acceso del rastreador."
               onRetry={() => void credentialsQuery.refetch()}
               retrying={credentialsQuery.isFetching}
             />
           ) : credentials.length > 0 ? (
             <DataGrid
-              label="Shopify crawler access"
+              label="Acceso del rastreador a Shopify"
               columns={COLUMNS}
               rows={credentials}
               getRowId={(credential) => credential.id}
@@ -154,14 +157,14 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
       ) : null}
       {removing ? (
         <ConfirmAction
-          title={`Remove crawler access for ${removing.host}?`}
+          title={`¿Quitar el acceso del rastreador para ${removing.host}?`}
           confirmLabel="Quitar"
           pending={deleteMutation.isPending}
           onClose={() => setRemoving(null)}
           onConfirm={() => deleteMutation.mutate(removing.id)}
         >
-          Audits of {removing.host} stop sending this signature, so Shopify may
-          block the crawler again.
+          Las auditorías de {removing.host} dejarán de enviar esta firma, así
+          que Shopify puede volver a bloquear el rastreador.
         </ConfirmAction>
       ) : null}
     </Section>

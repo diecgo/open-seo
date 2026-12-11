@@ -58,7 +58,7 @@ export function useCreditBalance() {
     autoReloadPrimesOnEnable: account?.autoReloadPrimesOnEnable ?? false,
     // When monthly credits refill, e.g. "Oct 12".
     refillDate: account?.monthlyRefillsAt
-      ? new Date(account.monthlyRefillsAt).toLocaleDateString(undefined, {
+      ? new Date(account.monthlyRefillsAt).toLocaleDateString("es-ES", {
           month: "short",
           day: "numeric",
         })

@@ -18,7 +18,7 @@ export function LoadingPanels({ showPosition }: { showPosition: boolean }) {
       <section
         className="o-panel o-thick o-cast sp-summary"
         aria-busy
-        aria-label="Loading performance"
+        aria-label="Cargando el rendimiento"
       >
         <div
           className="sp-tiles"
@@ -37,9 +37,9 @@ export function LoadingPanels({ showPosition }: { showPosition: boolean }) {
           <div className="o-load-line sp-load-inline" role="status">
             <Spinner />
             <span>
-              Loading your Search Console data
+              Cargando tus datos de Search Console
               <span className="o-sep"> · </span>
-              usually a few seconds
+              suele tardar unos segundos
             </span>
           </div>
           <span className="o-ghost sp-chart-ghost" />
@@ -124,7 +124,7 @@ export function ReportError({
 }) {
   const message = getStandardErrorMessage(
     error,
-    "Search Console didn't respond.",
+    "Search Console no ha respondido.",
   );
   const retry = (
     <button
@@ -143,8 +143,8 @@ export function ReportError({
         <div className="o-error-strip">
           <WarningIcon aria-hidden />
           <span>
-            Couldn't update the report. {message} The numbers below are from
-            before.
+            No se ha podido actualizar el informe. {message} Las cifras de abajo
+            son las anteriores.
           </span>
           {retry}
         </div>
@@ -157,7 +157,7 @@ export function ReportError({
         <span className="o-ic o-bad">
           <WarningIcon aria-hidden />
         </span>
-        <h3>Couldn't load your Search Console data</h3>
+        <h3>No se han podido cargar tus datos de Search Console</h3>
         <p>{message}</p>
         <div className="o-actions">{retry}</div>
       </div>
@@ -196,17 +196,17 @@ export function NoData({
         </span>
         <h3>
           {isGenerativeAi
-            ? `No AI search data for ${period}`
-            : `No Search Console data for ${period}`}
+            ? `No hay datos de búsqueda con IA para ${period}`
+            : `No hay datos de Search Console para ${period}`}
         </h3>
         <p>
           {isGenerativeAi
             ? filtered
-              ? "Nothing matches the filters you chose in AI search results for these dates."
-              : "Google hasn't reported clicks or impressions from Google AI search features for this property in these dates. Data starts May 18, 2026."
+              ? "Nada coincide con los filtros elegidos en los resultados de búsqueda con IA de estas fechas."
+              : "Google no ha registrado clics ni impresiones de sus funciones de búsqueda con IA para esta propiedad en estas fechas. Los datos empiezan el 18 de mayo de 2026."
             : filtered
-              ? "Nothing matches the filters you chose in these dates."
-              : "A new site can take a few days to show up."}
+              ? "Nada coincide con los filtros elegidos en estas fechas."
+              : "Un sitio nuevo puede tardar unos días en aparecer."}
         </p>
         <div className="o-actions">
           {filtered ? (
@@ -224,7 +224,7 @@ export function NoData({
               className="o-btn o-btn-secondary o-sm"
               onClick={onShowAll}
             >
-              Show all search
+              Ver toda la búsqueda
             </button>
           ) : null}
           {onWiden ? (
@@ -237,7 +237,7 @@ export function NoData({
               }
               onClick={onWiden}
             >
-              Show the last 3 months
+              Ver los últimos 3 meses
             </button>
           ) : null}
         </div>

@@ -25,7 +25,7 @@ async function fetchSnapshot(
   if (!response.ok)
     throw new Error(
       errorSchema.safeParse(body).data?.error ??
-        "Couldn't load this widget. Refresh to try again.",
+        "No se ha podido cargar este widget. Recarga para volver a intentarlo.",
     );
   return widgetSnapshotSchema.parse(body);
 }
@@ -48,7 +48,10 @@ export function useEmbedHost(
       const next = await fetchSnapshot(token, context);
       // Keep the current Search Console table when a later call fails.
       if (shown?.data.ok === true && next.data.ok === false)
-        throw new Error(next.text || "Could not refresh Search Console data.");
+        throw new Error(
+          next.text ||
+            "No se han podido actualizar los datos de Search Console.",
+        );
       return next;
     },
     onSuccess: setSnapshot,

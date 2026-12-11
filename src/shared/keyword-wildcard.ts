@@ -24,10 +24,10 @@ export function keywordWildcardError(
 ): string | null {
   if (!hasKeywordWildcard(seed)) return null;
   if (!wildcardAnchor(seed)) {
-    return "Add at least one word besides *, like best * for dogs.";
+    return "Añade al menos una palabra además de *, como mejor * para perros.";
   }
   if (!isLabsLocationCode(locationCode)) {
-    return "Wildcard search isn't available for this country.";
+    return "La búsqueda con comodín no está disponible para este país.";
   }
   return null;
 }

@@ -22,7 +22,7 @@ import { AUTHORITY_HELP } from "./shared";
 const GROWTH_LABEL: Record<GrowthMetric, string> = {
   referringDomains: "Dominios de referencia",
   backlinks: "Enlaces entrantes",
-  rank: "Authority",
+  rank: "Autoridad",
 };
 
 /**
@@ -69,7 +69,7 @@ export function OverviewPanel({
             </span>
             <span className="o-grow" />
             <span className="o-hint bl-updated">
-              Updated {formatRelativeTimestamp(data.fetchedAt)}
+              Actualizado: {formatRelativeTimestamp(data.fetchedAt)}
             </span>
           </div>
           <dl className="o-metrics">
@@ -81,31 +81,35 @@ export function OverviewPanel({
             </Metric>
             <Metric
               label={
-                scope === "exact_url" ? "Page authority" : "Domain authority"
+                scope === "exact_url"
+                  ? "Autoridad de la página"
+                  : "Autoridad del dominio"
               }
               help={
                 summary.rank == null && scope === "subfolder"
-                  ? "Not available for a subfolder. Look up the whole site for it."
+                  ? "No disponible para una subcarpeta. Busca el sitio completo para verla."
                   : AUTHORITY_HELP
               }
             >
               <Score value={summary.rank} />
             </Metric>
             <Metric
-              label="Link spam score"
-              help="How spammy the links pointing here look, 0–100. Lower is better."
+              label="Spam de los enlaces"
+              help="Cuánto parecen spam los enlaces que apuntan aquí, de 0 a 100. Cuanto más bajo, mejor."
             >
               <Score value={summary.backlinksSpamScore} />
             </Metric>
           </dl>
           <dl className="bl-facts">
-            <Fact label="Linking pages">{fmtInt(summary.referringPages)}</Fact>
-            <Fact label="Broken links">
+            <Fact label="Páginas que enlazan">
+              {fmtInt(summary.referringPages)}
+            </Fact>
+            <Fact label="Enlaces rotos">
               {summary.brokenBacklinks ? (
                 <button
                   type="button"
                   className="bl-fact-link"
-                  title="Show the pages with broken links first"
+                  title="Mostrar primero las páginas con enlaces rotos"
                   onClick={onShowBroken}
                 >
                   {fmtInt(summary.brokenBacklinks)}
@@ -114,14 +118,14 @@ export function OverviewPanel({
                 fmtInt(summary.brokenBacklinks)
               )}
             </Fact>
-            <Fact label="Broken pages">{fmtInt(summary.brokenPages)}</Fact>
-            <Fact label="Site spam score">
+            <Fact label="Páginas rotas">{fmtInt(summary.brokenPages)}</Fact>
+            <Fact label="Spam del sitio">
               {summary.targetSpamScore == null ? (
                 "–"
               ) : (
                 <>
                   {Math.round(summary.targetSpamScore)}
-                  <span className="bl-of"> of 100</span>
+                  <span className="bl-of"> de 100</span>
                 </>
               )}
             </Fact>
@@ -131,8 +135,8 @@ export function OverviewPanel({
               <InfoIcon aria-hidden />
               <span>
                 {wholeSite
-                  ? "No history for this site yet. Growth and links won and lost show once the crawler has tracked it for a month."
-                  : `${scope === "exact_url" ? "Counts are for this one page." : "Counts are for links into this subfolder."} Growth and links won and lost are tracked for whole sites.`}
+                  ? "Aún no hay historial de este sitio. El crecimiento y los enlaces ganados y perdidos aparecen cuando el rastreador lo ha seguido durante un mes."
+                  : `${scope === "exact_url" ? "Las cifras son solo de esta página." : "Las cifras son de los enlaces a esta subcarpeta."} El crecimiento y los enlaces ganados y perdidos se siguen para sitios completos.`}
               </span>
               {wholeSite ? null : (
                 <button
@@ -140,7 +144,7 @@ export function OverviewPanel({
                   className="o-btn o-btn-secondary o-sm"
                   onClick={() => onLookUpSite(host, "subdomains")}
                 >
-                  Look up {host}
+                  Buscar {host}
                 </button>
               )}
             </p>
@@ -150,13 +154,13 @@ export function OverviewPanel({
           <div className="o-trend-wrap">
             <div className="o-sub-head">
               <h3 className="o-sub-title">
-                Growth
+                Crecimiento
                 {range ? <span className="o-hint">{range}</span> : null}
               </h3>
               {data.trends.length > 0 ? (
                 <Seg
                   size="sm"
-                  label="Growth of"
+                  label="Crecimiento de"
                   value={metric}
                   onChange={setMetric}
                   options={(
@@ -168,7 +172,7 @@ export function OverviewPanel({
             <GrowthChart
               trends={data.trends}
               metric={metric}
-              label={`${GROWTH_LABEL[metric]} at the end of each month`}
+              label={`${GROWTH_LABEL[metric]} al final de cada mes`}
             />
           </div>
         ) : null}
@@ -176,15 +180,15 @@ export function OverviewPanel({
       {charts ? (
         <div className="o-serp bl-changes">
           <div className="o-sub-head">
-            <h3 className="o-sub-title">Won and lost</h3>
+            <h3 className="o-sub-title">Ganados y perdidos</h3>
             {data.newLostTrends.length > 0 ? (
               <Seg
                 size="sm"
-                label="Count"
+                label="Recuento"
                 value={grain}
                 onChange={setGrain}
                 options={[
-                  { value: "links", label: "Links" },
+                  { value: "links", label: "Enlaces" },
                   { value: "domains", label: "Dominios" },
                 ]}
               />
@@ -200,7 +204,7 @@ export function OverviewPanel({
                     ? latest.newBacklinks
                     : latest.newReferringDomains) ?? 0,
                 )}{" "}
-                won
+                ganados
               </span>
               <span className="bl-lost-text">
                 <i className="bl-key bl-lost" aria-hidden />−
@@ -209,7 +213,7 @@ export function OverviewPanel({
                     ? latest.lostBacklinks
                     : latest.lostReferringDomains) ?? 0,
                 )}{" "}
-                lost
+                perdidos
               </span>
             </p>
           ) : null}
@@ -243,7 +247,7 @@ function Score({ value }: { value: number | null }) {
   return (
     <>
       <span className="o-v">{Math.round(value)}</span>
-      <span className="o-u">of 100</span>
+      <span className="o-u">de 100</span>
     </>
   );
 }

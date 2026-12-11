@@ -278,19 +278,19 @@ function PromptTags({
   if (notRun)
     tags.push(
       <span key="new" className="av-pill">
-        Not run yet
+        Aún sin ejecutar
       </span>,
     );
   if (paused)
     tags.push(
       <span key="paused" className="av-pill">
-        Paused
+        En pausa
       </span>,
     );
   if (branded)
     tags.push(
-      <span key="branded" className="av-pill" title="Names your brand">
-        Branded
+      <span key="branded" className="av-pill" title="Nombra tu marca">
+        De marca
       </span>,
     );
   return tags.length ? <span className="av-ptags">{tags}</span> : null;
@@ -313,7 +313,9 @@ function RateCells({
         <Pct
           value={pct(count, r.eligible)}
           title={
-            r.eligible ? `${count} of ${r.eligible} answers` : "Aún no hay respuestas"
+            r.eligible
+              ? `${count} de ${r.eligible} respuestas`
+              : "Aún no hay respuestas"
           }
         />
       )}
@@ -359,7 +361,7 @@ function CompetitorStack({
               <Favicon domain={brand.domain} />
               <span>{brand.name}</span>
               <b>
-                {brand.mentions} of {brand.answers}
+                {brand.mentions} de {brand.answers}
               </b>
             </span>
           ))}

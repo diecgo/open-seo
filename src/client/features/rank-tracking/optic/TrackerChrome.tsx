@@ -27,10 +27,10 @@ import { type Device } from "./positions";
 import { LocationSwitcher } from "./LocationSwitcher";
 
 const COMPARE_OPTIONS: { value: ComparePeriod; label: string }[] = [
-  { value: "1d", label: "1 day" },
-  { value: "7d", label: "7 days" },
-  { value: "30d", label: "30 days" },
-  { value: "90d", label: "90 days" },
+  { value: "1d", label: "1 día" },
+  { value: "7d", label: "7 días" },
+  { value: "30d", label: "30 días" },
+  { value: "90d", label: "90 días" },
 ];
 
 export function TrackerHead({
@@ -117,7 +117,7 @@ function CheckProgress({ startedAt }: { startedAt: string }) {
     <span
       className="rt-progress"
       role="progressbar"
-      aria-label="Rank check progress, estimated"
+      aria-label="Progreso estimado de la comprobación de posiciones"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(share * 100)}
@@ -193,21 +193,21 @@ export function ControlBar({
           ) : (
             <DeviceMobileIcon aria-hidden />
           )}
-          {device === "desktop" ? "Escritorio" : "Móvil"} only
+          {device === "desktop" ? "Solo escritorio" : "Solo móvil"}
         </span>
       )}
       <span className="o-vsep" aria-hidden />
       <span className="rt-bar-label" aria-hidden>
-        Change over
+        Cambio en
       </span>
       <Seg
-        label="Change over"
+        label="Cambio en"
         value={comparePeriod}
         onChange={onCompare}
         options={COMPARE_OPTIONS}
       />
       <span className="rt-bar-busy" aria-live="polite">
-        {comparing ? <Spinner size="xs" label="Updating changes" /> : null}
+        {comparing ? <Spinner size="xs" label="Actualizando cambios" /> : null}
       </span>
       <span className="o-grow" />
       <span className="rt-run" role="status">
@@ -217,8 +217,8 @@ export function ControlBar({
             {run.status === "pending" ? <Spinner size="xs" /> : null}
             <span>
               {run.status === "pending"
-                ? "Preparing the check"
-                : `Checking ${run.keywordsTotal || "the"} ${run.keywordsTotal === 1 ? "keyword" : "keywords"}`}
+                ? "Preparando la comprobación"
+                : `Comprobando ${run.keywordsTotal ? `${run.keywordsTotal} ` : "las "}${run.keywordsTotal === 1 ? "palabra clave" : "palabras clave"}`}
             </span>
             {run.status === "running" ? (
               <CheckProgress startedAt={run.startedAt} />
@@ -228,12 +228,12 @@ export function ControlBar({
           <>
             <span>
               {lastCheckedAt
-                ? `Checked ${shortDate(lastCheckedAt)}`
+                ? `Comprobado el ${shortDate(lastCheckedAt)}`
                 : "Aún sin comprobar"}
             </span>
             {config.scheduleInterval !== "manual" && config.nextCheckAt ? (
               <span className="rt-run-next">
-                · next {formatNextCheck(config.nextCheckAt)}
+                · próxima: {formatNextCheck(config.nextCheckAt)}
               </span>
             ) : null}
           </>
@@ -247,10 +247,10 @@ export function ControlBar({
             className="o-btn o-btn-quiet rt-check"
             disabled={checkBusy || !hasKeywords}
             onClick={onCheck}
-            title={hasKeywords ? undefined : "Add keywords first"}
+            title={hasKeywords ? undefined : "Añade palabras clave primero"}
           >
             <ArrowClockwiseIcon aria-hidden />
-            <span className="rt-t">Check now</span>
+            <span className="rt-t">Comprobar ahora</span>
           </button>
         </>
       ) : null}

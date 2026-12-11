@@ -138,9 +138,9 @@ export function PerformanceChart({
         .map((metric) => {
           const value = day[metric.key];
           const prevValue = prevDay?.[metric.key];
-          const now = value == null ? "none" : metric.format(value);
+          const now = value == null ? "sin datos" : metric.format(value);
           return compare && prevValue != null
-            ? `${metric.short} ${now}, previous ${metric.format(prevValue)}`
+            ? `${metric.short} ${now}, anterior ${metric.format(prevValue)}`
             : `${metric.short} ${now}`;
         })
         .join("; ")}`
@@ -156,7 +156,7 @@ export function PerformanceChart({
         role="img"
         aria-label={
           first && last
-            ? `${label}, ${formatPeriod(first, last)}${compare ? ", with the previous period dashed" : ""}. Use the arrow keys to read each day.`
+            ? `${label}, ${formatPeriod(first, last)}${compare ? ", con el periodo anterior en línea discontinua" : ""}. Usa las flechas para leer cada día.`
             : label
         }
         onKeyDown={(event) => {

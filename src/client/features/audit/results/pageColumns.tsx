@@ -67,7 +67,7 @@ export function pageColumns(
               →{" "}
               {row.redirectUrl
                 ? displayPath(row.redirectUrl, canonicalHost)
-                : "redirect"}
+                : "redirección"}
             </span>
           );
         }
@@ -85,7 +85,7 @@ export function pageColumns(
           {
             id: "issues",
             header: "Problemas",
-            help: "Issues on this page, by severity",
+            help: "Problemas de esta página, por gravedad",
             width: "132px",
             cell: (row: PageRow) => {
               const counts = issueCounts.get(row.url);
@@ -101,7 +101,7 @@ export function pageColumns(
     {
       id: "h1Count",
       header: "H1",
-      help: "H1 headings on the page",
+      help: "Encabezados H1 de la página",
       width: "64px",
       align: "end",
       sortable: true,
@@ -129,8 +129,8 @@ export function pageColumns(
     },
     {
       id: "images",
-      header: "Images",
-      help: "Images on the page; in amber, how many have no alt text",
+      header: "Imágenes",
+      help: "Imágenes de la página; en ámbar, cuántas no tienen texto alternativo",
       width: "96px",
       align: "end",
       sortable: true,
@@ -140,7 +140,7 @@ export function pageColumns(
         return row.imagesMissingAlt > 0 ? (
           <span
             className="o-warn-text"
-            title={`${row.imagesMissingAlt} of ${row.imagesTotal} images have no alt text`}
+            title={`${row.imagesMissingAlt} de ${row.imagesTotal} imágenes no tienen texto alternativo`}
           >
             {fmtInt(row.imagesMissingAlt)}
             <span className="o-of"> / {fmtInt(row.imagesTotal)}</span>
@@ -152,8 +152,8 @@ export function pageColumns(
     },
     {
       id: "responseTimeMs",
-      header: "Response",
-      help: "How long the server took to answer",
+      header: "Respuesta",
+      help: "Cuánto tardó el servidor en responder",
       width: "96px",
       align: "end",
       sortable: true,

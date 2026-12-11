@@ -25,7 +25,7 @@ export function WorkspaceMergeBanner() {
     mutationFn: () => mergeLegacyWorkspaces(),
     onSuccess: ({ mergedWorkspaces }) => {
       toast.success(
-        `Migrated ${mergedWorkspaces} organization${mergedWorkspaces === 1 ? "" : "s"} into the shared organization.`,
+        `${mergedWorkspaces === 1 ? "Se ha migrado" : "Se han migrado"} ${mergedWorkspaces} ${mergedWorkspaces === 1 ? "organización" : "organizaciones"} a la organización compartida.`,
       );
       // The merge changes projects, connections, and the banner's own status —
       // refetch everything rather than enumerating keys.
@@ -41,7 +41,7 @@ export function WorkspaceMergeBanner() {
     <section
       className="o-panel o-thick o-cast o-dash-merge"
       role="region"
-      aria-label="Shared workspace migration"
+      aria-label="Migración al espacio de trabajo compartido"
     >
       <span className="o-dash-merge-ic">
         <WarningIcon aria-hidden />
