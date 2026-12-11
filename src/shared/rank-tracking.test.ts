@@ -18,7 +18,9 @@ describe("rank tracking keyword limits", () => {
     ],
     ["agency-plan", "This tracker is at its limit of 5,000 keywords."],
   ])("tells a full tracker on %s which plans allow more", (planId, message) => {
-    expect(keywordLimitMessage(keywordsPerConfigForPlan(planId))).toBe(message);
+    expect(keywordLimitMessage(keywordsPerConfigForPlan(planId), "en")).toBe(
+      message,
+    );
   });
 });
 

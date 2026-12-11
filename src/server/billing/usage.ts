@@ -60,7 +60,7 @@ export async function getOrganizationBillingUsage(
   // Only this organization's projects get a name; any other id reads as Other.
   const projectNames = new Map([
     ...projects.map((p) => [p.id, p.name] as const),
-    ...archivedProjects.map((p) => [p.id, `${p.name} (archived)`] as const),
+    ...archivedProjects.map((p) => [p.id, `${p.name} (archivado)`] as const),
   ]);
 
   return {
@@ -70,12 +70,12 @@ export async function getOrganizationBillingUsage(
         sumBy(USAGE_FEATURE_IDS, (featureId) => bin.values[featureId] ?? 0),
       ),
     })),
-    features: usageRows(byFeature, creditFeatureLabel, "Other"),
+    features: usageRows(byFeature, creditFeatureLabel, "Otros"),
     // Usage before projects were recorded, or with no project, is Workspace.
     projects: usageRows(
       byProject,
-      (id) => projectNames.get(id) ?? "Other",
-      "Workspace",
+      (id) => projectNames.get(id) ?? "Otros",
+      "Espacio de trabajo",
     ),
   };
 }

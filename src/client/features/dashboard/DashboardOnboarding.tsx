@@ -68,12 +68,12 @@ export function DashboardOnboarding({
           <h2 className="o-panel-title">Primeros pasos</h2>
           <p>
             Investiga competidores y palabras clave, audita tu sitio y conecta
-            tus tools.
+            tus herramientas.
           </p>
         </div>
         <div className="o-dash-progress-sum">
           <span className="o-tnum">
-            {completed.length} of {steps.length} done
+            {completed.length} de {steps.length} hechos
           </span>
           <span className="o-dash-pips" aria-hidden>
             {steps.map((step, index) => (
@@ -147,7 +147,7 @@ export function DashboardOnboarding({
             <Collapsible.Root className="o-dash-disclose">
               <Collapsible.Trigger className="o-dash-disclose-t">
                 <CaretRightIcon className="o-chev" aria-hidden />
-                {deferred.length} saved for later
+                {deferred.length} guardados para más tarde
               </Collapsible.Trigger>
               <Collapsible.Panel>
                 <ul className="o-dash-later">
@@ -176,7 +176,7 @@ export function DashboardOnboarding({
             <Collapsible.Root className="o-dash-disclose">
               <Collapsible.Trigger className="o-dash-disclose-t">
                 <CaretRightIcon className="o-chev" aria-hidden />
-                {completed.length} completed
+                {completed.length} completados
               </Collapsible.Trigger>
               <Collapsible.Panel>
                 <ul className="o-dash-done">

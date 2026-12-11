@@ -141,9 +141,9 @@ describe("onboarding connection actions", () => {
     });
     expect(html).toContain("Elegir propiedad");
     expect(html).not.toContain("comprobar tu conexión con Google.");
-    expect(html.match(/Save and continue/g)).toHaveLength(1);
-    expect(html.match(/Skip for now/g)).toHaveLength(1);
-    expect(html.match(/>Volver<\/button>/g)).toHaveLength(1);
+    expect(html.match(/Guardar y continuar/g)).toHaveLength(1);
+    expect(html.match(/Omitir por ahora/g)).toHaveLength(1);
+    expect(html.match(/>Atrás<\/button>/g)).toHaveLength(1);
   });
 
   it("keeps a saved connection usable after a failed refetch", () => {
@@ -151,7 +151,7 @@ describe("onboarding connection actions", () => {
       connectionError: "refetch",
     });
     expect(html).toContain("https://example.com/");
-    expect(html).toMatch(/>Continue[ <]/);
+    expect(html).toMatch(/>Continuar[ <]/);
     expect(html).not.toContain("Guardar y continuar");
   });
 

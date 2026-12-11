@@ -96,22 +96,34 @@ export function keywordsPerConfigForPlan(paidPlanId: string | null): number {
   );
 }
 
-function count(keywords: number) {
-  return keywords.toLocaleString("es-ES");
-}
+const countEn = (keywords: number) => keywords.toLocaleString("en-US");
+const countEs = (keywords: number) => keywords.toLocaleString("es-ES");
 
 /**
  * What to tell someone whose tracker is full. Below the highest limit it
- * names the plans that allow more.
+ * names the plans that allow more. The app shows it in Spanish; MCP answers
+ * read by agents ask for English.
  */
-export function keywordLimitMessage(limit: number): string {
-  const reached = `Este seguimiento ha llegado a su límite de ${count(limit)} palabras clave.`;
-  const max = `el plan Max, ${count(MAX_KEYWORDS_PER_CONFIG)}`;
+export function keywordLimitMessage(
+  limit: number,
+  language: "es" | "en" = "es",
+): string {
+  if (language === "en") {
+    const reached = `This tracker is at its limit of ${countEn(limit)} keywords.`;
+    if (limit < PRO_KEYWORDS_PER_CONFIG) {
+      return `${reached} The Pro plan allows ${countEn(PRO_KEYWORDS_PER_CONFIG)} per tracker and the Max plan ${countEn(MAX_KEYWORDS_PER_CONFIG)}.`;
+    }
+    if (limit < MAX_KEYWORDS_PER_CONFIG) {
+      return `${reached} The Max plan allows ${countEn(MAX_KEYWORDS_PER_CONFIG)} per tracker.`;
+    }
+    return reached;
+  }
+  const reached = `Este seguimiento ha llegado a su límite de ${countEs(limit)} palabras clave.`;
   if (limit < PRO_KEYWORDS_PER_CONFIG) {
-    return `${reached} El plan Pro permite ${count(PRO_KEYWORDS_PER_CONFIG)} por seguimiento y ${max}.`;
+    return `${reached} El plan Pro permite ${countEs(PRO_KEYWORDS_PER_CONFIG)} por seguimiento y el plan Max, ${countEs(MAX_KEYWORDS_PER_CONFIG)}.`;
   }
   if (limit < MAX_KEYWORDS_PER_CONFIG) {
-    return `${reached} El plan Max permite ${count(MAX_KEYWORDS_PER_CONFIG)} por seguimiento.`;
+    return `${reached} El plan Max permite ${countEs(MAX_KEYWORDS_PER_CONFIG)} por seguimiento.`;
   }
   return reached;
 }

@@ -80,8 +80,13 @@ export function renderingCreditsNeededText(maxPages: number) {
 export const RENDERING_COST_NOTE =
   "Los sitios que bloquean nuestro navegador necesitan un renderizador avanzado. Si el coste supera lo previsto, se detendrá.";
 
+/** The most a rendered audit of `maxPages` pages costs, as dollars. */
+export function renderingCostUsd(maxPages: number) {
+  return formatRenderingUsd(renderingHoldCredits(maxPages));
+}
+
 export function renderingCostText(maxPages: number) {
-  return `Cuesta hasta ${formatRenderingUsd(renderingHoldCredits(maxPages))}.`;
+  return `Cuesta hasta ${renderingCostUsd(maxPages)}.`;
 }
 
 export function renderingEstimateText(maxPages: number) {

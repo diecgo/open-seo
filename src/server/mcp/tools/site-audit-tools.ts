@@ -40,10 +40,7 @@ import {
 import { withMcpProjectAuth } from "@/server/mcp/project-auth";
 import { projectIdSchema } from "@/server/mcp/schemas";
 import { buildDashboardUrl } from "@/server/mcp/urls";
-import {
-  renderingCostText,
-  renderingEstimateText,
-} from "@/shared/audit-rendering";
+import { renderingCostUsd } from "@/shared/audit-rendering";
 import {
   AuditRefusalReason,
   auditRefusalReason,
@@ -135,7 +132,7 @@ async function describeRefusedAudit(audit: AuditRow) {
   ].filter((arg) => arg !== null);
   // Only hosted plans pay for rendering, so only they are told a price.
   const cost = (await isHostedServerAuthMode())
-    ? ` ${renderingCostText(config.maxPages)}`
+    ? ` Costs up to ${renderingCostUsd(config.maxPages)}.`
     : "";
   return `${refused} Waiting or a crawler-access signature does not change this. Start it again with renderJavaScript: true, which loads pages in a browser: run_site_audit with ${rerunArgs.join(", ")}.${cost}`;
 }
@@ -161,7 +158,7 @@ const runInputSchema = {
     .boolean()
     .optional()
     .describe(
-      `Render JavaScript before auditing, for sites whose content or links load client-side or whose bot protection blocks the plain crawler, or a Shopify store that refuses the plain crawler. Slower. On hosted plans, for 100 pages: ${renderingEstimateText(100)} Hosted plans hold that amount until the audit ends; an account that cannot cover it is refused. A hosted rendered crawl stops after ${RENDERED_CRAWL_TIME_LIMIT_HOURS} hours. Default false.`,
+      `Render JavaScript before auditing, for sites whose content or links load client-side or whose bot protection blocks the plain crawler, or a Shopify store that refuses the plain crawler. Slower. On hosted plans, for 100 pages: costs up to ${renderingCostUsd(100)}. Sites that block our browser need an advanced renderer. If the cost is higher than expected, it will stop. Hosted plans hold that amount until the audit ends; an account that cannot cover it is refused. A hosted rendered crawl stops after ${RENDERED_CRAWL_TIME_LIMIT_HOURS} hours. Default false.`,
     ),
   excludePaths: excludePathsSchema
     .optional()

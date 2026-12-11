@@ -34,5 +34,5 @@ it("distinguishes zero from missing spam scores and marks likely spam from the t
     .get();
   expect(scores).toEqual(["–", "–", "0", "39", "40"]);
   expect($("[title='Puntuación de spam desconocida']")).toHaveLength(2);
-  expect($("[title='Likely spam']").text()).toBe("40");
+  expect($("[title='Posible spam']").text()).toBe("40");
 });

@@ -140,7 +140,7 @@ describe("handleReportRequest", () => {
 
     expect(response.status).toBe(404);
     expect(await response.text()).toBe(
-      "This project is archived, so its reports are hidden. Restore badseo.dev to read them.",
+      "Este proyecto está archivado, así que sus informes están ocultos. Restaura badseo.dev para leerlos.",
     );
     expect(mocks.getReportHtml).not.toHaveBeenCalled();
   });

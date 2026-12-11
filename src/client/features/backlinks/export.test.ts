@@ -73,7 +73,7 @@ describe("buildBacklinksTabExport", () => {
       },
     });
 
-    expect(content).toContain('"Dominio","Source URL","Target URL"');
+    expect(content).toContain('"Dominio","URL de origen","URL de destino"');
     expect(content).toContain('"example.org"');
     expect(content).toContain('"noopener, noreferrer"');
   });
@@ -88,7 +88,9 @@ describe("buildBacklinksTabExport", () => {
       },
     });
 
-    expect(content).toContain('"Dominio","Enlaces entrantes","Páginas de referencia"');
+    expect(content).toContain(
+      '"Dominio","Enlaces entrantes","Páginas de referencia"',
+    );
     expect(content).toContain('"source.com"');
   });
 

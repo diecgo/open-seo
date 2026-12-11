@@ -111,12 +111,16 @@ export function auditPrompt(
         : `${count(total, "issue")} of ${count(types.length, "type")}`
     }`;
   };
-  // The crawl's own limits, as one sentence each: "page limit: 10 pages
-  // crawled, 118 found but not crawled".
+  // The crawl's own limits, as one sentence each: "límite de páginas: 10
+  // páginas rastreadas, 118 encontradas pero sin rastrear". Issue titles and
+  // details come from the translated catalog, so they stay in Spanish.
   const crawlNotes = issues
     .filter((issue) => isCrawlStop(issue.group.issueType))
     .map((issue) => {
-      const reason = issue.group.title.replace(/^Crawl stopped early: /, "");
+      const reason = issue.group.title.replace(
+        /^Rastreo detenido antes de tiempo: /,
+        "",
+      );
       const row = issue.rows[0];
       const detail = row
         ? describeIssue(row.issueType, row.detailsJson, audit.canonicalHost)

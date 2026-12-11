@@ -205,7 +205,7 @@ describe("run_site_audit page budget", () => {
       ),
     ).rejects.toMatchObject({
       code: "VALIDATION_ERROR",
-      message: "Add a path to use Subfolder (e.g. example.com/blog)",
+      message: "Añade una ruta para usar Subcarpeta (p. ej., example.com/blog)",
     });
     expect(workflowCreateMock).not.toHaveBeenCalled();
   });

@@ -274,7 +274,7 @@ function DashboardSkillsAction({ domain }: { domain: string | null }) {
             }
           >
             <Icon aria-hidden />
-            Open in {name}
+            Abrir en {name}
           </a>
         ))}
         <CopyButton

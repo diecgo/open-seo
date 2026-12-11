@@ -45,7 +45,7 @@ describe("auditPrompt", () => {
     const prompt = auditPrompt(audit, [stop], false);
 
     expect(prompt).toContain(
-      "The crawl stopped early (page limit: 200 pages crawled, 40 found but not crawled)",
+      "The crawl stopped early (límite de páginas: 200 páginas rastreadas, 40 encontradas pero sin rastrear)",
     );
     expect(prompt).toContain("- Warnings: none");
     expect(prompt).not.toContain("## Warning");
