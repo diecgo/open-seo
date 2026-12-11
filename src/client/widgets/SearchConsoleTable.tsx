@@ -94,7 +94,7 @@ export function SearchConsoleTable({
               {number.format(row.clicks)}
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              {(row.ctr * 100).toFixed(1)}%
+              {(row.ctr * 100).toFixed(1).replace(".", ",")} %
             </TableCell>
             <TableCell className="text-right tabular-nums">
               {row.position?.toFixed(1) ?? "—"}

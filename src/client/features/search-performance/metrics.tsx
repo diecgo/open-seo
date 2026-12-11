@@ -48,7 +48,8 @@ export const METRICS: Metric[] = [
     noun: "CTR",
     color: "var(--sp-ctr)",
     format: formatCtr,
-    axis: (value) => `${(value * 100).toFixed(value * 100 < 10 ? 1 : 0)}%`,
+    axis: (value) =>
+      `${(value * 100).toFixed(value * 100 < 10 ? 1 : 0).replace(".", ",")} %`,
   },
   {
     key: "position",
@@ -90,8 +91,8 @@ export function metricChange(
   if (key === "position") {
     if (current <= 0) return null;
     const places = previous - current;
-    const rounded = Math.abs(places).toFixed(1);
-    if (rounded === "0.0")
+    const rounded = Math.abs(places).toFixed(1).replace(".", ",");
+    if (rounded === "0,0")
       return {
         better: null,
         text: "Igual",
@@ -104,17 +105,19 @@ export function metricChange(
     };
   }
   const percent = ((current - previous) / previous) * 100;
-  const rounded = Math.abs(percent).toFixed(Math.abs(percent) < 10 ? 1 : 0);
+  const rounded = Math.abs(percent)
+    .toFixed(Math.abs(percent) < 10 ? 1 : 0)
+    .replace(".", ",");
   const was = METRICS.find((metric) => metric.key === key)?.format(previous);
-  if (Number(rounded) === 0)
+  if (Number(rounded.replace(",", ".")) === 0)
     return {
       better: null,
-      text: "0%",
+      text: "0 %",
       title: `Igual que en el periodo anterior (${was})`,
     };
   return {
     better: percent > 0,
-    text: `${rounded}%`,
+    text: `${rounded} %`,
     title: `${percent > 0 ? "Sube" : "Baja"} un ${rounded} % desde ${was} en el periodo anterior`,
   };
 }

@@ -138,7 +138,9 @@ export function Delta({
 }
 
 function fmtDelta(value: number) {
-  return Number.isInteger(value) ? fmtInt(value) : value.toFixed(1);
+  return Number.isInteger(value)
+    ? fmtInt(value)
+    : value.toFixed(1).replace(".", ",");
 }
 
 /** One headline number: label, value and its change. */
