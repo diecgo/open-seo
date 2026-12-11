@@ -4,6 +4,4 @@ import { requireAuthenticatedContext } from "@/serverFunctions/middleware";
 
 export const getSalesRadar = createServerFn({ method: "POST" })
   .middleware(requireAuthenticatedContext)
-  .handler(async ({ context }) =>
-    SalesRadarService.getSalesRadar(context.organizationId),
-  );
+  .handler(async ({ context }) => SalesRadarService.getSalesRadar(context));

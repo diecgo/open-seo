@@ -41,8 +41,8 @@ export const getSalesRadarTool = {
     },
   },
   handler: async (_args: Record<string, never>, context: ToolContext) => {
-    const { baseUrl, organizationId } = context.auth;
-    const projects = await SalesRadarService.getSalesRadar(organizationId);
+    const { baseUrl } = context.auth;
+    const projects = await SalesRadarService.getSalesRadar(context.auth);
     const lines = projects.map((p) => {
       const sales = p.signals
         .filter((s) => s.kind === "sale")

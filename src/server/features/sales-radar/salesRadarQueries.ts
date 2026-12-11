@@ -12,13 +12,19 @@ import {
   localRankPoints,
   localRankScans,
 } from "@/db/schema";
+import { AuditStatus } from "@/shared/audit-status";
 import { LocalPointStatus, LocalScanStatus } from "@/shared/local-seo";
 
 async function getLatestCompletedAudit(projectId: string) {
   const [row] = await db
     .select({ id: audits.id, completedAt: audits.completedAt })
     .from(audits)
-    .where(and(eq(audits.projectId, projectId), eq(audits.status, "completed")))
+    .where(
+      and(
+        eq(audits.projectId, projectId),
+        eq(audits.status, AuditStatus.Completed),
+      ),
+    )
     .orderBy(desc(audits.completedAt))
     .limit(1);
   return row ?? null;

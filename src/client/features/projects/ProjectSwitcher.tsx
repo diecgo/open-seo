@@ -7,7 +7,7 @@ import {
   FoldersIcon,
   GearSixIcon,
   PlusIcon,
-  RadarIcon,
+  CrosshairIcon,
 } from "@phosphor-icons/react";
 import { setLastProjectId } from "@/client/lib/active-project";
 import { CreateProjectModal } from "@/client/features/projects/CreateProjectModal";
@@ -236,7 +236,7 @@ export function ProjectSwitcher({
                       onCloseDrawer?.();
                     }}
                   >
-                    <RadarIcon aria-hidden />
+                    <CrosshairIcon aria-hidden />
                     Radar de ventas
                   </Link>
                 ) : null}

@@ -162,8 +162,10 @@ async function buildProject(
  * Every active project of the organization, ranked by how much there is to
  * sell. Reads stored data only: it never calls DataForSEO or Google.
  */
-async function getSalesRadar(organizationId: string) {
-  const projects = await ProjectService.listProjects(organizationId);
+async function getSalesRadar(
+  access: Parameters<typeof ProjectService.listProjects>[0],
+) {
+  const projects = await ProjectService.listProjects(access);
   const now = new Date();
   const rows = await Promise.all(projects.map((p) => buildProject(p, now)));
   rows.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "es"));

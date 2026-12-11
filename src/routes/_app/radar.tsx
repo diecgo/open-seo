@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useQuery } from "@tanstack/react-query";
-import { PageHeader } from "@/client/components/PageHeader";
+import { PageFrame, PageHead, Panel, Spinner } from "@/client/components/optic";
 import { QueryState } from "@/client/components/QueryState";
 import { Badge } from "@/client/components/ui/badge";
 import { pageHead } from "@/client/lib/pageHead";
@@ -83,31 +83,35 @@ function ProjectCard({ project }: { project: RadarProject }) {
 function SalesRadarPage() {
   const radarQuery = useQuery(salesRadarQueryOptions());
   return (
-    <div className="h-full overflow-auto px-4 py-4 pb-24 md:px-6 md:py-6 md:pb-8">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <PageHeader
+    <PageFrame
+      head={
+        <PageHead
           title="Radar de ventas"
           description="Proyectos ordenados por lo que se les puede ofrecer, a partir del seguimiento de posiciones, Google Maps, auditorías y visibilidad en IA. No gasta créditos."
         />
-        <QueryState
-          query={radarQuery}
-          errorFallback="No se pudo cargar el radar"
-        >
-          {(projects) =>
-            projects.length ? (
-              <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+      }
+    >
+      <QueryState
+        query={radarQuery}
+        errorFallback="No se pudo cargar el radar"
+        loading={<Spinner />}
+      >
+        {(projects) =>
+          projects.length ? (
+            <Panel>
+              <ul className="divide-y divide-border">
                 {projects.map((project) => (
                   <ProjectCard key={project.projectId} project={project} />
                 ))}
               </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Todavía no hay proyectos.
-              </p>
-            )
-          }
-        </QueryState>
-      </div>
-    </div>
+            </Panel>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Todavía no hay proyectos.
+            </p>
+          )
+        }
+      </QueryState>
+    </PageFrame>
   );
 }
