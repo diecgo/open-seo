@@ -414,6 +414,20 @@
       "when": 1796842050657,
       "tag": "0058_rare_bloodscream",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1796978165426,
+      "tag": "0052_rank_competitor_positions",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1796978171024,
+      "tag": "0053_weekly_seo_review",
+      "breakpoints": true
     }
   ]
 }

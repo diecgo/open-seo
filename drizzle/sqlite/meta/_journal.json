@@ -568,6 +568,20 @@
       "when": 1796842050047,
       "tag": "0080_lucky_scarlet_witch",
       "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "6",
+      "when": 1796978164966,
+      "tag": "0074_rank_competitor_positions",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "6",
+      "when": 1796978170598,
+      "tag": "0075_weekly_seo_review",
+      "breakpoints": true
     }
   ]
 }
