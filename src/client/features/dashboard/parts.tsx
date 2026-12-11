@@ -106,7 +106,7 @@ export function PanelLink({
  */
 export function Delta({
   change,
-  unit = "%",
+  unit = "\u00A0%",
   lowerIsBetter = false,
   label,
 }: {

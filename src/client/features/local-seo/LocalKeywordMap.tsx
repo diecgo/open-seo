@@ -325,7 +325,9 @@ function ScanMetrics({
       />
       <Metric
         label="En el top 3"
-        value={summary?.top3Percent == null ? null : `${summary.top3Percent}%`}
+        value={
+          summary?.top3Percent == null ? null : `${summary.top3Percent}\u00A0%`
+        }
         unit={summary?.top3Percent == null ? null : "de los puntos"}
       />
       <Metric

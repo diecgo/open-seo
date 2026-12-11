@@ -137,7 +137,7 @@ export function Pct({
       –
     </span>
   ) : (
-    <span title={title}>{value}%</span>
+    <span title={title}>{value}&nbsp;%</span>
   );
 }
 

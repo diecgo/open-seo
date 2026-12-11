@@ -167,7 +167,7 @@ export function TrendChart({
                       ? "Primer mes mostrado"
                       : change === 0
                         ? `Igual que ${previousLabel}`
-                        : `${change > 0 ? "+" : "−"}${fmtInt(Math.abs(change))}% frente a ${previousLabel}`}
+                        : `${change > 0 ? "+" : "−"}${fmtInt(Math.abs(change))}\u00A0% frente a ${previousLabel}`}
                   </span>
                 </>
               ) : null}

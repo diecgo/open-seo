@@ -57,7 +57,7 @@ function localSignals(local: RadarSnapshot["local"], now: Date): SalesSignal[] {
         .slice(0, 3)
         .map(
           (k) =>
-            `${k.keyword}: media ${k.averageRank?.toFixed(1)}, top 3 en ${Math.round(k.top3Percent)}% de puntos`,
+            `${k.keyword}: media ${k.averageRank?.toFixed(1).replace(".", ",")}, top 3 en ${Math.round(k.top3Percent)}\u00A0% de puntos`,
         )
         .join("; "),
       weight: capped(weak.length, 10, 30),

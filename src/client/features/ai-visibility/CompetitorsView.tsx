@@ -283,7 +283,7 @@ function BrandRow({
           <span className="av-share-track" aria-hidden>
             <i />
           </span>
-          <b>{share}%</b>
+          <b>{share}&nbsp;%</b>
         </span>
       </span>
       <span
@@ -292,7 +292,7 @@ function BrandRow({
         title={`${brand.mentions} de ${brand.answers} respuestas`}
       >
         {pct(brand.mentions, brand.answers) ?? "–"}
-        {brand.answers ? "%" : ""}
+        {brand.answers ? "\u00A0%" : ""}
       </span>
       {detail ? (
         <>
@@ -302,7 +302,7 @@ function BrandRow({
             title={`${brand.citations} de ${brand.answers} respuestas`}
           >
             {pct(brand.citations, brand.answers) ?? "–"}
-            {brand.answers ? "%" : ""}
+            {brand.answers ? "\u00A0%" : ""}
           </span>
           <span className="o-cell o-num" role="cell">
             {brand.positionCount ? (

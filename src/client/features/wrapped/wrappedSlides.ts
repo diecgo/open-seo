@@ -114,7 +114,7 @@ export function describeChange(current: number, previous: number) {
     amount:
       ratio >= 10
         ? `${countFormat.format(Math.round(ratio))}×`
-        : `${countFormat.format(Math.abs(percent))}%`,
+        : `${countFormat.format(Math.abs(percent))}\u00A0%`,
   } as const;
 }
 

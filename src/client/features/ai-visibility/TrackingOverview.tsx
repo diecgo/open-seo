@@ -319,12 +319,12 @@ function ModelBar({
   return (
     <span
       className={`av-model-bar ${className}`}
-      title={`${label}: ${value == null ? "sin respuestas" : `${value}%`}`}
+      title={`${label}: ${value == null ? "sin respuestas" : `${value}\u00A0%`}`}
     >
       <span className="av-model-track" aria-hidden>
         <i style={cssVars({ "--v": `${value ?? 0}%` })} />
       </span>
-      <b>{value == null ? "–" : `${value}%`}</b>
+      <b>{value == null ? "–" : `${value}\u00A0%`}</b>
       <span className="av-model-delta">
         {compared ? <Delta change={metric.change} short /> : null}
       </span>

@@ -183,7 +183,7 @@ export function VisibilityChart({ points }: { points: Point[] }) {
                 textAnchor="end"
                 dominantBaseline="middle"
               >
-                {tick}%
+                {tick}&nbsp;%
               </text>
             </g>
           ))}
@@ -260,7 +260,7 @@ export function VisibilityChart({ points }: { points: Point[] }) {
                       <b>
                         {point[series.key] == null
                           ? "–"
-                          : `${Math.round(point[series.key] ?? 0)}%`}
+                          : `${Math.round(point[series.key] ?? 0)}\u00A0%`}
                       </b>
                     </span>
                   ))}

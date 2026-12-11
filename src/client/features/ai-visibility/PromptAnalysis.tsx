@@ -128,7 +128,9 @@ export function PromptAnalysis({
                 <dt>Mencionada</dt>
                 <dd>
                   <span className="o-v">
-                    {own ? `${pct(own.mentions, own.answers) ?? 0}%` : "–"}
+                    {own
+                      ? `${pct(own.mentions, own.answers) ?? 0}\u00A0%`
+                      : "–"}
                   </span>
                   {own ? (
                     <span className="o-u">
@@ -141,7 +143,9 @@ export function PromptAnalysis({
                 <dt>Citada</dt>
                 <dd>
                   <span className="o-v">
-                    {own ? `${pct(own.citations, own.answers) ?? 0}%` : "–"}
+                    {own
+                      ? `${pct(own.citations, own.answers) ?? 0}\u00A0%`
+                      : "–"}
                   </span>
                   {own ? (
                     <span className="o-u">
@@ -173,7 +177,7 @@ export function PromptAnalysis({
                 <dd>
                   <span className="o-v">
                     {own && totalMentions
-                      ? `${pct(own.mentions, totalMentions)}%`
+                      ? `${pct(own.mentions, totalMentions)}\u00A0%`
                       : "–"}
                   </span>
                   {own && totalMentions ? (
@@ -208,10 +212,10 @@ export function PromptAnalysis({
                     ) : null}
                   </span>
                   <span role="cell">
-                    {pct(brand.mentions, brand.answers) ?? 0}%
+                    {pct(brand.mentions, brand.answers) ?? 0}&nbsp;%
                   </span>
                   <span role="cell">
-                    {pct(brand.citations, brand.answers) ?? 0}%
+                    {pct(brand.citations, brand.answers) ?? 0}&nbsp;%
                   </span>
                 </div>
               ))}

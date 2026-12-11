@@ -7,7 +7,7 @@ type ShareOfVoice = NonNullable<BrandLookupResult["shareOfVoice"]>;
 
 /** A share as a whole percent; a sliver above zero reads "<1%", not "0%". */
 export function sharePercent(pct: number) {
-  return pct > 0 && pct < 0.5 ? "<1%" : `${Math.round(pct)}%`;
+  return pct > 0 && pct < 0.5 ? "<1\u00A0%" : `${Math.round(pct)}\u00A0%`;
 }
 
 /**
