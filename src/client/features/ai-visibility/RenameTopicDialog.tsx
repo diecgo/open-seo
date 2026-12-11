@@ -17,7 +17,7 @@ export function RenameTopicDialog({
   const [name, setName] = useState(topic);
   const next = name.trim();
   return (
-    <GlassDialog title="Rename topic" closeButton onClose={onClose}>
+    <GlassDialog title="Renombrar tema" closeButton onClose={onClose}>
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -25,7 +25,7 @@ export function RenameTopicDialog({
         }}
       >
         <Field>
-          <FieldLabel htmlFor={inputId}>Topic name</FieldLabel>
+          <FieldLabel htmlFor={inputId}>Nombre del tema</FieldLabel>
           <Input
             id={inputId}
             autoFocus

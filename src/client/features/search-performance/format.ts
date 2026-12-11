@@ -1,4 +1,4 @@
-const numberFormat = new Intl.NumberFormat("en-US");
+const numberFormat = new Intl.NumberFormat("es-ES");
 
 export function formatCount(value: number): string {
   return numberFormat.format(Math.round(value));

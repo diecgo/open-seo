@@ -3,7 +3,7 @@ import { fmtInt, useLozenge } from "@/client/components/optic";
 import type { DomainActiveTab } from "@/client/features/domain/types";
 
 const TABS: { value: DomainActiveTab; label: string }[] = [
-  { value: "keywords", label: "Top keywords" },
+  { value: "keywords", label: "Mejores palabras clave" },
   { value: "pages", label: "Top pages" },
 ];
 
@@ -29,7 +29,7 @@ export function ResultTabs({
     <div
       ref={box}
       role="tablist"
-      aria-label="Results"
+      aria-label="Resultados"
       className="o-seg o-dom-tabs"
       onKeyDown={(event) => {
         const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];

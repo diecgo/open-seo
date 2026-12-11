@@ -25,7 +25,7 @@ export function AgentList() {
           {name}
         </span>
       ))}
-      <span>or any MCP client</span>
+      <span>o cualquier cliente MCP</span>
     </p>
   );
 }

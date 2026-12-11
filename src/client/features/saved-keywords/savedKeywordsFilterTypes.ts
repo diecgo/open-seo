@@ -125,7 +125,7 @@ export function withoutGroup(
   return next;
 }
 
-/** A filter as a chip reads: ["Volume", "100–1K"]. */
+/** A filter as a chip reads: ["Volumen", "100–1K"]. */
 export function groupSummary(
   group: FilterGroup,
   values: SavedKeywordsFilterValues,
@@ -137,9 +137,9 @@ export function groupSummary(
     case "exclude":
       return ["Excludes", parseTerms(values.exclude).join(", ")];
     case "volume":
-      return ["Volume", rangeText(values.minVol, values.maxVol, fmtCompact)];
+      return ["Volumen", rangeText(values.minVol, values.maxVol, fmtCompact)];
     case "kd":
-      return ["Difficulty", rangeText(values.minKd, values.maxKd, String)];
+      return ["Dificultad", rangeText(values.minKd, values.maxKd, String)];
     case "cpc":
       return [
         "CPC",

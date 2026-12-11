@@ -13,17 +13,17 @@ import { ExternalPage, Freshness, PanelError, pathOf } from "./parts";
 import { SiteTable, type TableColumn, type TableFilter } from "./SiteTable";
 
 const SOURCES = [
-  { value: "new", label: "New this week" },
-  { value: "top", label: "Top keywords" },
-  { value: "striking", label: "Striking distance" },
+  { value: "new", label: "Nuevos esta semana" },
+  { value: "top", label: "Mejores palabras clave" },
+  { value: "striking", label: "Cerca del top" },
 ] as const;
 type Source = (typeof SOURCES)[number]["value"];
 
 const DESCRIPTIONS: Record<Source, string> = {
-  new: "Searches where your website appeared in the latest week of Search Console data, but not in the previous four weeks.",
-  top: "Searches bringing the most clicks to your website over the last 28 days.",
+  new: "Búsquedas en las que tu sitio web apareció en la última semana de datos de Search Console, pero no en las cuatro semanas anteriores.",
+  top: "Búsquedas que más clics han traído a tu sitio web en los últimos 28 días.",
   striking:
-    "Keywords at positions 5–20 over the last 28 days. Improving the listed page could help them move higher.",
+    "Palabras clave en las posiciones 5–20 en los últimos 28 días. Mejorar la página indicada podría ayudarlas a subir.",
 };
 
 type Keyword = {
@@ -106,7 +106,7 @@ export function DashboardKeywords({
   const columns: TableColumn<Keyword>[] = [
     {
       id: "query",
-      header: "Keyword",
+      header: "Palabra clave",
       width: showPages ? "minmax(180px, 1fr)" : "minmax(160px, 1fr)",
       cell: (row) => (
         <span className="o-kw" title={row.query}>
@@ -119,7 +119,7 @@ export function DashboardKeywords({
       ? [
           {
             id: "page",
-            header: "Page",
+            header: "Página",
             width: "minmax(180px, 1fr)",
             hideBelow: 720,
             cell: (row: Keyword) => (
@@ -131,7 +131,7 @@ export function DashboardKeywords({
       : []),
     {
       id: "impressions",
-      header: "Impressions",
+      header: "Impresiones",
       width: "120px",
       align: "end",
       hideBelow: narrow("impressions"),
@@ -140,7 +140,7 @@ export function DashboardKeywords({
     },
     {
       id: "clicks",
-      header: "Clicks",
+      header: "Clics",
       width: "96px",
       align: "end",
       hideBelow: narrow("clicks"),
@@ -149,7 +149,7 @@ export function DashboardKeywords({
     },
     {
       id: "position",
-      header: "Avg. position",
+      header: "Posición media",
       width: "120px",
       align: "end",
       hideBelow: narrow("position"),
@@ -160,7 +160,7 @@ export function DashboardKeywords({
   const filters: TableFilter<Keyword>[] = [
     {
       id: "query",
-      label: "Keyword",
+      label: "Palabra clave",
       kind: "text",
       get: (row) => row.query,
       placeholder: "pricing, near me",
@@ -169,7 +169,7 @@ export function DashboardKeywords({
       ? [
           {
             id: "page",
-            label: "Page",
+            label: "Página",
             kind: "text" as const,
             get: (row: Keyword) => row.page ?? "",
             placeholder: "/blog/",
@@ -178,7 +178,7 @@ export function DashboardKeywords({
       : []),
     {
       id: "impressions",
-      label: "Impressions",
+      label: "Impresiones",
       kind: "range",
       get: (row) => row.impressions,
       stops: COUNT_STOPS,
@@ -191,7 +191,7 @@ export function DashboardKeywords({
     },
     {
       id: "clicks",
-      label: "Clicks",
+      label: "Clics",
       kind: "range",
       get: (row) => row.clicks,
       stops: CLICK_STOPS,
@@ -205,7 +205,7 @@ export function DashboardKeywords({
     },
     {
       id: "position",
-      label: "Average position",
+      label: "Posición media",
       kind: "range",
       get: (row) => row.position,
       stops: POSITION_STOPS,
@@ -273,17 +273,17 @@ export function DashboardKeywords({
         source === "new"
           ? emerging.data?.value.hasSearchData === false
             ? {
-                title: "No search data yet",
+                title: "Aún no hay datos de búsqueda",
                 description:
                   "Google hasn't reported searches for your website yet.",
               }
             : {
-                title: "No new keywords this week",
+                title: "No hay palabras clave nuevas esta semana",
                 description: "See your existing searches under Top keywords.",
               }
           : source === "striking"
             ? { title: "No keywords at positions 5–20 in this period" }
-            : { title: "No keywords yet" }
+            : { title: "Aún no hay palabras clave" }
       }
     />
   );

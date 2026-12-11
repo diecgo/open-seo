@@ -24,7 +24,7 @@ export function Authority({
 export function SpamScore({ value }: { value: number | null | undefined }) {
   if (value == null)
     return (
-      <span className="o-nil" title="Spam score unknown">
+      <span className="o-nil" title="Puntuación de spam desconocida">
         –
       </span>
     );

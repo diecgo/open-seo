@@ -100,14 +100,14 @@ export function TrackingOverview({
           ) : (
             <dl className="o-metrics">
               <Metric
-                label="Brand mentions"
+                label="Menciones de marca"
                 help="How often answers name your brand, averaged over prompts and AI models."
                 value={trend ? rate(trend.mentions.current) : undefined}
                 change={trend?.mentions}
                 compared={compared}
               />
               <Metric
-                label="Owned citations"
+                label="Citas propias"
                 help="How often answers cite a page on your site."
                 value={trend ? rate(trend.citations.current) : undefined}
                 change={trend?.citations}
@@ -169,7 +169,7 @@ export function TrackingOverview({
         <div className="o-trend-wrap">
           <div className="o-sub-head">
             <h3 className="o-sub-title">
-              Visibility over time
+              Visibilidad a lo largo del tiempo
               {trend ? (
                 <span className="o-hint">
                   {aiDay(trend.current.start)} – {aiDay(trend.current.end)}
@@ -232,7 +232,7 @@ export function TrackingOverview({
               {SERIES.map((series) => (
                 <span key={series.key} className={series.className}>
                   <i />
-                  {series.key === "mention" ? "Mentions" : "Citations"}
+                  {series.key === "mention" ? "Menciones" : "Citas"}
                 </span>
               ))}
             </span>
@@ -242,13 +242,13 @@ export function TrackingOverview({
               <li key={row.engine}>
                 <EngineName engine={row.engine} />
                 <ModelBar
-                  label="Brand mentions"
+                  label="Menciones de marca"
                   className="av-s-mention"
                   metric={row.mentions}
                   compared={compared}
                 />
                 <ModelBar
-                  label="Owned citations"
+                  label="Citas propias"
                   className="av-s-citation"
                   metric={row.citations}
                   compared={compared}

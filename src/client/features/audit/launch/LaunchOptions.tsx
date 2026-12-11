@@ -150,7 +150,7 @@ export function PagesPicker({ controller }: { controller: Controller }) {
               id={inputId}
               type="text"
               inputMode="numeric"
-              aria-label="Max pages"
+              aria-label="Páginas máximas"
               value={value}
               onChange={(event) => {
                 const next = event.target.value;
@@ -228,7 +228,7 @@ export function LaunchOptions({ controller }: { controller: Controller }) {
         }
       >
         <SlidersHorizontalIcon aria-hidden />
-        <span className="o-lbl">Options</span>
+        <span className="o-lbl">Opciones</span>
         {changedCount > 0 ? (
           <span className="o-badge">{changedCount}</span>
         ) : null}
@@ -256,7 +256,7 @@ export function LaunchOptions({ controller }: { controller: Controller }) {
           {(field) => (
             <ToggleRow
               id={renderId}
-              label="Render JavaScript"
+              label="Renderizar JavaScript"
               help={
                 <RenderHelp
                   canRender={canRenderJavaScript}
@@ -308,7 +308,7 @@ function RenderHelp({
           target="_blank"
           rel="noreferrer"
         >
-          Setup guide
+          Guía de configuración
         </a>
       </>
     );

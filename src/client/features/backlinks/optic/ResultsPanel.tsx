@@ -32,7 +32,7 @@ import { ResultsBody, ResultsFooter, type ResultsStatus } from "./ResultsBody";
 
 const VIEW_LABEL: Record<BacklinksTab, string> = {
   backlinks: "Links",
-  domains: "Referring domains",
+  domains: "Dominios de referencia",
   pages: "Top pages",
 };
 
@@ -137,8 +137,8 @@ export function ResultsPanel({
               value={allLinks ? "all" : "one"}
               onChange={(value) => onAllLinksChange(value === "all")}
               options={[
-                { value: "one", label: "One per domain" },
-                { value: "all", label: "All links" },
+                { value: "one", label: "Uno por dominio" },
+                { value: "all", label: "Todos los enlaces" },
               ]}
             />
           ) : null}

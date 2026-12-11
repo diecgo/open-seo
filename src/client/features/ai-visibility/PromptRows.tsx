@@ -120,7 +120,7 @@ export function TopicRow({
           <CaretRightIcon aria-hidden data-open={open ? "" : undefined} />
           <span className="av-topic-name">{topic}</span>
           <span className="av-topic-count">{shownCount}</span>
-          {paused ? <span className="av-pill">Paused</span> : null}
+          {paused ? <span className="av-pill">En pausa</span> : null}
         </button>
       </span>
       <RateCells rates={r} loading={loading} cited={columns.cited} />
@@ -131,7 +131,7 @@ export function TopicRow({
       ) : null}
       <span className="o-cell o-act" role="cell">
         <PromptActionsMenu
-          label={`Actions for topic ${topic}`}
+          label={`Acciones del tema ${topic}`}
           kind="topic"
           paused={paused}
           scheduled={actions.scheduled}
@@ -247,7 +247,7 @@ export function PromptRow({
         onClick={(event) => event.stopPropagation()}
       >
         <PromptActionsMenu
-          label={`Actions for ${prompt.text}`}
+          label={`Acciones de ${prompt.text}`}
           kind="prompt"
           paused={prompt.paused}
           scheduled={actions.scheduled}
@@ -313,7 +313,7 @@ function RateCells({
         <Pct
           value={pct(count, r.eligible)}
           title={
-            r.eligible ? `${count} of ${r.eligible} answers` : "No answers yet"
+            r.eligible ? `${count} of ${r.eligible} answers` : "Aún no hay respuestas"
           }
         />
       )}

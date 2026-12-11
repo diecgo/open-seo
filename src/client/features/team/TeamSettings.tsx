@@ -92,7 +92,7 @@ export function TeamSettings() {
     },
     onSuccess: (result) => {
       captureClientEvent("team:invitation_resend");
-      announceInvitation(result, "Invitation resent");
+      announceInvitation(result, "Invitación reenviada");
       void refreshTeam();
     },
     onError: (error: Error) => {
@@ -112,7 +112,7 @@ export function TeamSettings() {
     },
     onSuccess: () => {
       captureClientEvent("team:member_remove");
-      toast.success("Member removed");
+      toast.success("Miembro quitado");
       void refreshTeam();
     },
   });
@@ -125,13 +125,13 @@ export function TeamSettings() {
       });
       if (result.error) {
         throw new Error(
-          result.error.message || "Failed to cancel the invitation",
+          result.error.message || "No se ha podido cancelar la invitación",
         );
       }
     },
     onSuccess: () => {
       captureClientEvent("team:invitation_cancel");
-      toast.success("Invitation canceled");
+      toast.success("Invitación cancelada");
       void refreshTeam();
     },
   });
@@ -158,7 +158,7 @@ export function TeamSettings() {
   const loadError = failedQuery ? (
     <LoadError
       error={failedQuery.error}
-      fallback="We couldn't load your team right now."
+      fallback="Ahora mismo no podemos cargar tu equipo."
       onRetry={() => void failedQuery.refetch()}
       retrying={failedQuery.isFetching}
     />
@@ -180,7 +180,7 @@ export function TeamSettings() {
 
   return (
     <Section
-      title="Members"
+      title="Miembros"
       count={teamQuery.data ? rows.length : undefined}
       flush
       className="o-ws-team"
@@ -192,7 +192,7 @@ export function TeamSettings() {
             icon={<UserPlusIcon aria-hidden />}
             onClick={() => setIsInviteOpen(true)}
           >
-            Invite teammate
+            Invitar a un compañero
           </Btn>
         ) : null
       }
@@ -209,7 +209,7 @@ export function TeamSettings() {
         <GhostRows rows={3} label="Loading your team" />
       ) : (
         <DataGrid
-          label="Members"
+          label="Miembros"
           columns={teamColumns(projectNames)}
           rows={rows}
           getRowId={(row) => row.id}
@@ -243,22 +243,22 @@ export function TeamSettings() {
       {removeTarget ? (
         <ConfirmAction
           title={`Remove ${removeTarget.user.email} from this organization?`}
-          confirmLabel="Remove member"
+          confirmLabel="Quitar miembro"
           onClose={() => setRemoveTarget(null)}
           onConfirm={() => {
             setRemoveTarget(null);
             removeMemberMutation.mutate(removeTarget.id);
           }}
         >
-          They lose access immediately. Search Console and Google Analytics
-          connections made with their Google account are disconnected.
+          Perderá el acceso al momento. Se desconectarán las conexiones de
+          Search Console y Google Analytics hechas con su cuenta de Google.
         </ConfirmAction>
       ) : null}
 
       {cancelTarget ? (
         <ConfirmAction
           title={`Cancel the invitation to ${cancelTarget.email}?`}
-          confirmLabel="Cancel invitation"
+          confirmLabel="Cancelar invitación"
           onClose={() => setCancelTarget(null)}
           onConfirm={() => {
             setCancelTarget(null);

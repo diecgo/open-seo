@@ -169,7 +169,7 @@ function SourceCell({
           </span>
         ) : null}
       </span>
-      {row.isLost ? <span className="bl-flag bl-flag-bad">Lost</span> : null}
+      {row.isLost ? <span className="bl-flag bl-flag-bad">Perdido</span> : null}
       {row.isBroken ? (
         <span className="bl-flag" title="This link points to a broken page">
           Broken
@@ -192,7 +192,7 @@ function AnchorCell({ row }: { row: BacklinksRow }) {
           {row.anchor}
         </span>
       ) : (
-        <span className="o-nil">No anchor text</span>
+        <span className="o-nil">Sin texto ancla</span>
       )}
       {row.linksCount != null && row.linksCount > 1 ? (
         <span
@@ -239,7 +239,7 @@ export function LinksTable({
     },
     {
       id: "anchor",
-      header: "Anchor text",
+      header: "Texto ancla",
       width: "minmax(120px, 1.2fr)",
       hideBelow: 560,
       cell: linkCell((row) => <AnchorCell row={row} />),
@@ -302,7 +302,7 @@ export function LinksTable({
     },
     {
       id: "firstSeen",
-      header: "First seen",
+      header: "Visto por primera vez",
       help: "When the crawler first found this link",
       width: "104px",
       align: "end",
@@ -313,7 +313,7 @@ export function LinksTable({
           value={row.firstSeen}
           title={
             row.lastSeen
-              ? `${row.isLost ? "Lost" : "Last seen"} ${row.lastSeen.slice(0, 10)}`
+              ? `${row.isLost ? "Perdido" : "Visto por última vez"} ${row.lastSeen.slice(0, 10)}`
               : undefined
           }
         />

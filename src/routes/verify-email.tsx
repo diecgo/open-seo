@@ -219,7 +219,7 @@ function VerifyEmailPage() {
       >
         {!isHostedMode ? null : isWaiting ? (
           <div className="flex justify-center py-4">
-            <Spinner label="Loading" />
+            <Spinner label="Cargando" />
           </div>
         ) : canResend ? (
           <Btn

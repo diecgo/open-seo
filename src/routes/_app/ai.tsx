@@ -25,22 +25,22 @@ const DOCS_URL = "https://openseo.so/docs/agent-setup";
 
 const COACH_DOCS_URL = "https://openseo.so/docs/skills/seo-coach";
 const SKILLS = [
-  ["seo-coach", "Explains where you stand and picks your next step."],
+  ["seo-coach", "Te explica dónde estás y elige tu siguiente paso."],
   [
     "seo-project-setup",
-    "Saves your goals, competitors, and key pages as shared context.",
+    "Guarda tus objetivos, competidores y páginas clave como contexto compartido.",
   ],
   [
     "seo-audit",
-    "One-page site audit built around a single do-this-week action.",
+    "Auditoría del sitio en una página, centrada en una sola acción para esta semana.",
   ],
   [
     "ai-visibility-audit",
-    "Finds the few changes most likely to get you cited in AI answers.",
+    "Encuentra los pocos cambios con más probabilidades de que te citen en las respuestas de IA.",
   ],
   [
     "ai-prompt-research",
-    "Finds what people ask ChatGPT about your market and who gets cited.",
+    "Descubre qué pregunta la gente a ChatGPT sobre tu mercado y a quién cita.",
   ],
   ["keyword-research", "Finds keyword opportunities from a few seed topics."],
   ["keyword-clustering", "Groups keywords by intent and maps them to pages."],
@@ -60,7 +60,7 @@ const aiSearchSchema = z.object({
 });
 
 export const Route = createFileRoute("/_app/ai")({
-  head: () => pageHead("Agent setup"),
+  head: () => pageHead("Configurar agente"),
   validateSearch: aiSearchSchema,
   component: AiPage,
 });
@@ -72,8 +72,8 @@ function AiPage() {
 
   return (
     <WorkspacePage
-      title="Agent setup"
-      description="The most powerful way to use OpenSEO is through the AI agent you already use. Set it up once, then ask it anything."
+      title="Configurar agente"
+      description="La forma más potente de usar OpenSEO es a través del agente de IA que ya usas. Configúralo una vez y pregúntale lo que quieras."
       nav={
         <NavSeg label="Agent setup sections">
           <Link
@@ -83,7 +83,7 @@ function AiPage() {
             activeOptions={{ exact: true, includeSearch: true }}
             activeProps={navLinkActive}
           >
-            Set up your agent
+            Configura tu agente
           </Link>
           <Link
             to="/ai"
@@ -120,7 +120,7 @@ function CoachTip() {
       >
         SEO Coach
       </a>{" "}
-      to help you choose what to do next.
+      para que te ayude a elegir qué hacer después.
     </p>
   );
 }
@@ -132,7 +132,7 @@ function AgentSetup() {
   return (
     <>
       <Section
-        title="Connect your agent"
+        title="Conecta tu agente"
         description="Paste the setup prompt into your agent to connect OpenSEO and install its SEO skills. It will guide you through any manual steps."
         footer={<CoachTip />}
       >
@@ -143,8 +143,8 @@ function AgentSetup() {
               variant="primary"
               size="lg"
               value={prompt}
-              label="Copy setup prompt"
-              successMessage="Setup prompt copied"
+              label="Copiar prompt de configuración"
+              successMessage="Prompt de configuración copiado"
               onCopy={() => captureClientEvent("mcp:setup_prompt_copy")}
             />
             <a
@@ -153,7 +153,7 @@ function AgentSetup() {
               rel="noreferrer"
               className="o-btn o-btn-quiet"
             >
-              Setup instructions
+              Instrucciones de configuración
               <ArrowUpRightIcon aria-hidden />
             </a>
           </div>
@@ -161,15 +161,15 @@ function AgentSetup() {
       </Section>
 
       <Section
-        title="Update your skills"
+        title="Actualiza tus skills"
         description="Already connected? Paste the update prompt into your agent to get the latest OpenSEO skills while preserving your connection settings and personal edits."
       >
         <div className="o-ws-agent-actions o-ws-agent-update">
           <CopyButton
             size="md"
             value={agentUpdatePrompt}
-            label="Copy update prompt"
-            successMessage="Update prompt copied"
+            label="Copiar prompt de actualización"
+            successMessage="Prompt de actualización copiado"
             onCopy={() => captureClientEvent("mcp:update_prompt_copy")}
           />
           <a
@@ -178,7 +178,7 @@ function AgentSetup() {
             rel="noreferrer"
             className="o-btn o-btn-quiet"
           >
-            Update instructions
+            Instrucciones de actualización
             <ArrowUpRightIcon aria-hidden />
           </a>
         </div>
@@ -190,7 +190,7 @@ function AgentSetup() {
             <code>{mcpUrl}</code>
             <CopyButton
               value={mcpUrl}
-              successMessage="MCP URL copied"
+              successMessage="URL de MCP copiada"
               label="Copy MCP URL"
               variant="quiet"
               iconOnly
@@ -210,7 +210,7 @@ function AgentSetup() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Setup guide
+                Guía de configuración
               </a>
             </Note>
           </div>
@@ -232,7 +232,7 @@ function SkillsList() {
               Install them with <code>npx skills add every-app/open-seo</code>.
             </>
           ) : (
-            "The setup prompt installs these."
+            "El prompt de configuración las instala."
           )}{" "}
           Run one by name when you want a full report instead of a quick answer.
         </>
@@ -270,7 +270,7 @@ function EveryAppAgentSetup() {
   return (
     <>
       <Section
-        title="Connect your agent to Every App"
+        title="Conecta tu agente a Every App"
         description="Every App has one address for your agent, and it covers OpenSEO and your other apps. Connect it once."
       >
         {gatewayUrl ? (
@@ -279,7 +279,7 @@ function EveryAppAgentSetup() {
               <code>{gatewayUrl}/mcp</code>
               <CopyButton
                 value={`${gatewayUrl}/mcp`}
-                successMessage="MCP URL copied"
+                successMessage="URL de MCP copiada"
                 label="Copy MCP URL"
                 variant="quiet"
                 iconOnly
@@ -290,7 +290,7 @@ function EveryAppAgentSetup() {
       </Section>
 
       <Section
-        title="Install the SEO skills"
+        title="Instala las skills de SEO"
         description="Run this in a terminal to add OpenSEO's skills to your agent. They use OpenSEO through your Every App connection."
         footer={<CoachTip />}
       >
@@ -299,8 +299,8 @@ function EveryAppAgentSetup() {
             <code>{EVERY_APP_SKILLS_COMMAND}</code>
             <CopyButton
               value={EVERY_APP_SKILLS_COMMAND}
-              successMessage="Command copied"
-              label="Copy command"
+              successMessage="Comando copiado"
+              label="Copiar comando"
               variant="quiet"
               iconOnly
             />

@@ -98,7 +98,7 @@ export function PromptAnalysis({
           <span className="o-ic">
             <ChatCenteredTextIcon aria-hidden />
           </span>
-          <h3>No answers yet</h3>
+          <h3>Aún no hay respuestas</h3>
           <p>
             {canRun
               ? "Use Run now to collect what each AI model answers, who it names and what it cites."
@@ -125,7 +125,7 @@ export function PromptAnalysis({
           {executions.length ? (
             <dl className="o-metrics">
               <div className="o-metric">
-                <dt>Mentioned</dt>
+                <dt>Mencionada</dt>
                 <dd>
                   <span className="o-v">
                     {own ? `${pct(own.mentions, own.answers) ?? 0}%` : "–"}
@@ -138,7 +138,7 @@ export function PromptAnalysis({
                 </dd>
               </div>
               <div className="o-metric">
-                <dt>Cited</dt>
+                <dt>Citada</dt>
                 <dd>
                   <span className="o-v">
                     {own ? `${pct(own.citations, own.answers) ?? 0}%` : "–"}
@@ -154,7 +154,7 @@ export function PromptAnalysis({
                 className="o-metric"
                 title="Where answers mention you, on average (1 = mentioned first)"
               >
-                <dt>Avg. position</dt>
+                <dt>Posición media</dt>
                 <dd>
                   {own?.positionCount ? (
                     <>
@@ -186,12 +186,12 @@ export function PromptAnalysis({
         </div>
         {executions.length ? (
           <div className="av-brands">
-            <h3 className="o-sub-title">Brands</h3>
+            <h3 className="o-sub-title">Marcas</h3>
             <div role="table" aria-label="Brands in these answers">
               <div className="av-brands-row av-brands-th" role="row">
-                <span role="columnheader">Brand</span>
-                <span role="columnheader">Mentioned in</span>
-                <span role="columnheader">Cited in</span>
+                <span role="columnheader">Marca</span>
+                <span role="columnheader">Mencionada en</span>
+                <span role="columnheader">Citada en</span>
               </div>
               {shownBrands.map((brand) => (
                 <div
@@ -204,7 +204,7 @@ export function PromptAnalysis({
                     <Favicon domain={brand.domain} />
                     <span>{aiBrandLabel(brand)}</span>
                     {brand.own ? (
-                      <span className="av-pill av-pill-you">You</span>
+                      <span className="av-pill av-pill-you">Tú</span>
                     ) : null}
                   </span>
                   <span role="cell">
@@ -237,7 +237,7 @@ export function PromptAnalysis({
             <p>
               {periodIsValid(period)
                 ? "Choose a longer period to see this prompt's answers."
-                : "Choose a start date on or before the end date."}
+                : "Elige una fecha de inicio igual o anterior a la de fin."}
             </p>
             <div className="o-actions">
               <button
@@ -252,11 +252,11 @@ export function PromptAnalysis({
         )}
       </section>
       {selected ? (
-        <section className="o-panel o-thick o-cast" aria-label="Answers">
+        <section className="o-panel o-thick o-cast" aria-label="Respuestas">
           {showGrid ? (
             <div className="av-answers-top">
               <div className="o-sub-head">
-                <h2 className="o-sub-title">Answers</h2>
+                <h2 className="o-sub-title">Respuestas</h2>
                 <ResultLegend />
               </div>
               <AnswerGrid

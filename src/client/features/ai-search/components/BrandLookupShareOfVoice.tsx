@@ -49,7 +49,7 @@ export function BrandLookupShareOfVoice({
                   <span className="bl-sov-name" title={entry.label}>
                     {entry.label}
                   </span>
-                  {entry.isTarget ? <span className="bl-you">You</span> : null}
+                  {entry.isTarget ? <span className="bl-you">Tú</span> : null}
                   <span className="bl-sov-mentions o-tnum">
                     {/* Null mentions mean no data: a dash, not zero. */}
                     {entry.mentions == null ? "–" : fmtInt(entry.mentions)}

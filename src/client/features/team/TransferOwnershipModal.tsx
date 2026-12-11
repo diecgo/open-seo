@@ -27,7 +27,7 @@ export function TransferOwnershipModal({
     mutationFn: () => transferOwnership({ data: { memberId: member.id } }),
     onSuccess: () => {
       captureClientEvent("team:ownership_transfer");
-      toast.success(`${displayName} is now the owner`);
+      toast.success(`${displayName} es ahora el propietario`);
       onTransferred();
       onClose();
     },
@@ -35,8 +35,8 @@ export function TransferOwnershipModal({
       const teamChanged = isTeamChangedError(error);
       toast.error(
         teamChanged
-          ? "Your team changed while this was open. Ownership didn't change."
-          : "We couldn't transfer ownership. Ownership didn't change.",
+          ? "Tu equipo ha cambiado mientras esto estaba abierto. La propiedad no ha cambiado."
+          : "No hemos podido transferir la propiedad. La propiedad no ha cambiado.",
       );
       // Refresh either way so the list and the caller's role are current.
       onTransferred();
@@ -50,8 +50,8 @@ export function TransferOwnershipModal({
   return (
     <ConfirmAction
       tone="default"
-      title="Transfer ownership?"
-      confirmLabel="Transfer ownership"
+      title="¿Transferir la propiedad?"
+      confirmLabel="Transferir la propiedad"
       pending={transferMutation.isPending}
       onClose={onClose}
       onConfirm={() => transferMutation.mutate()}

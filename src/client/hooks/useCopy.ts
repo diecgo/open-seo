@@ -14,7 +14,7 @@ export function useCopy() {
     try {
       await copyText(value);
     } catch {
-      toast.error("Could not copy to clipboard");
+      toast.error("No se ha podido copiar al portapapeles");
       return false;
     }
     toast.success(successMessage);

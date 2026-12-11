@@ -16,9 +16,9 @@ import {
 import { hasOrgPermission } from "@/lib/org-permissions";
 
 const ROLE_LABELS: Record<string, string> = {
-  owner: "Owner",
-  admin: "Admin",
-  member: "Member",
+  owner: "Propietario",
+  admin: "Administrador",
+  member: "Miembro",
 };
 
 function formatRole(role: string) {
@@ -111,7 +111,7 @@ export function teamColumns(
   return [
     {
       id: "member",
-      header: "Member",
+      header: "Miembro",
       width: "minmax(240px, 1fr)",
       cell: (row) => {
         if (row.kind === "invitation") {
@@ -143,7 +143,7 @@ export function teamColumns(
     },
     {
       id: "role",
-      header: "Role",
+      header: "Rol",
       width: "120px",
       cell: (row) => (
         <span className="o-ws-tag">
@@ -157,7 +157,7 @@ export function teamColumns(
     },
     {
       id: "status",
-      header: "Status",
+      header: "Estado",
       width: "minmax(150px, 200px)",
       hideBelow: 560,
       cell: (row) =>
@@ -229,7 +229,7 @@ export function MemberMenu({
   if (!canRemove) return null;
 
   return (
-    <RowMenu label={`Actions for ${member.user.email}`}>
+    <RowMenu label={`Acciones de ${member.user.email}`}>
       {canEditAccess ? (
         <DropdownMenuItem onClick={onEditAccess}>
           <FolderLockIcon />
@@ -239,7 +239,7 @@ export function MemberMenu({
       {canTransferOwnership ? (
         <DropdownMenuItem onClick={onTransferOwnership}>
           <CrownIcon />
-          Transfer ownership
+          Transferir la propiedad
         </DropdownMenuItem>
       ) : null}
       <DropdownMenuItem
@@ -248,7 +248,7 @@ export function MemberMenu({
         onClick={onRemove}
       >
         <TrashIcon />
-        Remove member
+        Quitar miembro
       </DropdownMenuItem>
     </RowMenu>
   );
@@ -269,10 +269,10 @@ export function InvitationMenu({
   onCancel: () => void;
 }) {
   return (
-    <RowMenu label={`Actions for the invitation to ${invitation.email}`}>
+    <RowMenu label={`Acciones de la invitación a ${invitation.email}`}>
       <DropdownMenuItem disabled={isResending} onClick={onResend}>
         <PaperPlaneRightIcon />
-        Resend invitation
+        Reenviar invitación
       </DropdownMenuItem>
       <DropdownMenuItem
         variant="destructive"
@@ -280,7 +280,7 @@ export function InvitationMenu({
         onClick={onCancel}
       >
         <TrashIcon />
-        Cancel invitation
+        Cancelar invitación
       </DropdownMenuItem>
     </RowMenu>
   );

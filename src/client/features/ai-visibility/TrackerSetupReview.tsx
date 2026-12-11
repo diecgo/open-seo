@@ -39,15 +39,15 @@ export function TrackerSetupReview({
       <p className="text-(--o-ink-2)">
         Review your changes before saving.{" "}
         {enabled
-          ? "These settings apply to your enabled schedule."
+          ? "Estos ajustes se aplican a tu programación activa."
           : creating
-            ? "Tracking runs weekly. The first check is a week from now; use Run now for results sooner."
-            : "Track weekly to collect fresh answers once a week. A tracker that has never run on a schedule also runs its first check now."}
+            ? "El seguimiento es semanal. La primera comprobación será dentro de una semana; usa Ejecutar ahora para tener resultados antes."
+            : "Haz un seguimiento semanal para recopilar respuestas nuevas una vez por semana. Un rastreador que nunca se ha ejecutado de forma programada también hace ahora su primera comprobación."}
       </p>
       <dl className="av-review-box grid grid-cols-2 gap-4">
         {review.patch.engines && (
           <div>
-            <dt className="text-(--o-ink-2)">Engines</dt>
+            <dt className="text-(--o-ink-2)">Motores</dt>
             <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
               {review.patch.engines?.map((engine) => (
                 <EngineLabel key={engine} engine={engine} />
@@ -57,19 +57,19 @@ export function TrackerSetupReview({
         )}
         {review.patch.prompts !== undefined && (
           <div>
-            <dt className="text-(--o-ink-2)">New prompts</dt>
+            <dt className="text-(--o-ink-2)">Prompts nuevos</dt>
             <dd className="mt-1">{review.patch.prompts?.length ?? 0}</dd>
           </div>
         )}
         {review.patch.prompts?.[0]?.topic && (
           <div>
-            <dt className="text-(--o-ink-2)">Topic</dt>
+            <dt className="text-(--o-ink-2)">Tema</dt>
             <dd className="mt-1">{review.patch.prompts[0].topic}</dd>
           </div>
         )}
         {review.patch.locationCode && review.patch.languageCode && (
           <div>
-            <dt className="text-(--o-ink-2)">Market</dt>
+            <dt className="text-(--o-ink-2)">Mercado</dt>
             <dd className="mt-1">
               {aiMarketLabel({
                 locationCode: review.patch.locationCode,
@@ -84,7 +84,7 @@ export function TrackerSetupReview({
           className="av-review-box max-h-56 space-y-2 overflow-y-auto"
           data-ph-mask
         >
-          <h3 className="font-semibold">Prompts to add</h3>
+          <h3 className="font-semibold">Prompts que se añadirán</h3>
           {review.patch.prompts.map((prompt) => (
             <p key={prompt.text} className="whitespace-pre-wrap">
               {prompt.text}
@@ -106,7 +106,7 @@ export function TrackerSetupReview({
       {!!error && <AiQueryError error={error} />}
       <div className="o-dialog-actions flex-wrap">
         <Btn variant="quiet" disabled={pending} onClick={onBack}>
-          Back to editing
+          Volver a editar
         </Btn>
         <Btn
           variant={paused ? "secondary" : "primary"}
@@ -115,10 +115,10 @@ export function TrackerSetupReview({
           onClick={onSave}
         >
           {enabled
-            ? "Save reviewed changes"
+            ? "Guardar cambios revisados"
             : creating
-              ? "Save and track weekly"
-              : "Save as paused"}
+              ? "Guardar y seguir cada semana"
+              : "Guardar en pausa"}
         </Btn>
         {paused && (
           <Btn
@@ -129,7 +129,7 @@ export function TrackerSetupReview({
             pending={pending && scheduling}
             onClick={onSaveAndSchedule}
           >
-            Save and track weekly
+            Guardar y seguir cada semana
           </Btn>
         )}
       </div>

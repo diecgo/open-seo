@@ -42,7 +42,7 @@ export function OpportunityDock({
           onClick={() => void copyQueries(queries)}
         >
           <CopyIcon aria-hidden />
-          <span className="o-t">Copy</span>
+          <span className="o-t">Copiar</span>
         </button>
         <button
           type="button"
@@ -55,7 +55,7 @@ export function OpportunityDock({
           ) : (
             <FloppyDiskIcon aria-hidden />
           )}
-          <span className="o-t">Save as keywords</span>
+          <span className="o-t">Guardar como palabras clave</span>
         </button>
         <TrackRankingsMenu
           projectId={projectId}

@@ -35,7 +35,7 @@ export function PostSignupOnboarding({
       {accountMenu}
       <OnboardingCard
         step={step + 1}
-        steps={["Website", "Search Console", "Preferences", "Agent"]}
+        steps={["Web", "Search Console", "Preferencias", "Agent"]}
         onStepChange={onStepChange}
         disabled={isSaving}
       >

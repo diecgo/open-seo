@@ -78,7 +78,7 @@ export function TableFoot({
             <span>Rows</span>
             <Seg<number>
               size="sm"
-              label="Rows per page"
+              label="Filas por página"
               value={pageSize}
               onChange={onPageSizeChange}
               options={DOMAIN_KEYWORDS_PAGE_SIZES.map((size) => ({
@@ -93,7 +93,7 @@ export function TableFoot({
             <PageLink
               page={current - 1}
               disabled={current <= 1 || loading}
-              label="Previous page"
+              label="Página anterior"
               onPageChange={goTo}
             >
               <CaretLeftIcon aria-hidden />
@@ -105,7 +105,7 @@ export function TableFoot({
             <PageLink
               page={current + 1}
               disabled={!canNext || loading}
-              label="Next page"
+              label="Página siguiente"
               onPageChange={goTo}
             >
               <CaretRightIcon aria-hidden />

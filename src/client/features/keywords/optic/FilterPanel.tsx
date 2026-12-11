@@ -102,7 +102,7 @@ export function FilterPanel({
         </div>
 
         <RangeFilter
-          title="Search volume"
+          title="Volumen"
           stops={VOLUME_STOPS}
           openEnded
           data={rows.map((row) => row.searchVolume)}
@@ -118,7 +118,7 @@ export function FilterPanel({
           ]}
         />
         <RangeFilter
-          title="Keyword difficulty"
+          title="Dificultad"
           stops={KD_STOPS}
           data={rows.map((row) => row.keywordDifficulty)}
           min={values.minKd}
@@ -199,7 +199,7 @@ export function FilterPanel({
           disabled={!hasAny}
           onClick={() => onChange(EMPTY_FILTERS)}
         >
-          Clear all
+          Borrar todo
         </button>
         <button
           type="button"

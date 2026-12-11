@@ -70,13 +70,13 @@ export function AiSearchLabel() {
   );
 }
 export const DEVICE_LABELS: Record<SearchPerformanceDevice, string> = {
-  DESKTOP: "Desktop",
-  MOBILE: "Mobile",
+  DESKTOP: "Escritorio",
+  MOBILE: "Móvil",
   TABLET: "Tablet",
 };
 export const BRAND_LABELS: Record<GscBrandedClassification, string> = {
-  BRANDED: "Branded",
-  NON_BRANDED: "Non-branded",
+  BRANDED: "De marca",
+  NON_BRANDED: "Sin marca",
 };
 
 type Match = "contains" | "equals";
@@ -150,7 +150,7 @@ export function searchFromDraft(
 }
 
 const MATCH_OPTIONS: { value: Match; label: string }[] = [
-  { value: "contains", label: "Contains" },
+  { value: "contains", label: "Contiene" },
   { value: "equals", label: "Exactly" },
 ];
 
@@ -180,7 +180,7 @@ export function FilterSheet({
   const hasQueries = searchSupportsQueries(draft.type, scope);
   const hasQuery = draft.queryText.trim() !== "";
   const countryItems = [
-    { value: "", label: "All countries" },
+    { value: "", label: "Todos los países" },
     ...(draft.country && !countries.some((row) => row.key === draft.country)
       ? [{ value: draft.country, label: countryName(draft.country) }]
       : []),
@@ -213,10 +213,10 @@ export function FilterSheet({
       </div>
       <div className="sp-sheet-body">
         <div className="sp-frow">
-          <span className="sp-flabel">Search type</span>
+          <span className="sp-flabel">Tipo de búsqueda</span>
           <Seg
             block
-            label="Search type"
+            label="Tipo de búsqueda"
             value={draft.type}
             onChange={(type) => onChange({ type })}
             options={SEARCH_PERFORMANCE_TYPES.map((type) => ({
@@ -253,14 +253,14 @@ export function FilterSheet({
         </div>
         {searchSupportsDevice(draft.type) ? (
           <div className="sp-frow">
-            <span className="sp-flabel">Device</span>
+            <span className="sp-flabel">Dispositivo</span>
             <Seg
               block
-              label="Device"
+              label="Dispositivo"
               value={draft.device}
               onChange={(device) => onChange({ device })}
               options={[
-                { value: "all" as const, label: "All" },
+                { value: "all" as const, label: "Todas" },
                 ...GSC_DEVICES.map((device) => ({
                   value: device,
                   label: DEVICE_LABELS[device],
@@ -302,7 +302,7 @@ export function FilterSheet({
         </div>
         {hasQueries && (brandAvailable || draft.brand !== "all") ? (
           <div className="sp-frow">
-            <span className="sp-flabel">Queries</span>
+            <span className="sp-flabel">Consultas</span>
             <div className="sp-fcontrol">
               <Seg
                 block
@@ -310,7 +310,7 @@ export function FilterSheet({
                 value={hasQuery ? "all" : draft.brand}
                 onChange={(brand) => onChange({ brand })}
                 options={[
-                  { value: "all" as const, label: "All" },
+                  { value: "all" as const, label: "Todas" },
                   ...GSC_BRANDED_CLASSIFICATIONS.map((brand) => ({
                     value: brand,
                     label: BRAND_LABELS[brand],
@@ -331,7 +331,7 @@ export function FilterSheet({
         <div className="sp-sheet-sep" />
 
         <div className="sp-frow">
-          <span className="sp-flabel">Page URL</span>
+          <span className="sp-flabel">URL de la página</span>
           <div className="sp-text-filter">
             <Seg
               label="Page URL match"
@@ -345,7 +345,7 @@ export function FilterSheet({
                 value={draft.pageText}
                 maxLength={4096}
                 placeholder="/blog or a full URL"
-                aria-label="Page URL filter"
+                aria-label="Filtro de URL de la página"
                 onChange={(event) => onChange({ pageText: event.target.value })}
               />
             </span>
@@ -353,10 +353,10 @@ export function FilterSheet({
         </div>
         {hasQueries ? (
           <div className="sp-frow">
-            <span className="sp-flabel">Query</span>
+            <span className="sp-flabel">Consulta</span>
             <div className="sp-text-filter">
               <Seg
-                label="Query match"
+                label="Coincidencia de consulta"
                 value={draft.queryMatch}
                 onChange={(queryMatch) => onChange({ queryMatch })}
                 options={MATCH_OPTIONS}
@@ -367,7 +367,7 @@ export function FilterSheet({
                   value={draft.queryText}
                   maxLength={4096}
                   placeholder="A word or a whole query"
-                  aria-label="Query filter"
+                  aria-label="Filtro de consulta"
                   onChange={(event) =>
                     onChange({ queryText: event.target.value })
                   }
@@ -390,10 +390,10 @@ export function FilterSheet({
           disabled={!hasAny}
           onClick={onClearAll}
         >
-          Clear all
+          Borrar todo
         </button>
         <button type="submit" className="o-btn o-btn-primary o-sm">
-          Apply filters
+          Aplicar filtros
         </button>
       </div>
     </form>

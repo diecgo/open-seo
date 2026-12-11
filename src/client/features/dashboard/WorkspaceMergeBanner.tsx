@@ -48,10 +48,10 @@ export function WorkspaceMergeBanner() {
       </span>
       <div>
         <p>
-          When self-hosting on Cloudflare, there was a bug where each user had
-          their own workspace. It was intended for all users to be in one
+          En las instalaciones propias en Cloudflare había un error por el que
+          cada usuario tenía su propio espacio de trabajo. La idea era que todos
           workspace. Clicking the button below will migrate everyone&apos;s
-          previous work into this shared workspace.
+          trabajo anterior de todos a este espacio de trabajo compartido.
         </p>
         <button
           type="button"
@@ -60,7 +60,7 @@ export function WorkspaceMergeBanner() {
           onClick={() => mergeMutation.mutate()}
         >
           {mergeMutation.isPending ? <Spinner size="xs" /> : null}
-          {mergeMutation.isPending ? "Migrating…" : "Migrate organizations"}
+          {mergeMutation.isPending ? "Migrando…" : "Migrar organizaciones"}
         </button>
       </div>
     </section>

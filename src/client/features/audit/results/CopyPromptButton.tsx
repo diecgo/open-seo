@@ -12,8 +12,8 @@ export function CopyPromptButton({
   return (
     <CopyButton
       value={build}
-      label="Copy prompt"
-      successMessage="Prompt copied"
+      label="Copiar prompt"
+      successMessage="Prompt copiado"
       loadFailed="Couldn't load the issues for the prompt. Try again."
       {...props}
     />

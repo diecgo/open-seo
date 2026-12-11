@@ -8,7 +8,7 @@ import { GoogleConnectionCard } from "@/client/features/integrations/GoogleConne
 const FEATURES = [
   {
     icon: ChartLineIcon,
-    title: "Performance",
+    title: "Rendimiento",
     text: "Clicks, impressions, click-through rate and average position by day.",
   },
   {

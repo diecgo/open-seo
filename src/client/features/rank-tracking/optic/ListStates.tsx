@@ -30,12 +30,12 @@ export function RetryButton({
       onClick={onClick}
     >
       {busy ? <Spinner size="xs" /> : <ArrowClockwiseIcon aria-hidden />}
-      Try again
+      Reintentar
     </button>
   );
 }
 
-/** A spent auto-reload budget holds credits back, so it isn't "out of credits". */
+/** A spent auto-reload budget holds credits back, so it isn't "sin créditos". */
 export function CreditsSkipNotice({ count }: { count: number }) {
   const { autoReloadState } = useCreditBalance();
   const reason =

@@ -64,7 +64,7 @@ export function SamSetupGate({
       <p className="o-sam-gate-note">
         Step-by-step instructions for every deployment are in the{" "}
         <Link to="/help/openrouter-api-key">
-          OpenRouter API key setup guide
+          guía de configuración de la clave de API de OpenRouter
         </Link>
         .
       </p>

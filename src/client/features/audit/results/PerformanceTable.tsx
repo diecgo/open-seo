@@ -109,7 +109,7 @@ export function PerformanceTable({
   const columns: GridColumn<PerformanceRowData>[] = [
     {
       id: "pagePath",
-      header: "Page",
+      header: "Página",
       width: "minmax(160px, 1fr)",
       sortable: true,
       cell: (row) => (
@@ -120,7 +120,7 @@ export function PerformanceTable({
     },
     {
       id: "strategy",
-      header: "Device",
+      header: "Dispositivo",
       width: "104px",
       sortable: true,
       cell: (row) => (
@@ -130,13 +130,13 @@ export function PerformanceTable({
           ) : (
             <MonitorIcon aria-hidden />
           )}
-          {row.strategy === "mobile" ? "Mobile" : "Desktop"}
+          {row.strategy === "mobile" ? "Móvil" : "Escritorio"}
         </span>
       ),
     },
     {
       id: "performanceScore",
-      header: "Performance",
+      header: "Rendimiento",
       width: "112px",
       align: "end",
       sortable: true,
@@ -145,7 +145,7 @@ export function PerformanceTable({
           <span
             className="o-code"
             data-tone="bad"
-            title={row.errorMessage ?? "Lighthouse returned no category scores"}
+            title={row.errorMessage ?? "Lighthouse no ha devuelto puntuaciones por categoría"}
           >
             Failed
           </span>
@@ -155,7 +155,7 @@ export function PerformanceTable({
     },
     {
       id: "accessibilityScore",
-      header: "Accessibility",
+      header: "Accesibilidad",
       width: "112px",
       align: "end",
       sortable: true,
@@ -296,7 +296,7 @@ export function PerformanceTable({
                   : {
                       field,
                       dir:
-                        field === "pagePath" || field.endsWith("Score")
+                        field === "pagePath" || field.endsWith("Dificultad")
                           ? "asc"
                           : "desc",
                     },

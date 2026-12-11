@@ -37,9 +37,9 @@ export const DEPTH_ITEMS = Array.from({ length: 10 }, (_, i) => i + 1).map(
 export function validate(values: FormValues) {
   const fields: Partial<Record<keyof FormValues, string>> = {};
   if (!values.domain.trim()) {
-    fields.domain = "Enter a domain";
+    fields.domain = "Introduce un dominio";
   } else if (!domainField.safeParse(values.domain).success) {
-    fields.domain = "Enter a valid domain, like example.com";
+    fields.domain = "Introduce un dominio válido, como example.com";
   }
   if (values.targetingMode === "local" && !values.locationName) {
     fields.locationName =
@@ -143,7 +143,7 @@ export function TargetingField({
               value={locationName}
               onChange={onLocationName}
               countryCode={countryCode}
-              label="City or region"
+              label="Ciudad o región"
               trigger={
                 <button
                   type="button"
@@ -170,9 +170,9 @@ export function TargetingField({
 }
 
 const SCHEDULES: { value: Schedule; label: string }[] = [
-  { value: "daily", label: "Daily" },
-  { value: "weekly", label: "Weekly" },
-  { value: "monthly", label: "Monthly" },
+  { value: "daily", label: "Diaria" },
+  { value: "weekly", label: "Semanal" },
+  { value: "monthly", label: "Mensuales" },
   { value: "manual", label: "By hand" },
 ];
 
@@ -194,10 +194,10 @@ export function ScheduleRow({
   const id = useId();
   return (
     <div className="rt-field">
-      <span className="rt-label">Schedule</span>
+      <span className="rt-label">Programación</span>
       <Seg
         block
-        label="Schedule"
+        label="Programación"
         value={schedule}
         onChange={onSchedule}
         options={SCHEDULES}
@@ -248,7 +248,7 @@ export function ScheduleRow({
                 <input
                   id={`${id}-time`}
                   type="time"
-                  aria-label="Time of day"
+                  aria-label="Hora del día"
                   value={`${String(time.hour).padStart(2, "0")}:${String(time.minute).padStart(2, "0")}`}
                   onChange={(event) => {
                     const [hour, minute] = event.target.value
@@ -291,7 +291,7 @@ export function DomainInputRow({
 }) {
   return (
     <FieldRow
-      label="Domain"
+      label="Dominio"
       htmlFor={id}
       error={error}
       hint="Subdomains count separately."

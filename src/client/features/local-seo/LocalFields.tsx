@@ -107,7 +107,7 @@ export function KeywordList({
           <div key={index} className="o-field o-ls-kw-row">
             <input
               id={`${id}-${index}`}
-              aria-label={index === 0 ? undefined : `Keyword ${index + 1}`}
+              aria-label={index === 0 ? undefined : `Palabra clave ${index + 1}`}
               placeholder={placeholder}
               maxLength={maxLength}
               autoFocus={index === addedRow}
@@ -140,7 +140,7 @@ export function KeywordList({
               <button
                 type="button"
                 className="o-ls-x"
-                aria-label={`Remove keyword ${index + 1}`}
+                aria-label={`Quitar palabra clave ${index + 1}`}
                 onClick={() =>
                   setRows(value.filter((_, position) => position !== index))
                 }
@@ -181,7 +181,7 @@ export function CityField({
   error?: string;
 }) {
   return (
-    <FieldBlock label="City" error={error}>
+    <FieldBlock label="Ciudad" error={error}>
       <div
         className={cn(
           "o-field o-ls-city",
@@ -193,7 +193,7 @@ export function CityField({
           value={value}
           onChange={onChange}
           countryCode={countryCode}
-          label="City"
+          label="Ciudad"
           trigger={<button type="button" className="o-ls-city-btn" />}
           renderClear={({ onClick, label }) => (
             <button
@@ -221,7 +221,7 @@ export function AreaPicker({
 }) {
   const unit = useDistanceUnit();
   return (
-    <FieldBlock label="Area to check">
+    <FieldBlock label="Zona que comprobar">
       <RadioGroup
         className="o-ls-areas"
         value={value}
@@ -268,7 +268,7 @@ export function CenterField({
 }) {
   return (
     <FieldBlock
-      label="Grid center"
+      label="Centro de la cuadrícula"
       hint={
         <>
           Drag the pin, or click the map, to move the grid.

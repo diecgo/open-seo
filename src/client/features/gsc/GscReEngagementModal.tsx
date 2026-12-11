@@ -119,11 +119,11 @@ export function GscReEngagementModal({
           </span>
           <div className="flex min-w-0 flex-col gap-1.5">
             <DialogTitle className="text-[15px] leading-5 font-semibold">
-              Connect Google Search Console
+              Conecta Google Search Console
             </DialogTitle>
             <DialogDescription className="o-dialog-body">
-              Bring your real clicks, impressions, and rankings into OpenSEO and
-              query them from Claude or Codex over MCP. It never uses credits.
+              Trae a OpenSEO tus clics, impresiones y posiciones reales y
+              consúltalos desde Claude o Codex por MCP. Nunca consume créditos.
             </DialogDescription>
           </div>
         </div>
@@ -133,7 +133,7 @@ export function GscReEngagementModal({
             className="o-btn o-btn-quiet"
             onClick={handleDismiss}
           >
-            Maybe later
+            Quizás más tarde
           </button>
           <button
             ref={connectRef}
@@ -145,7 +145,7 @@ export function GscReEngagementModal({
             <span className="sp-nudge-chip" aria-hidden>
               <GoogleGlyph className="size-3.5" />
             </span>
-            Connect with Google
+            Conectar con Google
           </button>
         </div>
       </DialogContent>

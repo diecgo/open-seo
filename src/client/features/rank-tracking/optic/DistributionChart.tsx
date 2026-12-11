@@ -18,7 +18,7 @@ const BUCKETS = [
   { key: "top11to20", label: "11–20" },
   { key: "notRanking", label: "Below 20" },
   // Missing data, not a ranking: hatched, so it never reads as lost positions.
-  { key: "notChecked", label: "Not checked" },
+  { key: "notChecked", label: "Sin comprobar" },
 ] as const;
 
 type BucketKey = (typeof BUCKETS)[number]["key"];
@@ -38,7 +38,7 @@ function labelIndexes(count: number) {
 }
 
 function tick(ms: number) {
-  return new Date(ms).toLocaleDateString("en-US", {
+  return new Date(ms).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
   });

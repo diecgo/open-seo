@@ -19,7 +19,7 @@ export function ChangePlanButton({ planId }: { planId: string | null }) {
       search={{ upgrade: true }}
       className="o-btn o-btn-secondary"
     >
-      Change plan
+      Cambiar de plan
     </Link>
   );
 }
@@ -50,14 +50,14 @@ export function PlanChangeAction({
         variant={highlighted ? "primary" : "secondary"}
         onClick={onSwitchToYearly}
       >
-        Switch to yearly
+        Pasar a anual
       </Btn>
     );
   }
   if (offer.planId === currentPlanId) {
     return (
       <Btn size="lg" className="w-full" disabled>
-        Current plan
+        Plan actual
       </Btn>
     );
   }
@@ -77,10 +77,10 @@ export function PlanChangeAction({
     <a
       className={cn(btnClass("secondary", "lg"), "w-full")}
       href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-        `Switch to the ${offer.name}`,
+        `Cambio al ${offer.name}`,
       )}`}
     >
-      Email us to switch
+      Escríbenos para cambiar
     </a>
   );
 }

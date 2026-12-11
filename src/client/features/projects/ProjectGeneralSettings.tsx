@@ -46,7 +46,7 @@ export function ProjectGeneralSettings({ projectId }: { projectId: string }) {
       <Section title="General">
         <LoadError
           error={projectsQuery.error}
-          fallback="Failed to load the project."
+          fallback="No se ha podido cargar el proyecto."
           onRetry={() => void projectsQuery.refetch()}
           retrying={projectsQuery.isFetching}
         />
@@ -85,7 +85,7 @@ export function ProjectGeneralSettings({ projectId }: { projectId: string }) {
 }
 
 const generalSchema = z.object({
-  name: z.string().trim().min(1, "Enter a project name."),
+  name: z.string().trim().min(1, "Introduce un nombre de proyecto."),
   domain: z.string(),
   market: z.object({ locationCode: z.number(), languageCode: z.string() }),
 });
@@ -125,7 +125,7 @@ function GeneralSection({ project }: { project: ProjectSummary }) {
         queryKey: aiVisibilityKey(project.id),
       });
       setKeepBrand(false);
-      toast.success("Project updated");
+      toast.success("Proyecto actualizado");
       toastInitialAudit(saved.initialAudit);
     },
   });
@@ -177,7 +177,7 @@ function GeneralSection({ project }: { project: ProjectSummary }) {
                     disabled={isDefaultValue}
                     pending={isSubmitting}
                   >
-                    Save changes
+                    Guardar cambios
                   </Btn>
                 )}
               </form.Subscribe>
@@ -190,7 +190,7 @@ function GeneralSection({ project }: { project: ProjectSummary }) {
               return (
                 <Row
                   field
-                  label="Name"
+                  label="Nombre"
                   htmlFor={nameId}
                   error={error}
                   hintId={`${nameId}-hint`}
@@ -224,8 +224,8 @@ function GeneralSection({ project }: { project: ProjectSummary }) {
                 htmlFor={domainId}
                 description={
                   isEveryAppClientAuthMode()
-                    ? "Adding your website starts a 50-page site audit."
-                    : "Adding your website starts a 50-page scan with JavaScript rendering. Rendering uses your credits."
+                    ? "Al añadir tu web se inicia una auditoría de 50 páginas."
+                    : "Al añadir tu web se inicia un análisis de 50 páginas con renderizado de JavaScript. El renderizado consume créditos."
                 }
               >
                 <input
@@ -247,7 +247,7 @@ function GeneralSection({ project }: { project: ProjectSummary }) {
               <Row
                 field
                 labeled
-                label="Market"
+                label="Mercado"
                 description="Keyword, SERP, and domain data uses this country and language unless a call asks for a different one."
               >
                 <ProjectMarketFields
@@ -327,7 +327,7 @@ function ArchiveSection({
       await queryClient.invalidateQueries({
         queryKey: projectsQueryOptions().queryKey,
       });
-      toast.success("Project archived");
+      toast.success("Proyecto archivado");
       setConfirming(false);
       // Re-resolve to a remaining project via the landing redirect.
       void navigate({ to: "/" });
@@ -335,29 +335,29 @@ function ArchiveSection({
   });
 
   return (
-    <Section title="Archive">
+    <Section title="Archivar">
       <Row
         label="Archive this project"
         description={
           canArchive
             ? "It leaves your workspace and its scheduled rank tracking stops. You can restore it later from the Projects page."
-            : "You can't archive your only project."
+            : "No puedes archivar tu único proyecto."
         }
       >
         <Btn
           variant="danger"
           size="sm"
           disabled={!canArchive}
-          aria-label={`Archive ${project.name}`}
+          aria-label={`Archivar ${project.name}`}
           onClick={() => setConfirming(true)}
         >
-          Archive project
+          Archivar proyecto
         </Btn>
       </Row>
       {confirming ? (
         <ConfirmAction
           title={`Archive “${project.name}”?`}
-          confirmLabel="Archive project"
+          confirmLabel="Archivar proyecto"
           pending={archiveMutation.isPending}
           onClose={() => setConfirming(false)}
           onConfirm={() => archiveMutation.mutate()}

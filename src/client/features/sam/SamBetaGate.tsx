@@ -12,18 +12,18 @@ export function SamBetaGate({ onContinue }: { onContinue: () => void }) {
   return (
     <SamGate
       icon={SparkleIcon}
-      title="Sam is in beta"
+      title="Sam está en beta"
       actions={
         <>
           <Link className="o-btn o-btn-primary" to="/ai">
-            Set up your agent
+            Configura tu agente
           </Link>
           <button
             type="button"
             className="o-btn o-btn-quiet"
             onClick={onContinue}
           >
-            Use Sam anyway
+            Usar Sam igualmente
           </button>
         </>
       }

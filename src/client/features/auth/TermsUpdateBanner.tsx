@@ -37,7 +37,7 @@ export function TermsUpdateBanner() {
           </a>{" "}
           and{" "}
           <a href={PRIVACY_URL} target="_blank" rel="noreferrer">
-            Privacy Policy
+            Política de privacidad
           </a>{" "}
           (effective {CURRENT_TERMS_EFFECTIVE_DATE}). Please review and accept.
         </span>

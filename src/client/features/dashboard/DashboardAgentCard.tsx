@@ -13,8 +13,8 @@ export function DashboardAgentCard({ projectId }: { projectId: string }) {
     <AgentCard
       projectId={projectId}
       icons={ONE_CLICK_INSTALLS.map(({ Icon }) => Icon)}
-      title="Use OpenSEO in ChatGPT or Claude"
-      description="Research keywords and audit your site from the chatbot you already use."
+      title="Usa OpenSEO en ChatGPT o Claude"
+      description="Investiga palabras clave y audita tu sitio desde el chatbot que ya usas."
     >
       {ONE_CLICK_INSTALLS.map(({ agent, name, href, Icon }) => (
         <a
@@ -60,7 +60,7 @@ export function DashboardAgentPromptCard({
     ({ agent }) =>
       grants.length === 0 || grants.some((grant) => grant.webChat === agent),
   );
-  const prompt = `Use OpenSEO to audit ${domain ?? "my website"} and tell me the 3 most important next steps.`;
+  const prompt = `Usa OpenSEO para auditar ${domain ?? "mi sitio web"} y dime los 3 próximos pasos más importantes.`;
 
   return (
     <AgentCard
@@ -68,8 +68,8 @@ export function DashboardAgentPromptCard({
       icons={
         chats.length > 0 ? chats.map(({ Icon }) => Icon) : [TerminalWindowIcon]
       }
-      title={`Ask ${chats.length === 1 ? chats[0].name : "your agent"} about your site`}
-      description={`Try: “${prompt}”`}
+      title={`Pregunta a ${chats.length === 1 ? chats[0].name : "tu agente"} por tu sitio`}
+      description={`Prueba: “${prompt}”`}
     >
       {chats.map(({ agent, name, newChatUrl, Icon }) => (
         <a
@@ -88,8 +88,8 @@ export function DashboardAgentPromptCard({
       ))}
       <CopyButton
         value={prompt}
-        successMessage="Prompt copied"
-        label="Copy prompt"
+        successMessage="Prompt copiado"
+        label="Copiar prompt"
         onCopy={() => captureClientEvent("dashboard:agent_prompt_copy")}
       />
     </AgentCard>
@@ -141,7 +141,7 @@ function AgentCard({
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn o-dash-agent-x"
-        aria-label="Dismiss chatbot card"
+        aria-label="Descartar tarjeta del chatbot"
         disabled={dismiss.isPending}
         onClick={() => dismiss.mutate()}
       >

@@ -103,7 +103,7 @@ export function LighthouseIssuesScreen({
                 params={{ projectId }}
                 search={backSearch}
               >
-                Site Audit
+                Auditoría del sitio
               </Link>
             }
             title="Lighthouse check"
@@ -130,7 +130,7 @@ export function LighthouseIssuesScreen({
                     search={backSearch}
                   >
                     <ArrowLeftIcon aria-hidden />
-                    {auditId ? "Back to the audit" : "All audits"}
+                    {auditId ? "Back to the audit" : "Todas las auditorías"}
                   </Link>
                 ) : (
                   <button
@@ -144,7 +144,7 @@ export function LighthouseIssuesScreen({
                     ) : (
                       <ArrowClockwiseIcon aria-hidden />
                     )}
-                    Try again
+                    Reintentar
                   </button>
                 )
               }
@@ -281,10 +281,10 @@ function useLighthouseIssuesActions({
     try {
       const exported = await exportMutation.mutateAsync(data);
       downloadFile(exported.content, exported.filename, "application/json");
-      toast.success("Download started");
+      toast.success("Descarga iniciada");
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Failed to export payload";
+        error instanceof Error ? error.message : "No se han podido exportar los datos";
       toast.error(message);
     }
   };
@@ -309,7 +309,7 @@ function useLighthouseIssuesActions({
       toast.success(toastMessage);
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Failed to copy payload";
+        error instanceof Error ? error.message : "No se han podido copiar los datos";
       toast.error(message);
     }
   };

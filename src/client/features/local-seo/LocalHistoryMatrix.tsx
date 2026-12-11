@@ -114,7 +114,7 @@ export function HistoryMatrix({
                   onClick={() => onSelect(row.id, scan.id)}
                 >
                   {failed ? (
-                    "Failed"
+                    "Fallida"
                   ) : rank == null ? (
                     <span className="o-nil">–</span>
                   ) : (

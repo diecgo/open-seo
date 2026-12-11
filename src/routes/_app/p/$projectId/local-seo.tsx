@@ -6,7 +6,7 @@ import { queryClient } from "@/client/tanstack-db/queryClient";
 
 export const Route = createFileRoute("/_app/p/$projectId/local-seo")({
   head: () => ({
-    ...pageHead("Local SEO"),
+    ...pageHead("SEO local"),
     links: [{ rel: "stylesheet", href: leafletCss }],
   }),
   // Distances show in the user's unit (see useDistanceUnit).

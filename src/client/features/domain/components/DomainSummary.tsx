@@ -71,7 +71,7 @@ export function DomainSummary({
               </dd>
             </div>
             <div className="o-metric">
-              <dt>Organic keywords</dt>
+              <dt>Palabras clave orgánicas</dt>
               <dd>
                 <span className="o-v">{fmtInt(overview.organicKeywords)}</span>
               </dd>

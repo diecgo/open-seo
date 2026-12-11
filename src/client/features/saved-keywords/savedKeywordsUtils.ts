@@ -7,8 +7,8 @@ import type { GetSavedKeywordsInput } from "@/types/schemas/keywords";
 export const SAVED_KEYWORD_PAGE_SIZES = [50, 100, 250] as const;
 export const SAVED_KEYWORD_EXPORT_HEADERS = [
   ...KEYWORD_RESEARCH_HEADERS,
-  "Tags",
-  "Fetched At",
+  "Etiquetas",
+  "Fecha de obtención",
 ];
 
 export function savedKeywordExportRow(
@@ -57,11 +57,11 @@ export function toKeywordIntent(value: string | null): KeywordIntent {
   }
 }
 
-const dayFormat = new Intl.DateTimeFormat("en-US", {
+const dayFormat = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
 });
-const dayYearFormat = new Intl.DateTimeFormat("en-US", {
+const dayYearFormat = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
   year: "numeric",

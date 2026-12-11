@@ -13,7 +13,7 @@ import { currencyQueryOptions } from "@/client/features/settings/currencyQueries
 import { queryClient } from "@/client/tanstack-db/queryClient";
 
 export const Route = createFileRoute("/_app/p/$projectId/keywords")({
-  head: () => pageHead("Keyword Research"),
+  head: () => pageHead("Palabras clave"),
   validateSearch: keywordsSearchSchema,
   // The project switcher keeps this page; filter drafts must not follow.
   remountDeps: ({ params }) => params.projectId,

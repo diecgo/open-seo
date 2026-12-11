@@ -71,17 +71,17 @@ export function ResultsView({
       >
         <header className="o-res-head">
           <Seg
-            label="Results"
+            label="Resultados"
             value={activeTab}
             onChange={onTabChange}
             options={[
               {
                 value: "issues",
-                label: <TabLabel name="Issues" count={data.issueCount} />,
+                label: <TabLabel name="Problemas" count={data.issueCount} />,
               },
               {
                 value: "pages",
-                label: <TabLabel name="Pages" count={data.pageCount} />,
+                label: <TabLabel name="Páginas" count={data.pageCount} />,
               },
               ...(hasPerformance
                 ? [

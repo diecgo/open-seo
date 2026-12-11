@@ -3,8 +3,8 @@ import { Seg } from "@/client/components/optic";
 
 export const PROMPT_TRACKING_TABS = [
   { value: "prompts", label: "Prompts" },
-  { value: "competitors", label: "Competitors" },
-  { value: "citations", label: "Citations" },
+  { value: "competitors", label: "Competidores" },
+  { value: "citations", label: "Citas" },
 ] as const;
 export type PromptTrackingTab = (typeof PROMPT_TRACKING_TABS)[number]["value"];
 
@@ -25,7 +25,7 @@ export function ViewSwitch({
   const navigate = useNavigate();
   return (
     <Seg
-      label="View"
+      label="Ver"
       value={tab}
       onChange={(next) =>
         void navigate({

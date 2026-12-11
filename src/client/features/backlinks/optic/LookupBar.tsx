@@ -37,7 +37,7 @@ function validate(
   if (!value.target.trim()) {
     if (!validateUntouched) return null;
     return createFormValidationErrors({
-      fields: { target: "Enter a domain or URL to analyze." },
+      fields: { target: "Introduce un dominio o una URL para analizar." },
     });
   }
   if (validateFormat) {
@@ -108,7 +108,7 @@ export function LookupBar({
                 className="bl-q-input"
                 value={field.state.value}
                 placeholder="Enter a domain or page URL, like example.com"
-                aria-label="Domain or URL"
+                aria-label="Dominio o URL"
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? "bl-target-error" : undefined}
                 autoComplete="off"

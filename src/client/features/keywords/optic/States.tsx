@@ -165,7 +165,7 @@ export function ResearchError({
       ) : (
         <ArrowClockwiseIcon aria-hidden />
       )}
-      Try again
+      Reintentar
     </button>
   ) : null;
 

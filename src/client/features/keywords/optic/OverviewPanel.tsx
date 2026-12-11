@@ -91,7 +91,7 @@ export function OverviewPanel({
             >
               <span className="o-v">{fmtInt(keyword.searchVolume)}</span>
             </Metric>
-            <Metric label="Keyword difficulty">
+            <Metric label="Dificultad">
               {keyword.keywordDifficulty == null || !band ? (
                 <span
                   className="o-v o-nil"
@@ -119,7 +119,7 @@ export function OverviewPanel({
                 {formatUsd(keyword.cpc, money)}
               </span>
             </Metric>
-            <Metric label="Competition">
+            <Metric label="Competencia">
               <span
                 className={keyword.competition == null ? "o-v o-nil" : "o-v"}
               >

@@ -132,7 +132,7 @@ export function Overview({
       <div className="o-ov-row">
         <dl className="o-metrics">
           <div className="o-metric">
-            <dt>Issues</dt>
+            <dt>Problemas</dt>
             <dd>
               <span className="o-v">{fmtInt(data.issueCount)}</span>
               <span className="o-u">
@@ -151,10 +151,10 @@ export function Overview({
           </div>
           {lighthouse.checks > 0 ? (
             <>
-              <ScoreMetric label="Performance" score={lighthouse.performance} />
+              <ScoreMetric label="Rendimiento" score={lighthouse.performance} />
               <ScoreMetric label="SEO" score={lighthouse.seo} />
               <ScoreMetric
-                label="Accessibility"
+                label="Accesibilidad"
                 score={lighthouse.accessibility}
               />
             </>

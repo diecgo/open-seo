@@ -26,7 +26,7 @@ export function PromptExplorerLoadingState({
         <section
           className="o-panel pe-compare o-thick o-cast"
           aria-busy
-          aria-label="Answers"
+          aria-label="Respuestas"
         >
           <header className="o-res-head">
             <h2 className="o-panel-title">
@@ -62,7 +62,7 @@ export function PromptExplorerLoadingState({
       <section
         className="o-panel pe-reader o-thick o-cast"
         aria-busy
-        aria-label="Answer"
+        aria-label="Respuesta"
       >
         <div className="pe-reader-main">
           {models.length > 1 ? (

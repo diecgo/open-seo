@@ -23,10 +23,10 @@ export type HistoryRow = {
 };
 
 const HISTORY_HEADERS = [
-  "Date (UTC)",
-  "Device",
-  "Position",
-  "Change vs previous",
+  "Fecha (UTC)",
+  "Dispositivo",
+  "Posición",
+  "Cambio vs. anterior",
 ];
 
 /** One row per check (newest first) with the previous check's position on the same device. */
@@ -92,7 +92,7 @@ export function CheckList({
   }, [historyRows]);
   const copy = () => {
     void copyText(buildCsv(HISTORY_HEADERS, historyRows.map(exportRow)));
-    toast.success("Copied to clipboard");
+    toast.success("Copiado al portapapeles");
     captureClientEvent("rank_tracking:keyword_trend_copy");
   };
   const download = () => {
@@ -129,7 +129,7 @@ export function CheckList({
             onClick={download}
           >
             <DownloadSimpleIcon aria-hidden />
-            Download CSV
+            Descargar CSV
           </button>
         </div>
       </div>
@@ -141,13 +141,13 @@ export function CheckList({
         <table>
           <thead>
             <tr>
-              <th>Date</th>
+              <th>Fecha</th>
               {devices.map((device) => (
                 <Fragment key={device}>
                   <th className="rt-num">
-                    {devices.length > 1 ? deviceLabel(device) : "Position"}
+                    {devices.length > 1 ? deviceLabel(device) : "Posición"}
                   </th>
-                  <th className="rt-num rt-chg">Change</th>
+                  <th className="rt-num rt-chg">Cambio</th>
                 </Fragment>
               ))}
             </tr>
@@ -166,7 +166,7 @@ export function CheckList({
                         ) : r.position === null ? (
                           <span
                             className="rt-pos-note"
-                            title="Not ranking, or incomplete results"
+                            title="Sin posición o resultados incompletos"
                           >
                             Not in top {depth}
                           </span>

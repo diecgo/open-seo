@@ -124,7 +124,7 @@ export function TrackingCostReview({
     (mode === "check" ? cost?.runNowCostUsd : cost?.costUsd) ?? 0;
   const start = useMutation({
     mutationFn: async () => {
-      if (!cost) throw new Error("Review the estimate before starting.");
+      if (!cost) throw new Error("Revisa la estimación antes de empezar.");
       if (mode === "schedule") {
         const result = await setAiVisibilitySchedule({
           data: {
@@ -159,10 +159,10 @@ export function TrackingCostReview({
       busy={start.isPending}
       title={
         mode === "check"
-          ? "Run now"
+          ? "Ejecutar ahora"
           : tracker.enabled
-            ? "Change tracking schedule"
-            : "Schedule tracking"
+            ? "Cambiar programación del seguimiento"
+            : "Programar seguimiento"
       }
       onClose={onClose}
       actions={
@@ -183,10 +183,10 @@ export function TrackingCostReview({
             onClick={() => start.mutate()}
           >
             {mode === "check"
-              ? "Run now"
+              ? "Ejecutar ahora"
               : tracker.enabled
-                ? "Save schedule"
-                : "Start tracking"}
+                ? "Guardar programación"
+                : "Empezar seguimiento"}
           </Btn>
         </>
       }
@@ -219,7 +219,7 @@ export function TrackingCostReview({
             )}
             <Field>
               <FieldLabel>
-                {mode === "schedule" ? "Cost per run" : "Cost"}
+                {mode === "schedule" ? "Coste por ejecución" : "Coste"}
               </FieldLabel>
               <span className="text-2xl font-semibold tabular-nums">
                 {aiMoney(runCostUsd)}

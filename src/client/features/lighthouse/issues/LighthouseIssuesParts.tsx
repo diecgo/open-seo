@@ -61,35 +61,35 @@ export function LighthouseIssuesToolbar({
       : [
           {
             id: "current",
-            label: `${selectedCategoryLabel} issues`,
+            label: `Problemas de ${categoryLabelLower}`,
             actions: ["sheets", "csv", "copy-json", "json"] as ExportAction[],
             issues: visibleIssues,
             payload: exportCurrentCategory,
-            copied: `Copied ${categoryLabelLower} issues`,
+            copied: `Problemas de ${categoryLabelLower} copiados`,
           },
         ]),
     {
       id: "all",
-      label: "All actionable issues",
+      label: "Todos los problemas accionables",
       actions: ["sheets", "csv", "copy-json", "json"],
       issues: allIssues,
       payload: { mode: "issues" },
-      copied: "Copied all actionable issues",
+      copied: "Todos los problemas accionables copiados",
     },
     {
       id: "full",
-      label: "Saved Lighthouse payload",
+      label: "Datos guardados de Lighthouse",
       actions: ["copy-json", "json"],
       issues: [],
       payload: { mode: "full" },
-      copied: "Copied saved Lighthouse payload",
+      copied: "Datos guardados de Lighthouse copiados",
     },
   ];
 
   return (
     <header className="o-res-head">
       <Seg
-        label="Category"
+        label="Categoría"
         value={category}
         onChange={onCategoryChange}
         options={categoryTabs.map((tab) => ({

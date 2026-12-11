@@ -28,7 +28,7 @@ export function SearchConsoleConnection({
           {setupUrl
             ? "Set up Google Search Console"
             : connection
-              ? "Connect Google Search Console"
+              ? "Conecta Google Search Console"
               : "Couldn’t load Search Console data"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -46,7 +46,7 @@ export function SearchConsoleConnection({
             onClick={() => host.open((setupUrl ?? connectUrl)!)}
           >
             {setupUrl
-              ? "Setup instructions"
+              ? "Instrucciones de configuración"
               : connection
                 ? "Connect in OpenSEO"
                 : "Check connection in OpenSEO"}
@@ -59,7 +59,7 @@ export function SearchConsoleConnection({
           onClick={() => host.call(host.snapshot!.context)}
         >
           <ArrowClockwiseIcon />
-          {connection ? "Check connection" : "Try again"}
+          {connection ? "Check connection" : "Reintentar"}
         </Button>
       </div>
       {conversation && (

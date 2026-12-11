@@ -43,7 +43,7 @@ function relatedColumns(dimension: "query" | "page"): GridColumn<RelatedRow>[] {
   return [
     {
       id: "key",
-      header: dimension === "query" ? "Query" : "Page",
+      header: dimension === "query" ? "Consulta" : "Página",
       width: "minmax(140px, 1fr)",
       cell: (row) => (
         <span className="sp-key" title={row.key}>
@@ -53,14 +53,14 @@ function relatedColumns(dimension: "query" | "page"): GridColumn<RelatedRow>[] {
     },
     {
       id: "clicks",
-      header: "Clicks",
+      header: "Clics",
       width: "72px",
       align: "end",
       cell: (row) => formatCount(row.clicks),
     },
     {
       id: "impressions",
-      header: "Impressions",
+      header: "Impresiones",
       width: "104px",
       align: "end",
       hideBelow: 440,
@@ -68,7 +68,7 @@ function relatedColumns(dimension: "query" | "page"): GridColumn<RelatedRow>[] {
     },
     {
       id: "position",
-      header: "Position",
+      header: "Posición",
       width: "84px",
       align: "end",
       help: "Average position. Lower is better.",
@@ -145,7 +145,7 @@ function DetailBody({
             ) : (
               <ArrowClockwiseIcon aria-hidden />
             )}
-            Try again
+            Reintentar
           </button>
         </div>
       </div>
@@ -171,8 +171,8 @@ function DetailBody({
           <div className="sp-related-head">
             <h3 className="o-sub-title">
               {isQuery
-                ? "Pages ranking for this query"
-                : "Queries this page ranks for"}
+                ? "Páginas que posicionan para esta consulta"
+                : "Consultas para las que posiciona esta página"}
             </h3>
             {detail.related.length > 0 ? (
               <span className="o-hint">
@@ -183,15 +183,15 @@ function DetailBody({
           {detail.related.length === 0 ? (
             <p className="sp-related-empty">
               {isQuery
-                ? "Google reported no pages for this query."
-                : "Google reported no queries for this page."}
+                ? "Google no ha registrado páginas para esta consulta."
+                : "Google no ha registrado consultas para esta página."}
             </p>
           ) : (
             <DataGrid
               label={
                 isQuery
-                  ? "Pages ranking for this query"
-                  : "Queries this page ranks for"
+                  ? "Páginas que posicionan para esta consulta"
+                  : "Consultas para las que posiciona esta página"
               }
               columns={relatedColumns(relatedDimension)}
               rows={detail.related}
@@ -228,7 +228,7 @@ function QueryActions({
         ) : (
           <FloppyDiskIcon aria-hidden />
         )}
-        Save as keyword
+        Guardar como palabra clave
       </button>
       <TrackRankingsMenu
         projectId={projectId}
@@ -286,7 +286,7 @@ function DrawerContent({
             </button>
           ) : (
             <SheetDescription className="sp-eyebrow">
-              {isPage ? "Page" : "Query"} · {periodLabel}
+              {isPage ? "Página" : "Consulta"} · {periodLabel}
             </SheetDescription>
           )}
           <SheetClose
@@ -294,7 +294,7 @@ function DrawerContent({
               <button
                 type="button"
                 className="o-btn o-btn-quiet o-sm o-icon-btn"
-                aria-label="Close"
+                aria-label="Cerrar"
               />
             }
           >
@@ -303,7 +303,7 @@ function DrawerContent({
         </div>
         {previous ? (
           <SheetDescription className="sp-eyebrow">
-            {isPage ? "Page" : "Query"} · {periodLabel}
+            {isPage ? "Página" : "Consulta"} · {periodLabel}
           </SheetDescription>
         ) : null}
         <SheetTitle className="sp-drawer-title">
@@ -350,7 +350,7 @@ export function DetailDrawer({
   filterInput: FilterInput;
   hasQueries: boolean;
   showPosition: boolean;
-  /** "Last 28 days" */
+  /** "Últimos 28 días" */
   periodLabel: string;
   onClose: () => void;
 }) {

@@ -32,7 +32,7 @@ function ticksFor(max: number) {
 
 function dateTick(ms: number, spanDays: number) {
   return new Date(ms).toLocaleDateString(
-    "en-US",
+    "es-ES",
     spanDays > 330
       ? { month: "short", year: "2-digit" }
       : { month: "short", day: "numeric" },

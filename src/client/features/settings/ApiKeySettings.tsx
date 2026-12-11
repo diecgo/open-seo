@@ -28,7 +28,7 @@ import { GhostMessage, LoadError, Section } from "./optic/layout";
 const MAX_KEY_NAME_LENGTH = 32;
 
 const createKeySchema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "El nombre es obligatorio"),
 });
 
 // Stamped server-side when the key is created (see the /api-key/create hook
@@ -100,7 +100,7 @@ export function ApiKeySettings() {
     },
     onSuccess: () => {
       captureClientEvent("mcp:api_key_revoked");
-      toast.success("API key revoked");
+      toast.success("Clave API revocada");
       setRevoking(null);
       void queryClient.invalidateQueries({ queryKey: ["apiKeys"] });
     },
@@ -125,15 +125,15 @@ export function ApiKeySettings() {
   const columns: GridColumn<ApiKey>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "Nombre",
       width: "minmax(160px, 1fr)",
       cell: (key) => (
-        <span className="o-ws-strong">{key.name || "Unnamed key"}</span>
+        <span className="o-ws-strong">{key.name || "Clave sin nombre"}</span>
       ),
     },
     {
       id: "key",
-      header: "Key",
+      header: "Clave",
       width: "120px",
       cell: (key) => (
         <span className="o-ws-mono o-ws-muted" data-ph-mask>
@@ -145,7 +145,7 @@ export function ApiKeySettings() {
       ? [
           {
             id: "organization",
-            header: "Organization",
+            header: "Organización",
             width: "minmax(120px, 0.8fr)",
             hideBelow: 640,
             cell: (key: ApiKey) => (
@@ -158,7 +158,7 @@ export function ApiKeySettings() {
       : []),
     {
       id: "created",
-      header: "Created",
+      header: "Creada",
       width: "110px",
       hideBelow: 560,
       cell: (key) => (
@@ -167,11 +167,11 @@ export function ApiKeySettings() {
     },
     {
       id: "lastUsed",
-      header: "Last used",
+      header: "Último uso",
       width: "110px",
       cell: (key) => (
         <span className="o-ws-muted">
-          {key.lastRequest ? key.lastRequest.toLocaleDateString() : "Never"}
+          {key.lastRequest ? key.lastRequest.toLocaleDateString() : "Nunca"}
         </span>
       ),
     },
@@ -179,7 +179,7 @@ export function ApiKeySettings() {
 
   return (
     <Section
-      title="API keys"
+      title="Claves API"
       count={apiKeysQuery.data?.length || undefined}
       description={
         <>
@@ -191,7 +191,7 @@ export function ApiKeySettings() {
             target="_blank"
             rel="noreferrer"
           >
-            Setup guide
+            Guía de configuración
             <ArrowUpRightIcon aria-hidden />
           </a>
         </>
@@ -202,7 +202,7 @@ export function ApiKeySettings() {
           icon={<PlusIcon aria-hidden />}
           onClick={() => setIsCreateOpen(true)}
         >
-          Create API key
+          Crear clave API
         </Btn>
       }
       flush
@@ -212,7 +212,7 @@ export function ApiKeySettings() {
       ) : apiKeysQuery.data === undefined ? (
         <LoadError
           error={apiKeysQuery.error}
-          fallback="We couldn't load your API keys."
+          fallback="No hemos podido cargar tus claves API."
           onRetry={() => void apiKeysQuery.refetch()}
           retrying={apiKeysQuery.isFetching}
         />
@@ -220,7 +220,7 @@ export function ApiKeySettings() {
         <SectionMessage compact icon={KeyIcon} title="No API keys yet" />
       ) : (
         <DataGrid
-          label="API keys"
+          label="Claves API"
           columns={columns}
           rows={apiKeysQuery.data}
           getRowId={(key) => key.id}
@@ -232,7 +232,7 @@ export function ApiKeySettings() {
               aria-label={`Revoke ${key.name || "API key"}`}
               title="Revoke"
               onClick={() =>
-                setRevoking({ id: key.id, name: key.name || "Unnamed key" })
+                setRevoking({ id: key.id, name: key.name || "Clave sin nombre" })
               }
             >
               <TrashIcon aria-hidden />
@@ -244,19 +244,19 @@ export function ApiKeySettings() {
       {revoking ? (
         <ConfirmAction
           title={`Revoke “${revoking.name}”?`}
-          confirmLabel="Revoke key"
+          confirmLabel="Revocar clave"
           pending={revokeMutation.isPending}
           onClose={() => setRevoking(null)}
           onConfirm={() => revokeMutation.mutate(revoking.id)}
         >
-          Clients using it will stop working.
+          Los clientes que la usen dejarán de funcionar.
         </ConfirmAction>
       ) : null}
 
       {isCreateOpen ? (
         createdKey ? (
           <GlassDialog
-            title="Copy your new API key"
+            title="Copia tu nueva clave API"
             // The key is shown once, so only Done closes the reveal step.
             busy
             onClose={closeCreateModal}
@@ -274,8 +274,8 @@ export function ApiKeySettings() {
               </pre>
               <CopyButton
                 value={createdKey}
-                successMessage="API key copied"
-                label="Copy API key"
+                successMessage="Clave API copiada"
+                label="Copiar clave API"
                 variant="quiet"
                 iconOnly
               />
@@ -288,7 +288,7 @@ export function ApiKeySettings() {
           </GlassDialog>
         ) : (
           <GlassDialog
-            title="Create API key"
+            title="Crear clave API"
             description={
               showOrganization
                 ? `This key works in ${activeOrganizationName}.`
@@ -303,8 +303,8 @@ export function ApiKeySettings() {
                 <form.AppField name="name">
                   {(field) => (
                     <field.TextField
-                      label="Name"
-                      placeholder="Claude Code on laptop"
+                      label="Nombre"
+                      placeholder="Claude Code en el portátil"
                       maxLength={MAX_KEY_NAME_LENGTH}
                       required
                       autoFocus

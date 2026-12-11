@@ -153,7 +153,7 @@ export function PagesTable({
             className="o-btn o-btn-secondary o-sm"
             onClick={() => void pagesQuery.refetch()}
           >
-            Try again
+            Reintentar
           </button>
         </div>
       ) : null}
@@ -178,7 +178,7 @@ export function PagesTable({
               ) : (
                 <ArrowClockwiseIcon aria-hidden />
               )}
-              Try again
+              Reintentar
             </button>
           }
         >
@@ -187,7 +187,7 @@ export function PagesTable({
       ) : rows.length === 0 ? (
         <SectionMessage
           icon={MagnifyingGlassMinusIcon}
-          title={filtered ? "No pages match" : "No pages crawled"}
+          title={filtered ? "No pages match" : "No se ha rastreado ninguna página"}
           divider
           actions={
             filtered ? (
@@ -208,7 +208,7 @@ export function PagesTable({
         <>
           <div data-refreshing={pagesQuery.isPlaceholderData ? "" : undefined}>
             <DataGrid
-              label="Pages"
+              label="Páginas"
               columns={columns}
               rows={rows}
               getRowId={(row) => row.id}

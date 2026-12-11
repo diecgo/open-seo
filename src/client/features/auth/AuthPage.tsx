@@ -70,7 +70,7 @@ export function TermsAgreementNotice({ action }: { action: string }) {
         rel="noreferrer"
         className="o-auth-link"
       >
-        Privacy Policy
+        Política de privacidad
       </a>
       .
     </p>

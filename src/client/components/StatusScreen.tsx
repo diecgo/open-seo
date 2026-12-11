@@ -50,7 +50,7 @@ export function StatusScreen({
         {title ? (
           <h1 className="text-center text-xl font-semibold">{title}</h1>
         ) : null}
-        {pending ? <Spinner label="Loading" /> : null}
+        {pending ? <Spinner label="Cargando" /> : null}
         {description ? (
           <p className="text-center text-sm text-muted-foreground">
             {description}

@@ -109,7 +109,7 @@ export function ImportKeywordsDialog({
       >
         <div className="o-sk-dialog-head">
           <DialogTitle className="o-sk-dialog-title">
-            Import keywords
+            Importar palabras clave
           </DialogTitle>
           <DialogDescription className="o-dialog-body">
             Paste one keyword per line, or a CSV with keywords in the first
@@ -197,7 +197,7 @@ export function ImportKeywordsDialog({
               ? "Importing"
               : keywords.length > 0 && !tooMany
                 ? `Import ${fmtInt(keywords.length)} ${noun}`
-                : "Import"}
+                : "Importar"}
           </button>
         </div>
       </DialogContent>

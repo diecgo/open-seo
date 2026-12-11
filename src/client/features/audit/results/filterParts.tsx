@@ -73,7 +73,7 @@ export function NumberRange({
             inputMode="decimal"
             step={step}
             value={min}
-            placeholder="Min"
+            placeholder="Mín."
             aria-label={`${title}, at least`}
             onChange={(event) => onChange(clean(event.target.value), max)}
           />
@@ -87,7 +87,7 @@ export function NumberRange({
             inputMode="decimal"
             step={step}
             value={max}
-            placeholder="Max"
+            placeholder="Máx."
             aria-label={`${title}, at most`}
             onChange={(event) => onChange(min, clean(event.target.value))}
           />

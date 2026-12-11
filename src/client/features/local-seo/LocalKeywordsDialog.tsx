@@ -52,8 +52,8 @@ export function LocalKeywordsDialog({
   return (
     <GlassDialog
       className="o-area-local-seo"
-      title={keywords.length ? "Edit keywords" : "Add keywords"}
-      description="Each check searches every keyword at every point. Results for removed keywords are kept."
+      title={keywords.length ? "Editar palabras clave" : "Añadir palabras clave"}
+      description="Cada comprobación busca todas las palabras clave en todos los puntos. Los resultados de las palabras clave quitadas se conservan."
       onClose={onClose}
       busy={save.isPending}
       note={
@@ -84,7 +84,7 @@ export function LocalKeywordsDialog({
             disabled={save.isPending}
           >
             {save.isPending ? <Spinner size="xs" /> : null}
-            Save keywords
+            Guardar palabras clave
           </button>
         </>
       }
@@ -94,8 +94,8 @@ export function LocalKeywordsDialog({
           <form.Field name="keywords">
             {(field) => (
               <KeywordList
-                label="Keywords to track"
-                placeholder="e.g. pizza delivery"
+                label="Palabras clave que seguir"
+                placeholder="p. ej. pizza a domicilio"
                 max={MAX_LOCAL_KEYWORDS}
                 maxLength={MAX_LOCAL_KEYWORD_LENGTH}
                 value={field.state.value}
@@ -111,7 +111,7 @@ export function LocalKeywordsDialog({
           <span>
             {getStandardErrorMessage(
               save.error,
-              "Could not save these keywords.",
+              "No se pudieron guardar estas palabras clave.",
             )}
           </span>
         </p>

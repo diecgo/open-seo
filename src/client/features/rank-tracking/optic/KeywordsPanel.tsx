@@ -119,11 +119,11 @@ export function KeywordsPanel({
         {historyAvailable && status === "ready" && allRows.length > 0 ? (
           <Seg
             size="sm"
-            label="View"
+            label="Ver"
             value={view}
             onChange={onView}
             options={[
-              { value: "table", label: "Latest" },
+              { value: "table", label: "Última" },
               { value: "history", label: "By check" },
             ]}
           />
@@ -148,7 +148,7 @@ export function KeywordsPanel({
                 if (format !== "excel") onExport(format);
               }}
               onCopy={() => void copyLines(rows.map((row) => row.keyword))}
-              copyLabel="Copy keywords"
+              copyLabel="Copiar palabras clave"
             />
             {canRefreshMetrics ? (
               <MoreMenu
@@ -169,7 +169,7 @@ export function KeywordsPanel({
         <SectionMessage
           icon={PlusIcon}
           divider
-          title="No keywords yet"
+          title="Aún no hay palabras clave"
           actions={
             <button
               type="button"
@@ -177,7 +177,7 @@ export function KeywordsPanel({
               onClick={onAddKeywords}
             >
               <PlusIcon aria-hidden />
-              Add keywords
+              Añadir palabras clave
             </button>
           }
         >
@@ -222,7 +222,7 @@ export function KeywordsPanel({
                   <span>Rows</span>
                   <Seg
                     size="sm"
-                    label="Rows per page"
+                    label="Filas por página"
                     value={pageSize}
                     onChange={onPageSize}
                     options={PAGE_SIZES.map((size) => ({
@@ -259,7 +259,7 @@ function NoMatches({
     <SectionMessage
       icon={MagnifyingGlassMinusIcon}
       divider
-      title="No keywords match these filters"
+      title="Ninguna palabra clave coincide con estos filtros"
       actions={
         <>
           {best ? (

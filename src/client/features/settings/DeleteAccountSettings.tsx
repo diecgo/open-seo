@@ -19,29 +19,29 @@ type Status = Awaited<ReturnType<typeof getAccountDeletionStatus>>;
 function blockerText(blocker: Status["blockers"][number]) {
   const others =
     blocker.otherMemberCount === 1
-      ? "1 other member"
-      : `${blocker.otherMemberCount} other members`;
-  return `You own “${blocker.organizationName}”, which has ${others}. Deleting your account would leave them without an owner. Remove them in Organization settings, or email support@openseo.so to hand the workspace to one of them.`;
+      ? "1 miembro más"
+      : `${blocker.otherMemberCount} miembros más`;
+  return `Eres propietario de “${blocker.organizationName}”, que tiene ${others}. Si eliminas tu cuenta, se quedarían sin propietario. Quítalos en los ajustes de la organización o escribe a support@openseo.so para pasarle el espacio de trabajo a uno de ellos.`;
 }
 
 function billingText(charge: Status["billingToStop"][number]) {
   const stops = [
-    charge.renewingPlan ? "cancel its paid plan" : null,
-    charge.autoReload ? "turn off auto-reload" : null,
+    charge.renewingPlan ? "cancelaremos su plan de pago" : null,
+    charge.autoReload ? "desactivaremos la recarga automática" : null,
   ]
     .filter(Boolean)
     .join(" and ");
-  return `“${charge.organizationName}”: we'll ${stops}.`;
+  return `“${charge.organizationName}”: ${stops}.`;
 }
 
 function deletionErrorMessage(error: unknown) {
   switch (getErrorCode(error)) {
     case "FORBIDDEN":
-      return "For your security, sign out and sign back in, then try again.";
+      return "Por seguridad, cierra sesión, vuelve a iniciarla y reinténtalo.";
     case "VALIDATION_ERROR":
-      return "Your account can't be deleted yet. Click Delete account again to see why.";
+      return "Aún no se puede eliminar tu cuenta. Vuelve a pulsar Eliminar cuenta para ver por qué.";
     case "CONFLICT":
-      return "Your account is already scheduled for deletion.";
+      return "Tu cuenta ya está programada para eliminarse.";
     default:
       return getStandardErrorMessage(error);
   }
@@ -58,7 +58,7 @@ export function DeleteAccountSettings() {
   const status = statusQuery.data;
 
   return (
-    <Section title="Delete account">
+    <Section title="Eliminar cuenta">
       <Row
         label="Delete your account"
         description={`Permanently delete your account, and every workspace where you are the only member, with all its projects and data. You are signed out right away and the deletion happens ${status ? `${status.deletionDelayDays} days` : "two weeks"} later.`}
@@ -69,7 +69,7 @@ export function DeleteAccountSettings() {
           disabled={!status}
           onClick={() => setOpen(true)}
         >
-          Delete account
+          Eliminar cuenta
         </Btn>
       </Row>
 
@@ -79,12 +79,12 @@ export function DeleteAccountSettings() {
         ) : !status.signedInRecently ? (
           <ConfirmAction
             tone="default"
-            title="Sign in again to continue"
-            confirmLabel="Sign out"
+            title="Vuelve a iniciar sesión para continuar"
+            confirmLabel="Cerrar sesión"
             onClose={() => setOpen(false)}
             onConfirm={() => signOutAndRedirect()}
           >
-            For your security, sign out and sign back in before deleting your
+            Por seguridad, cierra sesión y vuelve a iniciarla antes de eliminar
             account.
           </ConfirmAction>
         ) : (
@@ -104,7 +104,7 @@ function BlockedDialog({
 }) {
   return (
     <GlassDialog
-      title="You can't delete your account yet"
+      title="Aún no puedes eliminar tu cuenta"
       onClose={onClose}
       description={
         <ul>
@@ -115,7 +115,7 @@ function BlockedDialog({
       }
     >
       <div className="o-dialog-actions">
-        <Btn onClick={onClose}>Close</Btn>
+        <Btn onClick={onClose}>Cerrar</Btn>
       </div>
     </GlassDialog>
   );
@@ -137,7 +137,7 @@ function DeleteAccountDialog({
       requestAccountDeletion({ data: { confirmEmail } }),
     onSuccess: ({ deleteAfter }) => {
       toast.success(
-        `Your account will be deleted on ${formatDeletionDate(deleteAfter)}.`,
+        `Tu cuenta se eliminará el ${formatDeletionDate(deleteAfter)}.`,
       );
       signOutAndRedirect();
     },
@@ -154,8 +154,8 @@ function DeleteAccountDialog({
 
   return (
     <ConfirmAction
-      title="Delete your account?"
-      confirmLabel="Delete account"
+      title="¿Eliminar tu cuenta?"
+      confirmLabel="Eliminar cuenta"
       pending={mutation.isPending}
       typeToConfirm={email}
       typeLabel="Type your email to confirm"
@@ -174,7 +174,7 @@ function DeleteAccountDialog({
             </ul>
             <p>
               A canceled plan doesn&apos;t renew, and you keep its credits until
-              the deletion date.
+              la fecha de eliminación.
             </p>
           </Note>
         ) : null

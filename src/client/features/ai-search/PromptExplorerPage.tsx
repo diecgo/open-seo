@@ -57,16 +57,16 @@ const GATE_FEATURES = [
   {
     icon: ColumnsIcon,
     title: "Four models side by side",
-    body: "Run one prompt across ChatGPT, Claude, Gemini, and Perplexity and compare answers in a single view.",
+    body: "Lanza un prompt en ChatGPT, Claude, Gemini y Perplexity y compara las respuestas en una sola vista.",
   },
   {
     icon: SealCheckIcon,
-    title: "See what the models cite",
-    body: "Every answer lists the sources it drew from, so you can audit where each model gets its information.",
+    title: "Mira qué citan los modelos",
+    body: "Cada respuesta indica las fuentes que ha usado, para que puedas revisar de dónde saca cada modelo su información.",
   },
   {
     icon: SparkleIcon,
-    title: "Check brand mentions",
+    title: "Comprueba las menciones de marca",
     body: "Highlight a brand to see whether it shows up in the answer text or the cited sources.",
   },
 ];
@@ -75,7 +75,7 @@ const GATE_FEATURES = [
 function promptTabLabel(input: SearchTabInput) {
   if (input.type !== "prompt") return "";
   return input.models.length > 1
-    ? `${input.prompt} · ${input.models.length} models`
+    ? `${input.prompt} · ${input.models.length} modelos`
     : input.prompt;
 }
 
@@ -88,7 +88,7 @@ export function PromptExplorerPage(props: Props) {
   return (
     <PlanGate
       projectId={props.projectId}
-      feature="Prompt Explorer"
+      feature="Explorador de prompts"
       description="Ask one prompt across ChatGPT, Claude, Gemini, and Perplexity at the same time and compare their answers, including which sources each model cites."
       features={GATE_FEATURES}
     >
@@ -269,7 +269,7 @@ function PromptExplorer({
       head={
         hasActivePrompt ? (
           <PageHead
-            title="Prompt Explorer"
+            title="Explorador de prompts"
             tabs={
               <SearchTabs
                 projectId={projectId}
@@ -290,13 +290,13 @@ function PromptExplorer({
                 }}
               >
                 <ClockCounterClockwiseIcon aria-hidden />
-                Recent searches
+                Búsquedas recientes
               </button>
             }
           />
         ) : (
           <PageHead
-            title="Prompt Explorer"
+            title="Explorador de prompts"
             description="Ask a prompt the way your customers would, and see what each AI model answers and cites."
           />
         )

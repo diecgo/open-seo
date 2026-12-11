@@ -135,7 +135,7 @@ export function useRemoveKeywords(
         queryKey: ["rankTrackingCostEstimate", projectId, configId],
       });
       toast.success(
-        `${result.removed} keyword${result.removed !== 1 ? "s" : ""} removed`,
+        `${result.removed} palabra${result.removed !== 1 ? "s" : ""} clave quitada${result.removed !== 1 ? "s" : ""}`,
       );
     },
   });
@@ -163,13 +163,13 @@ export function useKeywordsAdded(
     captureClientEvent("rank_tracking:keywords_add");
     if (result.added > 0 || !result.overLimit) {
       toast.success(
-        `${result.added} keyword${result.added !== 1 ? "s" : ""} added`,
+        `${result.added} palabra${result.added !== 1 ? "s" : ""} clave añadida${result.added !== 1 ? "s" : ""}`,
       );
     }
     if (result.overLimit) {
       const { notAdded, limit } = result.overLimit;
       toast.warning(
-        `${notAdded} keyword${notAdded !== 1 ? "s" : ""} not added. ${keywordLimitMessage(limit)}`,
+        `${notAdded} palabra${notAdded !== 1 ? "s" : ""} clave sin añadir. ${keywordLimitMessage(limit)}`,
       );
     }
     if (result.checkScheduledSoon) {

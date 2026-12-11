@@ -44,8 +44,8 @@ export function WebsiteOnboardingStep({
   return (
     <div>
       <div className="mb-8">
-        <h1 className="o-ob-title">What’s your website?</h1>
-        <p className="o-ob-lede">We’ll start a site audit for you.</p>
+        <h1 className="o-ob-title">¿Cuál es tu web?</h1>
+        <p className="o-ob-lede">Empezaremos una auditoría del sitio por ti.</p>
       </div>
       {project ? (
         <WebsiteForm
@@ -58,7 +58,7 @@ export function WebsiteOnboardingStep({
       ) : projectsQuery.isError ? (
         <LoadError
           error={projectsQuery.error}
-          fallback="Couldn't load your project."
+          fallback="No se ha podido cargar tu proyecto."
           onRetry={() => void projectsQuery.refetch()}
           retrying={projectsQuery.isFetching}
         />
@@ -133,7 +133,7 @@ function WebsiteForm({
         if (errorCode === "VALIDATION_ERROR")
           formApi.setErrorMap({
             onSubmit: {
-              fields: { domain: "Enter a valid domain, like acme.com." },
+              fields: { domain: "Introduce un dominio válido, como acme.com." },
             },
           });
         else toast.error(getStandardErrorMessage(error));
@@ -147,7 +147,7 @@ function WebsiteForm({
         <form.AppField name="domain">
           {(field) => (
             <field.TextField
-              label="Website"
+              label="Web"
               hideLabel
               placeholder="example.com"
               maxLength={255}
@@ -173,7 +173,7 @@ function WebsiteForm({
         <WizardFooter
           className="o-ob-foot-tight"
           onSkip={onSkip}
-          skipLabel="Skip for now"
+          skipLabel="Omitir por ahora"
           continueAction={
             // Enabled while empty: submitting without a website skips this step.
             <form.Subscribe selector={(state) => state.isSubmitting}>

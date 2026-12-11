@@ -121,9 +121,9 @@ export function ModelsMenu({
         className="o-pop pe-pop gap-0"
       >
         <div className="o-pop-h">
-          <b>Models</b>
+          <b>Modelos</b>
         </div>
-        <div className="o-radio-list" role="group" aria-label="Models">
+        <div className="o-radio-list" role="group" aria-label="Modelos">
           {PROMPT_EXPLORER_MODELS.map((model) => {
             const unavailable = blocked.includes(model);
             const on = form.models.includes(model) && !unavailable;
@@ -162,7 +162,7 @@ export function ModelsMenu({
 }
 
 /**
- * Optional brand to look for in each answer. Empty reads "Brand"; once set, the
+ * Optional brand to look for in each answer. Empty reads "Marca"; once set, the
  * name shows and a clear button takes the chevron's place.
  */
 export function BrandField({
@@ -198,7 +198,7 @@ export function BrandField({
           }
         >
           <AtIcon aria-hidden />
-          <span className="pe-chip-text">{set ? value : "Brand"}</span>
+          <span className="pe-chip-text">{set ? value : "Marca"}</span>
           {set ? null : <CaretDownIcon aria-hidden />}
         </PopoverTrigger>
         <PopoverContent
@@ -299,12 +299,12 @@ export function AskOptions({
           <button
             type="button"
             className="o-btn o-btn-quiet"
-            aria-label={changed > 0 ? `Options, ${changed} changed` : "Options"}
+            aria-label={changed > 0 ? `Options, ${changed} changed` : "Opciones"}
           />
         }
       >
         <SlidersHorizontalIcon aria-hidden />
-        <span className="o-lbl">Options</span>
+        <span className="o-lbl">Opciones</span>
         {changed > 0 ? <span className="o-badge">{changed}</span> : null}
       </PopoverTrigger>
       <PopoverContent
@@ -313,7 +313,7 @@ export function AskOptions({
         className="o-pop pe-pop gap-0"
       >
         <div className="o-pop-h">
-          <b>Options</b>
+          <b>Opciones</b>
           <span>Apply to your next ask</span>
         </div>
         <ToggleRow
@@ -347,7 +347,7 @@ export function AskOptions({
           >
             <ComboboxInput
               id={countryId}
-              placeholder="Search countries"
+              placeholder="Buscar países"
               className="w-full"
             />
             <ComboboxContent>

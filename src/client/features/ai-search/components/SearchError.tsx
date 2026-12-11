@@ -35,7 +35,7 @@ export function SearchError({
       disabled={retrying}
     >
       {retrying ? <Spinner size="xs" /> : <ArrowClockwiseIcon aria-hidden />}
-      Try again
+      Reintentar
     </button>
   );
 

@@ -26,7 +26,7 @@ export function PositionValue({
   if (!result.checkedAt) {
     return (
       <span className="rt-pos-note" title="Waiting for the first check">
-        Not checked
+        Sin comprobar
       </span>
     );
   }
@@ -191,7 +191,7 @@ export function RankingUrl({
       title={hidden ? "Google hid this page's address" : url}
       onClick={(event) => event.stopPropagation()}
     >
-      {hidden ? "View page" : toPath(url)}
+      {hidden ? "Ver página" : toPath(url)}
     </a>
   );
 }

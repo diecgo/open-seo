@@ -58,8 +58,8 @@ export function ChatComposer({
           <button
             type="button"
             className="o-btn o-btn-secondary o-icon-btn o-sam-send"
-            aria-label="Stop"
-            title="Stop"
+            aria-label="Detener"
+            title="Detener"
             onClick={onStop}
           >
             <SquareIcon aria-hidden />
@@ -68,7 +68,7 @@ export function ChatComposer({
           <button
             type="submit"
             className="o-btn o-btn-primary o-icon-btn o-sam-send"
-            aria-label="Send message"
+            aria-label="Enviar mensaje"
             title="Send (Enter)"
             disabled={!value.trim()}
           >

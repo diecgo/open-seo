@@ -27,21 +27,21 @@ type AccountsProps = {
 };
 
 export function accountLabel(account: GooglePickerAccount) {
-  return account.email ?? `Google account · ${account.accountId.slice(-6)}`;
+  return account.email ?? `Cuenta de Google · ${account.accountId.slice(-6)}`;
 }
 
 export function accountStatus(
   account: GooglePickerAccount,
   provider: "gsc" | "ga4",
 ) {
-  if (account.requiresReconnect) return "Connection expired";
+  if (account.requiresReconnect) return "Conexión caducada";
   if (account.unavailable) {
     return account.apiDisabled
-      ? "Search Console API isn't enabled"
-      : "Couldn't load properties";
+      ? "La API de Search Console no está activada"
+      : "No se han podido cargar las propiedades";
   }
   if (account.properties.length === 0) {
-    return provider === "gsc" ? "No websites found" : "No properties found";
+    return provider === "gsc" ? "No se han encontrado sitios web" : "No se han encontrado propiedades";
   }
   return null;
 }
@@ -89,15 +89,15 @@ export function GoogleAccounts({
           <span className="truncate">
             {props.accounts.length === 1
               ? accountLabel(props.accounts[0])
-              : `${props.accounts.length} Google accounts`}
+              : `${props.accounts.length} cuentas de Google`}
           </span>
           <CaretDownIcon className="size-3.5 shrink-0" />
         </PopoverTrigger>
         <PopoverContent align="start" className="w-80">
           <PopoverHeader>
-            <PopoverTitle>Google accounts</PopoverTitle>
+            <PopoverTitle>Cuentas de Google</PopoverTitle>
             <PopoverDescription>
-              Properties come from these accounts.
+              Las propiedades vienen de estas cuentas.
             </PopoverDescription>
           </PopoverHeader>
           <AccountList
@@ -165,7 +165,7 @@ function AddAccountButton({
         pending={linking}
         icon={<PlusIcon aria-hidden />}
       >
-        {linking ? "Opening Google…" : "Add Google account"}
+        {linking ? "Abriendo Google…" : "Añadir cuenta de Google"}
       </Btn>
     </div>
   );
@@ -202,7 +202,7 @@ function AccountRow({
               rel="noopener noreferrer"
               className="o-ws-link"
             >
-              How to enable it ↗
+              Cómo activarla ↗
             </a>
           </>
         ) : null}
@@ -213,20 +213,20 @@ function AccountRow({
             variant="quiet"
             size="sm"
             onClick={onReconnect}
-            aria-label={`Reconnect ${label}`}
+            aria-label={`Volver a conectar ${label}`}
             disabled={linking}
             aria-busy={linking}
           >
-            {linking ? "Opening Google…" : "Reconnect"}
+            {linking ? "Abriendo Google…" : "Volver a conectar"}
           </Btn>
         ) : account.unavailable ? (
           <Btn
             variant="quiet"
             size="sm"
             onClick={onRetry}
-            aria-label={`Retry ${label}`}
+            aria-label={`Reintentar ${label}`}
           >
-            Try again
+            Reintentar
           </Btn>
         ) : null}
         {onRemove ? (
@@ -235,7 +235,7 @@ function AccountRow({
             size="sm"
             disabled={saving}
             onClick={onRemove}
-            aria-label={`Remove ${label}`}
+            aria-label={`Quitar ${label}`}
           >
             Remove
           </Btn>

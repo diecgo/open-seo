@@ -45,7 +45,7 @@ export function LaunchView({
       <PageFrame
         head={
           <PageHead
-            title="Site Audit"
+            title="Auditoría del sitio"
             description="Crawl a site for broken pages, weak titles and pages search engines can't index, then fix the worst first."
           />
         }
@@ -87,10 +87,10 @@ function LargeCrawlDialog({
       className="o-area-audit-pop"
       title={
         priced
-          ? `Render up to ${pageCount} pages?`
+          ? `¿Renderizar hasta ${pageCount} páginas?`
           : `Crawl up to ${pageCount} pages?`
       }
-      confirmLabel="Start audit"
+      confirmLabel="Lanzar auditoría"
       tone="default"
       onClose={onClose}
       onConfirm={onConfirm}

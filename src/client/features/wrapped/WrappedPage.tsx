@@ -77,7 +77,7 @@ export function WrappedPage({ projectId }: { projectId: string }) {
                   pending={deckQuery.isFetching}
                   onClick={() => void deckQuery.refetch()}
                 >
-                  Try again
+                  Reintentar
                 </Btn>
               }
             >
@@ -121,7 +121,7 @@ function WrappedContent({
               to="/p/$projectId/rank-tracking"
               params={{ projectId }}
             >
-              Track rankings
+              Seguir posiciones
             </Link>
           }
         >

@@ -49,7 +49,7 @@ export function SelectionDock({
         <button
           type="button"
           className="o-btn o-btn-quiet o-icon-btn"
-          aria-label="Clear selection"
+          aria-label="Borrar selección"
           onClick={onClear}
         >
           <XIcon aria-hidden />

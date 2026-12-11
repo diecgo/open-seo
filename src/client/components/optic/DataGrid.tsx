@@ -175,7 +175,7 @@ export function DataGrid<T>({
         {selection ? (
           <span className="o-cell o-cb" role="columnheader">
             <Checkbox
-              label={allHere ? "Clear selection" : "Select all rows"}
+              label={allHere ? "Borrar selección" : "Seleccionar todas las filas"}
               checked={allHere}
               indeterminate={selectedHere > 0 && !allHere}
               onChange={() => {
@@ -228,7 +228,7 @@ export function DataGrid<T>({
         })}
         {rowActions ? (
           <span role="columnheader">
-            <span className="o-sr">Actions</span>
+            <span className="o-sr">Acciones</span>
           </span>
         ) : null}
       </div>
@@ -319,7 +319,7 @@ export function DataGrid<T>({
                   {selection ? (
                     <span className="o-cell o-cb" role="cell">
                       <Checkbox
-                        label="Select row"
+                        label="Seleccionar fila"
                         checked={checked}
                         onChange={(next, event) =>
                           toggle(id, next, event.shiftKey)
@@ -373,7 +373,7 @@ export function Pager({
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn"
-        aria-label="Previous page"
+        aria-label="Página anterior"
         disabled={page <= 1}
         onClick={() => onPage(page - 1)}
       >
@@ -385,7 +385,7 @@ export function Pager({
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn"
-        aria-label="Next page"
+        aria-label="Página siguiente"
         disabled={page >= pageCount}
         onClick={() => onPage(page + 1)}
       >

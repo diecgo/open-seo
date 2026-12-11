@@ -18,7 +18,7 @@ function upgradeErrorMessage(error: unknown, fallback: string) {
   // A charge that got no answer may still land, so ask for a look before
   // another try. The standard message for the code is about auto-reload.
   if (getErrorCode(error) === "PAYMENT_ACTION_REQUIRED") {
-    return "Your bank needs more time or a confirmation for this charge. Check your plan on the Billing page in a minute before trying again.";
+    return "Tu banco necesita más tiempo o una confirmación para este cargo. Revisa tu plan en la página de Facturación dentro de un minuto antes de volver a intentarlo.";
   }
   return getStandardErrorMessage(error, fallback);
 }
@@ -59,7 +59,7 @@ export function UpgradePlanDialog({
         queryKey: ["billing"],
         predicate: (query) => query.queryKey[1] !== "upgrade-preview",
       });
-      toast.success(`You're on the ${offer.name}`);
+      toast.success(`Ya tienes el ${offer.name}`);
       void navigate({ to: BILLING_ROUTE });
     },
   });
@@ -85,7 +85,7 @@ export function UpgradePlanDialog({
             disabled={!preview}
             onClick={() => mutation.mutate()}
           >
-            {preview ? `Pay ${usd(preview.chargeUsd)} and upgrade` : "Upgrade"}
+            {preview ? `Pagar ${usd(preview.chargeUsd)} y mejorar` : "Mejora tu plan"}
           </Btn>
         </>
       }
@@ -96,13 +96,13 @@ export function UpgradePlanDialog({
           // are dollar amounts, so they must not read as one list.
           <dl className="o-plan-charge">
             <div>
-              <dt>Due today</dt>
+              <dt>A pagar hoy</dt>
               <dd>
                 <b>{usd(preview.chargeUsd)}</b>
               </dd>
             </div>
             <div>
-              <dt>Then</dt>
+              <dt>Después</dt>
               <dd>{usd(preview.renewalUsd)}/month</dd>
             </div>
             <div className="o-plan-charge-credits">
@@ -134,8 +134,8 @@ export function UpgradePlanDialog({
               {upgradeErrorMessage(
                 error,
                 mutation.error
-                  ? "We couldn't upgrade your plan. Please try again."
-                  : "We couldn't work out the price of this upgrade. Please try again.",
+                  ? "No hemos podido mejorar tu plan. Vuelve a intentarlo."
+                  : "No hemos podido calcular el precio de esta mejora. Vuelve a intentarlo.",
               )}
             </p>
             {getErrorCode(error) === "PAYMENT_METHOD_REQUIRED" ? (

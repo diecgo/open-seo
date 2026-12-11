@@ -132,7 +132,7 @@ export function DimensionTable({
                 className="o-btn o-btn-secondary o-sm"
                 onClick={onClearFilters}
               >
-                Clear filters
+                Borrar filtros
               </button>
             }
           />
@@ -158,7 +158,7 @@ export function DimensionTable({
     <>
       {error}
       <DataGrid
-        label={dimension === "query" ? "Queries" : "Pages"}
+        label={dimension === "query" ? "Consultas" : "Páginas"}
         columns={columns}
         rows={rows}
         getRowId={(row) => row.key}

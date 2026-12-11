@@ -159,7 +159,7 @@ export function SearchConsoleWidget({
   return (
     <section className="space-y-3">
       <div>
-        <h1 className="text-2xl font-semibold">Search Performance</h1>
+        <h1 className="text-2xl font-semibold">Search Console</h1>
         <p className="break-all text-sm text-muted-foreground">
           {data.siteUrl}
           {isGenerativeAi ? " · Generative AI" : ""} · {data.startDate} to{" "}
@@ -187,7 +187,7 @@ export function SearchConsoleWidget({
             <Tabs value={view} onValueChange={changeView}>
               <TabsList variant="line" className="max-w-full flex-wrap">
                 <TabsTrigger value={View.Striking} disabled={busy}>
-                  Striking distance
+                  Cerca del top
                 </TabsTrigger>
                 <TabsTrigger value={View.Queries} disabled={busy}>
                   Queries
@@ -251,7 +251,7 @@ export function SearchConsoleWidget({
                 request({ ...input, startRow: 0 }, () => setPageHistory([]))
               }
             >
-              First page
+              Primera página
             </Button>
             <Button
               variant="outline"
@@ -264,7 +264,7 @@ export function SearchConsoleWidget({
                 setPageHistory((history) => history.slice(0, -1));
               }}
             >
-              Previous page
+              Página anterior
             </Button>
             <Button
               variant="outline"
@@ -277,7 +277,7 @@ export function SearchConsoleWidget({
                 )
               }
             >
-              Next page
+              Página siguiente
             </Button>
           </div>
         </div>
@@ -298,7 +298,7 @@ export function SearchConsoleWidget({
             onClick={() => setConfirmSave(true)}
           >
             <FloppyDiskIcon />
-            Save keywords
+            Guardar palabras clave
           </Button>
           {keywords.length > 100 && (
             <p className="w-full text-xs text-muted-foreground">

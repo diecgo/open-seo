@@ -37,7 +37,7 @@ export function MoveToEveryAppSettings() {
   return (
     <Section title="Every App">
       <Row
-        label="Move to Every App"
+        label="Pasar a Every App"
         description={
           <>
             Get team sign-in and all your apps in one place. Every project,
@@ -48,14 +48,14 @@ export function MoveToEveryAppSettings() {
               target="_blank"
               rel="noreferrer"
             >
-              About Every App
+              Acerca de Every App
               <ArrowUpRightIcon aria-hidden />
             </a>
           </>
         }
       >
         <Btn size="sm" disabled={isPending} onClick={() => setOpen(true)}>
-          Move to Every App
+          Pasar a Every App
         </Btn>
       </Row>
       {open ? <MoveDialog onClose={() => setOpen(false)} /> : null}
@@ -76,7 +76,7 @@ function MoveDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <GlassDialog
-      title="Move to Every App"
+      title="Pasar a Every App"
       description="Copies your projects and their history to OpenSEO on your Gateway. Nothing is removed here."
       // A click outside or Escape mustn't stop a move halfway.
       busy={moving}
@@ -90,15 +90,15 @@ function MoveDialog({ onClose }: { onClose: () => void }) {
       ) : (
         <>
           <div className="o-ws-fields">
-            <p>Do you already have an Every App Gateway?</p>
+            <p>¿Ya tienes un Gateway de Every App?</p>
             <Seg
               label="Gateway"
               block
               value={path}
               onChange={setPath}
               options={[
-                { value: GatewayPath.SetUp, label: "Set up my Gateway" },
-                { value: GatewayPath.Existing, label: "I have a Gateway" },
+                { value: GatewayPath.SetUp, label: "Configurar mi Gateway" },
+                { value: GatewayPath.Existing, label: "Ya tengo un Gateway" },
               ]}
             />
           </div>
@@ -120,7 +120,7 @@ function MoveDialog({ onClose }: { onClose: () => void }) {
           variant={state.status === "done" ? "primary" : "quiet"}
           onClick={close}
         >
-          {state.status === "done" ? "Done" : moving ? "Stop" : "Cancel"}
+          {state.status === "done" ? "Hecho" : moving ? "Detener" : "Cancelar"}
         </Btn>
       </div>
     </GlassDialog>
@@ -130,10 +130,10 @@ function MoveDialog({ onClose }: { onClose: () => void }) {
 function GatewaySetupSteps({ onReady }: { onReady: () => void }) {
   return (
     <ol className="o-ws-steps">
-      <Step title="Get Every App">
+      <Step title="Instala Every App">
         <CommandBlock command="npm install -g everyapp@latest" />
       </Step>
-      <Step title="Create your Gateway">
+      <Step title="Crea tu Gateway">
         <CommandBlock command="everyapp setup" />
         <p>
           Needs{" "}
@@ -145,12 +145,12 @@ function GatewaySetupSteps({ onReady }: { onReady: () => void }) {
           >
             Cloudflare Workers Paid
           </a>{" "}
-          and a domain on Cloudflare DNS.
+          y un dominio en Cloudflare DNS.
         </p>
       </Step>
       <Step title="Come back here">
         <Btn size="sm" className="o-ws-fit" onClick={onReady}>
-          My Gateway is ready
+          Mi Gateway está listo
         </Btn>
       </Step>
     </ol>
@@ -170,16 +170,16 @@ function MoveSteps({
 
   return (
     <ol className="o-ws-steps">
-      <Step title="Install OpenSEO on your Gateway">
+      <Step title="Instala OpenSEO en tu Gateway">
         <CommandBlock command="everyapp install https://github.com/every-app/open-seo" />
       </Step>
-      <Step title="Make a transfer code">
+      <Step title="Crea un código de transferencia">
         <p>
-          In OpenSEO on your Gateway, open Settings and click Import from
-          self-hosted OpenSEO.
+          En el OpenSEO de tu Gateway, abre Ajustes y pulsa Importar desde
+          OpenSEO autoalojado.
         </p>
       </Step>
-      <Step title={<label htmlFor={inputId}>Paste the code here</label>}>
+      <Step title={<label htmlFor={inputId}>Pega aquí el código</label>}>
         <form
           className="o-ws-inline-form"
           onSubmit={(event) => {
@@ -198,7 +198,7 @@ function MoveSteps({
             data-ph-mask
           />
           <Btn type="submit" variant="primary" disabled={!codeIsValid}>
-            Move my data
+            Pasar mis datos
           </Btn>
         </form>
         {failure ? <Note tone="bad">{failure}</Note> : null}
@@ -208,9 +208,9 @@ function MoveSteps({
 }
 
 const PHASE_LABELS: Record<MovePhase, string> = {
-  [MovePhase.Data]: "Moving projects and history",
+  [MovePhase.Data]: "Pasando proyectos e historial",
   [MovePhase.Chats]: "Moving Sam chats",
-  [MovePhase.Files]: "Moving audit and export files",
+  [MovePhase.Files]: "Pasando archivos de auditorías y exportaciones",
 };
 
 function MoveProgress({
@@ -243,7 +243,7 @@ function MoveProgress({
       >
         <i style={share == null ? undefined : { width: `${share}%` }} />
       </div>
-      <p className="o-ws-faint">Keep this page open until it finishes.</p>
+      <p className="o-ws-faint">Mantén esta página abierta hasta que termine.</p>
     </div>
   );
 }
@@ -251,10 +251,10 @@ function MoveProgress({
 function MoveDone({ origin }: { origin: string }) {
   return (
     <div className="o-ws-fields">
-      <Note tone="ok">Your data is on Every App.</Note>
+      <Note tone="ok">Tus datos ya están en Every App.</Note>
       <ul className="o-ws-bullets">
         <li>
-          Everyone connects Google again there for Search Console and Analytics.
+          Allí cada persona tendrá que volver a conectar Google para Search Console y Analytics.
         </li>
         <li>
           This install still runs scheduled checks. Turn it off once you're

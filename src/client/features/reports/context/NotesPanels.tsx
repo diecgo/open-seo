@@ -24,7 +24,7 @@ type CustomSection = ProjectContextData["customSections"][number];
 /** Research log entries shown before "Show all". */
 const LOG_PREVIEW = 8;
 
-const dateFormat = new Intl.DateTimeFormat("en-US", {
+const dateFormat = new Intl.DateTimeFormat("es-ES", {
   dateStyle: "medium",
   timeZone: "UTC",
 });
@@ -51,14 +51,14 @@ export function CustomSectionsPanel({
       <div id="cx-custom" className="o-cx-anchor" />
       <PanelHead
         id="cx-custom-title"
-        title="Custom sections"
+        title="Secciones personalizadas"
         count={customSections.length > 0 ? customSections.length : null}
       />
       {customSections.length === 0 ? (
         <SectionMessage
           compact
           icon={NotePencilIcon}
-          title="Nothing here yet"
+          title="Aún no hay nada aquí"
           divider
         >
           Agents add a section when they learn something important that has
@@ -105,14 +105,14 @@ export function CustomSectionsPanel({
                     className="o-btn o-btn-quiet o-sm o-icon-btn"
                     disabled={update.isPending}
                     aria-label={`Edit ${title}`}
-                    title="Edit"
+                    title="Editar"
                     onClick={() => setEditingSlug(custom.slug)}
                   >
                     <PencilSimpleIcon aria-hidden />
                   </button>
                   <RemoveButton
                     label={`Delete ${title}`}
-                    confirmLabel="Delete"
+                    confirmLabel="Eliminar"
                     pending={update.isPending}
                     onConfirm={() =>
                       update.mutate([{ deleteCustomSection: custom.slug }])
@@ -146,7 +146,7 @@ function CustomSectionForm({
   return (
     <form
       className="o-cx-form"
-      aria-label={`Edit ${custom.title ?? custom.slug}`}
+      aria-label={`Editar ${custom.title ?? custom.slug}`}
       onSubmit={(event) => {
         event.preventDefault();
         if (pending || !content.trim()) return;
@@ -156,7 +156,7 @@ function CustomSectionForm({
         if (event.key === "Escape") onCancel();
       }}
     >
-      <Field id={`${id}-title`} label="Title">
+      <Field id={`${id}-title`} label="Título">
         <TextInput
           id={`${id}-title`}
           value={title}
@@ -218,17 +218,17 @@ export function ResearchLogPanel({
       <div id="cx-log" className="o-cx-anchor" />
       <PanelHead
         id="cx-log-title"
-        title="Research log"
+        title="Registro de investigación"
         count={researchLog.length > 0 ? researchLog.length : null}
       />
       {researchLog.length === 0 ? (
         <SectionMessage
           compact
           icon={ClockCounterClockwiseIcon}
-          title="Nothing logged yet"
+          title="Aún no hay nada registrado"
           divider
         >
-          Agents record paid research here as they run it.
+          Los agentes registran aquí la investigación de pago a medida que la hacen.
         </SectionMessage>
       ) : (
         <>
@@ -244,8 +244,8 @@ export function ResearchLogPanel({
                 </div>
                 <span className="o-cx-acts">
                   <RemoveButton
-                    label={`Delete log entry from ${entry.entryDate}`}
-                    confirmLabel="Delete"
+                    label={`Eliminar la entrada del registro del ${entry.entryDate}`}
+                    confirmLabel="Eliminar"
                     pending={update.isPending}
                     onConfirm={() =>
                       update.mutate([{ removeResearchLog: [entry.id] }])

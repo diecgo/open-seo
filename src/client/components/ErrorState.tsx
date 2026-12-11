@@ -36,7 +36,7 @@ export function ErrorState({
         pending={isRetrying}
         onClick={onRetry}
       >
-        Try again
+        Reintentar
       </Btn>
     ) : null);
 
@@ -45,7 +45,7 @@ export function ErrorState({
       <SectionMessage
         icon={WarningCircleIcon}
         tone="bad"
-        title={title ?? "Something went wrong"}
+        title={title ?? "Algo ha fallado"}
         actions={button}
       >
         {message}

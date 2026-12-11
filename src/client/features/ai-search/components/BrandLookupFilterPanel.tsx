@@ -92,7 +92,7 @@ export function BrandLookupFilterPanel({
         {platforms.length > 1 ? (
           <div className="o-fgroup">
             <div className="o-fgroup-h">
-              <b>Platform</b>
+              <b>Plataforma</b>
               <span className="o-hint">
                 {values.platform
                   ? formatPlatformLabel(
@@ -103,13 +103,13 @@ export function BrandLookupFilterPanel({
             </div>
             <Seg
               block
-              label="Platform"
+              label="Plataforma"
               value={values.platform || "all"}
               onChange={(value) =>
                 onChange({ platform: value === "all" ? "" : value })
               }
               options={[
-                { value: "all", label: "All" },
+                { value: "all", label: "Todas" },
                 { value: "chat_gpt", label: "ChatGPT" },
                 { value: "google", label: "Google AI Overview" },
               ]}
@@ -124,7 +124,7 @@ export function BrandLookupFilterPanel({
           disabled={!hasAny}
           onClick={() => onChange(EMPTY_DRAFT)}
         >
-          Clear all
+          Borrar todo
         </button>
         <button
           type="button"

@@ -30,7 +30,7 @@ import { MoversColumn } from "./Movers";
 const RANGES = [
   { value: 30, label: "30 days" },
   { value: 90, label: "90 days" },
-  { value: 730, label: "All" },
+  { value: 730, label: "Todas" },
 ];
 
 /**
@@ -185,7 +185,7 @@ function TrackerMeta({
       title={
         config.devices === "desktop"
           ? undefined
-          : "Mobile results often differ from desktop. Search Console averages both, so its positions may not match."
+          : "Los resultados en móvil suelen diferir de los de escritorio. Search Console promedia ambos, así que sus posiciones pueden no coincidir."
       }
     >
       {devicesLabel(config.devices)}
@@ -278,12 +278,12 @@ function TrendSection({
           {points.length > 1 && first && last ? (
             <span className="o-hint">
               {plural(points.length, "check")} ·{" "}
-              {new Date(first.checkedAt).toLocaleDateString("en-US", {
+              {new Date(first.checkedAt).toLocaleDateString("es-ES", {
                 month: "short",
                 day: "numeric",
               })}{" "}
               –{" "}
-              {new Date(last.checkedAt).toLocaleDateString("en-US", {
+              {new Date(last.checkedAt).toLocaleDateString("es-ES", {
                 month: "short",
                 day: "numeric",
               })}
@@ -322,7 +322,7 @@ function TrendSection({
               className="rt-link"
               onClick={() => void trendQuery.refetch()}
             >
-              Try again
+              Reintentar
             </button>
           </span>
         </div>

@@ -4,7 +4,7 @@ import { buildCsv } from "./csv";
 describe("buildCsv", () => {
   it("rounds decimal numbers to at most two places", () => {
     const csv = buildCsv(
-      ["Page", "Traffic", "Keywords"],
+      ["Página", "Tráfico", "Palabras clave"],
       [["/tools", 1250.321954, 4]],
     );
 
@@ -14,7 +14,7 @@ describe("buildCsv", () => {
 
   it("keeps formula-injection protection for string cells", () => {
     const csv = buildCsv(
-      ["Value"],
+      ["Valor"],
       [['=HYPERLINK("evil")'], ["+1"], ["@SUM(A1)"], ["\tformula"]],
     );
 

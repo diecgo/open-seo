@@ -7,7 +7,7 @@ import { TrashIcon } from "@phosphor-icons/react";
  */
 export function RemoveButton({
   label,
-  confirmLabel = "Remove",
+  confirmLabel = "Quitar",
   pending,
   onConfirm,
 }: {

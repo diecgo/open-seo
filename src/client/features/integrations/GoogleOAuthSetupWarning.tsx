@@ -25,7 +25,7 @@ export function GoogleOAuthSetupWarning({
             <code>
               https://&lt;your gateway&gt;/connect/google-workspace/callback
             </code>
-            , then paste its client ID and secret in Every App under Manage
+            , y pega su ID de cliente y su secreto en Every App, en Manage
             workspace → Providers, or run{" "}
             <code>
               pnpm everyapp secret set GOOGLE_WORKSPACE_CLIENT_ID
@@ -36,7 +36,7 @@ export function GoogleOAuthSetupWarning({
           <p>
             <SafeExternalLink
               url={EVERY_APP_GOOGLE_SETUP_URL}
-              label="How to add a provider"
+              label="Cómo añadir un proveedor"
               className="o-ws-ext"
             />
           </p>
@@ -56,7 +56,7 @@ export function GoogleOAuthSetupWarning({
         <p>
           <SafeExternalLink
             url={docsUrl}
-            label="Open setup guide"
+            label="Abrir guía de configuración"
             className="o-ws-ext"
           />
         </p>

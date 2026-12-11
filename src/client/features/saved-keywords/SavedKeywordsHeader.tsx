@@ -55,7 +55,7 @@ export function SavedKeywordsHeadActions({
         ) : (
           <ArrowClockwiseIcon aria-hidden />
         )}
-        Update stats
+        Actualizar métricas
       </button>
       <Dialog open={confirming} onOpenChange={setConfirming}>
         <DialogContent
@@ -89,7 +89,7 @@ export function SavedKeywordsHeadActions({
                 onRefreshMetrics();
               }}
             >
-              Update stats
+              Actualizar métricas
             </button>
           </div>
         </DialogContent>

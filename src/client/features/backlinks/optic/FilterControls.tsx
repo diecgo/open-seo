@@ -113,7 +113,7 @@ export function FilterControls<T extends Record<string, string>>({
             setDraftSpam(false);
           }}
         >
-          Clear all
+          Borrar todo
         </button>
         <BudgetNote used={used} max={max} />
         <button
@@ -122,7 +122,7 @@ export function FilterControls<T extends Record<string, string>>({
           disabled={over > 0}
           onClick={close}
         >
-          {changed ? "Apply filters" : "Done"}
+          {changed ? "Aplicar filtros" : "Hecho"}
         </button>
       </div>
     </FilterSheet>

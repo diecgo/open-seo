@@ -239,7 +239,7 @@ export function RankingsPanel({
               <Delta change={summary.top10Change} unit="" label={vs} />
             </Stat>
             <Stat
-              label="Average position"
+              label="Posición media"
               value={summary.avg == null ? "–" : summary.avg.toFixed(1)}
               nil={summary.avg == null}
             >
@@ -301,7 +301,7 @@ function MoveLabel({ move }: { move: Move }) {
   if (move.previous == null)
     return <span className="o-delta o-up o-dash-move">New</span>;
   if (move.position == null)
-    return <span className="o-delta o-down o-dash-move">Lost</span>;
+    return <span className="o-delta o-down o-dash-move">Perdido</span>;
   const Icon = move.change > 0 ? ArrowUpIcon : ArrowDownIcon;
   return (
     <span

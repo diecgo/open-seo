@@ -157,7 +157,7 @@ function PageDetail({
     <article className="o-idetail" aria-labelledby="page-title">
       <header className="o-idetail-head">
         <div className="o-idetail-meta">
-          <span>Page</span>
+          <span>Página</span>
           <span className="o-tnum">
             {fmtInt(page.issues.length)}{" "}
             {page.issues.length === 1 ? "issue" : "issues"}
@@ -180,13 +180,13 @@ function PageDetail({
         <>
           {facts.title ? <p className="o-page-name">{facts.title}</p> : null}
           <dl className="o-facts">
-            <Fact label="Status">
+            <Fact label="Estado">
               <HttpCode
                 code={facts.statusCode}
                 failed={facts.fetchClass === "error"}
               />
             </Fact>
-            <Fact label="Words">{fmtInt(facts.wordCount)}</Fact>
+            <Fact label="Palabras">{fmtInt(facts.wordCount)}</Fact>
             <Fact label="Response">{fmtMs(facts.responseTimeMs)}</Fact>
             <Fact label="H1 headings">{fmtInt(facts.h1Count)}</Fact>
             <Fact label="Images">
@@ -197,8 +197,8 @@ function PageDetail({
             <Fact label="Internal links">
               {fmtInt(facts.internalLinkCount)}
             </Fact>
-            <Fact label="Indexable">{facts.isIndexable ? "Yes" : "No"}</Fact>
-            <Fact label="In sitemap">{facts.inSitemap ? "Yes" : "No"}</Fact>
+            <Fact label="Indexable">{facts.isIndexable ? "Sí" : "No"}</Fact>
+            <Fact label="In sitemap">{facts.inSitemap ? "Sí" : "No"}</Fact>
           </dl>
         </>
       ) : (
@@ -244,7 +244,7 @@ function PageDetail({
                       className="o-pissue-copy"
                       build={buildPrompt(group)}
                       ariaLabel={`Copy prompt: ${group.title}`}
-                      title={`Copy a prompt for your AI coding agent to fix this issue on all ${group.count.toLocaleString("en-US")} affected ${group.count === 1 ? "page" : "pages"}`}
+                      title={`Copy a prompt for your AI coding agent to fix this issue on all ${group.count.toLocaleString("es-ES")} affected ${group.count === 1 ? "page" : "pages"}`}
                     />
                   ) : null}
                 </div>

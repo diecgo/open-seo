@@ -9,14 +9,14 @@ export function GscPropertySetupHelp({
 }) {
   return (
     <Note>
-      <h2 className="font-medium">We couldn’t find your website</h2>
+      <h2 className="font-medium">No hemos encontrado tu sitio web</h2>
       <p className="break-words">
         We checked{" "}
         {accounts
           .map(
             (account) =>
               account.email ??
-              `Google account · ${account.accountId.slice(-6)}`,
+              `Cuenta de Google · ${account.accountId.slice(-6)}`,
           )
           .join(", ")}
         .
@@ -35,7 +35,7 @@ export function GscPropertySetupHelp({
           rel="noopener noreferrer"
           className="o-ws-link"
         >
-          Open Search Console ↗
+          Abrir Search Console ↗
         </a>
         <a
           href="https://openseo.so/blogs/google-search-console-setup"
@@ -43,7 +43,7 @@ export function GscPropertySetupHelp({
           rel="noopener noreferrer"
           className="o-ws-link"
         >
-          Setup guide
+          Guía de configuración
         </a>
       </div>
     </Note>
@@ -93,7 +93,7 @@ export function GscSetupActions({
           disabled={busy}
           pending={linking}
         >
-          {linking ? "Opening Google…" : "Use a different Google account"}
+          {linking ? "Abriendo Google…" : "Usar otra cuenta de Google"}
         </Btn>
       )}
     </>

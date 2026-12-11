@@ -90,8 +90,8 @@ export function Results({
           {tab === "striking"
             ? "Opportunities"
             : tab === "queries"
-              ? "Queries"
-              : "Pages"}
+              ? "Consultas"
+              : "Páginas"}
         </h2>
         {hasQueries ? (
           <Seg
@@ -110,8 +110,8 @@ export function Results({
                   </span>
                 ),
               },
-              { value: "queries", label: "Queries" },
-              { value: "pages", label: "Pages" },
+              { value: "queries", label: "Consultas" },
+              { value: "pages", label: "Páginas" },
             ]}
           />
         ) : (

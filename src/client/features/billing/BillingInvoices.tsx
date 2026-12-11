@@ -50,7 +50,7 @@ type Invoice = Awaited<
 const COLUMNS: GridColumn<Invoice>[] = [
   {
     id: "number",
-    header: "Invoice",
+    header: "Factura",
     width: "minmax(130px, 1fr)",
     cell: (invoice) => (
       <span className="o-ws-strong">{invoice.number ?? "—"}</span>
@@ -58,7 +58,7 @@ const COLUMNS: GridColumn<Invoice>[] = [
   },
   {
     id: "date",
-    header: "Date",
+    header: "Fecha",
     width: "120px",
     cell: (invoice) => (
       <span className="o-ws-muted">{formatDate(invoice.createdAt)}</span>
@@ -66,7 +66,7 @@ const COLUMNS: GridColumn<Invoice>[] = [
   },
   {
     id: "period",
-    header: "Billing period",
+    header: "Periodo de facturación",
     width: "minmax(200px, 1.2fr)",
     hideBelow: 700,
     cell: (invoice) => (
@@ -79,14 +79,14 @@ const COLUMNS: GridColumn<Invoice>[] = [
   },
   {
     id: "amount",
-    header: "Amount",
+    header: "Importe",
     width: "110px",
     align: "end",
     cell: (invoice) => formatAmount(invoice.total, invoice.currency),
   },
   {
     id: "status",
-    header: "Status",
+    header: "Estado",
     width: "100px",
     cell: (invoice) => (
       <span
@@ -145,14 +145,14 @@ function InvoiceEmailsToggle({
   return (
     <div className="o-ws-invoice-emails">
       <Row
-        label="Email me a receipt for each invoice"
+        label="Enviarme un recibo por email de cada factura"
         htmlFor={switchId}
         description="Stripe sends the receipt to the billing email on your account after each payment."
         error={
           mutation.isError
             ? getStandardErrorMessage(
                 mutation.error,
-                "We couldn't save this setting. Please try again.",
+                "No hemos podido guardar este ajuste. Vuelve a intentarlo.",
               )
             : undefined
         }
@@ -179,7 +179,7 @@ function InvoiceTable() {
     return (
       <LoadError
         error={invoicesQuery.error}
-        fallback="We couldn't load your invoices. Please try again."
+        fallback="No hemos podido cargar tus facturas. Vuelve a intentarlo."
         onRetry={() => void invoicesQuery.refetch()}
         retrying={invoicesQuery.isFetching}
       />
@@ -190,8 +190,8 @@ function InvoiceTable() {
 
   if (invoices.length === 0) {
     return (
-      <SectionMessage compact icon={ReceiptIcon} title="No invoices yet">
-        Invoices for your plan and credit purchases show up here.
+      <SectionMessage compact icon={ReceiptIcon} title="Aún no hay facturas">
+        Aquí aparecerán las facturas de tu plan y de tus compras de créditos.
       </SectionMessage>
     );
   }
@@ -212,7 +212,7 @@ function InvoiceTable() {
               target="_blank"
               rel="noreferrer"
               className={btnClass("quiet", "sm")}
-              aria-label={`Download ${invoice.number ?? "invoice"} PDF`}
+              aria-label={`Descargar PDF de ${invoice.number ?? "la factura"}`}
             >
               <DownloadSimpleIcon aria-hidden />
               PDF
@@ -222,7 +222,7 @@ function InvoiceTable() {
       />
       {hasMore ? (
         <p className="o-ws-table-foot">
-          Showing your newest invoices. Find older invoices under Manage
+          Se muestran tus facturas más recientes. Encontrarás las anteriores en
           subscription.
         </p>
       ) : null}

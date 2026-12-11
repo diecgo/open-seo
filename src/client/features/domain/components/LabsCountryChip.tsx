@@ -51,14 +51,14 @@ export function LabsCountryChip({
     const rest = LABS_LOCATION_OPTIONS.filter((option) => option !== selected);
     return [
       { value: "", items: selected ? [selected] : [] },
-      { value: "Popular", items: rest.filter((o) => POPULAR.has(o.code)) },
+      { value: "Populares", items: rest.filter((o) => POPULAR.has(o.code)) },
       {
-        value: "All countries",
+        value: "Todos los países",
         items: rest.filter((o) => !POPULAR.has(o.code)),
       },
     ].filter((group) => group.items.length > 0);
   }, [selected]);
-  const label = selected?.label ?? "Select country";
+  const label = selected?.label ?? "Selecciona un país";
 
   return (
     <Combobox
@@ -72,7 +72,7 @@ export function LabsCountryChip({
       }}
     >
       <ComboboxTrigger
-        aria-label={`Country: ${label}`}
+        aria-label={`País: ${label}`}
         render={
           <button type="button" className="o-btn o-btn-quiet o-country" />
         }
@@ -88,14 +88,14 @@ export function LabsCountryChip({
       >
         <ComboboxInput
           showTrigger={false}
-          placeholder="Search"
-          aria-label="Search countries"
+          placeholder="Buscar"
+          aria-label="Buscar países"
         >
           <InputGroupAddon>
             <MagnifyingGlassIcon />
           </InputGroupAddon>
         </ComboboxInput>
-        <ComboboxEmpty>No countries match.</ComboboxEmpty>
+        <ComboboxEmpty>Ningún país coincide.</ComboboxEmpty>
         <ComboboxList>
           {(group: Group) => (
             <ComboboxGroup key={group.value} items={group.items}>

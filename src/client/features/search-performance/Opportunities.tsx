@@ -70,7 +70,7 @@ export function Opportunities({
             className="o-btn o-btn-secondary o-sm"
             onClick={onClearFilters}
           >
-            Clear filters
+            Borrar filtros
           </button>
         }
       />

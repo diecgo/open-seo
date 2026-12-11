@@ -45,13 +45,13 @@ export function GoogleConnectedState({
               pending={disconnecting}
               onClick={onDisconnect}
             >
-              Disconnect project
+              Desconectar proyecto
             </Btn>
           ) : null}
           <Btn size="sm" onClick={onChange}>
             {canManage
-              ? "Change property or account"
-              : "Manage Google accounts"}
+              ? "Cambiar propiedad o cuenta"
+              : "Gestionar cuentas de Google"}
           </Btn>
         </fieldset>
       ) : null}

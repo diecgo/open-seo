@@ -217,7 +217,7 @@ export function FilterControls<T>({
             disabled={!filters.some((filter) => isActive(filter, draft))}
             onClick={() => setDraft({})}
           >
-            Clear all
+            Borrar todo
           </button>
           <button
             type="button"

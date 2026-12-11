@@ -139,7 +139,7 @@ function TrackerTable({
   return (
     <section className="space-y-3">
       <div>
-        <h1 className="text-2xl font-semibold">Rank Tracking</h1>
+        <h1 className="text-2xl font-semibold">Seguimiento de posiciones</h1>
         <p className="break-all text-sm text-muted-foreground">
           {configLabel(config)}
           {checkedAt ? ` · Checked ${formatRelativeTime(checkedAt)}` : ""}
@@ -180,8 +180,8 @@ function TrackerTable({
               }
             >
               <TabsList>
-                <TabsTrigger value="desktop">Desktop</TabsTrigger>
-                <TabsTrigger value="mobile">Mobile</TabsTrigger>
+                <TabsTrigger value="desktop">Escritorio</TabsTrigger>
+                <TabsTrigger value="mobile">Móvil</TabsTrigger>
               </TabsList>
             </Tabs>
           )}
@@ -190,7 +190,7 @@ function TrackerTable({
       <DataTable
         table={table}
         isRefreshing={host.busy}
-        empty={{ title: "No keywords yet" }}
+        empty={{ title: "Aún no hay palabras clave" }}
         footer={
           results.rows.length > 0 ? (
             <>

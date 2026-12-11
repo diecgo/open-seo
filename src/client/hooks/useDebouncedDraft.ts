@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Local draft of a URL-backed value for live-typed inputs. Edits stay local
  * and commit after a pause, so each keystroke does not navigate. The draft
- * follows URL changes it did not cause (back/forward, "Clear all").
+ * follows URL changes it did not cause (back/forward, "Borrar todo").
  */
 export function useDebouncedDraft<T>(
   applied: T,

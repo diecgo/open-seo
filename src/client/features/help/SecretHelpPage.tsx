@@ -17,8 +17,8 @@ export function CommandBlock({ command }: { command: string }) {
       </pre>
       <CopyButton
         value={command}
-        successMessage="Command copied"
-        label="Copy command"
+        successMessage="Comando copiado"
+        label="Copiar comando"
         variant="quiet"
         iconOnly
       />
@@ -45,9 +45,9 @@ export function SecretHelpPage({
   /** The intro on Every App, where the gateway holds the key. */
   everyAppIntro: ReactNode;
   secretName: string;
-  /** The `<li>` items of the "Steps" card. */
+  /** The `<li>` items of the "Pasos" card. */
   steps: ReactNode;
-  /** The `<li>` items of the "Steps" card on Every App. */
+  /** The `<li>` items of the "Pasos" card on Every App. */
   everyAppSteps: ReactNode;
   dashboardPasteStep: ReactNode;
   terminalPromptHint: ReactNode;
@@ -58,7 +58,7 @@ export function SecretHelpPage({
       <Section
         title="Get the key"
         description={
-          everyApp ? "Not an owner or admin? Send this page to one." : undefined
+          everyApp ? "¿No eres propietario ni administrador? Envía esta página a uno." : undefined
         }
       >
         <ol className="o-ws-steps o-ws-help-steps">
@@ -74,7 +74,7 @@ export function SecretHelpPage({
               <code>Workers &amp; Pages</code> and open your OpenSEO Worker.
             </li>
             <li>
-              Open <code>Settings</code>.
+              Open <code>Ajustes</code>.
             </li>
             <li>
               Go to <code>Variables &amp; Secrets</code> and add a new secret

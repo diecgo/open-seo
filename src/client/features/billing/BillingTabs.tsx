@@ -22,7 +22,7 @@ export function BillingTabs({
 
   return (
     <Section
-      title={showInvoices ? "Invoices" : "Usage"}
+      title={showInvoices ? "Invoices" : "Uso"}
       actions={
         invoiceEmailsEnabled !== null ? (
           <Seg

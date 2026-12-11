@@ -35,13 +35,13 @@ const RANGES: { value: SearchPerformanceDateRange; label: string }[] = [
 const SERIES = [
   {
     key: "clicks",
-    label: "Clicks",
+    label: "Clics",
     color: "var(--o-dash-c1)",
     format: formatCount,
   },
   {
     key: "impressions",
-    label: "Impressions",
+    label: "Impresiones",
     color: "var(--o-dash-c2)",
     format: formatCount,
   },
@@ -95,7 +95,7 @@ export function SearchPanel({
         <>
           <Seg
             size="sm"
-            label="Date range"
+            label="Intervalo de fechas"
             value={dateRange}
             onChange={setDateRange}
             options={RANGES}
@@ -131,7 +131,7 @@ export function SearchPanel({
               aria-busy={reportQuery.isPlaceholderData || undefined}
             >
               <dl className="o-dash-stats">
-                <Stat label="Clicks" value={formatCount(report.totals.clicks)}>
+                <Stat label="Clics" value={formatCount(report.totals.clicks)}>
                   <Delta
                     change={percentChange(
                       report.totals.clicks,
@@ -141,7 +141,7 @@ export function SearchPanel({
                   />
                 </Stat>
                 <Stat
-                  label="Impressions"
+                  label="Impresiones"
                   value={formatCount(report.totals.impressions)}
                 >
                   <Delta
@@ -153,7 +153,7 @@ export function SearchPanel({
                   />
                 </Stat>
                 <Stat
-                  label="Click-through rate"
+                  label="CTR"
                   value={formatCtr(report.totals.ctr)}
                 >
                   <Delta
@@ -169,7 +169,7 @@ export function SearchPanel({
                   />
                 </Stat>
                 <Stat
-                  label="Average position"
+                  label="Posición media"
                   value={
                     report.totals.impressions > 0
                       ? formatPosition(report.totals.position)
@@ -193,7 +193,7 @@ export function SearchPanel({
                 </Stat>
               </dl>
               <div className="o-dash-chart-head">
-                <h3 className="o-sub-title">Daily</h3>
+                <h3 className="o-sub-title">Diaria</h3>
                 <Legend series={SERIES} />
               </div>
               {report.totals.impressions > 0 ? (
@@ -204,7 +204,7 @@ export function SearchPanel({
                 />
               ) : (
                 <div className="o-dash-chart-empty">
-                  No search data for this period yet.
+                  Aún no hay datos de búsqueda para este periodo.
                 </div>
               )}
             </div>
@@ -241,13 +241,13 @@ function NewQueries({
     <aside className="o-dash-side" aria-labelledby="new-queries-title">
       <div className="o-sub-head">
         <h3 className="o-sub-title o-dash-side-title" id="new-queries-title">
-          New this week
+          Nuevos esta semana
           {rows.length ? (
             <span className="o-count o-tnum">{fmtInt(rows.length)}</span>
           ) : null}
         </h3>
-        <InfoTip label="About new keywords">
-          <p>Searches where your website recently appeared on Google.</p>
+        <InfoTip label="Sobre las palabras clave nuevas">
+          <p>Búsquedas en las que tu sitio web ha aparecido hace poco en Google.</p>
           <p>
             We saw these in the latest week of Search Console data, but not in
             the previous four weeks.
@@ -278,8 +278,8 @@ function NewQueries({
           </span>
           <h3>
             {data?.value.hasSearchData
-              ? "No new keywords this week"
-              : "No search data yet"}
+              ? "No hay palabras clave nuevas esta semana"
+              : "Aún no hay datos de búsqueda"}
           </h3>
           {data?.value.hasSearchData ? null : (
             <p>Google hasn't reported searches for your website yet.</p>
@@ -288,9 +288,9 @@ function NewQueries({
       ) : (
         <>
           <div className="o-dash-list-head" aria-hidden>
-            <span>Keyword</span>
+            <span>Palabra clave</span>
             <span>Impr.</span>
-            <span>Clicks</span>
+            <span>Clics</span>
           </div>
           <ul className="o-dash-list">
             {rows.slice(0, 6).map((row) => (
@@ -313,7 +313,7 @@ function NewQueries({
           to="/p/$projectId"
           params={{ projectId }}
           search={{ tab: "keywords" }}
-          aria-label="View all new keywords"
+          aria-label="Ver todas las palabras clave nuevas"
         >
           {rows.length > 6
             ? `All ${fmtInt(rows.length)} new keywords`

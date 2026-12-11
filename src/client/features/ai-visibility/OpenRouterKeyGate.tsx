@@ -25,7 +25,7 @@ export function OpenRouterKeyGate({
     return (
       <QueryError
         error={access.error}
-        fallback="Could not check the OpenRouter API key."
+        fallback="No se pudo comprobar la clave de API de OpenRouter."
         onRetry={access.onRetry}
         isRetrying={access.isRetrying}
       />
@@ -37,7 +37,7 @@ export function OpenRouterKeyGate({
           <span className="o-ic o-warn">
             <KeyIcon aria-hidden />
           </span>
-          <h3 id="openrouter-key-title">Add an OpenRouter API key</h3>
+          <h3 id="openrouter-key-title">Añade una clave de API de OpenRouter</h3>
           <p>
             AI visibility uses OpenRouter to research your brand and suggest the
             prompts worth tracking, so you don&apos;t have to write them
@@ -49,9 +49,9 @@ export function OpenRouterKeyGate({
             <code>OPENROUTER_API_KEY</code>, restart OpenSEO, then confirm here.
             The{" "}
             <Link to="/help/openrouter-api-key">
-              OpenRouter API key setup guide
+              guía de configuración de la clave de API de OpenRouter
             </Link>{" "}
-            has the steps for each deployment.
+            explica los pasos para cada despliegue.
           </p>
           <div className="o-actions">
             <Btn

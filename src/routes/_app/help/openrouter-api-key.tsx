@@ -9,7 +9,7 @@ import { pageHead } from "@/client/lib/pageHead";
 const OPENROUTER_KEYS_URL = "https://openrouter.ai/settings/keys";
 
 export const Route = createFileRoute("/_app/help/openrouter-api-key")({
-  head: () => pageHead("OpenRouter API key"),
+  head: () => pageHead("Clave API de OpenRouter"),
   component: OpenrouterApiKeyHelpPage,
 });
 
@@ -37,19 +37,19 @@ function OpenrouterApiKeyHelpPage() {
         target="_blank"
         rel="noreferrer"
       >
-        OpenRouter API Keys
+        Claves API de OpenRouter
       </a>{" "}
       and click "Create API Key".
     </li>
   );
   return (
     <SecretHelpPage
-      title="Set up your OpenRouter API key"
+      title="Configura tu clave API de OpenRouter"
       intro={
         <>
           OpenSEO needs the <code>OPENROUTER_API_KEY</code> secret before AI
           features like Sam, the in-app SEO agent, can run. It is optional —
-          everything else in OpenSEO works without it.
+          opcional: todo lo demás de OpenSEO funciona sin él.
         </>
       }
       everyAppIntro="Sam, prompt suggestions and website research run on OpenRouter. On Every App the gateway holds the key once, for every app."
@@ -71,7 +71,7 @@ function OpenrouterApiKeyHelpPage() {
               </li>
             </ul>
           </li>
-          <li>Restart OpenSEO.</li>
+          <li>Reinicia OpenSEO.</li>
         </>
       }
       everyAppSteps={
@@ -79,15 +79,15 @@ function OpenrouterApiKeyHelpPage() {
           {accountStep}
           {keyStep}
           <li>
-            An owner or admin runs this from the Every App checkout and pastes
-            the key:
+            Un propietario o administrador ejecuta esto desde la copia de Every
+            App y pega la clave:
             <CommandBlock command="pnpm everyapp secret set OPENROUTER_API_KEY" />
           </li>
-          <li>Reload OpenSEO.</li>
+          <li>Recarga OpenSEO.</li>
         </>
       }
-      dashboardPasteStep="Paste your OpenRouter API key and save."
-      terminalPromptHint="Paste your OpenRouter API key when prompted."
+      dashboardPasteStep="Pega tu clave API de OpenRouter y guarda."
+      terminalPromptHint="Pega tu clave API de OpenRouter cuando te la pida."
     />
   );
 }

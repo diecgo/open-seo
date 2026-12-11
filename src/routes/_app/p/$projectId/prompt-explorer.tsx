@@ -16,7 +16,7 @@ import { PageHead } from "@/client/components/optic";
 import { GateHeadProvider } from "@/client/features/projects/GateFrame";
 
 export const Route = createFileRoute("/_app/p/$projectId/prompt-explorer")({
-  head: () => pageHead("Prompt Explorer"),
+  head: () => pageHead("Explorador de prompts"),
   validateSearch: promptExplorerSearchSchema,
   // Start the setup gate's read on link intent, as AI visibility does.
   loader: ({ params }) => {
@@ -56,7 +56,7 @@ function PromptExplorerRoute() {
       <GateHeadProvider
         value={
           <PageHead
-            title="Prompt Explorer"
+            title="Explorador de prompts"
             description="Ask a prompt the way your customers would, and see what each AI model answers and cites."
           />
         }

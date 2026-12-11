@@ -54,12 +54,12 @@ function useSerpLocationSearch(countryCode: string) {
   const results = searching || !trimmed ? [] : (searchQuery.data ?? []);
 
   const emptyMessage = !trimmed
-    ? "Type a city, county, or region"
+    ? "Escribe una ciudad, provincia o región"
     : searching
-      ? "Searching..."
+      ? "Buscando..."
       : searchQuery.isError
-        ? "Unable to load locations"
-        : `No locations found for "${trimmed}"`;
+        ? "No se han podido cargar las ubicaciones"
+        : `No hay ubicaciones para "${trimmed}"`;
 
   return { setQuery, searching, results, emptyMessage };
 }
@@ -143,12 +143,12 @@ export function SerpLocationChip({
         <ComboboxContent className="w-80">
           <ComboboxInput
             showTrigger={false}
-            placeholder="Search"
-            aria-label={`Search ${label.toLowerCase()}`}
+            placeholder="Buscar"
+            aria-label={`Buscar ${label.toLowerCase()}`}
           >
             <InputGroupAddon>
               {searching ? (
-                <Spinner label="Loading" />
+                <Spinner label="Cargando" />
               ) : (
                 <MagnifyingGlassIcon />
               )}
@@ -161,7 +161,7 @@ export function SerpLocationChip({
       {value
         ? renderClear({
             onClick: () => onChange(undefined),
-            label: `Clear ${label.toLowerCase()}`,
+            label: `Borrar ${label.toLowerCase()}`,
           })
         : null}
     </div>

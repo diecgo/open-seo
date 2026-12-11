@@ -35,7 +35,7 @@ function columns(
   return [
     {
       id: "key",
-      header: dimension === "query" ? "Query" : "Page",
+      header: dimension === "query" ? "Consulta" : "Página",
       width: "minmax(120px, 1fr)",
       cell: (row) => (
         <span className="sp-key" title={row.key}>
@@ -47,7 +47,7 @@ function columns(
       ? [
           {
             id: "position",
-            header: "Position",
+            header: "Posición",
             width: "112px",
             align: "end" as const,
             hideBelow: 420,
@@ -60,14 +60,14 @@ function columns(
       : []),
     {
       id: "clicks",
-      header: "Clicks",
+      header: "Clics",
       width: "68px",
       align: "end",
       cell: (row) => formatCount(row.clicks),
     },
     {
       id: "change",
-      header: "Change",
+      header: "Cambio",
       width: "72px",
       align: "end",
       cell: (row) => <ClickChange change={row.clicks - row.prevClicks} />,
@@ -120,7 +120,7 @@ export function WhatMoved({
         ) : (
           <TrendDownIcon aria-hidden />
         )}
-        {kind === "gained" ? "Gained clicks" : "Lost clicks"}
+        {kind === "gained" ? "Clics ganados" : "Clics perdidos"}
       </h3>
       {rows === null ? (
         <div className="o-tbl o-skeleton" aria-hidden>
@@ -175,8 +175,8 @@ export function WhatMoved({
             value={picked}
             onChange={setPicked}
             options={[
-              { value: "query", label: "Queries" },
-              { value: "page", label: "Pages" },
+              { value: "query", label: "Consultas" },
+              { value: "page", label: "Páginas" },
             ]}
           />
         ) : null}
@@ -198,7 +198,7 @@ export function WhatMoved({
             ) : (
               <ArrowClockwiseIcon aria-hidden />
             )}
-            Try again
+            Reintentar
           </button>
         </div>
       ) : query.data && !query.data.connected ? null : (

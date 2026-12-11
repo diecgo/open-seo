@@ -16,7 +16,7 @@ import { wordmarkPreloadLinks } from "@/client/components/Wordmark";
 import { pageHead } from "@/client/lib/pageHead";
 
 const forgotPasswordSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address."),
+  email: z.string().trim().email("Introduce un email válido."),
 });
 
 export const Route = createFileRoute("/forgot-password")({

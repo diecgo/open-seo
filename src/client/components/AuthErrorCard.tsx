@@ -39,7 +39,7 @@ export function AuthErrorCard({
 
   const message = getStandardErrorMessage(
     error,
-    "Something went wrong. Please try again.",
+    "Algo ha fallado. Vuelve a intentarlo.",
   );
   return (
     <div className="flex h-full min-w-0 flex-1 items-center justify-center p-4">
@@ -63,14 +63,14 @@ function AuthConfigErrorCard({ message, onRetry }: CardProps) {
       title={
         <>
           <ShieldWarningIcon aria-hidden />
-          Authentication setup required
+          Falta configurar la autenticación
         </>
       }
       actionsAlign="end"
       actions={
         <>
           <Btn variant="quiet" onClick={onRetry}>
-            Try Again
+            Reintentar
           </Btn>
           <a
             href={CLOUDFLARE_SETUP_GUIDE_URL}
@@ -78,7 +78,7 @@ function AuthConfigErrorCard({ message, onRetry }: CardProps) {
             rel="noreferrer"
             className={btnClass("primary")}
           >
-            Open Setup Guide
+            Abrir la guía de configuración
           </a>
         </>
       }
@@ -94,7 +94,7 @@ function AuthConfigErrorCard({ message, onRetry }: CardProps) {
       ) : null}
       {clientAuthMode === "everyapp" ? (
         <p>
-          OpenSEO runs behind an Every App gateway, which signs people in.
+          OpenSEO funciona detrás de un gateway de Every App, que es el que
           Install it with <code>pnpm everyapp install</code> so it gets the
           gateway&apos;s identity keys, and open it through the gateway.
         </p>
@@ -132,18 +132,18 @@ function UnauthenticatedErrorCard({ message, onRetry }: CardProps) {
 
   return (
     <StatusCard
-      title="Authentication required"
+      title="Necesitas autenticarte"
       actionsAlign="end"
       actions={
         <Btn variant="primary" onClick={onRetry}>
-          Try Again
+          Reintentar
         </Btn>
       }
     >
       <p>{message}</p>
       <p>
-        This deployment uses external authentication. Refresh your access
-        session, then try again.
+        Esta instalación usa autenticación externa. Renueva tu sesión de
+        acceso y vuelve a intentarlo.
       </p>
     </StatusCard>
   );

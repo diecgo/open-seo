@@ -130,8 +130,8 @@ export function IssuesView({
 
 type Grouping = "issue" | "page";
 const GROUPINGS: { value: Grouping; label: string }[] = [
-  { value: "issue", label: "Issue" },
-  { value: "page", label: "Page" },
+  { value: "issue", label: "Problema" },
+  { value: "page", label: "Página" },
 ];
 
 /**
@@ -185,7 +185,7 @@ function PageCount({
   issueCount: number;
 }) {
   const { pages } = usePagesWithIssues(auditRef, issueCount);
-  if (!pages) return <span className="o-list-count">Pages</span>;
+  if (!pages) return <span className="o-list-count">Páginas</span>;
   return (
     <span className="o-list-count o-tnum">
       {fmtInt(pages.length)} {pages.length === 1 ? "page" : "pages"} with issues
@@ -332,7 +332,7 @@ function PageList({
             onClick={() => void query.refetch()}
           >
             <ArrowClockwiseIcon aria-hidden />
-            Try again
+            Reintentar
           </button>
         }
       >

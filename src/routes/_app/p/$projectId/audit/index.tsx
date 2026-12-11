@@ -12,7 +12,7 @@ const searchSchema = auditSearchSchema.extend({
 });
 
 export const Route = createFileRoute("/_app/p/$projectId/audit/")({
-  head: () => pageHead("Site Audit"),
+  head: () => pageHead("Auditoría del sitio"),
   validateSearch: searchSchema,
   component: SiteAuditPage,
 });

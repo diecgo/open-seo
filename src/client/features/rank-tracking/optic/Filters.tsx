@@ -64,13 +64,13 @@ function groupSummary(
     case "exclude":
       return ["Excludes", v.exclude];
     case "desktop":
-      return ["Desktop", positionText(v.minDesktopPos, v.maxDesktopPos)];
+      return ["Escritorio", positionText(v.minDesktopPos, v.maxDesktopPos)];
     case "mobile":
-      return ["Mobile", positionText(v.minMobilePos, v.maxMobilePos)];
+      return ["Móvil", positionText(v.minMobilePos, v.maxMobilePos)];
     case "volume":
-      return ["Volume", rangeText(v.minVolume, v.maxVolume, fmtCompact)];
+      return ["Volumen", rangeText(v.minVolume, v.maxVolume, fmtCompact)];
     case "kd":
-      return ["Difficulty", rangeText(v.minKd, v.maxKd, String)];
+      return ["Dificultad", rangeText(v.minKd, v.maxKd, String)];
     case "cpc":
       return [
         "CPC",
@@ -240,7 +240,7 @@ function FilterPanel({
 
         {devices.includes("desktop") ? (
           <PositionFilter
-            title={devices.length > 1 ? "Desktop position" : "Position"}
+            title={devices.length > 1 ? "Posición en escritorio" : "Posición"}
             positions={rows.map((row) => row.desktop.position)}
             checked={rows.filter((row) => row.desktop.checkedAt).length}
             depth={depth}
@@ -253,7 +253,7 @@ function FilterPanel({
         ) : null}
         {devices.includes("mobile") ? (
           <PositionFilter
-            title={devices.length > 1 ? "Mobile position" : "Position"}
+            title={devices.length > 1 ? "Posición en móvil" : "Posición"}
             positions={rows.map((row) => row.mobile.position)}
             checked={rows.filter((row) => row.mobile.checkedAt).length}
             depth={depth}
@@ -266,7 +266,7 @@ function FilterPanel({
         ) : null}
 
         <RangeFilter
-          title="Search volume"
+          title="Volumen"
           stops={VOLUME_STOPS}
           openEnded
           data={rows.map((row) => row.searchVolume)}
@@ -282,7 +282,7 @@ function FilterPanel({
           ]}
         />
         <RangeFilter
-          title="Keyword difficulty"
+          title="Dificultad"
           stops={KD_STOPS}
           data={rows.map((row) => row.keywordDifficulty)}
           min={values.minKd}
@@ -317,7 +317,7 @@ function FilterPanel({
           disabled={!hasAny}
           onClick={() => onChange(EMPTY_FILTERS)}
         >
-          Clear all
+          Borrar todo
         </button>
         <button
           type="button"

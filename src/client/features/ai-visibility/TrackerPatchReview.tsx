@@ -52,7 +52,7 @@ export function TrackerPatchReview({
   const needsEstimate = state.tracker?.enabled;
   return (
     <GlassDialog
-      title="Review tracking change"
+      title="Revisar cambio de seguimiento"
       busy={save.isPending}
       closeButton
       onClose={onClose}
@@ -89,7 +89,7 @@ export function TrackerPatchReview({
               pending={save.isPending}
               onClick={() => save.mutate()}
             >
-              Save change
+              Guardar cambio
             </Btn>
           </div>
         </>
@@ -122,9 +122,9 @@ export function PromptEditor({
   // The server compares trimmed wording, so whitespace alone is no rewording.
   const reworded = text.trim() !== prompt.text;
   return (
-    <GlassDialog title="Edit prompt" size="lg" closeButton onClose={onClose}>
+    <GlassDialog title="Editar prompt" size="lg" closeButton onClose={onClose}>
       <Field>
-        <FieldLabel htmlFor={textId}>Exact prompt</FieldLabel>
+        <FieldLabel htmlFor={textId}>Prompt exacto</FieldLabel>
         <Textarea
           id={textId}
           className="min-h-28"
@@ -153,7 +153,7 @@ export function PromptEditor({
             else onMove(patch);
           }}
         >
-          {reworded ? "Review change" : "Save"}
+          {reworded ? "Revisar cambio" : "Guardar"}
         </Btn>
       </div>
     </GlassDialog>

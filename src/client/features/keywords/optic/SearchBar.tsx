@@ -55,9 +55,9 @@ export function SearchBar({ controller, inputRef }: Props) {
                     placeholder={
                       isMobile
                         ? "A keyword, or a pattern like best * tools"
-                        : "Enter a keyword, or a pattern like best * for dogs"
+                        : "Introduce una palabra clave o un patrón como mejor * para perros"
                     }
-                    aria-label="Keywords"
+                    aria-label="Palabras clave"
                     aria-invalid={keywordError ? true : undefined}
                     aria-describedby={
                       keywordError ? "keyword-error" : undefined
@@ -181,7 +181,7 @@ function CityField({
         value={value}
         onChange={onChange}
         countryCode={countryCode}
-        label="City"
+        label="Ciudad"
         trigger={
           <button
             type="button"

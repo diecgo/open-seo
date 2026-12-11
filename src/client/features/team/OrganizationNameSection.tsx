@@ -78,7 +78,7 @@ function NameForm({
     <form.AppForm>
       <form.Form>
         <Section
-          title="Organization"
+          title="Organización"
           footer={
             <form.Subscribe
               selector={(state) => [state.isDefaultValue, state.isSubmitting]}
@@ -90,7 +90,7 @@ function NameForm({
                   disabled={isDefaultValue}
                   pending={isSubmitting}
                 >
-                  Save changes
+                  Guardar cambios
                 </Btn>
               )}
             </form.Subscribe>
@@ -102,7 +102,7 @@ function NameForm({
               return (
                 <Row
                   field
-                  label="Name"
+                  label="Nombre"
                   htmlFor={nameId}
                   error={error}
                   hintId={`${nameId}-hint`}

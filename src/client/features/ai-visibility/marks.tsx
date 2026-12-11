@@ -46,7 +46,7 @@ export function answerResultLabel(engine: AiEngine, result: AnswerResult) {
     case "cited":
       return "Cited, not mentioned";
     case "absent":
-      return "Not mentioned";
+      return "No mencionada";
     case "no-answer":
       return aiNoAnswerLabel(engine);
     case "failed":
@@ -79,8 +79,8 @@ export function ResultMark({ result }: { result: AnswerResult }) {
 export function ResultLegend() {
   const items: [AnswerResult, string][] = [
     ["mentioned-cited", "Mentioned and cited"],
-    ["mentioned", "Mentioned"],
-    ["absent", "Not mentioned"],
+    ["mentioned", "Mencionada"],
+    ["absent", "No mencionada"],
     ["no-answer", "No answer"],
   ];
   return (

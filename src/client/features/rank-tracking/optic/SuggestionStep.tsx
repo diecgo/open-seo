@@ -116,7 +116,7 @@ export function SuggestionStep({
       captureClientEvent("rank_tracking:keyword_suggestions_save", {
         outcome: "success",
       });
-      toast.success(`Added ${result.added} keywords for tracking`);
+      toast.success(`${result.added} palabras clave añadidas al seguimiento`);
       onDone(configId);
     },
   });
@@ -185,7 +185,7 @@ export function SuggestionStep({
   if (data.length === 0) {
     return (
       <StepMessage
-        title="No rankings found"
+        title="No se han encontrado posiciones"
         icon={<MagnifyingGlassMinusIcon aria-hidden />}
         action={
           <button
@@ -206,7 +206,7 @@ export function SuggestionStep({
   const columns: GridColumn<Suggestion>[] = [
     {
       id: "keyword",
-      header: "Keyword",
+      header: "Palabra clave",
       width: "minmax(200px, 1fr)",
       sortable: true,
       cell: (row) => (
@@ -219,7 +219,7 @@ export function SuggestionStep({
     },
     {
       id: "position",
-      header: "Position",
+      header: "Posición",
       width: "92px",
       align: "end",
       sortable: true,
@@ -228,7 +228,7 @@ export function SuggestionStep({
     },
     {
       id: "searchVolume",
-      header: "Volume",
+      header: "Volumen",
       width: "96px",
       align: "end",
       sortable: true,
@@ -242,7 +242,7 @@ export function SuggestionStep({
     },
     {
       id: "traffic",
-      header: "Traffic",
+      header: "Tráfico",
       width: "96px",
       align: "end",
       sortable: true,
@@ -259,7 +259,7 @@ export function SuggestionStep({
   return (
     <>
       <Head
-        title="Choose keywords to track"
+        title="Elige las palabras clave que seguir"
         description={`${domain} ranks for ${fmtInt(data.length)} ${data.length === 1 ? "keyword" : "keywords"}. The ${Math.min(PRE_SELECT_COUNT, data.length)} that bring the most traffic are picked.`}
       />
       <div
@@ -299,10 +299,10 @@ export function SuggestionStep({
         <p className="rt-hint rt-step-error" data-tone="bad" role="alert">
           {getStandardErrorMessage(
             addMutation.error,
-            "Couldn't save these keywords.",
+            "No se han podido guardar estas palabras clave.",
           )}{" "}
           <button type="button" className="rt-link" onClick={save}>
-            Try again
+            Reintentar
           </button>
         </p>
       ) : null}

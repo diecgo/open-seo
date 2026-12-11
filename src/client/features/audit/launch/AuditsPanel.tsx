@@ -65,7 +65,7 @@ export function AuditsPanel({
               ) : (
                 <ArrowClockwiseIcon aria-hidden />
               )}
-              Try again
+              Reintentar
             </button>
           }
         >
@@ -101,13 +101,13 @@ export function AuditsPanel({
     },
     {
       id: "status",
-      header: "Status",
+      header: "Estado",
       width: "120px",
       cell: (audit) => <AuditStatusLabel status={audit.status} />,
     },
     {
       id: "pages",
-      header: "Pages",
+      header: "Páginas",
       width: "112px",
       align: "end",
       hideBelow: 460,
@@ -131,7 +131,7 @@ export function AuditsPanel({
     },
     {
       id: "javascript",
-      header: "Render JavaScript",
+      header: "Renderizar JavaScript",
       help: "Whether the audit loaded pages in a browser to run their JavaScript",
       width: "148px",
       hideBelow: 720,
@@ -181,7 +181,7 @@ export function AuditsPanel({
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn"
               aria-label={`Delete the audit of ${extractHostname(audit.startUrl)}`}
-              title="Delete audit"
+              title="Eliminar auditoría"
               onClick={() => setDeleting(audit)}
             >
               <TrashIcon aria-hidden />
@@ -216,7 +216,7 @@ function DeleteDialog({
   return (
     <ConfirmAction
       title="Delete this audit?"
-      confirmLabel="Delete audit"
+      confirmLabel="Eliminar auditoría"
       onClose={onClose}
       onConfirm={() => onConfirm(audit)}
     >
@@ -281,5 +281,5 @@ function FirstAudit() {
 }
 
 function YesNo({ value }: { value: boolean }) {
-  return value ? "Yes" : <span className="o-muted-cell">No</span>;
+  return value ? "Sí" : <span className="o-muted-cell">No</span>;
 }

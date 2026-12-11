@@ -22,7 +22,7 @@ import { TrendLines } from "./TrendLines";
 const SERIES = [
   {
     key: "sessions",
-    label: "Sessions",
+    label: "Sesiones",
     color: "var(--o-dash-c1)",
     format: formatCount,
   },
@@ -95,14 +95,14 @@ export function Ga4Card({
         // period would otherwise draw a flat line in an empty box.
         <div className="o-dash-body">
           <div className="o-dash-chart-empty o-dash-fill">
-            No organic search traffic recorded in the last 28 days yet.
+            Aún no hay tráfico de búsqueda orgánica registrado en los últimos 28 días.
           </div>
         </div>
       ) : (
         <div className="o-dash-body">
           <dl className="o-dash-stats">
             <Stat
-              label="Sessions"
+              label="Sesiones"
               value={statValue(report.totals.sessions, formatCount)}
             >
               <Delta
@@ -114,7 +114,7 @@ export function Ga4Card({
               />
             </Stat>
             <Stat
-              label="Active users"
+              label="Usuarios activos"
               value={statValue(report.totals.activeUsers, formatCount)}
             >
               <Delta
@@ -126,7 +126,7 @@ export function Ga4Card({
               />
             </Stat>
             <Stat
-              label="Engagement rate"
+              label="Tasa de interacción"
               value={statValue(report.totals.engagementRate, formatCtr)}
             >
               <Delta
@@ -146,7 +146,7 @@ export function Ga4Card({
               />
             </Stat>
             <Stat
-              label="Key events"
+              label="Eventos clave"
               value={statValue(report.totals.keyEvents, formatCount)}
             >
               <Delta

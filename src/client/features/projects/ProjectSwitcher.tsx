@@ -137,12 +137,12 @@ export function ProjectSwitcher({
             name gets the whole row and wraps rather than being cut. Project
             settings lives in its menu. */}
         <ComboboxTrigger
-          aria-label="Switch project"
+          aria-label="Cambiar de proyecto"
           className="flex min-h-[50px] w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-sidebar-border bg-card py-1.5 pr-2.5 pl-[7px] text-left hover:bg-accent [&>svg]:shrink-0"
         >
           <span className="flex min-w-0 flex-col">
             <span className="line-clamp-3 text-sm font-medium [overflow-wrap:anywhere]">
-              {activeProject?.name ?? "Select project"}
+              {activeProject?.name ?? "Elegir proyecto"}
             </span>
             {activeProject?.domain ? (
               <span className="truncate text-xs text-muted-foreground">
@@ -155,13 +155,13 @@ export function ProjectSwitcher({
           {projects.length >= SEARCH_THRESHOLD ? (
             <ComboboxInput
               className="w-auto"
-              placeholder="Find project…"
-              aria-label="Filter projects"
+              placeholder="Buscar proyecto…"
+              aria-label="Filtrar proyectos"
               showTrigger={false}
             />
           ) : null}
           {projects.length > 0 ? (
-            <ComboboxEmpty>No projects match.</ComboboxEmpty>
+            <ComboboxEmpty>Ningún proyecto coincide.</ComboboxEmpty>
           ) : null}
           <ComboboxList className="max-h-[min(60vh,21rem)]">
             {(project: ProjectSummary) => (
@@ -198,7 +198,7 @@ export function ProjectSwitcher({
                     }}
                   >
                     <GearSixIcon aria-hidden />
-                    Project settings
+                    Ajustes del proyecto
                   </Link>
                 ) : null}
                 {canCreateProject ? (
@@ -211,7 +211,7 @@ export function ProjectSwitcher({
                       setCreating(true);
                     }}
                   >
-                    New project
+                    Nuevo proyecto
                   </Btn>
                 ) : null}
                 {canManageProjects ? (
@@ -224,7 +224,7 @@ export function ProjectSwitcher({
                     }}
                   >
                     <FoldersIcon aria-hidden />
-                    Manage projects
+                    Gestionar proyectos
                   </Link>
                 ) : null}
                 {canManageProjects ? (

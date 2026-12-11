@@ -32,11 +32,11 @@ function AuthenticatedShellLayout() {
     return (
       <AuthPageShell>
         <AuthPageCard
-          title="Not available"
-          helperText="This page isn't available right now."
+          title="No disponible"
+          helperText="Esta página no está disponible ahora mismo."
         >
           <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-            Back to OpenSEO
+            Volver a OpenSEO
           </Link>
         </AuthPageCard>
       </AuthPageShell>

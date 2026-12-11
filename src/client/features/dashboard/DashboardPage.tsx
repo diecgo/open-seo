@@ -38,9 +38,9 @@ import { Ghost } from "./parts";
 type Tab = z.infer<typeof dashboardSiteTabSchema>;
 
 const TABS: { value: Tab; label: string }[] = [
-  { value: "overview", label: "Overview" },
-  { value: "keywords", label: "Keywords" },
-  { value: "backlinks", label: "Backlinks" },
+  { value: "overview", label: "Resumen" },
+  { value: "keywords", label: "Palabras clave" },
+  { value: "backlinks", label: "Enlaces entrantes" },
 ];
 
 /**
@@ -94,7 +94,7 @@ export function DashboardPage({
                 disabled={activationQuery.isFetching}
                 onClick={() => void activationQuery.refetch()}
               >
-                Try again
+                Reintentar
               </button>
             }
           >
@@ -141,7 +141,7 @@ export function DashboardPage({
           className="o-btn o-btn-secondary o-sm"
         >
           <GearSixIcon aria-hidden />
-          Project settings
+          Ajustes del proyecto
         </Link>
       }
     >
@@ -182,7 +182,7 @@ export function DashboardPage({
           {/* One fixed order for every project, so connecting or scanning
               fills a panel in place. Only the open view mounts, so the paid
               backlink lists load only when their view opens. */}
-          <div className="o-dash-grid" role="tabpanel" aria-label="Overview">
+          <div className="o-dash-grid" role="tabpanel" aria-label="Resumen">
             <SearchPanel
               projectId={projectId}
               connected={gscConnected}
@@ -215,7 +215,7 @@ export function DashboardPage({
           </div>
         </>
       ) : tab === "keywords" ? (
-        <div role="tabpanel" aria-label="Keywords" className="o-dash-view">
+        <div role="tabpanel" aria-label="Palabras clave" className="o-dash-view">
           <DashboardKeywords
             key={`${projectId}:${activation.domain}`}
             projectId={projectId}
@@ -224,7 +224,7 @@ export function DashboardPage({
           />
         </div>
       ) : (
-        <div role="tabpanel" aria-label="Backlinks" className="o-dash-view">
+        <div role="tabpanel" aria-label="Enlaces entrantes" className="o-dash-view">
           {activation.domain ? (
             <DashboardBacklinks
               key={activation.domain}
@@ -235,14 +235,14 @@ export function DashboardPage({
             <section className="o-panel o-thick o-cast">
               <SectionMessage
                 icon={LinkIcon}
-                title="See who links to your website"
+                title="Descubre quién enlaza a tu sitio web"
                 actions={
                   <Link
                     to="/p/$projectId/settings"
                     params={{ projectId }}
                     className="o-btn o-btn-primary o-sm"
                   >
-                    Add your website
+                    Añade tu sitio web
                   </Link>
                 }
               >
@@ -275,7 +275,7 @@ function DashboardFrame({
   return (
     <div className="o-area-dashboard">
       <PageFrame
-        head={<PageHead title="Dashboard" actions={actions} />}
+        head={<PageHead title="Panel" actions={actions} />}
         band={<ViewTabs value={tab} onChange={onTabChange} />}
       >
         {children}
@@ -301,7 +301,7 @@ function ViewTabs({
     <div
       ref={box}
       role="tablist"
-      aria-label="Your website dashboard"
+      aria-label="Panel de tu sitio web"
       className="o-seg o-dash-tabs"
       onKeyDown={(event) => {
         const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
@@ -357,7 +357,7 @@ function RefreshError({
         disabled={retrying}
         onClick={onRetry}
       >
-        Try again
+        Reintentar
       </button>
     </div>
   );
@@ -376,7 +376,7 @@ export function DashboardSkeleton({ tab = "overview" }: { tab?: Tab }) {
   return (
     <div className="o-area-dashboard" aria-busy>
       <PageFrame
-        head={<PageHead title="Dashboard" />}
+        head={<PageHead title="Panel" />}
         band={<ViewTabs value={tab} />}
       >
         {/* The overview's fixed order: Get started, the two connection

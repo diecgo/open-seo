@@ -7,7 +7,7 @@ import type { RangeFilterDef, TextFilter } from "./DomainFilters";
 
 /* The filters each table offers, in sheet order. */
 
-const compact = new Intl.NumberFormat("en-US", {
+const compact = new Intl.NumberFormat("es-ES", {
   notation: "compact",
   maximumFractionDigits: 1,
 });
@@ -18,13 +18,13 @@ export const KEYWORD_TEXT_FILTERS: TextFilter<KeywordsFilterValues>[] = [
     key: "include",
     chip: "Includes",
     label: "Include terms",
-    placeholder: "audit, checker, template",
+    placeholder: "auditoría, comprobador, plantilla",
   },
   {
     key: "exclude",
     chip: "Excludes",
     label: "Exclude terms",
-    placeholder: "jobs, salary, course",
+    placeholder: "empleo, sueldo, curso",
     exclude: true,
   },
 ];
@@ -35,8 +35,8 @@ export const keywordRangeFilters = (
   money: Money,
 ): RangeFilterDef<KeywordsFilterValues>[] => [
   {
-    title: "Traffic",
-    chip: "Traffic",
+    title: "Tráfico",
+    chip: "Tráfico",
     min: "minTraffic",
     max: "maxTraffic",
     format: (n) => compact.format(n),
@@ -47,8 +47,8 @@ export const keywordRangeFilters = (
     ],
   },
   {
-    title: "Search volume",
-    chip: "Volume",
+    title: "Volumen",
+    chip: "Volumen",
     min: "minVol",
     max: "maxVol",
     format: (n) => compact.format(n),
@@ -60,8 +60,8 @@ export const keywordRangeFilters = (
     ],
   },
   {
-    title: "Rank",
-    chip: "Rank",
+    title: "Rango",
+    chip: "Rango",
     min: "minRank",
     max: "maxRank",
     format: (n) => String(n),
@@ -73,8 +73,8 @@ export const keywordRangeFilters = (
     ],
   },
   {
-    title: "Keyword difficulty",
-    chip: "Difficulty",
+    title: "Dificultad",
+    chip: "Dificultad",
     min: "minKd",
     max: "maxKd",
     format: (n) => String(n),
@@ -100,13 +100,13 @@ export const PAGE_TEXT_FILTERS: TextFilter<PagesFilterValues>[] = [
     key: "include",
     chip: "Includes",
     label: "Include page terms",
-    placeholder: "pricing, tools, guides",
+    placeholder: "precios, herramientas, guías",
   },
   {
     key: "exclude",
     chip: "Excludes",
     label: "Exclude page terms",
-    placeholder: "blog, tag, archive",
+    placeholder: "blog, etiqueta, archivo",
     exclude: true,
   },
 ];
@@ -114,8 +114,8 @@ export const PAGE_TEXT_FILTERS: TextFilter<PagesFilterValues>[] = [
 // Traffic, then Keywords: the order the filter tests count Min and Max in.
 export const PAGE_RANGE_FILTERS: RangeFilterDef<PagesFilterValues>[] = [
   {
-    title: "Traffic",
-    chip: "Traffic",
+    title: "Tráfico",
+    chip: "Tráfico",
     min: "minTraffic",
     max: "maxTraffic",
     format: (n) => compact.format(n),
@@ -126,8 +126,8 @@ export const PAGE_RANGE_FILTERS: RangeFilterDef<PagesFilterValues>[] = [
     ],
   },
   {
-    title: "Keywords",
-    chip: "Keywords",
+    title: "Palabras clave",
+    chip: "Palabras clave",
     min: "minVol",
     max: "maxVol",
     format: (n) => compact.format(n),

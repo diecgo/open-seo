@@ -69,7 +69,7 @@ export function PromptTrackingPage({
   if (failed)
     return (
       <PageFrame
-        head={<PageHead title="Prompt Tracking" description={DESCRIPTION} />}
+        head={<PageHead title="Seguimiento de prompts" description={DESCRIPTION} />}
       >
         <Panel>
           <AiLoadFailed
@@ -135,7 +135,7 @@ function PromptTrackingContent({
     setEditingPrompt(null);
     setChange(null);
     if (run) setSelectedRun(run);
-    toast.success(run ? "Run started" : "Prompt tracking saved");
+    toast.success(run ? "Ejecución iniciada" : "Prompt tracking saved");
   };
   const pauseSchedule = useMutation({
     mutationFn: () =>
@@ -145,7 +145,7 @@ function PromptTrackingContent({
     onSuccess: (result) => {
       saved(result.state);
       setManagingTracking(false);
-      toast.success("Tracking paused");
+      toast.success("Seguimiento en pausa");
     },
     onError: (error) => toast.error(getStandardErrorMessage(error)),
   });
@@ -207,7 +207,7 @@ function PromptTrackingContent({
       <PageFrame
         head={
           <PageHead
-            title="Prompt Tracking"
+            title="Seguimiento de prompts"
             description={
               state.configured ? (
                 <StatusLine run={liveRun} tracker={tracker} />
@@ -224,7 +224,7 @@ function PromptTrackingContent({
                     onClick={() => setEditorMode(TrackerEditorMode.Settings)}
                   >
                     <SlidersHorizontalIcon aria-hidden />
-                    Tracking settings
+                    Ajustes de seguimiento
                   </button>
                   <RunNowAction
                     run={liveRun}
@@ -243,7 +243,7 @@ function PromptTrackingContent({
           <Panel>
             <SectionMessage
               icon={ChatCenteredTextIcon}
-              title="Add the questions your customers ask AI"
+              title="Añade las preguntas que tus clientes hacen a la IA"
               actions={
                 <button
                   type="button"
@@ -251,7 +251,7 @@ function PromptTrackingContent({
                   onClick={() => setEditorMode(TrackerEditorMode.Prompts)}
                 >
                   <PlusIcon aria-hidden />
-                  Add prompts
+                  Añadir prompts
                 </button>
               }
             >
@@ -264,7 +264,7 @@ function PromptTrackingContent({
               <Panel>
                 <SectionMessage
                   icon={ChatCenteredTextIcon}
-                  title="No answers yet"
+                  title="Aún no hay respuestas"
                 >
                   Use Run now to ask {engineList(state)} your{" "}
                   {activePrompts.length}{" "}
@@ -370,10 +370,10 @@ function PromptTrackingContent({
             });
             toast.success(
               run
-                ? "Run started"
+                ? "Ejecución iniciada"
                 : tracker.enabled
-                  ? "Tracking schedule saved"
-                  : "Tracking scheduled",
+                  ? "Programación del seguimiento guardada"
+                  : "Seguimiento programado",
             );
           }}
         />

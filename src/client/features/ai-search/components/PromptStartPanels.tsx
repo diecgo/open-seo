@@ -80,7 +80,7 @@ export function PromptStartPanels({
             ) : (
               <ClockCounterClockwiseIcon aria-hidden />
             )}
-            {firstVisit ? "Try a prompt" : "Recent searches"}
+            {firstVisit ? "Try a prompt" : "Búsquedas recientes"}
           </h2>
         </div>
         {firstVisit ? (
@@ -174,7 +174,7 @@ export function PromptStartPanels({
               to="/p/$projectId/ai-visibility"
               params={{ projectId }}
             >
-              Prompt Tracking
+              Seguimiento de prompts
               <CaretRightIcon aria-hidden />
             </Link>
           </div>
@@ -199,7 +199,7 @@ export function PromptStartPanels({
                   onClick={() => void trackerQuery.refetch()}
                   disabled={trackerQuery.isFetching}
                 >
-                  Try again
+                  Reintentar
                 </button>
               </div>
             </div>

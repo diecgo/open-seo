@@ -48,16 +48,16 @@ export function useCrawlerAccessNeedsSetup(projectId: string) {
 }
 
 const signatureSchema = z.object({
-  host: z.string().trim().min(1, "Enter a domain."),
+  host: z.string().trim().min(1, "Introduce un dominio."),
   signatureInput: z
     .string()
     .trim()
-    .min(1, "Enter Signature-Input.")
+    .min(1, "Introduce Signature-Input.")
     .refine(
       (value) => !isCrawlerAccessExpired(parseSignatureExpiry(value)),
-      "This signature has already expired. Create a new one in Shopify admin.",
+      "Esta firma ya ha caducado. Crea una nueva en el admin de Shopify.",
     ),
-  signature: z.string().trim().min(1, "Enter Signature."),
+  signature: z.string().trim().min(1, "Introduce Signature."),
 });
 
 /**
@@ -107,8 +107,8 @@ export function CrawlerAccessForm({
             fields: {
               signatureInput:
                 problem.reason === "wrong_domain"
-                  ? `This signature was created for ${problem.signedHost}, not ${problem.host}. In Shopify admin, create a signature for ${problem.host}.`
-                  : `Shopify won't accept this signature for ${problem.host}. Check that you created it for ${problem.host} and copied both values in full.`,
+                  ? `Esta firma se creó para ${problem.signedHost}, no para ${problem.host}. En el admin de Shopify, crea una firma para ${problem.host}.`
+                  : `Shopify no acepta esta firma para ${problem.host}. Comprueba que la creaste para ${problem.host} y que copiaste los dos valores completos.`,
             },
           },
         });
@@ -132,7 +132,7 @@ export function CrawlerAccessForm({
         {!lockHost ? (
           <form.AppField name="host">
             {() => (
-              <SignatureField label="Domain" placeholder="store.example.com" />
+              <SignatureField label="Dominio" placeholder="store.example.com" />
             )}
           </form.AppField>
         ) : null}
@@ -151,7 +151,7 @@ export function CrawlerAccessForm({
               label="Signature"
               secret
               placeholder="sig1=:...:"
-              hint="Shopify also shows a Signature-Agent value. You don't need to paste it: OpenSEO sends it with every request."
+              hint="Shopify también muestra un valor Signature-Agent. No hace falta que lo pegues: OpenSEO lo envía en cada petición."
             />
           )}
         </form.AppField>
@@ -164,7 +164,7 @@ export function CrawlerAccessForm({
                 disabled={!projectId || isSubmitting}
               >
                 {isSubmitting ? <Spinner size="xs" /> : null}
-                Save signature
+                Guardar firma
               </button>
             </div>
           )}

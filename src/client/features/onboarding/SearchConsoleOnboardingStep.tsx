@@ -43,9 +43,9 @@ export function SearchConsoleOnboardingStep(props: NavigationProps) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="o-ob-title">Connect Google Search Console</h1>
+        <h1 className="o-ob-title">Conecta Google Search Console</h1>
         <p className="o-ob-lede">
-          See which Google searches bring people to your site.
+          Descubre qué búsquedas de Google traen gente a tu web.
         </p>
       </div>
 
@@ -56,7 +56,7 @@ export function SearchConsoleOnboardingStep(props: NavigationProps) {
           {projectsQuery.isError ? (
             <LoadError
               error={projectsQuery.error}
-              fallback="Couldn't load your project."
+              fallback="No se ha podido cargar tu proyecto."
               onRetry={() => void projectsQuery.refetch()}
               retrying={projectsQuery.isFetching}
             />
@@ -66,8 +66,8 @@ export function SearchConsoleOnboardingStep(props: NavigationProps) {
           <WizardFooter
             onBack={props.onBack}
             onSkip={props.onSkip}
-            skipLabel="Skip for now"
-            continueLabel="Save and continue"
+            skipLabel="Omitir por ahora"
+            continueLabel="Guardar y continuar"
           />
         </>
       )}
@@ -161,7 +161,7 @@ function GscConnect({
         <OnboardingWait />
       ) : connectionQuery.isError && !connection ? (
         <LoadError
-          fallback="Couldn't check your Google connection."
+          fallback="No se ha podido comprobar tu conexión con Google."
           onRetry={() => void connectionQuery.refetch()}
           retrying={connectionQuery.isFetching}
         />
@@ -189,9 +189,9 @@ function GscConnect({
                 <WizardFooter
                   onBack={onBack}
                   onSkip={onSkip}
-                  skipLabel="Skip for now"
+                  skipLabel="Omitir por ahora"
                   continueLabel={
-                    setSiteMutation.isPending ? "Saving…" : "Save and continue"
+                    setSiteMutation.isPending ? "Guardando…" : "Guardar y continuar"
                   }
                   continueAction={save ? undefined : null}
                   continueDisabled={save?.disabled}
@@ -212,7 +212,7 @@ function GscConnect({
               pending={linking}
               icon={<GoogleGlyph />}
             >
-              {linking ? "Opening Google…" : "Connect with Google"}
+              {linking ? "Abriendo Google…" : "Conectar con Google"}
             </Btn>
           )}
         </div>
@@ -221,7 +221,7 @@ function GscConnect({
         <WizardFooter
           onBack={onBack}
           onSkip={connected ? undefined : onSkip}
-          skipLabel="Skip for now"
+          skipLabel="Omitir por ahora"
           onContinue={onNext}
           // Until it's connected, the step's own button is the way forward.
           continueAction={connected ? undefined : null}

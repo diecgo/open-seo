@@ -30,8 +30,8 @@ type PromptRow = Pick<AuditIssueRow, "pageUrl" | "issueType" | "detailsJson">;
 type PromptIssue = { group: IssueGroup; rows: PromptRow[] };
 
 const SEVERITY_NAME: Record<IssueSeverity, string> = {
-  critical: "Critical",
-  warning: "Warning",
+  critical: "Crítico",
+  warning: "Aviso",
   info: "Notice",
 };
 
@@ -42,7 +42,7 @@ export const isCrawlStop = (issueType: string) =>
   CRAWL_STOPS.includes(issueType);
 
 const count = (n: number, one: string, many = `${one}s`) =>
-  `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+  `${n.toLocaleString("es-ES")} ${n === 1 ? one : many}`;
 
 function pageLines(rows: PromptRow[], total: number, audit: PromptAudit) {
   const lines = rows.flatMap((row) => {
@@ -75,12 +75,12 @@ export function issuePrompt(
     "",
     `Issue: ${group.title}`,
     `Severity: ${SEVERITY_NAME[group.severity].toLowerCase()} (the audit rates issues critical, warning or notice)`,
-    `Affected: ${group.count.toLocaleString("en-US")} of the ${count(audit.pageCount, "page")} crawled`,
+    `Affected: ${group.count.toLocaleString("es-ES")} of the ${count(audit.pageCount, "page")} crawled`,
     "",
     "What it means:",
     group.explanation,
     "",
-    "How to fix:",
+    "Cómo solucionarlo:",
     group.howToFix,
     "",
     "Affected pages:",
@@ -134,7 +134,7 @@ export function auditPrompt(
     "Recommend a starting set based on the counts below, then wait for my answer.",
     "",
     `What the audit found on the ${count(audit.pageCount, "page")} it crawled:`,
-    severityLine("critical", "Critical"),
+    severityLine("critical", "Crítico"),
     severityLine("warning", "Warnings"),
     severityLine("info", "Notices"),
     ...crawlNotes,

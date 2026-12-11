@@ -24,7 +24,7 @@ import { switchOrganization } from "@/serverFunctions/organization";
 import { pageHead } from "@/client/lib/pageHead";
 
 export const Route = createFileRoute("/_authenticated/oauth-consent")({
-  head: () => pageHead("Authorize MCP access"),
+  head: () => pageHead("Autorizar acceso MCP"),
   // Reads the authorize params from window.location, which only the browser
   // has.
   ssr: false,
@@ -32,8 +32,8 @@ export const Route = createFileRoute("/_authenticated/oauth-consent")({
 });
 
 const PERMISSIONS = [
-  "Read your projects, keywords, and audits",
-  "Run tools and save results",
+  "Leer tus proyectos, palabras clave y auditorías",
+  "Ejecutar herramientas y guardar resultados",
 ];
 
 // Where the approval is sent. Only https is left out, so an app link or a
@@ -59,8 +59,8 @@ function OAuthConsentPage() {
     <div className="flex w-full max-w-md flex-col items-center">
       <QueryState
         query={requestQuery}
-        errorFallback="We couldn't load this request."
-        loading={<Spinner label="Loading" />}
+        errorFallback="No hemos podido cargar esta solicitud."
+        loading={<Spinner label="Cargando" />}
       >
         {(request) => <ConsentRequest query={query} request={request} />}
       </QueryState>
@@ -123,7 +123,7 @@ function ConsentRequest({
       } = await response.json();
 
       if (!response.ok) {
-        setError(data.error ?? "Unable to complete authorization.");
+        setError(data.error ?? "No se ha podido completar la autorización.");
       } else if (data.redirectTo) {
         window.location.assign(data.redirectTo);
         // An app link like claude:// hands off to the desktop app and leaves
@@ -134,14 +134,14 @@ function ConsentRequest({
         setError("Authorization response did not include a redirect URL.");
       }
     } catch {
-      setError("We couldn't reach OpenSEO. Please try again.");
+      setError("No hemos podido conectar con OpenSEO. Inténtalo de nuevo.");
     }
     setPendingAction(null);
   }
 
   return (
     <AuthPageCard
-      title={`Allow ${request.clientName ?? "this app"} to access your OpenSEO account?`}
+      title={`¿Permitir que ${request.clientName ?? "esta app"} acceda a tu cuenta de OpenSEO?`}
     >
       <div className="flex items-center gap-3">
         <div className="o-auth-avatar">
@@ -158,13 +158,13 @@ function ConsentRequest({
           disabled={pendingAction !== null}
           onClick={() => signOutAndRedirect()}
         >
-          Switch account
+          Cambiar de cuenta
         </button>
       </div>
 
       <dl className="o-auth-facts space-y-3">
         <div className="flex items-center justify-between gap-4">
-          <dt className="o-auth-text shrink-0">Redirects to</dt>
+          <dt className="o-auth-text shrink-0">Redirige a</dt>
           <dd className="truncate font-medium" title={request.redirectUri}>
             {redirectTarget(request.redirectUri)}
           </dd>
@@ -174,7 +174,7 @@ function ConsentRequest({
             menu switcher and the Settings organization columns. */}
         {organizations.length > 1 ? (
           <div className="flex items-center justify-between gap-4">
-            <dt className="o-auth-text shrink-0">Workspace</dt>
+            <dt className="o-auth-text shrink-0">Espacio de trabajo</dt>
             <dd className="min-w-0">
               <Select
                 items={organizations.map((organization) => ({
@@ -194,7 +194,7 @@ function ConsentRequest({
               >
                 <SelectTrigger
                   size="sm"
-                  aria-label="Workspace"
+                  aria-label="Espacio de trabajo"
                   className="max-w-full font-medium"
                 >
                   <SelectValue />
@@ -233,7 +233,7 @@ function ConsentRequest({
             href={appRedirectUrl}
             className={cn(btnClass("primary", "lg"), "w-full")}
           >
-            Open app
+            Abrir app
           </a>
         </div>
       ) : (

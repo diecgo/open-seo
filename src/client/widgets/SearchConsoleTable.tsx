@@ -34,17 +34,17 @@ export function SearchConsoleTable({
   const queryIndex = dimensions.indexOf("query");
   const showSelection = selectable && queryIndex >= 0;
   const pageIndex = dimensions.indexOf("page");
-  const number = new Intl.NumberFormat("en-US");
+  const number = new Intl.NumberFormat("es-ES");
   return (
     <Table>
       <TableHeader>
         <TableRow>
           {showSelection && <TableHead className="w-8" />}
           <TableHead>{dimensions.join(" / ") || "Result"}</TableHead>
-          <TableHead className="text-right">Impressions</TableHead>
-          <TableHead className="text-right">Clicks</TableHead>
+          <TableHead className="text-right">Impresiones</TableHead>
+          <TableHead className="text-right">Clics</TableHead>
           <TableHead className="text-right">CTR</TableHead>
-          <TableHead className="text-right">Position</TableHead>
+          <TableHead className="text-right">Posición</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

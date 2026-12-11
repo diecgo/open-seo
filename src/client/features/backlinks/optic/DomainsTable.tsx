@@ -29,7 +29,7 @@ export function DomainsTable({
   const columns: GridColumn<ReferringDomainRow>[] = [
     {
       id: "domain",
-      header: "Domain",
+      header: "Dominio",
       width: "minmax(140px, 2fr)",
       sortable: true,
       cell: (row) =>
@@ -46,7 +46,7 @@ export function DomainsTable({
     },
     {
       id: "backlinks",
-      header: "Backlinks",
+      header: "Enlaces entrantes",
       width: "108px",
       align: "end",
       sortable: true,
@@ -83,7 +83,7 @@ export function DomainsTable({
     },
     {
       id: "firstSeen",
-      header: "First seen",
+      header: "Visto por primera vez",
       help: "When the crawler first found a link from this site",
       width: "104px",
       align: "end",
@@ -115,7 +115,7 @@ export function DomainsTable({
   return (
     <DataGrid
       actionsWidth="72px"
-      label="Referring domains"
+      label="Dominios de referencia"
       columns={columns}
       rows={rows}
       getRowId={(row) => row.domain ?? ""}

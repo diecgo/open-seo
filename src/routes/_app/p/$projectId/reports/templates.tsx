@@ -12,7 +12,7 @@ import { pageHead } from "@/client/lib/pageHead";
 const templatesSearchSchema = z.object({ t: z.string().optional() });
 
 export const Route = createFileRoute("/_app/p/$projectId/reports/templates")({
-  head: () => pageHead("Report templates"),
+  head: () => pageHead("Plantillas de informe"),
   validateSearch: templatesSearchSchema,
   component: ReportTemplatesRoute,
 });

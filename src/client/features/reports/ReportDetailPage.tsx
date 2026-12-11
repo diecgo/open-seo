@@ -142,7 +142,7 @@ export function ReportDetailPage({
     return (
       <Frame
         projectId={projectId}
-        title={notFound ? "Report not found" : "Report"}
+        title={notFound ? "Informe no encontrado" : "Report"}
       >
         <Panel>
           {/* A deleted report and another project's report are the same
@@ -168,7 +168,7 @@ export function ReportDetailPage({
             <SectionMessage
               icon={WarningIcon}
               tone="bad"
-              title="Couldn't load the report"
+              title="No se ha podido cargar el informe"
               actions={
                 <RetryButton
                   pending={reportQuery.isFetching}
@@ -244,7 +244,7 @@ export function ReportDetailPage({
           <DropdownMenu>
             <DropdownMenuTrigger
               className="o-btn o-btn-quiet o-icon-btn"
-              aria-label="Report actions"
+              aria-label="Acciones del informe"
             >
               <DotsThreeIcon aria-hidden />
             </DropdownMenuTrigger>
@@ -254,7 +254,7 @@ export function ReportDetailPage({
                 onClick={() => setShowDelete(true)}
               >
                 <TrashIcon />
-                Delete report
+                Eliminar informe
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -271,7 +271,7 @@ export function ReportDetailPage({
           <button
             type="button"
             className="o-btn o-btn-quiet o-sm o-icon-btn"
-            aria-label="Full screen"
+            aria-label="Pantalla completa"
             title="Full screen (F)"
             onClick={() => onFullChange(true)}
           >
@@ -372,7 +372,7 @@ function ReportMeta({
   return (
     <dl className="o-rd-meta">
       <div>
-        <dt className="o-sr">Type</dt>
+        <dt className="o-sr">Tipo</dt>
         <dd className="o-rp-kind">
           {kind?.template ? <LayoutIcon aria-hidden /> : null}
           {kind?.label ?? "No type"}
@@ -383,7 +383,7 @@ function ReportMeta({
         <dd>{formatCreatedBy(report)}</dd>
       </div>
       <div>
-        <dt className="o-sr">Updated</dt>
+        <dt className="o-sr">Actualizada</dt>
         <dd>
           <time dateTime={report.updatedAt} title={fullDate(report.updatedAt)}>
             Updated {formatRelativeTime(report.updatedAt)}
@@ -397,12 +397,12 @@ function ReportMeta({
             {onShare ? (
               <button type="button" className="o-rp-public" onClick={onShare}>
                 <GlobeIcon aria-hidden />
-                Public link
+                Enlace público
               </button>
             ) : (
               <span className="o-rp-public">
                 <GlobeIcon aria-hidden />
-                Public link
+                Enlace público
               </span>
             )}
           </dd>

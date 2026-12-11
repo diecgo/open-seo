@@ -73,7 +73,7 @@ describe("buildBacklinksTabExport", () => {
       },
     });
 
-    expect(content).toContain('"Domain","Source URL","Target URL"');
+    expect(content).toContain('"Dominio","Source URL","Target URL"');
     expect(content).toContain('"example.org"');
     expect(content).toContain('"noopener, noreferrer"');
   });
@@ -88,7 +88,7 @@ describe("buildBacklinksTabExport", () => {
       },
     });
 
-    expect(content).toContain('"Domain","Backlinks","Referring Pages"');
+    expect(content).toContain('"Dominio","Enlaces entrantes","Páginas de referencia"');
     expect(content).toContain('"source.com"');
   });
 
@@ -111,7 +111,7 @@ describe("buildBacklinksTabExport", () => {
     });
 
     expect(content).toContain(
-      '"Page","Backlinks","Referring Domains","Rank","Broken Backlinks"',
+      '"Página","Enlaces entrantes","Dominios de referencia","Rango","Enlaces entrantes rotos"',
     );
     expect(content).toContain('"https://docs.example.com/start"');
   });

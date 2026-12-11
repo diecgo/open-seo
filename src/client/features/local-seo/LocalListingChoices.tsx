@@ -28,7 +28,7 @@ export function LocalListingChoices({
   return (
     <RadioGroup
       ref={list}
-      aria-label="Google Maps listings"
+      aria-label="Fichas de Google Maps"
       value={selected}
       onValueChange={(value) => onSelectedChange(Number(value))}
       className="o-ls-listings"
@@ -45,7 +45,7 @@ export function LocalListingChoices({
           </span>
           <span className="o-ls-listing-main">
             <b>{listing.business.title}</b>
-            <small>{listing.business.address ?? "No public address"}</small>
+            <small>{listing.business.address ?? "Sin dirección pública"}</small>
             {listing.rating != null || listing.category ? (
               <small className="o-ls-listing-meta">
                 {listing.rating != null ? (

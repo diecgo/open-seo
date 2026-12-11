@@ -66,7 +66,7 @@ type ExportTable = { headers: string[]; rows: (string | number | null)[][] };
 
 export function keywordsToTable(rows: KeywordRow[], money: Money): ExportTable {
   return {
-    headers: ["Keyword", "Rank", "Volume", "Traffic", "CPC", "URL", "Score"],
+    headers: ["Palabra clave", "Rango", "Volumen", "Tráfico", "CPC", "URL", "Dificultad"],
     rows: rows.map((row) => [
       row.keyword,
       row.position,
@@ -81,7 +81,7 @@ export function keywordsToTable(rows: KeywordRow[], money: Money): ExportTable {
 
 export function pagesToTable(rows: PageRow[]): ExportTable {
   return {
-    headers: ["Page", "Organic Traffic", "Keywords"],
+    headers: ["Página", "Tráfico orgánico", "Palabras clave"],
     rows: rows.map((row) => [row.page, row.organicTraffic, row.keywords]),
   };
 }

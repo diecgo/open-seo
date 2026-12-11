@@ -86,7 +86,7 @@ export function LighthouseIssuesSummary({
             ) : (
               <MonitorIcon aria-hidden />
             )}
-            {strategy === "mobile" ? "Mobile" : "Desktop"}
+            {strategy === "mobile" ? "Móvil" : "Escritorio"}
           </span>
           <span className="o-tnum">Checked {formatStartedAt(scannedAt)}</span>
         </div>
@@ -107,8 +107,8 @@ export function LighthouseIssuesSummary({
         <div className="o-lh-body">
           {scores ? (
             <div className="o-rings">
-              <ScoreRing label="Performance" score={scores.performance} />
-              <ScoreRing label="Accessibility" score={scores.accessibility} />
+              <ScoreRing label="Rendimiento" score={scores.performance} />
+              <ScoreRing label="Accesibilidad" score={scores.accessibility} />
               <ScoreRing
                 label="Best practices"
                 score={scores["best-practices"]}

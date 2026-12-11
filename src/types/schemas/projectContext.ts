@@ -21,10 +21,10 @@ export const PROJECT_CONTEXT_SECTION_LABELS: Record<
   ProjectContextSectionKey,
   string
 > = {
-  business_overview: "Business overview",
-  current_goal: "Current goal",
-  positioning: "Positioning",
-  writing_preferences: "Writing preferences",
+  business_overview: "Resumen del negocio",
+  current_goal: "Objetivo actual",
+  positioning: "Posicionamiento",
+  writing_preferences: "Preferencias de redacción",
 };
 
 /** Cap on every prose section, enforced by the service and hinted in the UI. */
@@ -117,7 +117,7 @@ const projectContextUpdateSchema = z.union([
         .min(1)
         .max(PROSE_MAX_CHARS)
         .describe(
-          `What was researched and the verdict, in ${RESEARCH_LOG_SUMMARY_MAX_CHARS.toLocaleString("en-US")} characters at most; a longer summary is shortened to that.`,
+          `What was researched and the verdict, in ${RESEARCH_LOG_SUMMARY_MAX_CHARS.toLocaleString("es-ES")} characters at most; a longer summary is shortened to that.`,
         ),
     }),
   }),

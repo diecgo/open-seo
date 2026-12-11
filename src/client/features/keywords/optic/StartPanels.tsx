@@ -25,8 +25,8 @@ import { normalizeKeyword } from "@/shared/keyword-text";
 
 // Most suggestions are the site's own topics, so only Search Console's are named.
 const REASON_NOTES: Record<KeywordSuggestionReason, string | null> = {
-  [KeywordSuggestionReason.CloseToTopThree]: "Close to top 3",
-  [KeywordSuggestionReason.CloseToPageOne]: "Close to page 1",
+  [KeywordSuggestionReason.CloseToTopThree]: "Cerca del top 3",
+  [KeywordSuggestionReason.CloseToPageOne]: "Cerca de la página 1",
   [KeywordSuggestionReason.FromYourSite]: null,
 };
 
@@ -85,7 +85,7 @@ export function StartPanels({
             ) : (
               <ClockCounterClockwiseIcon aria-hidden />
             )}
-            {firstVisit ? "Try a search" : "Recent searches"}
+            {firstVisit ? "Try a search" : "Búsquedas recientes"}
           </h2>
         </div>
         {firstVisit ? (
@@ -186,7 +186,7 @@ export function StartPanels({
                   onClick={() => void suggestionsQuery.refetch()}
                   disabled={suggestionsQuery.isFetching}
                 >
-                  Try again
+                  Reintentar
                 </button>
               </div>
             </div>
@@ -249,17 +249,17 @@ function GenerateSuggestions({ projectId }: { projectId: string }) {
       <span className="o-ic">
         <SparkleIcon aria-hidden />
       </span>
-      <h3>Get suggestions from your website</h3>
+      <h3>Obtén sugerencias a partir de tu web</h3>
       <p>
         {isHostedClientAuthMode()
-          ? "We read your site and suggest topics to research. Uses a small amount of credits."
-          : "We read your site and suggest topics to research."}
+          ? "Leemos tu web y te sugerimos temas para investigar. Consume unos pocos créditos."
+          : "Leemos tu web y te sugerimos temas para investigar."}
       </p>
       {generate.isError ? (
         <p className="mt-2 text-(--o-bad)" role="alert">
           {outOfCredits
             ? "You're out of credits."
-            : "We couldn't generate suggestions. Check that your website loads, then try again."}
+            : "No hemos podido generar sugerencias. Comprueba que tu web carga y vuelve a intentarlo."}
         </p>
       ) : null}
       <div className="o-actions">
@@ -273,7 +273,7 @@ function GenerateSuggestions({ projectId }: { projectId: string }) {
             onClick={() => generate.mutate()}
           >
             {generate.isPending ? <Spinner size="xs" /> : null}
-            Generate suggestions
+            Generar sugerencias
           </button>
         )}
       </div>

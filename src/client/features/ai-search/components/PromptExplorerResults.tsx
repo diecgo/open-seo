@@ -90,7 +90,7 @@ function Comparison({
               <span className="pe-model-id">{entry.modelName}</span>
             ) : null
           ) : entry.errorCode === "UNSUPPORTED_COUNTRY" ? (
-            <span className="pe-state">Skipped</span>
+            <span className="pe-state">Omitido</span>
           ) : (
             <span className="pe-state pe-bad">Didn't answer</span>
           )}
@@ -101,7 +101,7 @@ function Comparison({
       ? [
           {
             id: "brand",
-            header: "Brand mentioned",
+            header: "Marca mencionada",
             width: "minmax(100px, 200px)",
             help: `Whether the answer's text mentions ${brand}`,
             cell: (entry: PromptExplorerModelResult) =>
@@ -120,7 +120,7 @@ function Comparison({
       : []),
     {
       id: "web",
-      header: "Web search",
+      header: "Búsqueda web",
       width: "132px",
       hideBelow: 560,
       cell: (entry) =>
@@ -134,7 +134,7 @@ function Comparison({
     },
     {
       id: "sources",
-      header: "Sources",
+      header: "Fuentes",
       width: "80px",
       align: "end",
       cell: (entry) =>
@@ -155,7 +155,7 @@ function Comparison({
     >
       <PanelHead
         id="answers-title"
-        title="Answers"
+        title="Respuestas"
         count={result.results.length}
         actions={<span className="pe-when">Answered {answered}</span>}
       />

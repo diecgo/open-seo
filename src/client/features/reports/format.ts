@@ -31,7 +31,7 @@ export function reportKind(
   return null;
 }
 
-const dateTime = new Intl.DateTimeFormat("en-US", {
+const dateTime = new Intl.DateTimeFormat("es-ES", {
   dateStyle: "medium",
   timeStyle: "short",
 });

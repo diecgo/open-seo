@@ -42,20 +42,20 @@ function splitUrls(value: string) {
     .filter(Boolean);
 }
 
-const AGENT_PROMPT = "Submit the pages I just published to IndexNow.";
+const AGENT_PROMPT = "Envía a IndexNow las páginas que acabo de publicar.";
 
 type KeyFileHost = Awaited<
   ReturnType<typeof checkIndexNowKeyFiles>
 >["hosts"][number];
 
 const KEY_FILE_LABELS: Record<KeyFileHost["status"], string> = {
-  found: "Found",
-  missing: "Not found",
-  wrong_content: "Should contain only the key",
-  redirects: "Redirects. The file must load at this address itself",
-  moved: "Redirects to another address",
-  unreachable: "Couldn't reach this address",
-  unknown: "Couldn't check right now",
+  found: "Encontrado",
+  missing: "No encontrada",
+  wrong_content: "Solo debe contener la clave",
+  redirects: "Redirige. El archivo tiene que cargarse en esta misma dirección",
+  moved: "Redirige a otra dirección",
+  unreachable: "No se ha podido acceder a esta dirección",
+  unknown: "Ahora mismo no se puede comprobar",
 };
 
 // A host that forwards to another one or doesn't load has no pages to
@@ -63,7 +63,7 @@ const KEY_FILE_LABELS: Record<KeyFileHost["status"], string> = {
 const isUnused = (host: KeyFileHost) =>
   host.status === "moved" || host.status === "unreachable";
 
-const pluralUrls = (count: number) => `${count} URL${count === 1 ? "" : "s"}`;
+const pluralUrls = (count: number) => `${count} URL`;
 
 function downloadKeyFile(key: string) {
   const url = URL.createObjectURL(new Blob([key], { type: "text/plain" }));
@@ -119,15 +119,15 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
         .reduce((count, host) => count + host.urlCount, 0);
 
       for (const host of failed) {
-        toast.error("Couldn't submit to IndexNow", {
+        toast.error("No se ha podido enviar a IndexNow", {
           description: host.message,
           duration: 10_000,
         });
       }
-      if (sent > 0) toast.success(`Submitted ${pluralUrls(sent)}`);
+      if (sent > 0) toast.success(`${pluralUrls(sent)} enviadas`);
       if (result.skipped.length > 0) {
         toast.warning(
-          `Skipped ${pluralUrls(result.skipped.length)} not on ${setupQuery.data?.domain}`,
+          `${pluralUrls(result.skipped.length)} omitidas por no estar en ${setupQuery.data?.domain}`,
         );
       }
       if (failed.length > 0) {
@@ -145,14 +145,14 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
       <Section id="indexnow" title="IndexNow" description={description}>
         <LoadError
           error={setupQuery.error}
-          fallback="Couldn't load IndexNow."
+          fallback="No se ha podido cargar IndexNow."
           onRetry={() => void setupQuery.refetch()}
           retrying={setupQuery.isFetching}
         />
       </Section>
     );
   }
-  // The section and a ghost of the "Set up IndexNow" row hold its place while
+  // The section and a ghost of the "Configurar IndexNow" row hold its place while
   // it loads, so Crawler access below doesn't jump when it lands. That row is
   // the common case: a project that hasn't set up IndexNow yet.
   if (!setupQuery.data)
@@ -195,7 +195,7 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
         </Row>
       ) : !key ? (
         <Row
-          label="Set up IndexNow"
+          label="Configurar IndexNow"
           description={`Creates a key that proves you own ${domain}.`}
         >
           <Btn
@@ -203,7 +203,7 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
             pending={setUpMutation.isPending}
             onClick={() => setUpMutation.mutate()}
           >
-            Set up IndexNow
+            Configurar IndexNow
           </Btn>
         </Row>
       ) : (
@@ -215,8 +215,8 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
             isChecking={keyFilesQuery.isFetching}
             onCheck={() => void keyFilesQuery.refetch()}
           />
-          <Step title="Submit pages when you publish or update them">
-            <p>Paste just the pages that changed, not your whole site.</p>
+          <Step title="Envía las páginas cuando las publiques o actualices">
+            <p>Pega solo las páginas que han cambiado, no toda la web.</p>
             <form.AppForm>
               <form.Form className="o-ws-indexnow-form">
                 <form.Field name="urls">
@@ -266,7 +266,7 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
                       className="o-ws-fit"
                       pending={isSubmitting}
                     >
-                      Submit to IndexNow
+                      Enviar a IndexNow
                     </Btn>
                   )}
                 </form.Subscribe>
@@ -285,8 +285,8 @@ export function IndexNowSettings({ projectId }: { projectId: string }) {
               </div>
               <CopyButton
                 value={AGENT_PROMPT}
-                successMessage="Prompt copied"
-                label="Copy prompt"
+                successMessage="Prompt copiado"
+                label="Copiar prompt"
                 variant="quiet"
                 iconOnly
               />
@@ -325,7 +325,7 @@ function KeyFileStep({
     <Step
       done={verified}
       title={
-        verified ? "Your key file is set up" : "Add this key file to your site"
+        verified ? "Tu archivo de clave está configurado" : "Añade este archivo de clave a tu web"
       }
     >
       {verified ? null : (
@@ -336,9 +336,9 @@ function KeyFileStep({
             icon={<DownloadSimpleIcon aria-hidden />}
             onClick={() => downloadKeyFile(indexNowKey)}
           >
-            Download key file
+            Descargar archivo de clave
           </Btn>
-          <p>Put it at the root of your site, so it opens at:</p>
+          <p>Ponlo en la raíz de tu web para que se abra en:</p>
         </>
       )}
       <ul className="o-ws-keyfiles">
@@ -361,18 +361,18 @@ function KeyFileStep({
         pending={isChecking}
         onClick={onCheck}
       >
-        Check again
+        Volver a comprobar
       </Btn>
       {verified ? null : (
         <Collapsible>
           <CollapsibleTrigger className="o-ws-disclose">
             <CaretRightIcon aria-hidden />
-            How do I add a file to my site?
+            ¿Cómo añado un archivo a mi web?
           </CollapsibleTrigger>
           <CollapsibleContent>
             <ul className="o-ws-bullets o-ws-disclosed">
               <li>
-                Site built from code: put the file in the folder your site
+                Web hecha con código: pon el archivo en la carpeta que tu web
                 serves as-is, often called <code>public</code> or{" "}
                 <code>static</code>.
               </li>
@@ -383,12 +383,12 @@ function KeyFileStep({
               </li>
               <li>
                 On Cloudflare: turn on Crawler Hints in Cloudflare's caching
-                settings and it submits changed pages to IndexNow for you.
+                Cloudflare y enviará por ti las páginas modificadas a IndexNow.
               </li>
               <li>
-                Website builders like Webflow, Shopify, Squarespace and Wix
+                Los creadores de webs como Webflow, Shopify, Squarespace y Wix
                 usually don't let you add files at the root. Check whether yours
-                already supports IndexNow.
+                tuyo ya es compatible con IndexNow.
               </li>
             </ul>
           </CollapsibleContent>

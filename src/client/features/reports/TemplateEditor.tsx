@@ -28,7 +28,7 @@ function formSchema(takenNames: Set<string>) {
     name: z
       .string()
       .trim()
-      .min(1, "Give the template a name.")
+      .min(1, "Ponle un nombre a la plantilla.")
       .refine(
         (name) => !takenNames.has(name.toLowerCase()),
         "Another template in this project has this name.",
@@ -36,19 +36,19 @@ function formSchema(takenNames: Set<string>) {
     description: z
       .string()
       .trim()
-      .min(1, "Say in one line when to use this template."),
+      .min(1, "Indica en una línea cuándo usar esta plantilla."),
     instructions: z
       .string()
       .trim()
-      .min(1, "Say who the report is for and which sections it has."),
+      .min(1, "Indica para quién es el informe y qué secciones tiene."),
   });
 }
 type Values = z.infer<ReturnType<typeof formSchema>>;
 
 const INSTRUCTIONS_PLACEHOLDER = `Audience: the client's marketing lead, not technical.
-Sections, in order: Where we are / What we did this month / What moved / What to expect next.
-Tone: plain and confident. Gloss every SEO term. No exclamation points.
-Sign off as: Acme SEO
+Secciones, en orden: Dónde estamos / Qué hicimos este mes / Qué se movió / Qué esperar.
+Tono: claro y seguro. Explica cada término SEO. Sin exclamaciones.
+Firma como: Acme SEO
 Accent: #1C4ED8`;
 
 /**
@@ -117,7 +117,7 @@ export function TemplateEditor({
         is_update: !result.created,
         source: "app",
       });
-      toast.success(result.created ? "Template created" : "Template saved");
+      toast.success(result.created ? "Plantilla creada" : "Plantilla guardada");
       await onSaved(result.templateId);
     },
   });
@@ -173,7 +173,7 @@ export function TemplateEditor({
         <form.Form className="o-tp-form">
           <PanelHead
             id={`${id}-title`}
-            title={isNew ? "New template" : template.name}
+            title={isNew ? "Nueva plantilla" : template.name}
             actions={
               onDelete ? (
                 <button
@@ -201,7 +201,7 @@ export function TemplateEditor({
                 return (
                   <Field
                     id={`${id}-name`}
-                    label="Name"
+                    label="Nombre"
                     error={error}
                     count={{
                       value: field.state.value.length,
@@ -264,7 +264,7 @@ export function TemplateEditor({
                 return (
                   <Field
                     id={`${id}-instructions`}
-                    label="Instructions"
+                    label="Instrucciones"
                     meta={
                       missing.length > 0 ? (
                         <span className="o-tp-outline">
@@ -366,7 +366,7 @@ export function TemplateEditor({
                   disabled={submitting || !dirty}
                 >
                   {submitting ? <Spinner size="xs" /> : null}
-                  {isNew ? "Create template" : "Save changes"}
+                  {isNew ? "Crear plantilla" : "Guardar cambios"}
                 </button>
               </footer>
             )}

@@ -41,7 +41,7 @@ export function shareOfVoice(
 }
 
 /**
- * "Run now", or while a run collects, its progress in the button's place: the
+ * "Ejecutar ahora", or while a run collects, its progress in the button's place: the
  * run's one progress sign.
  */
 export function RunNowAction({
@@ -56,7 +56,7 @@ export function RunNowAction({
   if (run && isRunPending(run))
     return (
       <JobMeter
-        label="Collecting answers"
+        label="Recopilando respuestas"
         done={run.completed + run.failed}
         total={run.expected}
         unit="answers"
@@ -70,7 +70,7 @@ export function RunNowAction({
       onClick={onRun}
     >
       <PlayIcon aria-hidden />
-      Run now
+      Ejecutar ahora
     </button>
   );
 }
@@ -89,7 +89,7 @@ export function StatusLine({
     const left = Math.max(run.expected - run.completed - run.failed, 1);
     return (
       <span className="av-status" role="status">
-        <span>Collecting answers</span>
+        <span>Recopilando respuestas</span>
         {run.trigger === "manual" ? (
           <span className="av-status-dim av-then">
             ready in {aiLiveRunDuration(left)}
@@ -111,12 +111,12 @@ export function StatusLine({
       />
       <span>
         {tracker?.enabled
-          ? `${scheduleLabel(tracker.scheduleInterval)} tracking`
+          ? `Seguimiento ${scheduleLabel(tracker.scheduleInterval).toLowerCase()}`
           : "Not scheduled"}
       </span>
       {tracker?.enabled ? (
         <span className="av-status-dim av-then">
-          {runDue ? "Run due" : `Next run ${aiDate(tracker.nextCheckAt)}`}
+          {runDue ? "Run due" : `Próxima ejecución: ${aiDate(tracker.nextCheckAt)}`}
         </span>
       ) : null}
       {run ? (
@@ -138,7 +138,7 @@ export function StatusLine({
 export function TrackingSkeleton() {
   return (
     <PageFrame
-      head={<PageHead title="Prompt Tracking" description={DESCRIPTION} />}
+      head={<PageHead title="Seguimiento de prompts" description={DESCRIPTION} />}
     >
       <section
         className="o-panel o-thick o-cast o-overview av-overview"

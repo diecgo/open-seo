@@ -16,10 +16,10 @@ const OVERVIEW = "overview";
 
 // The overview has every widget; the others are one widget each.
 const VIEWS: { value: string; label: string; widget?: EmbedWidget }[] = [
-  { value: OVERVIEW, label: "Overview" },
+  { value: OVERVIEW, label: "Resumen" },
   {
     value: EmbedWidget.Rankings,
-    label: "Rank Tracking",
+    label: "Seguimiento de posiciones",
     widget: EmbedWidget.Rankings,
   },
   {
@@ -68,24 +68,24 @@ function EmbedSettingsCard({ projectId }: { projectId: string }) {
   return (
     <Section
       id="embed-links"
-      title="Embed links"
+      title="Enlaces para insertar"
       description="Live, read-only views of this project for any site that can embed a page."
     >
       {linkQuery.isError ? (
         <LoadError
           error={linkQuery.error}
-          fallback="Couldn't load embed links."
+          fallback="No se han podido cargar los enlaces para insertar."
           onRetry={() => void linkQuery.refetch()}
           retrying={linkQuery.isFetching}
         />
       ) : (
         <>
           <Row
-            label="Show this project in another dashboard"
+            label="Mostrar este proyecto en otro panel"
             htmlFor={switchId}
             description={
               token
-                ? "Turning this off stops every embed link in this project."
+                ? "Si lo desactivas, dejarán de funcionar todos los enlaces para insertar de este proyecto."
                 : "Anyone with a link can view it."
             }
           >
@@ -97,10 +97,10 @@ function EmbedSettingsCard({ projectId }: { projectId: string }) {
             />
           </Row>
           {url ? (
-            <Row field label="Link">
+            <Row field label="Enlace">
               <div className="o-ws-embed">
                 <Seg
-                  label="View"
+                  label="Ver"
                   block
                   value={view}
                   onChange={setView}
@@ -110,14 +110,14 @@ function EmbedSettingsCard({ projectId }: { projectId: string }) {
                   <input
                     readOnly
                     value={url}
-                    aria-label="Embed link"
+                    aria-label="Enlace para insertar"
                     className="o-input o-ws-mono"
                     onFocus={(event) => event.currentTarget.select()}
                   />
                   <CopyButton
                     value={url}
-                    successMessage="Link copied"
-                    label="Copy link"
+                    successMessage="Enlace copiado"
+                    label="Copiar enlace"
                     variant="quiet"
                     iconOnly
                   />

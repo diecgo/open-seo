@@ -29,7 +29,7 @@ import {
 const RANGES = [
   { value: 30, label: "30 days" },
   { value: 90, label: "90 days" },
-  { value: 730, label: "All" },
+  { value: 730, label: "Todas" },
 ];
 
 /**
@@ -153,12 +153,12 @@ function HistoryBody({
           title="Search this keyword on Google with the tracked language, country and city"
         >
           <ArrowSquareOutIcon aria-hidden />
-          Open on Google
+          Abrir en Google
         </a>
         <button
           type="button"
           className="o-btn o-btn-quiet o-sm o-icon-btn"
-          aria-label="Close"
+          aria-label="Cerrar"
           onClick={onClose}
         >
           <XIcon aria-hidden />
@@ -238,7 +238,7 @@ function HistoryBody({
                 className="rt-link"
                 onClick={() => void historyQuery.refetch()}
               >
-                Try again
+                Reintentar
               </button>
             </span>
           </div>

@@ -69,7 +69,7 @@ export function PromptHistoryPage({
                 to="/p/$projectId/ai-visibility"
                 params={{ projectId }}
               >
-                Prompt Tracking
+                Seguimiento de prompts
               </Link>
             }
             title={
@@ -164,8 +164,8 @@ function PromptMeta({ prompt }: { prompt: AiPrompt | undefined }) {
   if (!prompt) return <span className="av-status-dim">No longer tracked</span>;
   return (
     <>
-      {prompt.branded ? <span className="av-pill">Branded</span> : null}
-      {prompt.paused ? <span className="av-pill">Paused</span> : null}
+      {prompt.branded ? <span className="av-pill">De marca</span> : null}
+      {prompt.paused ? <span className="av-pill">En pausa</span> : null}
     </>
   );
 }

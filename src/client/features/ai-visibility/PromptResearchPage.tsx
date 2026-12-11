@@ -25,7 +25,7 @@ import {
 } from "./shared";
 
 export const RESEARCH_DESCRIPTION =
-  "Find the questions people ask AI about your market, and the sites the answers cite.";
+  "Descubre qué preguntan a la IA sobre tu mercado y qué webs citan las respuestas.";
 
 /**
  * Prompt Research: pick a keyword (yours, or one typed in the bar) to see the
@@ -46,7 +46,7 @@ export function PromptResearchPage({
 
   const head = keyword ? (
     <PageHead
-      title="Prompt Research"
+      title="Investigación de prompts"
       tabs={
         <span className="o-chip av-kw-chip">
           <span className="av-kw-chip-text" title={keyword}>
@@ -69,7 +69,7 @@ export function PromptResearchPage({
       }
     />
   ) : (
-    <PageHead title="Prompt Research" description={RESEARCH_DESCRIPTION} />
+    <PageHead title="Investigación de prompts" description={RESEARCH_DESCRIPTION} />
   );
   const band = state?.configured ? (
     <KeywordSearch
@@ -105,14 +105,14 @@ export function PromptResearchPage({
         <Panel>
           <SectionMessage
             icon={BinocularsIcon}
-            title="Prompt research starts with a tracker"
+            title="La investigación de prompts empieza con un rastreador"
             actions={
               <Link
                 to="/p/$projectId/ai-visibility"
                 params={{ projectId }}
                 className="o-btn o-btn-primary"
               >
-                Set up prompt tracking
+                Configurar seguimiento de prompts
               </Link>
             }
           />
@@ -248,7 +248,7 @@ function KeywordSearch({
       onSubmit={(event) => {
         event.preventDefault();
         if (!draft.trim()) {
-          setError("Enter a keyword.");
+          setError("Introduce una palabra clave.");
           return;
         }
         void navigate({
@@ -273,7 +273,7 @@ function KeywordSearch({
               setError(null);
             }}
             placeholder="Enter a keyword, like payroll software"
-            aria-label="Keyword"
+            aria-label="Palabra clave"
             aria-invalid={error ? true : undefined}
             aria-describedby={
               error ? "ai-keyword-research-error" : "ai-keyword-research-cost"
@@ -301,7 +301,7 @@ function KeywordSearch({
       ) : (
         <p id="ai-keyword-research-cost" className="o-search-note">
           <InfoIcon aria-hidden />
-          About $0.25 in credits per keyword.
+          Unos 0,25 $ en créditos por palabra clave.
         </p>
       )}
     </form>

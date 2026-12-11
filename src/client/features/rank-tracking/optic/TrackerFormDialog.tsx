@@ -95,7 +95,7 @@ export function TrackerFormDialog(props: Props) {
                   disabled={projectsQuery.isFetching}
                   onClick={() => void projectsQuery.refetch()}
                 >
-                  Try again
+                  Reintentar
                 </button>
               </>
             )}
@@ -263,7 +263,7 @@ function TrackerForm({
                 ) : (
                   <>
                     <div className="rt-form-pair">
-                      <FieldRow label="Country" htmlFor={`${id}-country`}>
+                      <FieldRow label="País" htmlFor={`${id}-country`}>
                         <LocationChipSelect
                           value={values.locationCode}
                           onChange={(locationCode) => {
@@ -287,7 +287,7 @@ function TrackerForm({
                       <form.Field name="languageCode">
                         {(field) => (
                           <SelectRow
-                            label="Language"
+                            label="Idioma"
                             id={`${id}-language`}
                             items={LANGUAGE_ITEMS}
                             value={field.state.value}
@@ -321,7 +321,7 @@ function TrackerForm({
                 <form.Field name="devices">
                   {(field) => (
                     <FieldRow
-                      label="Devices"
+                      label="Dispositivos"
                       hint={
                         field.state.value === "both"
                           ? "Checking both devices uses twice the credits per keyword."
@@ -330,12 +330,12 @@ function TrackerForm({
                     >
                       <Seg
                         block
-                        label="Devices"
+                        label="Dispositivos"
                         value={field.state.value}
                         onChange={(value) => field.handleChange(value)}
                         options={[
-                          { value: "mobile", label: "Mobile" },
-                          { value: "desktop", label: "Desktop" },
+                          { value: "mobile", label: "Móvil" },
+                          { value: "desktop", label: "Escritorio" },
                           { value: "both", label: "Both" },
                         ]}
                       />
@@ -407,7 +407,7 @@ function TrackerForm({
                 >
                   {isSubmitting ? <Spinner size="xs" /> : null}
                   {isEdit
-                    ? "Save changes"
+                    ? "Guardar cambios"
                     : isAddLocation
                       ? "Add location"
                       : "Add domain"}

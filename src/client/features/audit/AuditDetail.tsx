@@ -83,7 +83,7 @@ export function AuditDetail({
           to="/p/$projectId/audit"
           params={{ projectId }}
         >
-          Site Audit
+          Auditoría del sitio
         </Link>
       }
       title={
@@ -331,7 +331,7 @@ function LoadError({
             ) : (
               <ArrowClockwiseIcon aria-hidden />
             )}
-            Try again
+            Reintentar
           </button>
         }
       >

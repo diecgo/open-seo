@@ -70,7 +70,7 @@ export function LocalTrackerDetail({
     // belongs to this project. Deleted, or a link from another project.
     const missing = getErrorCode(query.error) === "VALIDATION_ERROR";
     return (
-      <PageFrame head={<PageHead title="Local SEO" />}>
+      <PageFrame head={<PageHead title="SEO local" />}>
         <section className="o-panel o-thick o-cast">
           <SectionMessage
             icon={missing ? MagnifyingGlassMinusIcon : WarningIcon}
@@ -90,7 +90,7 @@ export function LocalTrackerDetail({
                     onClick={() => void query.refetch()}
                   >
                     {query.isFetching ? <Spinner size="xs" /> : null}
-                    Try again
+                    Reintentar
                   </button>
                 )}
                 <Link
@@ -165,7 +165,7 @@ function TrackerContent({
           title={tracker.title}
           description={
             <>
-              {tracker.address ?? "No public address"}
+              {tracker.address ?? "Sin dirección pública"}
               <span className="o-ls-sep" aria-hidden>
                 ·
               </span>
@@ -185,11 +185,11 @@ function TrackerContent({
                 className="o-btn o-btn-secondary"
                 disabled={Boolean(active)}
                 title={busyTitle}
-                aria-label="Change area"
+                aria-label="Cambiar zona"
                 onClick={() => setChangingArea(true)}
               >
                 <GridNineIcon aria-hidden />
-                <span className="o-ls-lbl">Change area</span>
+                <span className="o-ls-lbl">Cambiar zona</span>
               </button>
               {active ? (
                 <CheckMeter data={data} checkId={active.id} />
@@ -206,7 +206,7 @@ function TrackerContent({
                   onClick={() => openCheck?.()}
                 >
                   <PlayIcon aria-hidden />
-                  Check rankings
+                  Comprobar ahora
                 </button>
               )}
             </>

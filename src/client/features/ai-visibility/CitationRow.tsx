@@ -11,8 +11,8 @@ import {
 
 const OWNER_LABEL: Record<AiSourceRow["ownership"], string> = {
   own: "Yours",
-  competitor: "Competitor",
-  other: "Third party",
+  competitor: "Competidor",
+  other: "Tercero",
 };
 
 export function Th({

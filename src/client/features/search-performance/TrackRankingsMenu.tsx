@@ -96,7 +96,7 @@ export function TrackRankingsMenu({
       >
         {add.isPending ? <Spinner size="xs" /> : <ChartLineIcon aria-hidden />}
         <span className={trigger === "dock" ? "o-t" : undefined}>
-          Track rankings
+          Seguir posiciones
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -113,13 +113,13 @@ export function TrackRankingsMenu({
             }
           >
             {configsQuery.isLoading
-              ? "Loading rank trackers…"
-              : "Set up rank tracking first"}
+              ? "Cargando rastreadores…"
+              : "Configura primero el seguimiento de posiciones"}
           </DropdownMenuItem>
         ) : (
           // Base UI needs a label inside a group.
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Add to rank tracker</DropdownMenuLabel>
+            <DropdownMenuLabel>Añadir al rastreador</DropdownMenuLabel>
             {configs.map((config) => (
               <DropdownMenuItem
                 key={config.id}

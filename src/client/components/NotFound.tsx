@@ -13,7 +13,7 @@ export function NotFound() {
           </Link>
         }
       >
-        The page you are looking for does not exist.
+        La página que buscas no existe.
       </StatusCard>
     </div>
   );

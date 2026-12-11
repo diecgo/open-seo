@@ -27,7 +27,7 @@ async function writeClipboard(text: Promise<string>) {
 }
 
 /**
- * Copies `value`: text, or a function that fetches it first ("Copy prompt",
+ * Copies `value`: text, or a function that fetches it first ("Copiar prompt",
  * "Copy URLs"). A check shows for two seconds. The label never changes, so
  * neither does the button's width. With `iconOnly`, `label` is the
  * accessible name.
@@ -35,7 +35,7 @@ async function writeClipboard(text: Promise<string>) {
 export function CopyButton({
   value,
   successMessage,
-  label = "Copy",
+  label = "Copiar",
   loadFailed = "Couldn't load the text to copy. Try again.",
   variant = "secondary",
   size = "sm",

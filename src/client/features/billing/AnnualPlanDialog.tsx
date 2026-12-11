@@ -15,7 +15,7 @@ export function AnnualPlanDialog({
 }) {
   return (
     <GlassDialog
-      title="Switching to yearly is set up by email for now"
+      title="De momento, el cambio a anual se gestiona por email"
       description={
         <>
           Email {SUPPORT_EMAIL} and we&rsquo;ll move you to the {planName} at $
@@ -32,10 +32,10 @@ export function AnnualPlanDialog({
           <a
             className={btnClass("primary")}
             href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-              `Yearly ${planName}`,
+              `${planName} anual`,
             )}`}
           >
-            Email us
+            Escríbenos
           </a>
         </>
       }

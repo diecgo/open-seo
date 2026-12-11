@@ -53,7 +53,7 @@ export function SavedKeywordsTable({
   const columns: GridColumn<SavedKeywordRow>[] = [
     {
       id: "keyword",
-      header: "Keyword",
+      header: "Palabra clave",
       width: "minmax(120px, 340px)",
       sortable: true,
       cell: (row) => (
@@ -64,7 +64,7 @@ export function SavedKeywordsTable({
     },
     {
       id: "searchVolume",
-      header: "Volume",
+      header: "Volumen",
       width: compact ? "72px" : "88px",
       align: "end",
       sortable: true,
@@ -74,7 +74,7 @@ export function SavedKeywordsTable({
     },
     {
       id: "keywordDifficulty",
-      header: compact ? "KD" : "Difficulty",
+      header: compact ? "KD" : "Dificultad",
       width: compact ? "64px" : "108px",
       align: "end",
       sortable: true,
@@ -93,7 +93,7 @@ export function SavedKeywordsTable({
     },
     {
       id: "competition",
-      header: "Competition",
+      header: "Competencia",
       width: "108px",
       align: "end",
       sortable: true,
@@ -104,7 +104,7 @@ export function SavedKeywordsTable({
     },
     {
       id: "intent",
-      header: "Intent",
+      header: "Intención",
       width: "124px",
       hideBelow: 960,
       cell: (row) => {
@@ -114,7 +114,7 @@ export function SavedKeywordsTable({
     },
     {
       id: "fetchedAt",
-      header: "Updated",
+      header: "Actualizada",
       width: "84px",
       align: "end",
       sortable: true,
@@ -136,7 +136,7 @@ export function SavedKeywordsTable({
     },
     {
       id: "tags",
-      header: "Tags",
+      header: "Etiquetas",
       width: "minmax(150px, 1fr)",
       hideBelow: 600,
       cell: (row) => (

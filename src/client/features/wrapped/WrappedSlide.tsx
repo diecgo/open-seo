@@ -191,7 +191,7 @@ function SlideBody({
           </figure>
           {position ? (
             <div className="wr-position">
-              <span className="wr-position-label">Average position</span>
+              <span className="wr-position-label">Posición media</span>
               <ClimbTrack from={position.from} to={position.to} width={460} />
               <span className="wr-axis">
                 <span>#1</span>
@@ -307,7 +307,7 @@ function SlideBody({
             </Tally>
             <Tally count={activity.rankChecks} label="Rank checks" />
             <Tally count={activity.aiChecks} label="AI visibility checks" />
-            <Tally count={activity.reports} label="Reports" />
+            <Tally count={activity.reports} label="Informes" />
             <Tally count={activity.savedKeywords} label="Keywords saved" />
           </dl>
         </>

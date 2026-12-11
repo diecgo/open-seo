@@ -75,7 +75,7 @@ export function PromptDateRange({
           { value: PromptRange.Last7, label: "7 days" },
           { value: PromptRange.Last28, label: "28 days" },
           { value: PromptRange.Last90, label: "90 days" },
-          { value: PromptRange.All, label: "All" },
+          { value: PromptRange.All, label: "Todas" },
           { value: PromptRange.Custom, label: "Custom" },
         ]}
       />
@@ -84,7 +84,7 @@ export function PromptDateRange({
           <label className="o-field av-date">
             <input
               type="date"
-              aria-label="Period start date"
+              aria-label="Fecha de inicio del periodo"
               value={value.start}
               max={value.end || undefined}
               aria-invalid={!periodIsValid(value) || undefined}
@@ -97,7 +97,7 @@ export function PromptDateRange({
           <label className="o-field av-date">
             <input
               type="date"
-              aria-label="Period end date"
+              aria-label="Fecha de fin del periodo"
               value={value.end}
               min={value.start || undefined}
               aria-invalid={!periodIsValid(value) || undefined}

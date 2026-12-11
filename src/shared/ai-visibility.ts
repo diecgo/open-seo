@@ -374,8 +374,8 @@ export function aiObservationStatusLabel(status: AiObservationStatus): string {
 /** An empty AI Overviews result means Google showed no overview. */
 export function aiNoAnswerLabel(engine: AiEngine): string {
   return engine === "google_ai_overview"
-    ? "No AI Overview shown"
-    : "No substantive answer";
+    ? "Google no mostró AI Overview"
+    : "Sin respuesta útil";
 }
 
 /** The selected engines that cannot collect in this country. */

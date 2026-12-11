@@ -35,7 +35,7 @@ export function DeleteReportDialog({
   return (
     <ConfirmAction
       title={`Delete “${title}”?`}
-      confirmLabel="Delete report"
+      confirmLabel="Eliminar informe"
       pending={pending}
       onClose={onClose}
       onConfirm={onConfirm}
@@ -95,7 +95,7 @@ export function ShareReportDialog({
   const copy = async () => {
     try {
       await copyText(url);
-      toast.success("Link copied");
+      toast.success("Enlace copiado");
     } catch {
       toast.error("Couldn't copy to the clipboard");
     }
@@ -122,11 +122,11 @@ export function ShareReportDialog({
         <div className="o-rp-share">
           <div className="o-toggle-row">
             <span>
-              <b id={`${id}-label`}>Public link</b>
+              <b id={`${id}-label`}>Enlace público</b>
               <small id={`${id}-help`}>
                 {shared
                   ? "Anyone with the link can read it. No sign-in needed."
-                  : "Only members of your organization can open it. A link that was open can keep loading for up to a minute."}
+                  : "Solo los miembros de tu organización pueden abrirlo. Un enlace que ya estaba abierto puede seguir cargando hasta un minuto."}
               </small>
             </span>
             {/* The toggle follows the click while the request is in flight;
@@ -148,7 +148,7 @@ export function ShareReportDialog({
                   <input
                     readOnly
                     value={url}
-                    aria-label="Share link"
+                    aria-label="Enlace para compartir"
                     onFocus={(event) => event.target.select()}
                   />
                 </div>
@@ -157,8 +157,8 @@ export function ShareReportDialog({
                   href={url}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open link"
-                  title="Open link"
+                  aria-label="Abrir enlace"
+                  title="Abrir enlace"
                 >
                   <ArrowSquareOutIcon aria-hidden />
                 </a>
@@ -168,11 +168,11 @@ export function ShareReportDialog({
                   onClick={() => void copy()}
                 >
                   <CopyIcon aria-hidden />
-                  Copy link
+                  Copiar enlace
                 </button>
               </div>
               <p className="o-rp-share-note">
-                Shows the latest saved version. Hidden from search engines.
+                Muestra la última versión guardada. Oculto para los buscadores.
                 {report.sharedAt
                   ? ` Link created ${formatRelativeTime(report.sharedAt)}.`
                   : ""}
@@ -187,7 +187,7 @@ export function ShareReportDialog({
           <p className="o-rp-error" role="alert">
             {getStandardErrorMessage(
               mutation.error,
-              "Failed to update sharing",
+              "No se pudo actualizar el uso compartido",
             )}
           </p>
         ) : null}

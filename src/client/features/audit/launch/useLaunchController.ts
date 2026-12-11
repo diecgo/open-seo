@@ -41,7 +41,7 @@ function getUrlError(
   validate: { url: boolean; scope: boolean },
 ) {
   if (!value.url.trim()) {
-    return validate.url ? "Please enter a URL." : null;
+    return validate.url ? "Introduce una URL." : null;
   }
   if (
     validate.scope &&
@@ -80,7 +80,7 @@ function getExcludePathsError(value: LaunchFormValues) {
     /^https?:\/\//i.test(url) ? url : `https://${url}`,
   );
   return excludingPath
-    ? `"${excludingPath}" excludes the URL the audit starts from.`
+    ? `"${excludingPath}" excluye la URL desde la que empieza la auditoría.`
     : null;
 }
 
@@ -158,7 +158,7 @@ export function useLaunchController({
           renderJavaScript: value.renderJavaScript,
           excludePaths: splitExcludePathsInput(value.excludePathsInput),
         });
-        toast.success("Audit started!");
+        toast.success("¡Auditoría iniciada!");
         onAuditStarted(result.auditId);
       } catch (error) {
         // Starting an audit refuses for credits only when the rendering hold
@@ -256,7 +256,7 @@ function useLaunchMutations({ projectId }: { projectId: string }) {
       deleteAudit({ data: { projectId, auditId } }),
     onSuccess: () => {
       void invalidateHistory();
-      toast.success("Audit deleted");
+      toast.success("Auditoría eliminada");
     },
   });
 

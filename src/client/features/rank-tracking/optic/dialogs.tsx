@@ -59,7 +59,7 @@ export function CheckDialog({
     <ConfirmAction
       className="o-area-rank-tracking"
       title={`Check ${keywordCount} ${noun} now?`}
-      confirmLabel="Start check"
+      confirmLabel="Iniciar comprobación"
       tone="default"
       pending={pending}
       onConfirm={onConfirm}
@@ -101,8 +101,8 @@ export function RefreshStatsDialog({
   if (!open) return null;
   return (
     <ConfirmAction
-      title="Update keyword stats?"
-      confirmLabel="Update stats"
+      title="¿Actualizar métricas de las palabras clave?"
+      confirmLabel="Actualizar métricas"
       tone="default"
       onConfirm={onConfirm}
       onClose={onClose}
@@ -129,7 +129,7 @@ export function ArchiveDialog({
   return (
     <ConfirmAction
       title={`Archive ${target.domain}?`}
-      confirmLabel="Archive domain"
+      confirmLabel="Archivar dominio"
       pending={pending}
       onConfirm={() => onConfirm(target.id)}
       onClose={onClose}

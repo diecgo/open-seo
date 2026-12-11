@@ -14,21 +14,21 @@ export function buildBacklinksTabExport(args: {
   if (tab === "backlinks") {
     return {
       headers: [
-        "Domain",
+        "Dominio",
         "Source URL",
         "Target URL",
-        "Anchor",
-        "Type",
+        "Texto ancla",
+        "Tipo",
         "Dofollow",
         "Rel Attributes",
         "Domain Rank",
         "Source Page Rank",
         "Target Rank",
-        "Spam Score",
-        "First Seen",
+        "Puntuación de spam",
+        "Primera detección",
         "Last Seen",
-        "Lost",
-        "Broken",
+        "Perdido",
+        "Roto",
         "Links Count",
       ],
       rows: rows.backlinks.map((row) => [
@@ -55,14 +55,14 @@ export function buildBacklinksTabExport(args: {
   if (tab === "domains") {
     return {
       headers: [
-        "Domain",
-        "Backlinks",
-        "Referring Pages",
-        "Rank",
-        "Spam Score",
-        "First Seen",
-        "Broken Backlinks",
-        "Broken Pages",
+        "Dominio",
+        "Enlaces entrantes",
+        "Páginas de referencia",
+        "Rango",
+        "Puntuación de spam",
+        "Primera detección",
+        "Enlaces entrantes rotos",
+        "Páginas rotas",
       ],
       rows: rows.referringDomains.map((row) => [
         row.domain,
@@ -79,11 +79,11 @@ export function buildBacklinksTabExport(args: {
 
   return {
     headers: [
-      "Page",
-      "Backlinks",
-      "Referring Domains",
-      "Rank",
-      "Broken Backlinks",
+      "Página",
+      "Enlaces entrantes",
+      "Dominios de referencia",
+      "Rango",
+      "Enlaces entrantes rotos",
     ],
     rows: rows.topPages.map((row) => [
       row.page,

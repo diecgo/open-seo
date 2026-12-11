@@ -7,13 +7,13 @@ import { projectsQueryOptions } from "@/client/features/projects/projectQueries"
 const ROLE_CHOICES = [
   {
     value: "admin",
-    title: "Admin",
+    title: "Administrador",
     description:
       "Can access every project, invite teammates, and add projects.",
   },
   {
     value: "member",
-    title: "Member",
+    title: "Miembro",
     description: "Can access only selected projects.",
   },
 ] as const;
@@ -82,8 +82,8 @@ export function ProjectAccessPicker({
   // project name would widen the dialog.
   return (
     <fieldset className="o-ws-access">
-      <legend>Role</legend>
-      <div role="radiogroup" aria-label="Role" className="o-ws-choices">
+      <legend>Rol</legend>
+      <div role="radiogroup" aria-label="Rol" className="o-ws-choices">
         {ROLE_CHOICES.map((choice) => {
           const on = role === choice.value;
           return (
@@ -116,7 +116,7 @@ export function ProjectAccessPicker({
               <input
                 type="search"
                 aria-label="Search projects"
-                placeholder="Find project…"
+                placeholder="Buscar proyecto…"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />

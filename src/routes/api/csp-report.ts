@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/csp-report")({
               env.CSP_REPORT_RATE_LIMIT,
               env.POSTHOG_HOST,
             )
-          : new Response("Not found", { status: 404 }),
+          : new Response("No encontrada", { status: 404 }),
     },
   },
 });

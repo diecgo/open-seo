@@ -20,11 +20,11 @@ import { cpcHelp, formatUsd, type Money } from "@/client/lib/money";
 import { useMoney } from "@/client/lib/useMoney";
 
 const SORT_LABEL: Record<SortField, string> = {
-  keyword: "Keyword",
-  searchVolume: "Volume",
-  keywordDifficulty: "Difficulty",
+  keyword: "Palabra clave",
+  searchVolume: "Volumen",
+  keywordDifficulty: "Dificultad",
   cpc: "CPC",
-  competition: "Competition",
+  competition: "Competencia",
 };
 
 export function KeywordTable({
@@ -160,10 +160,10 @@ export function KeywordTable({
           )}
         </span>
         <span role="columnheader" className="o-c-intent">
-          <span className="o-th o-static">Intent</span>
+          <span className="o-th o-static">Intención</span>
         </span>
         <span role="columnheader" className="o-c-act">
-          <span className="o-sr">Actions</span>
+          <span className="o-sr">Acciones</span>
         </span>
       </div>
       <div

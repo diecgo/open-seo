@@ -198,7 +198,7 @@ function parseDetails(detailsJson: string | null): Record<string, unknown> {
 }
 
 const num = (value: unknown) =>
-  typeof value === "number" ? value.toLocaleString("en-US") : null;
+  typeof value === "number" ? value.toLocaleString("es-ES") : null;
 const str = (value: unknown) => (typeof value === "string" ? value : null);
 const plain = (value: unknown) =>
   typeof value === "string" || typeof value === "number" ? String(value) : "";

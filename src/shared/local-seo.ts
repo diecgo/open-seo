@@ -113,7 +113,7 @@ type RankedPoint = {
 
 export function localPointLabel(point: RankedPoint) {
   if (point.status === LocalPointStatus.Pending) return "Pending";
-  if (point.status === LocalPointStatus.Failed) return "Search failed";
+  if (point.status === LocalPointStatus.Failed) return "Búsqueda fallida";
   if (point.rank != null) return `#${point.rank}`;
   return (point.resultsCount ?? 0) >= LOCAL_RANK_DEPTH
     ? "Not in returned top 20"

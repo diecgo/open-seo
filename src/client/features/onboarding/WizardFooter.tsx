@@ -6,9 +6,9 @@ import { Btn, btnClass } from "@/client/components/optic";
 export function WizardFooter({
   onBack,
   onSkip,
-  skipLabel = "Skip",
+  skipLabel = "Omitir",
   onContinue,
-  continueLabel = "Continue",
+  continueLabel = "Continuar",
   continueDisabled = false,
   continueAction,
   continueRef,

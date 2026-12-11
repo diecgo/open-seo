@@ -4,12 +4,12 @@ import type { ContextAuthor } from "@/types/schemas/projectContext";
 const AUTHOR_LABELS: Record<ContextAuthor, string> = {
   user: "you",
   sam: "Sam",
-  mcp: "your AI client",
+  mcp: "tu cliente de IA",
 };
 
 /** "Updated by Sam · 2 hours ago": who last wrote a piece of context. */
 export function provenance(by: ContextAuthor, at?: string): string {
   return at
-    ? `Updated by ${AUTHOR_LABELS[by]} · ${formatRelativeTime(at)}`
-    : `Added by ${AUTHOR_LABELS[by]}`;
+    ? `Actualizado por ${AUTHOR_LABELS[by]} · ${formatRelativeTime(at)}`
+    : `Añadido por ${AUTHOR_LABELS[by]}`;
 }

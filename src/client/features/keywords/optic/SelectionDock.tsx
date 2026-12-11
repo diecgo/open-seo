@@ -32,7 +32,7 @@ export function SelectionDock({
         onClick={controller.handleSaveKeywords}
       >
         <BookmarkSimpleIcon aria-hidden />
-        <span className="o-t">Save</span>
+        <span className="o-t">Guardar</span>
       </button>
       <ExportMenu
         trigger="dock"
@@ -45,7 +45,7 @@ export function SelectionDock({
         onClick={() => void copyLines(selected.map((row) => row.keyword))}
       >
         <CopyIcon aria-hidden />
-        <span className="o-t">Copy</span>
+        <span className="o-t">Copiar</span>
       </button>
     </Dock>
   );

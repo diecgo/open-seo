@@ -45,7 +45,7 @@ import {
 import { pageHead } from "@/client/lib/pageHead";
 
 export const Route = createFileRoute("/_app/projects")({
-  head: () => pageHead("Projects"),
+  head: () => pageHead("Proyectos"),
   component: ProjectsPage,
 });
 
@@ -79,8 +79,8 @@ function ProjectsPage() {
   return (
     <WorkspacePage
       wide
-      title="Projects"
-      description="Each project has its own Search Console, rank tracking, and audits."
+      title="Proyectos"
+      description="Cada proyecto tiene su propio Search Console, seguimiento de posiciones y auditorías."
       actions={
         canCreateProject ? (
           <Btn
@@ -88,7 +88,7 @@ function ProjectsPage() {
             icon={<PlusIcon aria-hidden />}
             onClick={() => setCreating(true)}
           >
-            New project
+            Nuevo proyecto
           </Btn>
         ) : null
       }
@@ -123,14 +123,14 @@ const COLUMNS: GridColumn<ProjectSummary & { current: boolean }>[] = [
           {project.name}
         </Link>
         {project.current ? (
-          <span className="o-ws-tag o-ws-tag-accent">Current</span>
+          <span className="o-ws-tag o-ws-tag-accent">Actual</span>
         ) : null}
       </span>
     ),
   },
   {
     id: "domain",
-    header: "Website",
+    header: "Web",
     width: "minmax(120px, 1fr)",
     cell: (project) =>
       project.domain ? (
@@ -144,7 +144,7 @@ const COLUMNS: GridColumn<ProjectSummary & { current: boolean }>[] = [
   },
   {
     id: "market",
-    header: "Market",
+    header: "Mercado",
     width: "minmax(180px, 0.8fr)",
     hideBelow: 640,
     cell: (project) => (
@@ -184,7 +184,7 @@ function ActiveProjects({
 
   return (
     <Section
-      title="Active"
+      title="Activo"
       count={query.data ? projects.length : undefined}
       flush
       className="o-ws-projects"
@@ -195,7 +195,7 @@ function ActiveProjects({
             <input
               ref={filterRef}
               type="search"
-              aria-label="Filter projects"
+              aria-label="Filtrar proyectos"
               placeholder="Filter by name or website"
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
@@ -262,7 +262,7 @@ function ActiveProjects({
             )
           ) : (
             <DataGrid
-              label="Projects"
+              label="Proyectos"
               columns={columns}
               rows={rows}
               getRowId={(project) => project.id}
@@ -292,7 +292,7 @@ const ARCHIVED_COLUMNS: GridColumn<ArchivedProject>[] = [
   },
   {
     id: "domain",
-    header: "Website",
+    header: "Web",
     width: "minmax(120px, 1fr)",
     hideBelow: 520,
     cell: (project) =>
@@ -320,7 +320,7 @@ function ArchivedProjects() {
       await queryClient.invalidateQueries({
         queryKey: projectsQueryOptions().queryKey,
       });
-      toast.success("Project restored");
+      toast.success("Proyecto restaurado");
     },
   });
 
@@ -336,7 +336,7 @@ function ArchivedProjects() {
       await queryClient.invalidateQueries({
         queryKey: ["projects", "archived"],
       });
-      toast.success("Project deleted");
+      toast.success("Proyecto eliminado");
     },
   });
 
@@ -344,7 +344,7 @@ function ArchivedProjects() {
 
   return (
     <Section
-      title="Archived"
+      title="Archivados"
       count={archived.length}
       description="Archived projects keep their data and stop scheduled checks."
       flush
@@ -384,7 +384,7 @@ function ArchivedProjects() {
       {deleting ? (
         <ConfirmAction
           title={`Delete “${deleting.name}” for good?`}
-          confirmLabel="Delete permanently"
+          confirmLabel="Eliminar para siempre"
           pending={deleteMutation.isPending}
           onClose={() => setDeleting(null)}
           onConfirm={() => deleteMutation.mutate(deleting.id)}

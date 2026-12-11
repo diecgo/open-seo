@@ -134,7 +134,7 @@ export function ReportError({
       disabled={retrying}
     >
       {retrying ? <Spinner size="xs" /> : <ArrowClockwiseIcon aria-hidden />}
-      Try again
+      Reintentar
     </button>
   );
   if (inline) {
@@ -215,7 +215,7 @@ export function NoData({
               className="o-btn o-btn-secondary o-sm"
               onClick={onClearFilters}
             >
-              Clear filters
+              Borrar filtros
             </button>
           ) : null}
           {!filtered && onShowAll ? (

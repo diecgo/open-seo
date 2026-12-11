@@ -142,7 +142,7 @@ export function RangeFilter({
             inputMode="decimal"
             value={min}
             step={step}
-            placeholder="Min"
+            placeholder="Mín."
             aria-label={`Minimum ${title.toLowerCase()}`}
             onChange={(event) =>
               onChange(event.target.value.replace(/[^\d.]/g, ""), max)
@@ -156,7 +156,7 @@ export function RangeFilter({
             inputMode="decimal"
             value={max}
             step={step}
-            placeholder="Max"
+            placeholder="Máx."
             aria-label={`Maximum ${title.toLowerCase()}`}
             onChange={(event) =>
               onChange(min, event.target.value.replace(/[^\d.]/g, ""))

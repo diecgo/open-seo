@@ -69,7 +69,7 @@ export function TrackerHead({
         <div className="rt-head-actions">
           <button type="button" className="o-btn o-btn-quiet" onClick={onEdit}>
             <GearSixIcon aria-hidden />
-            <span className="rt-t">Configure</span>
+            <span className="rt-t">Configurar</span>
           </button>
           {onAdd ? (
             <button
@@ -78,7 +78,7 @@ export function TrackerHead({
               onClick={onAdd}
             >
               <PlusIcon aria-hidden />
-              <span className="rt-t">Add keywords</span>
+              <span className="rt-t">Añadir palabras clave</span>
             </button>
           ) : null}
         </div>
@@ -94,7 +94,7 @@ function RankTrackingCrumb({ projectId }: { projectId: string }) {
       to="/p/$projectId/rank-tracking"
       params={{ projectId }}
     >
-      Rank Tracking
+      Seguimiento de posiciones
     </Link>
   );
 }
@@ -162,7 +162,7 @@ export function ControlBar({
     <div className="o-search o-lens o-thick o-cast rt-bar" data-glass="search">
       {config.devices === "both" ? (
         <Seg
-          label="Device"
+          label="Dispositivo"
           value={device}
           onChange={onDevice}
           options={[
@@ -171,7 +171,7 @@ export function ControlBar({
               label: (
                 <>
                   <MonitorIcon aria-hidden />
-                  <span className="rt-t">Desktop</span>
+                  <span className="rt-t">Escritorio</span>
                 </>
               ),
             },
@@ -180,7 +180,7 @@ export function ControlBar({
               label: (
                 <>
                   <DeviceMobileIcon aria-hidden />
-                  <span className="rt-t">Mobile</span>
+                  <span className="rt-t">Móvil</span>
                 </>
               ),
             },
@@ -193,7 +193,7 @@ export function ControlBar({
           ) : (
             <DeviceMobileIcon aria-hidden />
           )}
-          {device === "desktop" ? "Desktop" : "Mobile"} only
+          {device === "desktop" ? "Escritorio" : "Móvil"} only
         </span>
       )}
       <span className="o-vsep" aria-hidden />
@@ -229,7 +229,7 @@ export function ControlBar({
             <span>
               {lastCheckedAt
                 ? `Checked ${shortDate(lastCheckedAt)}`
-                : "Not checked yet"}
+                : "Aún sin comprobar"}
             </span>
             {config.scheduleInterval !== "manual" && config.nextCheckAt ? (
               <span className="rt-run-next">

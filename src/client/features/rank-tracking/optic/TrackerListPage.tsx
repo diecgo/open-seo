@@ -107,7 +107,7 @@ export function TrackerListPage({
       void queryClient.invalidateQueries({
         queryKey: ["rankTrackingConfigs", projectId],
       });
-      toast.success("Domain archived");
+      toast.success("Dominio archivado");
     },
   });
 
@@ -131,7 +131,7 @@ export function TrackerListPage({
     <PageFrame
       head={
         <PageHead
-          title="Rank Tracking"
+          title="Seguimiento de posiciones"
           description="Where your site ranks on Google for the keywords you choose, checked on a schedule."
           actions={
             isEmpty ? null : (
@@ -165,7 +165,7 @@ export function TrackerListPage({
               to={SUBSCRIBE_ROUTE}
               search={{ upgrade: true }}
             >
-              Upgrade plan
+              Mejorar plan
             </Link>
           }
         >
@@ -179,7 +179,7 @@ export function TrackerListPage({
         <Panel className="rt-list" labelledBy="rt-list-title">
           <PanelHead
             id="rt-list-title"
-            title="Tracked domains"
+            title="Dominios seguidos"
             count={
               summaries
                 ? activeFilterCount > 0
@@ -252,7 +252,7 @@ export function TrackerListPage({
                   className="o-btn o-btn-secondary o-sm"
                   onClick={clearFilters}
                 >
-                  Clear filters
+                  Borrar filtros
                 </button>
               }
             >

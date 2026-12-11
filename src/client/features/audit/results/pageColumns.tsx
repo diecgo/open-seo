@@ -28,7 +28,7 @@ export function pageColumns(
   return [
     {
       id: "url",
-      header: "Page",
+      header: "Página",
       width: "minmax(140px, 1.1fr)",
       sortable: true,
       cell: (row) => (
@@ -47,7 +47,7 @@ export function pageColumns(
     },
     {
       id: "statusCode",
-      header: "Status",
+      header: "Estado",
       width: "84px",
       sortable: true,
       cell: (row) => (
@@ -56,7 +56,7 @@ export function pageColumns(
     },
     {
       id: "title",
-      header: "Title",
+      header: "Título",
       width: "minmax(180px, 1.4fr)",
       sortable: true,
       hideBelow: 560,
@@ -74,7 +74,7 @@ export function pageColumns(
         if (row.title) return <span title={row.title}>{row.title}</span>;
         // Red only when flagged: a 200 that isn't HTML has no title.
         return row.missingTitle ? (
-          <span className="o-missing">Missing</span>
+          <span className="o-missing">Ausente</span>
         ) : (
           <span className="o-nil">–</span>
         );
@@ -84,7 +84,7 @@ export function pageColumns(
       ? [
           {
             id: "issues",
-            header: "Issues",
+            header: "Problemas",
             help: "Issues on this page, by severity",
             width: "132px",
             cell: (row: PageRow) => {
@@ -115,7 +115,7 @@ export function pageColumns(
     },
     {
       id: "wordCount",
-      header: "Words",
+      header: "Palabras",
       width: "84px",
       align: "end",
       sortable: true,

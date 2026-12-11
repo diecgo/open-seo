@@ -147,7 +147,7 @@ export function SavedKeywordsBulkTagsModal({
             />
           </span>
         </div>
-        <ul className="o-sk-list o-sk-pick-list" aria-label="Tags">
+        <ul className="o-sk-list o-sk-pick-list" aria-label="Etiquetas">
           {canCreate ? (
             <li>
               <button
@@ -210,9 +210,9 @@ export function SavedKeywordsBulkTagsModal({
                   <TagDot tag={tag} />
                   <span className="o-sk-list-name">{tag.name}</span>
                   {change === "add" ? (
-                    <span className="o-sk-list-n o-sk-adds">Add</span>
+                    <span className="o-sk-list-n o-sk-adds">Añadir</span>
                   ) : change === "remove" ? (
-                    <span className="o-sk-list-n o-sk-removes">Remove</span>
+                    <span className="o-sk-list-n o-sk-removes">Quitar</span>
                   ) : (
                     <span className="o-sk-list-n">
                       {fmtInt(tag.keywordCount)}

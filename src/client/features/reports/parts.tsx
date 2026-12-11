@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 import { Spinner } from "@/client/components/optic";
 
-/** "Try again" for a failed load, with a spinner while it retries. */
+/** "Reintentar" for a failed load, with a spinner while it retries. */
 export function RetryButton({
   pending,
   onClick,
@@ -18,7 +18,7 @@ export function RetryButton({
       onClick={onClick}
     >
       {pending ? <Spinner size="xs" /> : <ArrowClockwiseIcon aria-hidden />}
-      Try again
+      Reintentar
     </button>
   );
 }

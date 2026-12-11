@@ -133,7 +133,7 @@ export function CitationsView({
   } else if (!data.rows.length) {
     body = (
       <div className="o-msg o-msg-divider o-compact">
-        <h3>{collecting ? "Collecting answers" : "No citations match"}</h3>
+        <h3>{collecting ? "Recopilando respuestas" : "No citations match"}</h3>
         <p>
           {collecting
             ? "Cited pages appear here as answers arrive."
@@ -154,9 +154,9 @@ export function CitationsView({
           <span role="columnheader">
             <span className="o-sr">Expand</span>
           </span>
-          <Th>{groupBy === "domain" ? "Site" : "Cited page"}</Th>
-          {columns.owner ? <Th>Owner</Th> : null}
-          <Th end>Answers</Th>
+          <Th>{groupBy === "domain" ? "Site" : "Página citada"}</Th>
+          {columns.owner ? <Th>Propietario</Th> : null}
+          <Th end>Respuestas</Th>
           {columns.prompts ? <Th end>Prompts</Th> : null}
           {columns.models.map((engine) => (
             <Th
@@ -211,12 +211,12 @@ export function CitationsView({
               reset();
             }}
             options={[
-              { value: "url", label: "Pages" },
+              { value: "url", label: "Páginas" },
               { value: "domain", label: "Sites" },
             ]}
           />
           <Seg
-            label="Owner"
+            label="Propietario"
             value={ownership}
             onChange={(value) => {
               setOwnership(value);
@@ -225,8 +225,8 @@ export function CitationsView({
             options={[
               { value: "all", label: "All owners" },
               { value: "own", label: "Yours" },
-              { value: "competitor", label: "Competitors" },
-              { value: "other", label: "Third party" },
+              { value: "competitor", label: "Competidores" },
+              { value: "other", label: "Tercero" },
             ]}
           />
           {state.engines.length > 1 ? (

@@ -117,7 +117,7 @@ export function BrandSearchBar({
                 ? "A brand or domain"
                 : "Enter a brand name or domain, like ahrefs.com"
             }
-            aria-label="Brand name or domain"
+            aria-label="Marca o dominio"
             aria-invalid={queryError || undefined}
             aria-describedby={
               validationError ? "brand-lookup-error" : undefined
@@ -257,7 +257,7 @@ function addCompetitors(current: string[], text: string) {
 }
 
 /**
- * Up to five competitors for Share of Voice. Empty reads "Competitors"; once
+ * Up to five competitors for Share of Voice. Empty reads "Competidores"; once
  * some are set, the first shows with a count and a clear button takes the
  * chevron's place.
  */
@@ -318,7 +318,7 @@ function CompetitorsField({
           }
         >
           <UsersIcon aria-hidden />
-          <span className="pe-chip-text">{set ? value[0] : "Competitors"}</span>
+          <span className="pe-chip-text">{set ? value[0] : "Competidores"}</span>
           {value.length > 1 ? (
             <span className="bl-chip-more o-tnum">+{value.length - 1}</span>
           ) : null}

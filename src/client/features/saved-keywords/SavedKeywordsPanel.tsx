@@ -97,7 +97,7 @@ export function SavedKeywordsPanel(props: Props) {
         <SectionMessage
           icon={BookmarkSimpleIcon}
           size="page"
-          title="No saved keywords yet"
+          title="Aún no hay palabras guardadas"
           actions={
             <>
               <Link
@@ -113,7 +113,7 @@ export function SavedKeywordsPanel(props: Props) {
                 onClick={props.onImport}
               >
                 <UploadSimpleIcon aria-hidden />
-                Import keywords
+                Importar palabras clave
               </button>
             </>
           }
@@ -243,7 +243,7 @@ export function SavedKeywordsPanel(props: Props) {
                       <span>Rows</span>
                       <Seg
                         size="sm"
-                        label="Rows per page"
+                        label="Filas por página"
                         value={props.pageSize}
                         onChange={(size) => {
                           toPanelTop(panelRef.current);
@@ -306,7 +306,7 @@ function RetryButton({ error }: { error: NonNullable<Props["loadError"]> }) {
       ) : (
         <ArrowClockwiseIcon aria-hidden />
       )}
-      Try again
+      Reintentar
     </button>
   );
 }
@@ -377,7 +377,7 @@ function NoMatches(props: Props) {
   return (
     <SectionMessage
       icon={MagnifyingGlassMinusIcon}
-      title="No keywords match these filters"
+      title="Ninguna palabra clave coincide con estos filtros"
       divider
       actions={
         <>

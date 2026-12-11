@@ -43,7 +43,7 @@ import {
 import { pageHead } from "@/client/lib/pageHead";
 
 export const Route = createFileRoute("/_app/billing")({
-  head: () => pageHead("Billing"),
+  head: () => pageHead("Facturación"),
   validateSearch: z.object({
     tab: z
       .enum(BILLING_TABS.map((item) => item.value))
@@ -136,13 +136,13 @@ function BillingPage() {
   }
 
   return (
-    <WorkspacePage title="Billing" description="Payments run through Stripe.">
+    <WorkspacePage title="Facturación" description="Payments run through Stripe.">
       {accountQuery.isPending ? (
         <BillingSummarySkeleton withCredits={canManageBilling} />
       ) : !account ? (
         <LoadError
           error={accountQuery.error}
-          fallback="We couldn't load your billing details right now. Please try again."
+          fallback="No hemos podido cargar tus datos de facturación. Inténtalo de nuevo."
           onRetry={() => void accountQuery.refetch()}
           retrying={accountQuery.isFetching}
         />
@@ -164,7 +164,7 @@ function BillingPage() {
                 Plan
               </h2>
               <p className="o-ws-sum-value o-ws-sum-plan">
-                {account.paidPlanId ? account.paidPlanName : "Free Plan"}
+                {account.paidPlanId ? account.paidPlanName : "Plan gratuito"}
               </p>
               {account.paidPlanId ? (
                 <p className="o-ws-sum-line">
@@ -177,8 +177,8 @@ function BillingPage() {
               ) : null}
               {!canManageBilling ? (
                 <p className="o-ws-sum-line">
-                  Only the organization owner can change the plan or buy
-                  credits. Ask them if you need more.
+                  Solo el propietario de la organización puede cambiar el plan o
+                  comprar créditos. Pídeselo si necesitas más.
                 </p>
               ) : (
                 <div className="o-ws-sum-actions">
@@ -188,7 +188,7 @@ function BillingPage() {
                       search={{ upgrade: true }}
                       className={btnClass("primary")}
                     >
-                      Upgrade plan
+                      Mejorar plan
                     </Link>
                   ) : (
                     <>
@@ -200,13 +200,13 @@ function BillingPage() {
                           void runAction(
                             "plan",
                             openPortal,
-                            "We couldn't open the billing portal. Please try again.",
+                            "No hemos podido abrir el portal de facturación. Vuelve a intentarlo.",
                           )
                         }
                       >
                         {pendingAction === "plan"
                           ? "Redirecting to Stripe…"
-                          : "Manage subscription"}
+                          : "Gestionar suscripción"}
                       </Btn>
                     </>
                   )}
@@ -222,16 +222,16 @@ function BillingPage() {
           {canManageBilling ? (
             <Section title="Get more credits">
               <BillingRow
-                label="Top-up credits"
+                label="Créditos de recarga"
                 summary={
                   isFreePlan
-                    ? "Need more than your monthly credits? On a paid plan, buy as many as you need. They never expire."
-                    : "Never expire and are used after your monthly credits."
+                    ? "¿Necesitas más que tus créditos mensuales? Con un plan de pago, compra todos los que necesites. No caducan nunca."
+                    : "No caducan nunca y se usan después de tus créditos mensuales."
                 }
                 action={
                   isFreePlan || buyingCredits ? null : (
                     <Btn size="sm" onClick={() => setBuyingCredits(true)}>
-                      Buy credits
+                      Comprar créditos
                     </Btn>
                   )
                 }
@@ -250,7 +250,7 @@ function BillingPage() {
                           max={TOP_UP_MAX_USD}
                           step={1}
                           inputMode="numeric"
-                          aria-label="Top-up amount in USD"
+                          aria-label="Importe de la recarga en USD"
                           aria-invalid={showTopUpError}
                           autoFocus
                           value={topUpAmount}
@@ -267,13 +267,13 @@ function BillingPage() {
                           void runAction(
                             "topUp",
                             startTopUpCheckout,
-                            "We couldn't start the checkout. Please try again.",
+                            "No hemos podido iniciar el pago. Inténtalo de nuevo.",
                           )
                         }
                       >
                         {pendingAction === "topUp"
                           ? "Redirecting to Stripe…"
-                          : `Buy $${parsedTopUpAmount} of credits`}
+                          : `Comprar $${parsedTopUpAmount} en créditos`}
                       </Btn>
                       <Btn
                         variant="quiet"
@@ -309,8 +309,8 @@ function BillingPage() {
                 <AutoReloadSettings />
               ) : (
                 <BillingRow
-                  label="Auto-reload"
-                  summary="On a paid plan, buy more automatically when you run low, up to a monthly budget you set."
+                  label="Recarga automática"
+                  summary="Con un plan de pago, compra más automáticamente cuando te quedes sin créditos, hasta el presupuesto mensual que fijes."
                 />
               )}
             </Section>
@@ -351,8 +351,8 @@ function BillingSummarySkeleton({ withCredits }: { withCredits: boolean }) {
       {withCredits ? (
         <Section title="Get more credits">
           {[
-            { label: "Top-up credits", lines: [72, 40] },
-            { label: "Auto-reload", lines: [80] },
+            { label: "Créditos de recarga", lines: [72, 40] },
+            { label: "Recarga automática", lines: [80] },
           ].map((row) => (
             <BillingRow
               key={row.label}

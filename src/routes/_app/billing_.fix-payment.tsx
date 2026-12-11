@@ -43,7 +43,7 @@ const CHECKING_POLL_MS = 1000;
 // one problem, one fix. The Stripe portal both saves the new card as the
 // default and lets the customer pay the open invoice, so it is the only action.
 export const Route = createFileRoute("/_app/billing_/fix-payment")({
-  head: () => pageHead("Billing"),
+  head: () => pageHead("Facturación"),
   // The loader fills the module-scoped query client, so keep it out of server
   // requests: one worker isolate must not cache another account's billing.
   ssr: false,
@@ -137,7 +137,7 @@ function FixPaymentPage() {
       setError(
         getStandardErrorMessage(
           err,
-          "We couldn't open the billing portal. Please try again.",
+          "No hemos podido abrir el portal de facturación. Vuelve a intentarlo.",
         ),
       );
       setIsOpeningPortal(false);
@@ -146,7 +146,7 @@ function FixPaymentPage() {
 
   if (accountQuery.isPending) {
     return (
-      <Page title="Fix your payment">
+      <Page title="Soluciona tu pago">
         <Section title="Payment">
           <GhostRows rows={1} label="Loading your billing details" />
         </Section>
@@ -157,10 +157,10 @@ function FixPaymentPage() {
   // A failed refetch keeps the loaded page; only a failed first read stops.
   if (!isLoaded) {
     return (
-      <Page title="Billing unavailable">
+      <Page title="Facturación no disponible">
         <LoadError
           error={accountQuery.error}
-          fallback="We couldn't load your billing details right now. Please try again."
+          fallback="No hemos podido cargar tus datos de facturación. Inténtalo de nuevo."
           onRetry={() => void accountQuery.refetch()}
           retrying={accountQuery.isFetching}
         />
@@ -171,7 +171,7 @@ function FixPaymentPage() {
   if (isChecking) {
     return (
       <Page
-        title="Checking your payment…"
+        title="Comprobando tu pago…"
         description="Stripe is retrying the charge with your updated card. This usually takes a few seconds."
       >
         <div className="o-ws-checking">
@@ -184,22 +184,22 @@ function FixPaymentPage() {
   // The page keeps its name; the outcome is the message in its panel.
   if (!isPastDue) {
     return (
-      <Page title="Fix your payment">
+      <Page title="Soluciona tu pago">
         <Panel>
           <SectionMessage
             size="page"
             tone="ok"
             icon={CheckCircleIcon}
-            title={returned ? "You're all set" : "Your billing is up to date"}
+            title={returned ? "Todo listo" : "Tu facturación está al día"}
             actions={
               <Link to={BILLING_ROUTE} className={btnClass("secondary")}>
-                Back to billing
+                Volver a facturación
               </Link>
             }
           >
             {returned
-              ? "The payment went through and your subscription is active again."
-              : "There's nothing outstanding on your account."}
+              ? "El pago se ha completado y tu suscripción vuelve a estar activa."
+              : "No tienes nada pendiente en tu cuenta."}
           </SectionMessage>
         </Panel>
       </Page>
@@ -209,7 +209,7 @@ function FixPaymentPage() {
   if (!canManageBilling) {
     return (
       <Page
-        title="Fix your payment"
+        title="Soluciona tu pago"
         description="A payment for this organization didn’t go through. Only the organization owner can update the card, so please ask them to visit this page."
       />
     );
@@ -217,24 +217,24 @@ function FixPaymentPage() {
 
   return (
     <Page
-      title={returned ? "Still showing as unpaid" : "Fix your payment"}
+      title={returned ? "Still showing as unpaid" : "Soluciona tu pago"}
       description={
         returned
-          ? "Your subscription is still marked past due. Stripe can take a few minutes to retry the charge. If you added a new card but the invoice is still listed as open in the portal, you can pay it there directly."
-          : "Your last payment didn't go through. This usually means the card expired or the bank declined the charge. Nothing has been turned off yet."
+          ? "Tu suscripción sigue marcada como vencida. Stripe puede tardar unos minutos en reintentar el cobro. Si has añadido una tarjeta nueva pero la factura sigue abierta en el portal, puedes pagarla allí directamente."
+          : "Tu último pago no se ha completado. Suele pasar porque la tarjeta ha caducado o el banco ha rechazado el cobro. Todavía no se ha desactivado nada."
       }
     >
       <Section title="Payment method">
         <Row
           label="Card on file"
-          description="Add a working card in the billing portal. It becomes your default for future renewals, and the open invoice can be paid on the same screen."
+          description="Añade una tarjeta válida en el portal de facturación. Será la predeterminada para las próximas renovaciones y podrás pagar la factura abierta en la misma pantalla."
         >
           <Btn
             variant="primary"
             pending={isOpeningPortal}
             onClick={() => void openPortal()}
           >
-            {isOpeningPortal ? "Opening Stripe…" : "Open billing portal"}
+            {isOpeningPortal ? "Opening Stripe…" : "Abrir portal de facturación"}
           </Btn>
         </Row>
         {error ? (

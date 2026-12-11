@@ -57,7 +57,7 @@ export default function LocalCenterMap({
       scrollWheelZoom={false}
       attributionControl={false}
       className="o-ls-leaflet o-ls-leaflet-edit"
-      aria-label="Grid center on a Google Maps basemap"
+      aria-label="Centro de la cuadrícula sobre un mapa de Google Maps"
     >
       <GoogleMapsTiles projectId={projectId} />
       <MoveOnClick onMove={onCenterChange} />

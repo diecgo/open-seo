@@ -116,7 +116,7 @@ export function KeywordTable({
   const columns: GridColumn<RankTrackingRow>[] = [
     {
       id: "keyword",
-      header: "Keyword",
+      header: "Palabra clave",
       width: "minmax(220px, 1.3fr)",
       sortable: true,
       cell: (row) => (
@@ -127,7 +127,7 @@ export function KeywordTable({
           {row.matchCase ? (
             <span
               className="rt-case"
-              title="Tracked exactly as typed, not lowercased"
+              title="Se sigue tal como se escribió, sin pasar a minúsculas"
             >
               Aa
             </span>
@@ -161,7 +161,7 @@ export function KeywordTable({
     },
     {
       id: "position",
-      header: "Position",
+      header: "Posición",
       width: "128px",
       align: "end",
       sortable: true,
@@ -170,7 +170,7 @@ export function KeywordTable({
     },
     {
       id: "change",
-      header: "Change",
+      header: "Cambio",
       width: "84px",
       align: "end",
       help: `Places gained or lost since ${since}`,
@@ -189,7 +189,7 @@ export function KeywordTable({
       ? [
           {
             id: "competitors",
-            header: "Competitors",
+            header: "Competidores",
             width: "minmax(180px, 0.9fr)",
             hideBelow: 860,
             help: "Where the project's competitors rank on the same Google results page",
@@ -205,7 +205,7 @@ export function KeywordTable({
       : []),
     {
       id: "volume",
-      header: local ? "Local volume" : "Volume",
+      header: local ? "Volumen local" : "Volumen",
       width: local ? "112px" : "92px",
       align: "end",
       sortable: true,
@@ -222,7 +222,7 @@ export function KeywordTable({
     },
     {
       id: "kd",
-      header: "Difficulty",
+      header: "Dificultad",
       width: "104px",
       align: "end",
       sortable: true,

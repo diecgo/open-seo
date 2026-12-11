@@ -70,7 +70,7 @@ export function KeywordResearchLayout({
         head={
           controller.hasSearched ? (
             <PageHead
-              title="Keyword Research"
+              title="Palabras clave"
               tabs={
                 <SearchTabs
                   projectId={projectId}
@@ -89,13 +89,13 @@ export function KeywordResearchLayout({
                   onClick={onShowRecentSearches}
                 >
                   <ClockCounterClockwiseIcon aria-hidden />
-                  Recent searches
+                  Búsquedas recientes
                 </button>
               }
             />
           ) : (
             <PageHead
-              title="Keyword Research"
+              title="Palabras clave"
               description="Find keyword ideas, how often people search for them, and who ranks today."
             />
           )
@@ -164,7 +164,7 @@ function SaveDialog({
   return (
     <ConfirmAction
       title={`Save ${fmtInt(count)} ${count === 1 ? "keyword" : "keywords"}`}
-      confirmLabel="Save keywords"
+      confirmLabel="Guardar palabras clave"
       tone="default"
       pending={controller.savePending}
       onClose={() => controller.setShowSaveDialog(false)}

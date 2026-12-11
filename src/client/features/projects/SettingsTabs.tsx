@@ -3,7 +3,7 @@ import { NavSeg, navLinkActive } from "@/client/features/settings/optic/layout";
 
 export function SettingsTabs({ projectId }: { projectId: string }) {
   return (
-    <NavSeg label="Project settings sections">
+    <NavSeg label="Secciones de ajustes del proyecto">
       <Link
         to="/p/$projectId/settings"
         params={{ projectId }}

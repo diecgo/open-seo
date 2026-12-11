@@ -130,7 +130,7 @@ export function TrackerEditor({
         return;
       }
       if (adding && !parsed.data.prompts?.length) {
-        setValidationError(new Error("Add at least one prompt."));
+        setValidationError(new Error("Añade al menos un prompt."));
         return;
       }
       prepare.mutate(parsed.data);
@@ -138,7 +138,7 @@ export function TrackerEditor({
   });
   return (
     <GlassDialog
-      title={adding ? "Add prompts" : "Tracking settings"}
+      title={adding ? "Añadir prompts" : "Ajustes de seguimiento"}
       open={open}
       busy={save.isPending || generating}
       closeButton
@@ -153,7 +153,7 @@ export function TrackerEditor({
             params={{ projectId }}
             className="o-ws-link"
           >
-            project context
+            contexto del proyecto
           </Link>
           .
         </p>
@@ -161,8 +161,8 @@ export function TrackerEditor({
       {!adding && !review && schedule}
       {!state.providerConfigured && (
         <Note tone="warn">
-          An administrator needs to configure the DataForSEO API key before we
-          can collect data.
+          Un administrador tiene que configurar la clave de API de DataForSEO
+          para que podamos recopilar datos.
         </Note>
       )}
       {review ? (
@@ -221,7 +221,7 @@ export function TrackerEditor({
                           className="o-ws-link"
                           onClick={onManageTracking}
                         >
-                          Tracking settings
+                          Ajustes de seguimiento
                         </button>
                         .
                       </p>
@@ -248,7 +248,7 @@ export function TrackerEditor({
               disabled={generating}
               pending={prepare.isPending}
             >
-              {adding ? "Review prompts" : "Review changes"}
+              {adding ? "Revisar prompts" : "Revisar cambios"}
             </Btn>
           </div>
         </form>

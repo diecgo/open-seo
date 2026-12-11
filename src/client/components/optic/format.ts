@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-const intFormat = new Intl.NumberFormat("en-US");
-const compactFormat = new Intl.NumberFormat("en-US", {
+const intFormat = new Intl.NumberFormat("es-ES");
+const compactFormat = new Intl.NumberFormat("es-ES", {
   notation: "compact",
   maximumFractionDigits: 1,
 });

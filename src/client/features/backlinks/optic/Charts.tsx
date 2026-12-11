@@ -3,8 +3,8 @@ import { createPortal } from "react-dom";
 import { cssVars, fmtCompact, fmtInt } from "@/client/components/optic";
 import type { BacklinksOverviewData } from "../backlinksPageTypes";
 
-const monthShort = new Intl.DateTimeFormat("en-US", { month: "short" });
-const monthLong = new Intl.DateTimeFormat("en-US", {
+const monthShort = new Intl.DateTimeFormat("es-ES", { month: "short" });
+const monthLong = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   year: "numeric",
 });

@@ -17,9 +17,9 @@ export function WebsiteResearchProgress({
   note?: string;
 }) {
   const steps = [
-    ...(missingOverview ? ["Researching your website"] : []),
-    ...(missingCompetitors ? ["Finding competitors"] : []),
-    "Preparing topics and prompts",
+    ...(missingOverview ? ["Investigando tu web"] : []),
+    ...(missingCompetitors ? ["Buscando competidores"] : []),
+    "Preparando temas y prompts",
   ];
   const [current, setCurrent] = useState(0);
   useEffect(() => {

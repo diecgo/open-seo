@@ -26,7 +26,7 @@ export function PlanPageAccountMenu({ email }: { email: string | undefined }) {
             trigger's attributes, which the analytics mask doesn't cover. */}
         <DropdownMenuTrigger
           className={cn(btnClass("quiet"), "o-auth-account-btn")}
-          aria-label="Open account menu"
+          aria-label="Abrir menú de la cuenta"
         >
           <span className="o-auth-initial" aria-hidden data-ph-mask>
             {email.trim().charAt(0).toUpperCase()}
@@ -52,7 +52,7 @@ export function PlanPageAccountMenu({ email }: { email: string | undefined }) {
             variant="destructive"
             onClick={() => signOutAndRedirect()}
           >
-            Sign out
+            Cerrar sesión
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

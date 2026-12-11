@@ -74,7 +74,7 @@ export function BrandLookupCitations({
   // otherwise the caption names the one platform.
   const queryPlatforms = [...new Set(result.topQueries.map((q) => q.platform))];
   const pagePlatforms = [...new Set(result.topPages.map((p) => p.platform))];
-  // Under a URL scope `resolvedTarget` carries the path; the "You" mark and
+  // Under a URL scope `resolvedTarget` carries the path; the "Tú" mark and
   // the Prompt Explorer brand highlight both want the bare hostname.
   const targetDomain =
     result.detectedTargetType === "domain"
@@ -156,11 +156,11 @@ export function BrandLookupCitations({
   return (
     <section
       className="o-panel o-results bl-cites o-thick o-cast"
-      aria-label="Citations"
+      aria-label="Citas"
     >
       <header className="o-res-head">
         <Seg
-          label="Citations"
+          label="Citas"
           value={tab}
           onChange={setTab}
           options={[

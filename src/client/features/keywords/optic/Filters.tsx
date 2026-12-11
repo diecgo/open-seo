@@ -60,12 +60,12 @@ function groupSummary(
       return ["Excludes", values.exclude];
     case "volume":
       return [
-        "Volume",
+        "Volumen",
         rangeText(values.minVol, values.maxVol, (n) => fmtCompact(n)),
       ];
     case "kd":
       return [
-        "Difficulty",
+        "Dificultad",
         rangeText(values.minKd, values.maxKd, (n) => String(n)),
       ];
     case "cpc":
@@ -76,7 +76,7 @@ function groupSummary(
     case "intent": {
       const intents = parseIntentFilter(values.intents);
       return [
-        "Intent",
+        "Intención",
         intents.length > 2
           ? `${intents.length} types`
           : intents.map((intent) => INTENT_LABEL[intent]).join(", "),

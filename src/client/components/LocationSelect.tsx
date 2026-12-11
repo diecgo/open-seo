@@ -44,11 +44,11 @@ function groupLocationOptions(selected: LocationOption | null) {
     // The selected country needs no heading: it sits first with its check.
     { value: "", items: selected ? [selected] : [] },
     {
-      value: "Popular",
+      value: "Populares",
       items: rest.filter((option) => POPULAR_LOCATION_CODES.has(option.code)),
     },
     {
-      value: "All countries",
+      value: "Todos los países",
       items: rest.filter((option) => !POPULAR_LOCATION_CODES.has(option.code)),
     },
   ];
@@ -67,7 +67,7 @@ export function LocationChipSelect({
   const selected =
     LOCATION_OPTIONS.find((option) => option.code === value) ?? null;
   const groups = useMemo(() => groupLocationOptions(selected), [selected]);
-  const label = selected?.label ?? "Select country";
+  const label = selected?.label ?? "Selecciona un país";
 
   return (
     <Combobox
@@ -80,21 +80,21 @@ export function LocationChipSelect({
         if (option) onChange(option.code);
       }}
     >
-      <ComboboxTrigger aria-label={`Country: ${label}`} render={trigger}>
+      <ComboboxTrigger aria-label={`País: ${label}`} render={trigger}>
         <CountryFlag locationCode={value} />
         <span className="truncate">{label}</span>
       </ComboboxTrigger>
       <ComboboxContent className="w-64">
         <ComboboxInput
           showTrigger={false}
-          placeholder="Search"
-          aria-label="Search countries"
+          placeholder="Buscar"
+          aria-label="Buscar países"
         >
           <InputGroupAddon>
             <MagnifyingGlassIcon />
           </InputGroupAddon>
         </ComboboxInput>
-        <ComboboxEmpty>No countries match.</ComboboxEmpty>
+        <ComboboxEmpty>Ningún país coincide.</ComboboxEmpty>
         <ComboboxList>
           {(group: LocationGroup) => (
             <ComboboxGroup key={group.value} items={group.items}>

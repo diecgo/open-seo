@@ -33,6 +33,6 @@ it("distinguishes zero from missing spam scores and marks likely spam from the t
     .map((_, row) => $(row).find('[role="cell"]').eq(spamColumn).text())
     .get();
   expect(scores).toEqual(["–", "–", "0", "39", "40"]);
-  expect($("[title='Spam score unknown']")).toHaveLength(2);
+  expect($("[title='Puntuación de spam desconocida']")).toHaveLength(2);
   expect($("[title='Likely spam']").text()).toBe("40");
 });

@@ -4,7 +4,7 @@ import type { MetricKey } from "./metrics";
 
 /** "Nov 18" or "Tue, Nov 18", from a YYYY-MM-DD date in UTC. */
 export function formatDay(date: string, weekday = false) {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("es-ES", {
     timeZone: "UTC",
     month: "short",
     day: "numeric",

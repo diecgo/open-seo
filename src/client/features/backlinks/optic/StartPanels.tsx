@@ -45,10 +45,10 @@ function useSuggestedSites(projectId: string) {
     (project) => project.id === projectId,
   )?.domain;
   return [
-    ...(ownDomain ? [{ domain: ownDomain, note: "Your website" }] : []),
+    ...(ownDomain ? [{ domain: ownDomain, note: "Tu web" }] : []),
     ...(contextQuery.data?.competitors ?? [])
       .slice(0, MAX_COMPETITORS)
-      .map((competitor) => ({ domain: competitor.domain, note: "Competitor" })),
+      .map((competitor) => ({ domain: competitor.domain, note: "Competidor" })),
   ];
 }
 

@@ -50,7 +50,7 @@ export function PromptActionsMenu({
         {onEdit && (
           <DropdownMenuItem onClick={onEdit}>
             <PencilSimpleIcon />
-            {kind === "topic" ? "Rename topic" : "Edit prompt"}
+            {kind === "topic" ? "Renombrar tema" : "Editar prompt"}
           </DropdownMenuItem>
         )}
         <DropdownMenuItem
@@ -58,7 +58,7 @@ export function PromptActionsMenu({
           onClick={onTogglePause}
         >
           {paused ? <PlayIcon /> : <PauseIcon />}
-          {paused ? `Resume ${kind}` : `Pause ${kind}`}
+          {paused ? `Reanudar ${kind === "topic" ? "tema" : "prompt"}` : `Pausar ${kind === "topic" ? "tema" : "prompt"}`}
         </DropdownMenuItem>
         <DropdownMenuItem
           variant="destructive"

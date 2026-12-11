@@ -74,7 +74,7 @@ export function ContextPage({ projectId }: { projectId: string }) {
               ) : (
                 <ArrowClockwiseIcon aria-hidden />
               )}
-              Try again
+              Reintentar
             </button>
           }
         >
@@ -98,7 +98,7 @@ export function ContextPage({ projectId }: { projectId: string }) {
 function Head() {
   return (
     <PageHead
-      title="Context"
+      title="Contexto"
       description="What your agents know about this project. They read it before they work and add what they learn."
     />
   );
@@ -208,28 +208,28 @@ function ContextForm({
       fields: BUSINESS_KEYS.map((key) => ({
         anchor: key,
         label:
-          key === "brand" ? "Brand name" : PROJECT_CONTEXT_SECTION_LABELS[key],
+          key === "brand" ? "Nombre de marca" : PROJECT_CONTEXT_SECTION_LABELS[key],
         state: filled(key),
       })),
     },
     {
       anchor: "cx-competitors",
-      label: "Competitors",
+      label: "Competidores",
       count: context.competitors.length,
     },
     {
       anchor: "cx-key-pages",
-      label: "Key pages",
+      label: "Páginas clave",
       count: context.keyPages.length,
     },
     {
       anchor: "cx-custom",
-      label: "Custom sections",
+      label: "Secciones personalizadas",
       count: context.customSections.length,
     },
     {
       anchor: "cx-log",
-      label: "Research log",
+      label: "Registro de investigación",
       count: context.researchLog.length,
     },
   ];
@@ -286,7 +286,7 @@ function ContextForm({
             ? `${new Intl.ListFormat("en", { type: "conjunction" }).format(
                 changed.map((key) =>
                   key === "brand"
-                    ? "Brand name"
+                    ? "Nombre de marca"
                     : PROJECT_CONTEXT_SECTION_LABELS[key],
                 ),
               )} go back to what is saved.`

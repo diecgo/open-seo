@@ -45,7 +45,7 @@ export function McpConnectionsSettings() {
       }),
     onSuccess: (_, connection) => {
       captureClientEvent("mcp:connection_revoked", { kind: connection.kind });
-      toast.success("Agent disconnected");
+      toast.success("Agente desconectado");
       setDisconnecting(null);
       void queryClient.invalidateQueries({ queryKey: ["mcpConnections"] });
     },
@@ -54,7 +54,7 @@ export function McpConnectionsSettings() {
   const columns: GridColumn<McpConnection>[] = [
     {
       id: "client",
-      header: "Client",
+      header: "Cliente",
       width: "minmax(180px, 1fr)",
       cell: (connection) => (
         <span className="o-ws-strong">{connection.clientName}</span>
@@ -64,7 +64,7 @@ export function McpConnectionsSettings() {
       ? [
           {
             id: "organization",
-            header: "Organization",
+            header: "Organización",
             width: "minmax(140px, 0.8fr)",
             hideBelow: 560,
             cell: (connection: McpConnection) => (
@@ -77,7 +77,7 @@ export function McpConnectionsSettings() {
       : []),
     {
       id: "connected",
-      header: "Connected",
+      header: "Conectado",
       width: "120px",
       cell: (connection) => (
         <span className="o-ws-muted">
@@ -89,7 +89,7 @@ export function McpConnectionsSettings() {
 
   return (
     <Section
-      title="Connected agents"
+      title="Agentes conectados"
       count={connectionsQuery.data?.length || undefined}
       description="AI clients signed in to OpenSEO with OAuth or added through Stripe Projects."
       flush
@@ -99,7 +99,7 @@ export function McpConnectionsSettings() {
       ) : connectionsQuery.data === undefined ? (
         <LoadError
           error={connectionsQuery.error}
-          fallback="We couldn't load your connected agents."
+          fallback="No hemos podido cargar tus agentes conectados."
           onRetry={() => void connectionsQuery.refetch()}
           retrying={connectionsQuery.isFetching}
         />
@@ -113,7 +113,7 @@ export function McpConnectionsSettings() {
         </SectionMessage>
       ) : (
         <DataGrid
-          label="Connected agents"
+          label="Agentes conectados"
           columns={columns}
           rows={connectionsQuery.data}
           getRowId={(connection) => connection.id}
@@ -123,7 +123,7 @@ export function McpConnectionsSettings() {
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn o-ws-quiet-danger"
               aria-label={`Disconnect ${connection.clientName}`}
-              title="Disconnect"
+              title="Desconectar"
               onClick={() => setDisconnecting(connection)}
             >
               <PlugsIcon aria-hidden />
@@ -134,15 +134,15 @@ export function McpConnectionsSettings() {
 
       {disconnecting ? (
         <ConfirmAction
-          title={`Disconnect “${disconnecting.clientName}”?`}
-          confirmLabel="Disconnect"
+          title={`¿Desconectar “${disconnecting.clientName}”?`}
+          confirmLabel="Desconectar"
           pending={disconnectMutation.isPending}
           onClose={() => setDisconnecting(null)}
           onConfirm={() => disconnectMutation.mutate(disconnecting)}
         >
           {disconnecting.kind === "oauth"
-            ? "It will have to sign in to OpenSEO again."
-            : "Stripe can't create new keys, and the keys it created stop working. Run stripe projects add openseo/api to connect again."}
+            ? "Tendrá que volver a iniciar sesión en OpenSEO."
+            : "Stripe no podrá crear claves nuevas y las que creó dejarán de funcionar. Ejecuta stripe projects add openseo/api para volver a conectarlo."}
         </ConfirmAction>
       ) : null}
     </Section>

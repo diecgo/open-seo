@@ -121,10 +121,10 @@ export function AutoReloadSettings() {
   };
 
   const saveLabel = chargesNow
-    ? `${on ? "Retry" : "Turn on"} and buy $${values.amountUsd} now`
+    ? `${on ? "Reintentar" : "Activar"} y comprar $${values.amountUsd} ahora`
     : on
-      ? "Save"
-      : "Turn on auto-reload";
+      ? "Guardar"
+      : "Activar recarga automática";
 
   const notice = saved ? (
     <AutoReloadNotice
@@ -146,7 +146,7 @@ export function AutoReloadSettings() {
 
   return (
     <BillingRow
-      label="Auto-reload"
+      label="Recarga automática"
       summary={
         on ? (
           <>
@@ -154,7 +154,7 @@ export function AutoReloadSettings() {
             Adds ${on.amountUsd} when top-ups drop to $
             {AUTO_RELOAD_THRESHOLD_USD} &middot; ${on.spentUsd.toFixed(2)} of $
             {on.monthlyLimitUsd} monthly budget used
-            {refillDate ? `, resets ${refillDate}` : ""}
+            {refillDate ? `, se reinicia el ${refillDate}` : ""}
           </>
         ) : (
           <>
@@ -166,7 +166,7 @@ export function AutoReloadSettings() {
       action={
         editing ? null : (
           <Btn size="sm" onClick={openForm}>
-            {!on ? "Turn on" : chargesNow ? "Retry" : "Edit"}
+            {!on ? "Activar" : chargesNow ? "Reintentar" : "Editar"}
           </Btn>
         )
       }
@@ -177,12 +177,12 @@ export function AutoReloadSettings() {
           <div className="o-ws-two">
             <AmountField
               id="auto-reload-amount"
-              label="Add each time"
+              label="Añadir cada vez"
               value={fields.amountUsd}
               error={
                 amount.isValid
                   ? undefined
-                  : `Enter between $${TOP_UP_MIN_USD}–$${TOP_UP_MAX_USD}.`
+                  : `Introduce entre $${TOP_UP_MIN_USD} y $${TOP_UP_MAX_USD}.`
               }
               onChange={(value) =>
                 setFields((prev) => ({ ...prev, amountUsd: value }))
@@ -190,12 +190,12 @@ export function AutoReloadSettings() {
             />
             <AmountField
               id="auto-reload-budget"
-              label="Monthly budget"
+              label="Presupuesto mensual"
               value={fields.monthlyLimitUsd}
               error={
                 budget.isValid
                   ? undefined
-                  : `Enter between $${amount.parsed}–$${AUTO_RELOAD_MAX_MONTHLY_USD}.`
+                  : `Introduce entre $${amount.parsed} y $${AUTO_RELOAD_MAX_MONTHLY_USD}.`
               }
               onChange={(value) =>
                 setFields((prev) => ({ ...prev, monthlyLimitUsd: value }))
@@ -204,7 +204,7 @@ export function AutoReloadSettings() {
           </div>
           <p className="o-ws-faint">
             The budget caps what you spend on top-up credits each month,
-            including ones you buy yourself.
+            incluidos los que compras tú.
           </p>
 
           {hint ? <p className="o-ws-warn-line">{hint}</p> : null}
@@ -239,7 +239,7 @@ export function AutoReloadSettings() {
                 disabled={mutation.isPending}
                 onClick={() => mutation.mutate({ enabled: false })}
               >
-                Turn off auto-reload
+                Desactivar recarga automática
               </Btn>
             ) : null}
           </div>
@@ -249,7 +249,7 @@ export function AutoReloadSettings() {
               <div className="o-ws-note-text">
                 {getStandardErrorMessage(
                   mutation.error,
-                  "We couldn't save auto-reload. Please try again.",
+                  "No hemos podido guardar la recarga automática. Vuelve a intentarlo.",
                 )}
               </div>
               {getErrorCode(mutation.error) === "PAYMENT_METHOD_REQUIRED" ? (
@@ -299,16 +299,16 @@ function hintCopy({
     isBudgetUnderSpend(saved, values.monthlyLimitUsd) &&
     (!on || values.monthlyLimitUsd !== on.monthlyLimitUsd)
   ) {
-    return `You've already spent $${saved.spentUsd.toFixed(2)} on top-up credits this month. Set a budget of at least $${Math.ceil(saved.spentUsd + AUTO_RELOAD_THRESHOLD_USD)} to keep going.`;
+    return `Este mes ya has gastado $${saved.spentUsd.toFixed(2)} en créditos de recarga. Fija un presupuesto de al menos $${Math.ceil(saved.spentUsd + AUTO_RELOAD_THRESHOLD_USD)} para seguir.`;
   }
   if (!chargesNow || !isValid) return null;
   if (on) {
-    return `Retrying charges your card $${values.amountUsd} now.`;
+    return `Al reintentar se cargarán $${values.amountUsd} en tu tarjeta ahora.`;
   }
   if (topUpRemaining > 0) {
-    return `Your top-up credits are already at $${topUpRemaining.toFixed(2)}, so turning this on buys $${values.amountUsd} now.`;
+    return `Tus créditos de recarga ya están en $${topUpRemaining.toFixed(2)}, así que al activarlo comprarás $${values.amountUsd} ahora.`;
   }
-  return `You have no top-up credits yet, so turning this on buys $${values.amountUsd} now. They're used after your monthly credits run out.`;
+  return `Aún no tienes créditos de recarga, así que al activarlo comprarás $${values.amountUsd} ahora. Se usan cuando se agotan tus créditos mensuales.`;
 }
 
 function AmountField({

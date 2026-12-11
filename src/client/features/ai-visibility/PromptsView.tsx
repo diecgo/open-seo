@@ -94,7 +94,7 @@ export function PromptsView({
           onClick={onSetup}
         >
           <PlusIcon aria-hidden />
-          Add prompts
+          Añadir prompts
         </button>
       </header>
       <div className="av-toolbar">
@@ -165,7 +165,7 @@ function ExportAnswersMenu({
     onSuccess: (result) => {
       const url = safeHttpUrl(result.url);
       if (!url) {
-        toast.error("The export link was invalid.");
+        toast.error("El enlace de exportación no era válido.");
         return;
       }
       const link = document.createElement("a");
@@ -183,7 +183,7 @@ function ExportAnswersMenu({
         render={<button type="button" className="o-btn o-btn-secondary o-sm" />}
       >
         <DownloadSimpleIcon aria-hidden />
-        <span className="o-export-label">Export</span>
+        <span className="o-export-label">Exportar</span>
         <CaretDownIcon aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-60 p-1.5">
@@ -191,11 +191,11 @@ function ExportAnswersMenu({
           <DropdownMenuLabel>Export the latest run's answers</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => exportMutation.mutate("csv")}>
             <DownloadSimpleIcon aria-hidden />
-            Download CSV
+            Descargar CSV
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => exportMutation.mutate("json")}>
             <BracketsCurlyIcon aria-hidden />
-            Download JSON
+            Descargar JSON
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

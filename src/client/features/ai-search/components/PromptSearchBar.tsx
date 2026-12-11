@@ -71,7 +71,7 @@ export function PromptSearchBar({
     <form
       noValidate
       role="search"
-      aria-label="Prompt Explorer"
+      aria-label="Explorador de prompts"
       onSubmit={onSubmit}
     >
       <div

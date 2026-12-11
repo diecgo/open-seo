@@ -31,8 +31,8 @@ function PersonalSettings() {
   const hasAccounts = usesBetterAuthClient();
   return (
     <>
-      <Section title="Appearance">
-        <Row label="Theme">
+      <Section title="Apariencia">
+        <Row label="Tema">
           <ThemeSeg />
         </Row>
         <DistanceUnitSetting />
@@ -52,8 +52,8 @@ function PersonalSettings() {
       {isHosted ? (
         <PrivacySettings />
       ) : (
-        <Section title="About">
-          <Row label="Version">
+        <Section title="Acerca de">
+          <Row label="Versión">
             <span className="o-ws-faint o-tnum">v{version}</span>
           </Row>
         </Section>
@@ -69,16 +69,16 @@ const THEME_OPTIONS: {
   label: string;
   Icon: typeof SunIcon;
 }[] = [
-  { value: "system", label: "System", Icon: MonitorIcon },
-  { value: "light", label: "Light", Icon: SunIcon },
-  { value: "dark", label: "Dark", Icon: MoonIcon },
+  { value: "system", label: "Sistema", Icon: MonitorIcon },
+  { value: "light", label: "Claro", Icon: SunIcon },
+  { value: "dark", label: "Oscuro", Icon: MoonIcon },
 ];
 
 function ThemeSeg() {
   const { themePreference, setThemePreference } = useThemePreference();
   return (
     <Seg
-      label="Theme"
+      label="Tema"
       value={themePreference}
       onChange={setThemePreference}
       options={THEME_OPTIONS.map(({ value, label, Icon }) => ({
@@ -101,12 +101,12 @@ function EveryAppSettings() {
   return (
     <Section title="Every App">
       <Row
-        label="Account and team"
+        label="Cuenta y equipo"
         description="Your account, teammates and AI connections are managed on Every App."
       >
         {account?.gatewayUrl ? (
           <a className={btnClass("secondary", "sm")} href={account.gatewayUrl}>
-            Open Every App
+            Abrir Every App
           </a>
         ) : null}
       </Row>

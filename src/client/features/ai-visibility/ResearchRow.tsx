@@ -68,7 +68,7 @@ export function ResearchRow({
             {prompt.text}
           </span>
           <span className="av-ptags">
-            {prompt.tracked ? <span className="av-pill">Tracked</span> : null}
+            {prompt.tracked ? <span className="av-pill">Seguido</span> : null}
             {prompt.variants.length ? (
               <span
                 className="av-pill av-pill-quiet"
@@ -105,7 +105,7 @@ export function ResearchRow({
                 data-r={prompt.ownDomainCited ? "cited" : "absent"}
                 aria-hidden
               />
-              {prompt.ownDomainCited ? "Cited" : "Not cited"}
+              {prompt.ownDomainCited ? "Citada" : "Not cited"}
             </span>
           </span>
         ) : null}

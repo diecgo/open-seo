@@ -25,7 +25,7 @@ export function ImportFromSelfHosted() {
   }
   return (
     <Row
-      label="Import from self-hosted OpenSEO"
+      label="Importar desde OpenSEO autoalojado"
       description="Bring over the projects, history and chats from an OpenSEO you host yourself."
     >
       <Btn size="sm" onClick={() => setOpen(true)}>
@@ -45,13 +45,13 @@ function ImportDialog({ onClose }: { onClose: () => void }) {
   const moveRunning = createCode.data === null;
   return (
     <GlassDialog
-      title="Import from self-hosted OpenSEO"
-      description="Copies its projects and their history here."
+      title="Importar desde OpenSEO autoalojado"
+      description="Copia aquí sus proyectos y su historial."
       onClose={onClose}
     >
       <ol className="o-ws-steps">
-        <Step title={`Update your self-hosted OpenSEO to v${version}`} />
-        <Step title="Create a transfer code" done={Boolean(code)}>
+        <Step title={`Actualiza tu OpenSEO autoalojado a la v${version}`} />
+        <Step title="Crea un código de transferencia" done={Boolean(code)}>
           {code ? (
             <>
               <div className="o-ws-cmd">
@@ -60,13 +60,13 @@ function ImportDialog({ onClose }: { onClose: () => void }) {
                 </pre>
                 <CopyButton
                   value={code}
-                  successMessage="Transfer code copied"
-                  label="Copy transfer code"
+                  successMessage="Código de transferencia copiado"
+                  label="Copiar código de transferencia"
                   variant="quiet"
                   iconOnly
                 />
               </div>
-              <p>Works once, for 24 hours.</p>
+              <p>Funciona una sola vez, durante 24 horas.</p>
             </>
           ) : (
             <Btn
@@ -75,25 +75,25 @@ function ImportDialog({ onClose }: { onClose: () => void }) {
               pending={createCode.isPending}
               onClick={() => createCode.mutate()}
             >
-              Create code
+              Crear código
             </Btn>
           )}
           {moveRunning ? (
             <Note tone="bad">
-              A move is already running. Try again once it finishes.
+              Ya hay una migración en curso. Vuelve a intentarlo cuando termine.
             </Note>
           ) : null}
           {createCode.isError ? (
             <Note tone="bad">{getStandardErrorMessage(createCode.error)}</Note>
           ) : null}
         </Step>
-        <Step title="Paste it in your self-hosted OpenSEO">
-          <p>Settings → Move to Every App → I have a Gateway</p>
+        <Step title="Pégalo en tu OpenSEO autoalojado">
+          <p>Ajustes → Pasar a Every App → Ya tengo un Gateway</p>
         </Step>
       </ol>
       <div className="o-dialog-actions">
         <Btn variant={code ? "primary" : "quiet"} onClick={onClose}>
-          {code ? "Done" : "Cancel"}
+          {code ? "Hecho" : "Cancelar"}
         </Btn>
       </div>
     </GlassDialog>

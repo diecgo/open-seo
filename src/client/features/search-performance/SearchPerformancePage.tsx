@@ -234,7 +234,7 @@ export function SearchPerformancePage({
         isGenerativeAi,
       });
     } catch (error) {
-      toast.error(getStandardErrorMessage(error, "Export failed"));
+      toast.error(getStandardErrorMessage(error, "No se ha podido exportar"));
     } finally {
       setExporting(false);
     }
@@ -267,7 +267,7 @@ export function SearchPerformancePage({
       <PageFrame
         head={
           <PageHead
-            title="GSC Insights"
+            title="Search Console"
             description="How people find this site on Google: clicks, impressions and rankings from Search Console."
             actions={
               property ? (
@@ -281,7 +281,7 @@ export function SearchPerformancePage({
                   <span className="sp-property-name">
                     {propertyLabel(property)}
                   </span>
-                  <span className="sp-property-change">Change</span>
+                  <span className="sp-property-change">Cambio</span>
                 </Link>
               ) : null
             }
@@ -363,7 +363,7 @@ export function SearchPerformancePage({
               <>
                 <section
                   className="o-panel o-thick o-cast sp-summary"
-                  aria-label="Performance"
+                  aria-label="Rendimiento"
                   data-stale={stale ? "" : undefined}
                 >
                   <Performance

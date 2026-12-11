@@ -108,7 +108,7 @@ export function ReportsStart({ projectId }: { projectId: string }) {
         <div className="o-sub-head">
           <h2 className="o-sub-title o-rp-sub" id="connect-title">
             <PlugIcon aria-hidden />
-            Connect your agent
+            Conecta tu agente
           </h2>
         </div>
         <p className="o-rp-lede">
@@ -117,7 +117,7 @@ export function ReportsStart({ projectId }: { projectId: string }) {
         </p>
         <div className="o-rp-actions">
           <Link className="o-btn o-btn-primary" to="/ai">
-            Set up your agent
+            Configura tu agente
           </Link>
         </div>
         <div className="o-rp-aside">

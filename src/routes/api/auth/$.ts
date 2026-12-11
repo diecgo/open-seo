@@ -6,7 +6,7 @@ import { throttleAuthRequest } from "@/server/auth/auth-rate-limit";
 
 async function handleAuthRequest(request: Request) {
   if (!usesBetterAuth(env.AUTH_MODE)) {
-    return new Response("Not found", {
+    return new Response("No encontrada", {
       status: 404,
     });
   }

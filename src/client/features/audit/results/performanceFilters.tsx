@@ -20,14 +20,14 @@ import {
 
 const DEVICE_CHOICES = [
   { value: "all", label: "Both" },
-  { value: "mobile", label: "Mobile" },
-  { value: "desktop", label: "Desktop" },
+  { value: "mobile", label: "Móvil" },
+  { value: "desktop", label: "Escritorio" },
 ] as const;
 
 const STATUS_CHOICES = [
   { value: "all", label: "Any" },
   { value: "ok", label: "Finished" },
-  { value: "failed", label: "Failed" },
+  { value: "failed", label: "Fallida" },
 ] as const;
 
 function range(min: string, max: string) {
@@ -43,21 +43,21 @@ export function chipsFor(
   if (filters.device !== "all")
     chips.push({
       id: "device",
-      name: "Device",
-      value: filters.device === "mobile" ? "Mobile" : "Desktop",
+      name: "Dispositivo",
+      value: filters.device === "mobile" ? "Móvil" : "Escritorio",
       clear: () => set({ device: "all" }),
     });
   if (filters.status !== "all")
     chips.push({
       id: "status",
       name: "Check",
-      value: filters.status === "ok" ? "Finished" : "Failed",
+      value: filters.status === "ok" ? "Finished" : "Fallida",
       clear: () => set({ status: "all" }),
     });
   if (filters.minPerf || filters.maxPerf)
     chips.push({
       id: "perf",
-      name: "Performance",
+      name: "Rendimiento",
       value: range(filters.minPerf, filters.maxPerf),
       clear: () => set({ minPerf: "", maxPerf: "" }),
     });
@@ -133,7 +133,7 @@ export function PerformanceFilterSheet({
         </div>
         <div className="o-sheet-body">
           <ChoiceGroup
-            title="Device"
+            title="Dispositivo"
             choices={DEVICE_CHOICES}
             value={draft.device}
             onChange={(device) => set({ device })}
@@ -194,7 +194,7 @@ export function PerformanceFilterSheet({
               setDraft({ ...EMPTY_PERFORMANCE_FILTERS, query: draft.query })
             }
           >
-            Clear all
+            Borrar todo
           </button>
           <button
             type="button"

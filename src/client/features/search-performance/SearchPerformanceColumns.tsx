@@ -93,7 +93,7 @@ export function dimensionColumns(
   return [
     {
       id: "key",
-      header: dimension === "query" ? "Query" : "Page",
+      header: dimension === "query" ? "Consulta" : "Página",
       width: "minmax(140px, 1fr)",
       cell: (row) =>
         dimension === "query" ? (
@@ -106,7 +106,7 @@ export function dimensionColumns(
     },
     {
       id: "clicks",
-      header: "Clicks",
+      header: "Clics",
       width: "96px",
       align: "end",
       sortable: true,
@@ -114,7 +114,7 @@ export function dimensionColumns(
     },
     {
       id: "change",
-      header: "Change",
+      header: "Cambio",
       width: "96px",
       align: "end",
       sortable: true,
@@ -127,7 +127,7 @@ export function dimensionColumns(
     },
     {
       id: "impressions",
-      header: "Impressions",
+      header: "Impresiones",
       width: "116px",
       align: "end",
       sortable: true,
@@ -148,7 +148,7 @@ export function dimensionColumns(
       ? [
           {
             id: "position",
-            header: "Position",
+            header: "Posición",
             width: "96px",
             align: "end" as const,
             sortable: true,
@@ -166,7 +166,7 @@ export function opportunityColumns(): GridColumn<OpportunityRow>[] {
   return [
     {
       id: "query",
-      header: "Query",
+      header: "Consulta",
       width: "minmax(140px, 1fr)",
       cell: (row) => (
         <span className="sp-key" title={row.query}>
@@ -184,7 +184,7 @@ export function opportunityColumns(): GridColumn<OpportunityRow>[] {
     },
     {
       id: "impressions",
-      header: "Impressions",
+      header: "Impresiones",
       width: "104px",
       align: "end",
       sortable: true,
@@ -192,7 +192,7 @@ export function opportunityColumns(): GridColumn<OpportunityRow>[] {
     },
     {
       id: "clicks",
-      header: "Clicks",
+      header: "Clics",
       width: "88px",
       align: "end",
       sortable: true,
@@ -201,7 +201,7 @@ export function opportunityColumns(): GridColumn<OpportunityRow>[] {
     },
     {
       id: "position",
-      header: "Position",
+      header: "Posición",
       width: "84px",
       align: "end",
       sortable: true,

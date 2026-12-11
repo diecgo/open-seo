@@ -92,13 +92,13 @@ export function EntryPanel<T>({
                     className="o-btn o-btn-quiet o-sm o-icon-btn"
                     disabled={pending}
                     aria-label={`Edit ${label}`}
-                    title="Edit"
+                    title="Editar"
                     onClick={() => setEditing(id)}
                   >
                     <PencilSimpleIcon aria-hidden />
                   </button>
                   <RemoveButton
-                    label={`Remove ${label}`}
+                    label={`Quitar ${label}`}
                     pending={pending}
                     onConfirm={() => onRemove(item)}
                   />

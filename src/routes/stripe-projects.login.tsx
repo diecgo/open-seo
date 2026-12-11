@@ -21,7 +21,7 @@ const loginResultSchema = z.object({ path: z.string() });
  */
 export const Route = createFileRoute("/stripe-projects/login")({
   head: () => ({
-    ...pageHead("Sign in"),
+    ...pageHead("Inicia sesión"),
     links: wordmarkPreloadLinks,
   }),
   beforeLoad: () => {

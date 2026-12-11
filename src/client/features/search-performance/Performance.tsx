@@ -170,7 +170,7 @@ export function Performance({
           <span className="o-grow" />
           {noData ? null : (
             <label className="sp-compare">
-              <span>Previous period</span>
+              <span>Periodo anterior</span>
               <Switch checked={compare} onCheckedChange={setCompare} />
             </label>
           )}

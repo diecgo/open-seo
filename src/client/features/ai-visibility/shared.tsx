@@ -182,7 +182,7 @@ export function AiQueryError({
           ? "You're out of credits."
           : getStandardErrorMessage(
               error,
-              "Could not load AI visibility. Please try again.",
+              "No se pudo cargar la visibilidad en IA. Inténtalo de nuevo.",
             )}
       </span>
       {outOfCredits ? (
@@ -199,7 +199,7 @@ export function AiQueryError({
           ) : (
             <ArrowClockwiseIcon aria-hidden />
           )}
-          Try again
+          Reintentar
         </button>
       ) : null}
     </div>
@@ -239,7 +239,7 @@ export function AiLoadFailed({
       <p>
         {getStandardErrorMessage(
           error,
-          "Could not load AI visibility. Please try again.",
+          "No se pudo cargar la visibilidad en IA. Inténtalo de nuevo.",
         )}
       </p>
       <div className="o-actions">
@@ -254,7 +254,7 @@ export function AiLoadFailed({
           ) : (
             <ArrowClockwiseIcon aria-hidden />
           )}
-          Try again
+          Reintentar
         </button>
       </div>
     </div>
@@ -262,7 +262,7 @@ export function AiLoadFailed({
 }
 
 /** A small waiting line, for a dialog or a section that loads on its own. */
-export function AiLoading({ label = "Loading" }: { label?: string }) {
+export function AiLoading({ label = "Cargando" }: { label?: string }) {
   return (
     <div className="o-load-line av-loading" role="status">
       <OpticSpinner />
@@ -271,20 +271,20 @@ export function AiLoading({ label = "Loading" }: { label?: string }) {
   );
 }
 
-const dateTime = new Intl.DateTimeFormat("en-US", {
+const dateTime = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
   hour: "numeric",
   minute: "2-digit",
 });
-const dateTimeYear = new Intl.DateTimeFormat("en-US", {
+const dateTimeYear = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
   year: "numeric",
   hour: "numeric",
   minute: "2-digit",
 });
-const day = new Intl.DateTimeFormat("en-US", {
+const day = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
 });
@@ -293,7 +293,7 @@ const day = new Intl.DateTimeFormat("en-US", {
 export function aiDate(value: string | null) {
   if (!value) return "–";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Unavailable";
+  if (Number.isNaN(date.getTime())) return "No disponible";
   return date.getFullYear() === new Date().getFullYear()
     ? dateTime.format(date)
     : dateTimeYear.format(date);
@@ -305,7 +305,7 @@ export function aiDay(value: string | number) {
 }
 
 export function aiMoney(value: number) {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("es-ES", {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: 2,

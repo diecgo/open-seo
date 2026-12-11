@@ -64,7 +64,7 @@ export function LocalAreaDialog({
   return (
     <GlassDialog
       className="o-area-local-seo"
-      title="Change area"
+      title="Cambiar zona"
       description="New checks search this area. Earlier results keep the points they searched."
       onClose={onClose}
       busy={save.isPending}
@@ -98,7 +98,7 @@ export function LocalAreaDialog({
                 disabled={disabled || save.isPending}
               >
                 {save.isPending ? <Spinner size="xs" /> : null}
-                Save area
+                Guardar zona
               </button>
             )}
           </form.Subscribe>
@@ -137,7 +137,7 @@ export function LocalAreaDialog({
         <p className="o-error-strip o-ls-strip" role="alert">
           <WarningIcon aria-hidden />
           <span>
-            {getStandardErrorMessage(save.error, "Could not save this area.")}
+            {getStandardErrorMessage(save.error, "No se ha podido guardar esta zona.")}
           </span>
         </p>
       ) : null}

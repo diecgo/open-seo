@@ -93,7 +93,7 @@ export function ResultsBody({
       ) : (
         <ArrowClockwiseIcon aria-hidden />
       )}
-      Try again
+      Reintentar
     </button>
   ) : null;
 
@@ -267,7 +267,7 @@ export function ResultsFooter({
             <span>Rows</span>
             <Seg
               size="sm"
-              label="Rows per page"
+              label="Filas por página"
               value={pageSize}
               onChange={onPageSizeChange}
               options={BACKLINKS_PAGE_SIZES.map((size) => ({

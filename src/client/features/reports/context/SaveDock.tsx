@@ -59,7 +59,7 @@ export function SaveDock({
           onClick={onSave}
         >
           {pending ? <Spinner size="xs" /> : null}
-          Save changes
+          Guardar cambios
         </button>
       </div>
     </div>

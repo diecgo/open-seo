@@ -25,12 +25,12 @@ describe("exportRows", () => {
       await exportRows({
         format,
         feature: "test",
-        headers: ["Keyword"],
+        headers: ["Palabra clave"],
         rows: [],
         filename: "empty",
       });
 
-      expect(toast.error).toHaveBeenCalledWith("No data to export");
+      expect(toast.error).toHaveBeenCalledWith("No hay datos que exportar");
       expect(downloadFile).not.toHaveBeenCalled();
       expect(exportTableToSheets).not.toHaveBeenCalled();
       expect(writeText).not.toHaveBeenCalled();
@@ -42,13 +42,13 @@ describe("exportRows", () => {
     await exportRows({
       format: "excel",
       feature: "domain_overview",
-      headers: ["Keyword"],
+      headers: ["Palabra clave"],
       rows: [["seo audit"]],
       filename: "openseo.so-keywords",
     });
 
     expect(downloadFile).toHaveBeenCalledWith(
-      '"Keyword"\n"seo audit"',
+      '"Palabra clave"\n"seo audit"',
       "openseo.so-keywords.xls",
       "text/csv",
     );

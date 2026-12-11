@@ -158,7 +158,7 @@ export function PagesTab({
       <FailedMessage
         error={query.error}
         title="Couldn't load pages"
-        fallback="Failed to load pages."
+        fallback="No se han podido cargar las páginas."
         onRetry={() => void query.refetch()}
         retrying={query.isFetching}
       />
@@ -188,7 +188,7 @@ export function PagesTab({
               className="o-btn o-btn-secondary o-sm"
               onClick={resetFilters}
             >
-              Clear filters
+              Borrar filtros
             </button>
           </div>
         ) : null}
@@ -202,7 +202,7 @@ export function PagesTab({
             inline
             error={query.error}
             title="Couldn't load pages"
-            fallback="Failed to load pages."
+            fallback="No se han podido cargar las páginas."
             onRetry={() => void query.refetch()}
             retrying={query.isFetching}
           />

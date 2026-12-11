@@ -33,7 +33,7 @@ function BetaNotice() {
         <span className="o-badge">Beta</span>
         <button
           type="button"
-          aria-label="Dismiss"
+          aria-label="Descartar"
           className={cn(btnClass("quiet", "sm"), "o-icon-btn -my-1 -mr-1")}
           onClick={() => {
             localStorage.setItem(BETA_NOTICE_DISMISSED_KEY, "1");
@@ -44,11 +44,11 @@ function BetaNotice() {
         </button>
       </div>
       <p className="mt-1.5 text-xs text-muted-foreground">
-        For more powerful AI workflows, use the OpenSEO MCP with your own agent
-        like Claude Code or Hermes.
+        Para flujos de IA más potentes, usa el MCP de OpenSEO con tu propio
+        agente, como Claude Code o Hermes.
       </p>
       <Link to="/ai" className="o-ws-link mt-1.5 inline-block">
-        Set up the MCP →
+        Configurar el MCP →
       </Link>
     </div>
   );
@@ -124,7 +124,7 @@ export function SamSidebarPanel({
   if (!optedIn) {
     return (
       <p className="px-4 py-6 text-center text-xs text-muted-foreground">
-        Your chats will show here once you opt in to the beta.
+        Tus chats aparecerán aquí cuando te apuntes a la beta.
       </p>
     );
   }
@@ -142,20 +142,20 @@ export function SamSidebarPanel({
           pending={createSession.isPending}
           onClick={() => createSession.mutate()}
         >
-          New chat
+          Nuevo chat
         </Btn>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2 py-1">
         <QueryState
           query={sessionsQuery}
-          errorFallback="Failed to load chats."
+          errorFallback="No se pudieron cargar los chats."
           loading={<SamChatListSkeleton />}
         >
           {(loadedSessions) =>
             loadedSessions.length === 0 ? (
               <p className="px-2 py-6 text-center text-xs text-muted-foreground">
-                No chats yet. Start a new one.
+                Aún no hay chats. Empieza uno nuevo.
               </p>
             ) : (
               loadedSessions.map((session) => {
@@ -184,7 +184,7 @@ export function SamSidebarPanel({
                       </span>
                       <button
                         type="button"
-                        aria-label="Archive chat"
+                        aria-label="Archivar chat"
                         className={cn(
                           btnClass("quiet", "sm"),
                           "o-icon-btn reveal-on-hover",

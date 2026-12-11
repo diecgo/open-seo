@@ -50,7 +50,7 @@ export function GoogleLinkErrorAlert({
         variant="quiet"
         size="sm"
         className="o-icon-btn -my-1 flex-none"
-        aria-label="Dismiss"
+        aria-label="Descartar"
         onClick={() => {
           setDismissed(true);
           clearGoogleLinkError();

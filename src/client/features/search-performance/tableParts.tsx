@@ -58,7 +58,7 @@ export function OpenPager({
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn"
-        aria-label="Previous page"
+        aria-label="Página anterior"
         disabled={page <= 1}
         onClick={() => onPage(page - 1)}
       >
@@ -68,7 +68,7 @@ export function OpenPager({
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn"
-        aria-label="Next page"
+        aria-label="Página siguiente"
         disabled={!hasNext}
         onClick={() => onPage(page + 1)}
       >
@@ -97,7 +97,7 @@ export function Footer({
     <footer className="o-res-foot">
       <span className="o-tnum sp-foot-range">
         {range}
-        {busy ? <Spinner size="xs" label="Loading" /> : null}
+        {busy ? <Spinner size="xs" label="Cargando" /> : null}
       </span>
       <div className="o-right">
         {showSizes ? (
@@ -105,7 +105,7 @@ export function Footer({
             <span>Rows</span>
             <Seg
               size="sm"
-              label="Rows per page"
+              label="Filas por página"
               value={pageSize}
               onChange={onPageSize}
               options={SEARCH_PERFORMANCE_PAGE_SIZES.map((size) => ({
@@ -166,7 +166,7 @@ export function ErrorStrip({
         onClick={onRetry}
       >
         {retrying ? <Spinner size="xs" /> : <ArrowClockwiseIcon aria-hidden />}
-        Try again
+        Reintentar
       </button>
     </div>
   );

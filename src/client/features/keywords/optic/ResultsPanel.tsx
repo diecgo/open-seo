@@ -71,7 +71,7 @@ export function ResultsPanel({ controller, onResearch }: Props) {
                   <span>Rows</span>
                   <Seg
                     size="sm"
-                    label="Rows per page"
+                    label="Filas por página"
                     value={pagination.pageSize}
                     onChange={(size) => pagination.setPageSize(size)}
                     options={KEYWORD_RESEARCH_PAGE_SIZES.map((size) => ({
@@ -108,7 +108,7 @@ function ResultsExport({
       onCopy={() =>
         void copyLines(controller.filteredRows.map((row) => row.keyword))
       }
-      copyLabel="Copy keywords"
+      copyLabel="Copiar palabras clave"
     />
   );
 }
@@ -129,7 +129,7 @@ function NoMatches({
       <span className="o-ic">
         <MagnifyingGlassMinusIcon aria-hidden />
       </span>
-      <h3>No keywords match these filters</h3>
+      <h3>Ninguna palabra clave coincide con estos filtros</h3>
       <p>
         {best
           ? `Removing “${best.label}” brings back ${fmtInt(best.gain)} ${best.gain === 1 ? "keyword" : "keywords"}.`

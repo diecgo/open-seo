@@ -117,14 +117,14 @@ function ListingLookup({
               onClick={() => lookup.reset()}
             >
               <ArrowLeftIcon aria-hidden />
-              Search again
+              Buscar de nuevo
             </button>
             <button
               type="button"
               className="o-btn o-btn-primary"
               onClick={() => onSelect(listings[selected])}
             >
-              Use this listing
+              Usar esta ficha
             </button>
           </>
         }
@@ -156,7 +156,7 @@ function ListingLookup({
       onClose={onClose}
       note={
         lookup.isPending
-          ? "Searching Google Maps. This usually takes a few seconds."
+          ? "Buscando en Google Maps. Suele tardar unos segundos."
           : undefined
       }
       actions={
@@ -171,7 +171,7 @@ function ListingLookup({
             disabled={lookup.isPending}
           >
             {lookup.isPending ? <Spinner size="xs" /> : null}
-            Find listing
+            Buscar ficha
           </button>
         </>
       }
@@ -183,7 +183,7 @@ function ListingLookup({
               const error = field.state.meta.errors[0]?.message;
               return (
                 <FieldBlock
-                  label="Business name"
+                  label="Nombre del negocio"
                   htmlFor="local-business-name"
                   error={error}
                 >
@@ -196,7 +196,7 @@ function ListingLookup({
                       id="local-business-name"
                       autoFocus
                       autoComplete="off"
-                      placeholder="e.g. Joe's Pizza"
+                      placeholder="p. ej. Pizzería Joe"
                       value={field.state.value}
                       aria-invalid={Boolean(error)}
                       onBlur={field.handleBlur}
@@ -228,7 +228,7 @@ function ListingLookup({
             <b>Couldn't look up this business.</b>{" "}
             {getStandardErrorMessage(
               lookup.error,
-              "Please try again in a moment.",
+              "Vuelve a intentarlo en un momento.",
             )}
           </span>
         </p>
@@ -333,7 +333,7 @@ function TrackerSettings({
             disabled={create.isPending}
           >
             {create.isPending ? <Spinner size="xs" /> : null}
-            Save business
+            Guardar negocio
           </button>
         </>
       }
@@ -344,8 +344,8 @@ function TrackerSettings({
             <form.Field name="keywords">
               {(field) => (
                 <KeywordList
-                  label="Keywords to track"
-                  placeholder="e.g. pizza delivery"
+                  label="Palabras clave que seguir"
+                  placeholder="p. ej. pizza a domicilio"
                   description="The searches customers use to find this business."
                   max={MAX_LOCAL_KEYWORDS}
                   maxLength={MAX_LOCAL_KEYWORD_LENGTH}
@@ -392,7 +392,7 @@ function TrackerSettings({
           <span>
             {getStandardErrorMessage(
               create.error,
-              "Could not save this business.",
+              "No se ha podido guardar este negocio.",
             )}
           </span>
         </p>

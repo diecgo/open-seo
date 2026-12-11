@@ -64,7 +64,7 @@ export function GoogleMapsTiles({ projectId }: { projectId: string }) {
           type="button"
           className="o-ls-x"
           aria-label="Try loading the map again"
-          title="Try again"
+          title="Reintentar"
           disabled={copyright.isFetching}
           onClick={() => void copyright.refetch()}
         >

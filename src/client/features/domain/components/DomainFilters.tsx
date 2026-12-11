@@ -219,7 +219,7 @@ function FilterSheet<T extends FilterValues>({
   return (
     <>
       <div className="o-pop-h">
-        <b>Refine table results</b>
+        <b>Afinar resultados de la tabla</b>
         <span
           className={overLimit ? "o-dom-budget o-over" : "o-dom-budget"}
           title="Each word, and each minimum or maximum, is one condition."
@@ -281,7 +281,7 @@ function FilterSheet<T extends FilterValues>({
           disabled={!anything}
           onClick={onClear}
         >
-          Clear all
+          Borrar todo
         </button>
         <span className="o-grow" />
         {unapplied > 0 ? (
@@ -296,7 +296,7 @@ function FilterSheet<T extends FilterValues>({
           disabled={!canApply}
           onClick={onApply}
         >
-          Apply filters
+          Aplicar filtros
         </button>
       </div>
     </>
@@ -340,7 +340,7 @@ function RangeFields<T extends FilterValues>({
           <input
             inputMode="decimal"
             value={min}
-            placeholder="Min"
+            placeholder="Mín."
             aria-label={`Minimum ${name}`}
             onChange={(event) => onChange(clean(event.target.value), max)}
           />
@@ -351,7 +351,7 @@ function RangeFields<T extends FilterValues>({
           <input
             inputMode="decimal"
             value={max}
-            placeholder="Max"
+            placeholder="Máx."
             aria-label={`Maximum ${name}`}
             onChange={(event) => onChange(min, clean(event.target.value))}
           />

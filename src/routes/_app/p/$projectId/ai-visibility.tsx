@@ -13,7 +13,7 @@ import { queryClient } from "@/client/tanstack-db/queryClient";
 import { pageHead } from "@/client/lib/pageHead";
 
 export const Route = createFileRoute("/_app/p/$projectId/ai-visibility")({
-  head: () => pageHead("Prompt Tracking"),
+  head: () => pageHead("Seguimiento de prompts"),
   // The setup gate below mounts only after the website gate, and each page
   // here only after setup. Start setup and the tracker every page reads
   // together on link intent and on a full load, without holding up navigation.
@@ -33,9 +33,9 @@ function AiVisibilityLayout() {
   });
   // The setup screens keep the title of the page they stand in for.
   const gateHead = research ? (
-    <PageHead title="Prompt Research" description={RESEARCH_DESCRIPTION} />
+    <PageHead title="Investigación de prompts" description={RESEARCH_DESCRIPTION} />
   ) : (
-    <PageHead title="Prompt Tracking" description={TRACKING_DESCRIPTION} />
+    <PageHead title="Seguimiento de prompts" description={TRACKING_DESCRIPTION} />
   );
   return (
     // Each page owns its scroll (Optic's PageFrame); the gates' own screens

@@ -27,10 +27,10 @@ import { useStickToBottom } from "@/client/components/chat/useStickToBottom";
 export const SAM_DEV_SLOT = "sam-dev-tools";
 
 const SUGGESTIONS = [
-  "What keywords should I focus on next?",
-  "Who are my top SERP competitors?",
-  "How is my Search Console traffic trending?",
-  "Find quick-win keywords I already rank for",
+  "¿En qué palabras clave debería centrarme ahora?",
+  "¿Quiénes son mis principales competidores en la SERP?",
+  "¿Cómo evoluciona mi tráfico en Search Console?",
+  "Encuentra palabras clave fáciles de mejorar por las que ya posiciono",
 ];
 
 export function SamConversation({
@@ -117,7 +117,7 @@ export function SamConversation({
       body: JSON.stringify({ messageId }),
     }).catch(() => null);
     if (!response?.ok) {
-      toast.error("Couldn't change the conversation. Try again.");
+      toast.error("No se pudo cambiar la conversación. Inténtalo de nuevo.");
       return false;
     }
     const fresh = await fetch(
@@ -240,7 +240,7 @@ export function SamConversation({
           {isRecovering ? (
             <p className="o-sam-note" role="status">
               <Spinner size="xs" />
-              Saving the reply that got cut off…
+              Guardando la respuesta que se cortó…
             </p>
           ) : null}
 
@@ -260,7 +260,7 @@ export function SamConversation({
                   ) : (
                     <ArrowClockwiseIcon aria-hidden />
                   )}
-                  Try again
+                  Reintentar
                 </button>
               ) : null}
             </div>

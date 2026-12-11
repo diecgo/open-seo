@@ -151,7 +151,7 @@ export function IssueDetail({
               className="o-btn o-btn-secondary o-sm"
               onClick={() => void query.refetch()}
             >
-              Try again
+              Reintentar
             </button>
           </div>
         ) : (

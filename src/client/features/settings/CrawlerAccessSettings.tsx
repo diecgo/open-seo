@@ -26,20 +26,20 @@ type Credential = Awaited<ReturnType<typeof listCrawlerCredentials>>[number];
 const COLUMNS: GridColumn<Credential>[] = [
   {
     id: "host",
-    header: "Domain",
+    header: "Dominio",
     width: "minmax(180px, 1fr)",
     cell: (credential) => <span className="o-ws-mono">{credential.host}</span>,
   },
   {
     id: "type",
-    header: "Type",
+    header: "Tipo",
     width: "150px",
     hideBelow: 560,
-    cell: () => <span className="o-ws-muted">Shopify signature</span>,
+    cell: () => <span className="o-ws-muted">Firma de Shopify</span>,
   },
   {
     id: "added",
-    header: "Added",
+    header: "Añadido",
     width: "110px",
     hideBelow: 640,
     cell: (credential) => (
@@ -48,7 +48,7 @@ const COLUMNS: GridColumn<Credential>[] = [
   },
   {
     id: "expires",
-    header: "Expires",
+    header: "Caduca",
     width: "150px",
     cell: (credential) =>
       isCrawlerAccessExpired(credential.expiresAt) ? (
@@ -58,7 +58,7 @@ const COLUMNS: GridColumn<Credential>[] = [
         </span>
       ) : (
         <span className="o-ws-muted">
-          {credential.expiresAt ? formatDate(credential.expiresAt) : "Unknown"}
+          {credential.expiresAt ? formatDate(credential.expiresAt) : "Desconocida"}
         </span>
       ),
   },
@@ -87,7 +87,7 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
         queryKey: crawlerCredentialsQueryKey,
       });
       setRemoving(null);
-      toast.success("Crawler access removed");
+      toast.success("Acceso del rastreador eliminado");
     },
   });
 
@@ -101,7 +101,7 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
       description="Let the audit crawler through Shopify's bot protection."
       actions={
         <Btn size="sm" onClick={() => setIsAdding((value) => !value)}>
-          {isAdding ? "Cancel" : "Connect"}
+          {isAdding ? "Cancelar" : "Conectar"}
         </Btn>
       }
       flush
@@ -140,8 +140,8 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
                 <button
                   type="button"
                   className="o-btn o-btn-quiet o-sm o-icon-btn"
-                  aria-label={`Remove crawler access for ${credential.host}`}
-                  title="Remove"
+                  aria-label={`Quitar el acceso del rastreador de ${credential.host}`}
+                  title="Quitar"
                   disabled={deleteMutation.isPending}
                   onClick={() => setRemoving(credential)}
                 >
@@ -155,7 +155,7 @@ export function CrawlerAccessSettings({ projectId }: { projectId: string }) {
       {removing ? (
         <ConfirmAction
           title={`Remove crawler access for ${removing.host}?`}
-          confirmLabel="Remove"
+          confirmLabel="Quitar"
           pending={deleteMutation.isPending}
           onClose={() => setRemoving(null)}
           onConfirm={() => deleteMutation.mutate(removing.id)}

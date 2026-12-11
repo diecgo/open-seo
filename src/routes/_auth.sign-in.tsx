@@ -25,14 +25,14 @@ import { z } from "zod";
 import { pageHead } from "@/client/lib/pageHead";
 
 const signInSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address."),
+  email: z.string().trim().email("Introduce un email válido."),
   password: z.string().min(1, "Enter your password."),
 });
 
 const CHATGPT_AUTO_STARTED_KEY = "chatgpt-sign-in-auto-started";
 
 export const Route = createFileRoute("/_auth/sign-in")({
-  head: () => pageHead("Sign in"),
+  head: () => pageHead("Inicia sesión"),
   validateSearch: authRedirectSearchSchema,
   component: SignInPage,
 });
@@ -150,7 +150,7 @@ function SignInPage() {
 
   return (
     <AuthPageCard
-      title="Sign in"
+      title="Inicia sesión"
       footer={
         emailOnly ? (
           <p>
@@ -268,7 +268,7 @@ function SignInPage() {
                       className="w-full"
                       pending={isSubmitting}
                     >
-                      {isSubmitting ? "Signing in..." : "Sign in"}
+                      {isSubmitting ? "Signing in..." : "Inicia sesión"}
                     </Btn>
                   </>
                 );

@@ -50,8 +50,8 @@ export function DomainSearchBar({
               <input
                 ref={inputRef}
                 value={field.state.value}
-                placeholder="Enter a domain or URL"
-                aria-label="Domain or URL"
+                placeholder="Introduce un dominio o una URL"
+                aria-label="Dominio o URL"
                 aria-invalid={domainError ? true : undefined}
                 aria-describedby={
                   domainError ? "domain-input-error" : undefined

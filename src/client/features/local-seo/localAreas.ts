@@ -6,7 +6,7 @@ import { type DistanceUnit, formatDistance } from "@/shared/distance-unit";
 export const LOCAL_AREAS = {
   neighborhood: { name: "Neighborhood", gridSize: 3, spacingKm: 1 },
   town: { name: "Town", gridSize: 3, spacingKm: 2 },
-  city: { name: "City", gridSize: 5, spacingKm: 2 },
+  city: { name: "Ciudad", gridSize: 5, spacingKm: 2 },
   metro: { name: "Metro area", gridSize: 5, spacingKm: 5 },
 } as const;
 export type LocalArea = keyof typeof LOCAL_AREAS;

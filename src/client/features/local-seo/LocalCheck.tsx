@@ -21,11 +21,11 @@ type TrackerData = Awaited<ReturnType<typeof getLocalTracker>>;
 function checkDurationLabel(keywords: number, points: number) {
   const seconds = keywords * Math.ceil(points / 6) * 5;
   return seconds < 60
-    ? "under a minute"
-    : `about ${Math.ceil(seconds / 60)} minute${seconds > 60 ? "s" : ""}`;
+    ? "menos de un minuto"
+    : `unos ${Math.ceil(seconds / 60)} minuto${seconds > 60 ? "s" : ""}`;
 }
 
-/** A check in progress, where "Check rankings" was. */
+/** A check in progress, where "Comprobar ahora" was. */
 export function CheckMeter({
   data,
   checkId,
@@ -85,7 +85,7 @@ export function CheckDialog({
   });
   const outOfCredits = getErrorCode(start.error) === "INSUFFICIENT_CREDITS";
   // Credits are $0.001, so three decimals show the exact maximum.
-  const cost = estimate.costUsd.toLocaleString("en-US", {
+  const cost = estimate.costUsd.toLocaleString("es-ES", {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: 2,

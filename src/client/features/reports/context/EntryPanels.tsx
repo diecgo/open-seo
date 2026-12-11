@@ -53,10 +53,10 @@ export function CompetitorsPanel({
   return (
     <EntryPanel
       anchor="cx-competitors"
-      title="Competitors"
-      addLabel="Add competitor"
+      title="Competidores"
+      addLabel="Añadir competidor"
       emptyIcon={SwordIcon}
-      emptyTitle="No competitors yet"
+      emptyTitle="Aún no hay competidores"
       emptyText="Add the sites you compete with, or ask your agent to find them from your rankings."
       items={competitors}
       getId={(item) => item.id}
@@ -122,7 +122,7 @@ function CompetitorForm({
       }}
     >
       <div className="o-cx-form-grid">
-        <Field id={`${id}-domain`} label="Domain">
+        <Field id={`${id}-domain`} label="Dominio">
           <TextInput
             id={`${id}-domain`}
             autoFocus
@@ -134,7 +134,7 @@ function CompetitorForm({
             maxLength={255}
           />
         </Field>
-        <Field id={`${id}-name`} label="Name" meta="Optional">
+        <Field id={`${id}-name`} label="Nombre" meta="Optional">
           <TextInput
             id={`${id}-name`}
             value={draft.name}
@@ -169,10 +169,10 @@ function CompetitorForm({
 // ─────────────────────────────── Key pages
 
 const ROLE_LABELS: Record<KeyPageRole, string> = {
-  money: "Money page",
-  hub: "Hub page",
-  spoke: "Supporting page",
-  other: "Other",
+  money: "Página de conversión",
+  hub: "Página pilar",
+  spoke: "Página de apoyo",
+  other: "Otra",
 };
 
 type KeyPageDraft = {
@@ -217,11 +217,11 @@ export function KeyPagesPanel({
   return (
     <EntryPanel
       anchor="cx-key-pages"
-      title="Key pages"
-      addLabel="Add page"
+      title="Páginas clave"
+      addLabel="Añadir página"
       emptyIcon={FileTextIcon}
-      emptyTitle="No key pages yet"
-      emptyText="Add the handful that has to rank, or let an agent propose them from your last site audit."
+      emptyTitle="Aún no hay páginas clave"
+      emptyText="Añade las pocas que tienen que posicionar o deja que un agente las proponga a partir de tu última auditoría del sitio."
       items={keyPages}
       getId={(item) => item.id}
       getLabel={(item) => item.url}
@@ -240,7 +240,7 @@ export function KeyPagesPanel({
             </p>
             {item.topic ? (
               <p className="o-cx-text">
-                <span className="o-cx-k">Target</span> {item.topic}
+                <span className="o-cx-k">Destino</span> {item.topic}
               </p>
             ) : null}
             {item.notes ? <p className="o-cx-text">{item.notes}</p> : null}
@@ -294,7 +294,7 @@ function KeyPageForm({
         if (event.key === "Escape") onCancel();
       }}
     >
-      <Field id={`${id}-url`} label="Page">
+      <Field id={`${id}-url`} label="Página">
         <TextInput
           id={`${id}-url`}
           autoFocus
@@ -312,7 +312,7 @@ function KeyPageForm({
         </div>
         <div className="o-cx-seg">
           <Seg
-            label="Page role"
+            label="Función de la página"
             size="sm"
             value={draft.role}
             onChange={(role) => setDraft({ ...draft, role })}
@@ -324,7 +324,7 @@ function KeyPageForm({
         </div>
       </div>
       <div className="o-cx-form-grid">
-        <Field id={`${id}-topic`} label="Target topic" meta="Optional">
+        <Field id={`${id}-topic`} label="Tema objetivo" meta="Optional">
           <TextInput
             id={`${id}-topic`}
             value={draft.topic}

@@ -30,7 +30,7 @@ export function exportOpportunities(
   return runExport(
     {
       filename: `search-performance-striking-distance-${stamp(report.range)}`,
-      headers: ["Query", "Page", "Impressions", "Clicks", "Position"],
+      headers: ["Consulta", "Página", "Impresiones", "Clics", "Posición"],
       rows: report.strikingDistance.map((row) => [
         row.query,
         row.page,
@@ -68,11 +68,11 @@ export function exportDimension({
     {
       filename: `${prefix}-${isPage ? "pages" : "queries"}-${stamp(range)}`,
       headers: [
-        isPage ? "Page" : "Query",
-        "Clicks",
-        "Impressions",
+        isPage ? "Página" : "Consulta",
+        "Clics",
+        "Impresiones",
         "CTR (%)",
-        ...(showPosition ? ["Position"] : []),
+        ...(showPosition ? ["Posición"] : []),
       ],
       rows: rows.map((row) => [
         row.key,
@@ -99,7 +99,7 @@ export async function copyQueries(queries: string[]) {
       `Copied ${queries.length} ${queries.length === 1 ? "keyword" : "keywords"}`,
     );
   } catch {
-    toast.error("Couldn't copy to clipboard");
+    toast.error("No se ha podido copiar al portapapeles");
   }
 }
 
@@ -121,7 +121,7 @@ export function useSaveQueriesAsKeywords(
         queryKey: ["savedKeywords", projectId],
       });
       toast.success(
-        `Saved ${keywords.length} ${keywords.length === 1 ? "keyword" : "keywords"}`,
+        `${keywords.length} ${keywords.length === 1 ? "palabra clave guardada" : "palabras clave guardadas"}`,
       );
       onSaved?.();
     },

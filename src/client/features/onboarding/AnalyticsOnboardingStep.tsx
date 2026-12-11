@@ -49,7 +49,7 @@ export function AnalyticsOnboardingStep({
     // A failed email sync shouldn't trap anyone in onboarding.
     onError: () =>
       toast.error(
-        "We couldn't save your email choice. You can change it in Settings.",
+        "No hemos podido guardar tu preferencia de emails. Puedes cambiarla en Ajustes.",
       ),
     onSettled: onNext,
   });
@@ -62,39 +62,39 @@ export function AnalyticsOnboardingStep({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="o-ob-title">Help make OpenSEO better</h1>
+        <h1 className="o-ob-title">Ayúdanos a mejorar OpenSEO</h1>
         <p className="o-ob-lede">
           You can change these anytime in Settings. See our{" "}
           <a href={PRIVACY_URL} target="_blank" rel="noreferrer">
-            Privacy Policy
+            Política de privacidad
           </a>
           .
         </p>
       </div>
       <div className="o-ob-setting">
         <div>
-          <p className="o-ob-setting-label">Usage analytics</p>
+          <p className="o-ob-setting-label">Analítica de uso</p>
           <p className="o-ob-setting-desc">
-            Share usage analytics and session replays to help improve OpenSEO.
+            Comparte la analítica de uso y las grabaciones de sesión para ayudar a mejorar OpenSEO.
           </p>
         </div>
         <Switch
           checked={analyticsOn}
           onCheckedChange={setAnalytics}
-          aria-label="Share usage analytics"
+          aria-label="Compartir analítica de uso"
         />
       </div>
       <div className="o-ob-setting">
         <div>
-          <p className="o-ob-setting-label">Product updates</p>
+          <p className="o-ob-setting-label">Novedades del producto</p>
           <p className="o-ob-setting-desc">
-            Occasional emails about new features and tips. Unsubscribe anytime.
+            Emails ocasionales sobre funciones nuevas y consejos. Puedes darte de baja cuando quieras.
           </p>
         </div>
         <Switch
           checked={productUpdatesOn}
           onCheckedChange={setProductUpdates}
-          aria-label="Get product update emails"
+          aria-label="Recibir emails con novedades del producto"
         />
       </div>
       <WizardFooter

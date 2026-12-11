@@ -46,7 +46,7 @@ export const NOUNS = {
 
 export const RANGES: Record<CitationTab, RangeSpec> = {
   queries: {
-    title: "AI search volume",
+    title: "Volumen de búsqueda en IA",
     stops: [0, 100, 500, 1000, 5000, 10000, 50000, 100000, 500000, 1000000],
     presets: [
       { label: "1K+", min: "1000", max: "" },
@@ -55,7 +55,7 @@ export const RANGES: Record<CitationTab, RangeSpec> = {
     ],
   },
   pages: {
-    title: "Mentions",
+    title: "Menciones",
     stops: [0, 10, 25, 50, 100, 250, 500, 1000, 5000],
     presets: [
       { label: "50+", min: "50", max: "" },
@@ -66,7 +66,7 @@ export const RANGES: Record<CitationTab, RangeSpec> = {
 };
 
 export const PLACEHOLDERS = {
-  queries: { include: "pricing, reviews", exclude: "login, download" },
+  queries: { include: "precios, opiniones", exclude: "login, descargar" },
   pages: { include: "reddit, /blog", exclude: "pinterest, /tag" },
 };
 
@@ -127,7 +127,7 @@ export function chips(tab: CitationTab, draft: CitationDraft): Chip[] {
   if (draft.platform)
     out.push({
       key: "platform",
-      name: "Platform",
+      name: "Plataforma",
       value: formatPlatformLabel(
         draft.platform === "google" ? "google" : "chat_gpt",
       ),
@@ -136,7 +136,7 @@ export function chips(tab: CitationTab, draft: CitationDraft): Chip[] {
   if (range)
     out.push({
       key: "range",
-      name: tab === "pages" ? "Mentions" : "Volume",
+      name: tab === "pages" ? "Menciones" : "Volumen",
       value: range,
     });
   return out;

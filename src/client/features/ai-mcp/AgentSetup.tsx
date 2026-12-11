@@ -39,7 +39,7 @@ export function AgentSetup({
   });
   const connected = Boolean(data?.authorizedAt);
 
-  // Leave "Connected" on screen briefly before moving on.
+  // Leave "Conectado" on screen briefly before moving on.
   const finish = useEffectEvent(onFinish);
   useEffect(() => {
     if (!connected) return;
@@ -50,7 +50,7 @@ export function AgentSetup({
   return (
     <div>
       <div className="mb-8">
-        <h1 className="o-ob-title">Set up your agent</h1>
+        <h1 className="o-ob-title">Configura tu agente</h1>
         <p className="o-ob-lede">{AGENT_SETUP_DESCRIPTION}</p>
         <AgentList />
       </div>
@@ -75,7 +75,7 @@ export function AgentSetup({
             }}
           >
             <Icon aria-hidden />
-            {/* "Add to" drops on narrow screens so both buttons fit one row. */}
+            {/* "Añadir a" drops on narrow screens so both buttons fit one row. */}
             <span>
               <span className="max-sm:sr-only">Add to </span>
               {name}
@@ -90,13 +90,13 @@ export function AgentSetup({
           </p>
         ) : copied ? (
           <p className="o-ob-plugin-note">
-            Paste it into your agent and approve the connection.
+            Pégalo en tu agente y aprueba la conexión.
           </p>
         ) : null}
         <p className="o-ob-manual">
           Using another client?{" "}
           <a href={AGENT_SETUP_DOCS_URL} target="_blank" rel="noreferrer">
-            Manual setup
+            Configuración manual
           </a>
         </p>
       </AgentSetupPanel>

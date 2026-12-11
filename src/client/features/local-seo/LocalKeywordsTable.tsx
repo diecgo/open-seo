@@ -100,8 +100,8 @@ export function LocalKeywordsTable({
             value={history ? "history" : "latest"}
             onChange={(value) => onHistoryChange(value === "history")}
             options={[
-              { value: "latest", label: "Latest" },
-              { value: "history", label: "History" },
+              { value: "latest", label: "Última" },
+              { value: "history", label: "Historial" },
             ]}
           />
         ) : null}
@@ -118,7 +118,7 @@ export function LocalKeywordsTable({
           onClick={() => onManage?.()}
         >
           <PencilSimpleIcon aria-hidden />
-          Edit keywords
+          Editar palabras clave
         </button>
       </header>
       {history ? (
@@ -178,7 +178,7 @@ function LatestTable({
   const columns: GridColumn<KeywordRow>[] = [
     {
       id: "keyword",
-      header: "Keyword",
+      header: "Palabra clave",
       // Stops growing, so the numbers sit next to the keywords on wide screens.
       width: "minmax(200px, 440px)",
       sortable: true,
@@ -191,7 +191,7 @@ function LatestTable({
     },
     {
       id: "averageRank",
-      header: "Avg. rank",
+      header: "Posición media",
       width: "112px",
       align: "end",
       sortable: true,
@@ -292,7 +292,7 @@ const STATUS_LABEL: Partial<Record<LocalScanStatus, string>> = {
   [LocalScanStatus.Queued]: "Waiting",
   [LocalScanStatus.Running]: "Checking",
   [LocalScanStatus.Partial]: "Partial",
-  [LocalScanStatus.Failed]: "Failed",
+  [LocalScanStatus.Failed]: "Fallida",
 };
 
 /** Only what the overview's date doesn't already say: not checked yet, a
@@ -306,7 +306,7 @@ function ScanNote({
 }) {
   if (!scan)
     return newestCheckId ? (
-      <span className="o-ls-status">Not checked</span>
+      <span className="o-ls-status">Sin comprobar</span>
     ) : null;
   const status = STATUS_LABEL[scan.status];
   if (status)

@@ -49,14 +49,14 @@ export function PlanGate({
                 to={SUBSCRIBE_ROUTE}
                 search={{ upgrade: true }}
               >
-                View plan
+                Ver plan
               </Link>
               <Link
                 className="o-btn o-btn-secondary"
                 to="/p/$projectId/ai-visibility"
                 params={{ projectId }}
               >
-                Use Prompt Tracking without upgrading
+                Usar Seguimiento de prompts sin mejorar el plan
               </Link>
             </div>
           </div>

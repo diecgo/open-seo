@@ -18,7 +18,7 @@ import { DashboardSetupAction } from "./DashboardSetupAction";
 
 /**
  * What to do next: the setup steps still open, each with its action inline.
- * Skipped steps wait under "saved for later"; the panel leaves once nothing
+ * Skipped steps wait under "guardados para más tarde"; the panel leaves once nothing
  * is left to do.
  */
 export function DashboardOnboarding({
@@ -60,14 +60,14 @@ export function DashboardOnboarding({
 
   return (
     <section
-      aria-label="Onboarding checklist"
+      aria-label="Lista de primeros pasos"
       className="o-panel o-thick o-cast o-dash-steps"
     >
       <header className="o-dash-steps-head">
         <div>
-          <h2 className="o-panel-title">Get started</h2>
+          <h2 className="o-panel-title">Primeros pasos</h2>
           <p>
-            Research competitors and keywords, audit your site, and connect your
+            Investiga competidores y palabras clave, audita tu sitio y conecta tus
             tools.
           </p>
         </div>
@@ -157,7 +157,7 @@ export function DashboardOnboarding({
                       <button
                         type="button"
                         className="o-btn o-btn-quiet o-sm"
-                        aria-label={`Restore ${item.label}`}
+                        aria-label={`Restaurar ${item.label}`}
                         disabled={dismiss.isPending}
                         onClick={() =>
                           dismiss.mutate({ step: item.id, dismissed: false })

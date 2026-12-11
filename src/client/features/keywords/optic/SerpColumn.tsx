@@ -101,7 +101,7 @@ export function SerpColumn({
                       void exportRows({
                         format,
                         feature: "serp_analysis",
-                        headers: ["Rank", "Title", "URL", "Domain"],
+                        headers: ["Rango", "Título", "URL", "Dominio"],
                         rows: items.map((item) => [
                           item.rank,
                           item.title ?? "",
@@ -113,7 +113,7 @@ export function SerpColumn({
                     }
                   >
                     {format === "csv"
-                      ? "Download CSV"
+                      ? "Descargar CSV"
                       : "Open in Google Sheets"}
                   </DropdownMenuItem>
                 ))}
@@ -161,7 +161,7 @@ export function SerpColumn({
                   onClick={retrySerp}
                   disabled={retrying}
                 >
-                  {deepFetchFailed ? "Show top results" : "Retry"}
+                  {deepFetchFailed ? "Ver primeros resultados" : "Reintentar"}
                 </button>
               </div>
             ) : null}
@@ -213,7 +213,7 @@ export function SerpColumn({
                 title="Fetches the top 100 results: a new, larger request that uses more credits."
               >
                 {loadingMore ? <Spinner size="xs" /> : null}
-                Load top 100
+                Cargar top 100
               </button>
             ) : (
               <button
@@ -325,7 +325,7 @@ function SerpProblem({
             disabled={retrying}
           >
             {retrying ? <Spinner size="xs" /> : null}
-            {deepFetchFailed ? "Show top results" : "Try again"}
+            {deepFetchFailed ? "Ver primeros resultados" : "Reintentar"}
           </button>
         ) : null}
       </div>

@@ -19,7 +19,7 @@ export function extractHostname(url: string): string {
 }
 
 export function formatStartedAt(dateStr: string): string {
-  return parseDbTimestamp(dateStr).toLocaleString("en-US", {
+  return parseDbTimestamp(dateStr).toLocaleString("es-ES", {
     month: "short",
     day: "numeric",
     hour: "numeric",

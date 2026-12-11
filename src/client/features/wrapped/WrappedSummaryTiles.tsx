@@ -19,14 +19,14 @@ export function SummaryTiles({ deck }: { deck: WrappedDeckData }) {
     tiles.push(
       <Tile
         key="clicks"
-        label="Clicks"
+        label="Clics"
         value={fmtCompact(search.clicks)}
         change={describeChange(search.clicks, search.prevClicks)}
         spark={fullWeeks(search.weeklyClicks, deck.period)}
       />,
       <Tile
         key="impressions"
-        label="Impressions"
+        label="Impresiones"
         value={fmtCompact(search.impressions)}
         change={describeChange(search.impressions, search.prevImpressions)}
         spark={fullWeeks(search.weeklyImpressions, deck.period)}

@@ -68,7 +68,7 @@ export function SamError({
                 ) : (
                   <ArrowClockwiseIcon aria-hidden />
                 )}
-                Try again
+                Reintentar
               </button>
             ) : null
           }

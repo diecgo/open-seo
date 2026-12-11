@@ -32,7 +32,7 @@ function AcceptInvitationPage() {
   return (
     <AuthPageShell>
       {isSessionPending ? (
-        <Spinner label="Loading" />
+        <Spinner label="Cargando" />
       ) : session?.user ? (
         <InvitationCard invitationId={id} userEmail={session.user.email} />
       ) : (
@@ -68,7 +68,7 @@ function SignedOutInvitationCard({ invitationId }: { invitationId: string }) {
           search={{ redirect }}
           className={cn(btnClass("quiet", "lg"), "w-full")}
         >
-          Sign in
+          Inicia sesión
         </Link>
       </div>
     </AuthPageCard>
@@ -163,7 +163,7 @@ function InvitationCard({
     return (
       <AuthPageCard title="Checking invitation...">
         <div className="flex justify-center py-4">
-          <Spinner label="Loading" />
+          <Spinner label="Cargando" />
         </div>
       </AuthPageCard>
     );

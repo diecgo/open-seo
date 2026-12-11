@@ -30,7 +30,7 @@ export function SavedKeywordsDock({
     <SelectionDock count={count} total={pageCount} onClear={onClear}>
       <button type="button" className="o-btn o-btn-quiet" onClick={onTag}>
         <TagIcon aria-hidden />
-        <span className="o-t">Tag</span>
+        <span className="o-t">Etiquetar</span>
       </button>
       <ExportMenu
         trigger="dock"
@@ -43,7 +43,7 @@ export function SavedKeywordsDock({
         onClick={() => void copyLines(selectedRows.map((row) => row.keyword))}
       >
         <CopyIcon aria-hidden />
-        <span className="o-t">Copy</span>
+        <span className="o-t">Copiar</span>
       </button>
       <span className="o-bar-sep" aria-hidden />
       <button
@@ -52,7 +52,7 @@ export function SavedKeywordsDock({
         onClick={onDelete}
       >
         <TrashIcon aria-hidden />
-        <span className="o-t">Delete</span>
+        <span className="o-t">Eliminar</span>
       </button>
     </SelectionDock>
   );

@@ -23,7 +23,7 @@ export function DetailHead({
           to="/p/$projectId/local-seo"
           params={{ projectId }}
         >
-          Local SEO
+          SEO local
         </Link>
       }
       title={title}
@@ -52,7 +52,7 @@ export function DetailLoading({ projectId }: { projectId: string }) {
       <section
         className="o-panel o-overview o-ls-ov o-thick o-cast"
         aria-busy
-        aria-label="Loading"
+        aria-label="Cargando"
       >
         <div className="o-ov-main">
           <div className="o-ov-top">

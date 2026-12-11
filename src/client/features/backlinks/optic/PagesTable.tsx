@@ -24,7 +24,7 @@ export function PagesTable({
   const columns: GridColumn<TopPageRow>[] = [
     {
       id: "page",
-      header: "Page",
+      header: "Página",
       width: "minmax(160px, 3fr)",
       cell: (row) =>
         row.page ? (
@@ -37,7 +37,7 @@ export function PagesTable({
     },
     {
       id: "backlinks",
-      header: "Backlinks",
+      header: "Enlaces entrantes",
       width: "108px",
       align: "end",
       sortable: true,
@@ -45,7 +45,7 @@ export function PagesTable({
     },
     {
       id: "referringDomains",
-      header: "Referring domains",
+      header: "Dominios de referencia",
       width: "148px",
       align: "end",
       sortable: true,

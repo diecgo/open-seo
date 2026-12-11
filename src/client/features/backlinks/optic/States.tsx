@@ -169,7 +169,7 @@ export function LookupError({
               ) : (
                 <ArrowClockwiseIcon aria-hidden />
               )}
-              Try again
+              Reintentar
             </button>
           )}
         </div>

@@ -54,7 +54,7 @@ export function FreePlanNotice() {
           to={SUBSCRIBE_ROUTE}
           search={{ upgrade: true }}
         >
-          Upgrade plan
+          Mejorar plan
         </Link>
       }
     />
@@ -94,7 +94,7 @@ export function RunNotice({
         because Google's results have been unreliable lately. You can leave this
         page while it runs.{" "}
         <ExternalTextLink href={WHAT_CHANGED_URL}>
-          Read what changed
+          Lee qué ha cambiado
         </ExternalTextLink>
       </Notice>
     );
@@ -150,7 +150,7 @@ export function RunNotice({
         Google's results have been unreliable for all rank trackers lately.
         Please try again later.{" "}
         <ExternalTextLink href={WHAT_CHANGED_URL}>
-          Read what changed
+          Lee qué ha cambiado
         </ExternalTextLink>
       </Notice>
     );
@@ -166,7 +166,7 @@ export function RunNotice({
         Google's results have been unreliable for all rank trackers lately, so
         these show their last known position.{" "}
         <ExternalTextLink href={WHAT_CHANGED_URL}>
-          Read what changed
+          Lee qué ha cambiado
         </ExternalTextLink>
       </Notice>
     );

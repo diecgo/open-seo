@@ -25,8 +25,8 @@ export type Metric = {
 export const METRICS: Metric[] = [
   {
     key: "clicks",
-    label: "Clicks",
-    short: "Clicks",
+    label: "Clics",
+    short: "Clics",
     noun: "clicks",
     color: "var(--sp-clicks)",
     format: formatCount,
@@ -34,8 +34,8 @@ export const METRICS: Metric[] = [
   },
   {
     key: "impressions",
-    label: "Impressions",
-    short: "Impressions",
+    label: "Impresiones",
+    short: "Impresiones",
     noun: "impressions",
     color: "var(--sp-impressions)",
     format: formatCount,
@@ -43,7 +43,7 @@ export const METRICS: Metric[] = [
   },
   {
     key: "ctr",
-    label: "Click-through rate",
+    label: "CTR",
     short: "CTR",
     noun: "CTR",
     color: "var(--sp-ctr)",
@@ -52,8 +52,8 @@ export const METRICS: Metric[] = [
   },
   {
     key: "position",
-    label: "Average position",
-    short: "Position",
+    label: "Posición media",
+    short: "Posición",
     noun: "position",
     color: "var(--sp-position)",
     format: formatPosition,

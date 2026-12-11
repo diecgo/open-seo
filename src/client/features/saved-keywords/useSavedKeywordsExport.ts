@@ -47,7 +47,7 @@ export function useSavedKeywordsExport(input: ExportSavedKeywordsInput) {
       const result = await exportSavedKeywords({ data: input });
       await runExport(format, result.rows, money);
     } catch (error) {
-      toast.error(getStandardErrorMessage(error, "Could not export"));
+      toast.error(getStandardErrorMessage(error, "No se ha podido exportar"));
     } finally {
       setExporting(false);
     }

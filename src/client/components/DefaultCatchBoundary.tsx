@@ -21,7 +21,7 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
 
   const message = getStandardErrorMessage(
     error,
-    "Something went wrong. Please try again.",
+    "Algo ha fallado. Vuelve a intentarlo.",
   );
   const errorCode = getErrorCode(error);
 
@@ -49,7 +49,7 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
                 void router.invalidate();
               }}
             >
-              Try Again
+              Reintentar
             </Btn>
             {isRoot ? (
               <Link to="/" className={btnClass("secondary", "sm")}>
@@ -64,7 +64,7 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
                   window.history.back();
                 }}
               >
-                Go Back
+                Volver
               </Link>
             )}
           </>

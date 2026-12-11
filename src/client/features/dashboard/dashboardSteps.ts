@@ -19,53 +19,53 @@ export const setupSteps: {
 }[] = [
   {
     id: "competitor",
-    label: "Explore a competitor",
-    detail: "Find topics and links worth learning from.",
+    label: "Explora a un competidor",
+    detail: "Encuentra temas y enlaces de los que aprender.",
     icon: GlobeIcon,
-    skipLabel: "Skip for now",
+    skipLabel: "Omitir por ahora",
   },
   {
     id: "keywords",
-    label: "Get keyword ideas",
-    detail: "Start from one keyword and see what people search for.",
+    label: "Obtener ideas de palabras clave",
+    detail: "Empieza con una palabra clave y descubre qué busca la gente.",
     icon: LightbulbIcon,
-    skipLabel: "Skip for now",
+    skipLabel: "Omitir por ahora",
   },
   {
     id: "audit",
-    label: "Audit your site",
-    detail: "Crawl for broken links, missing tags, and indexability problems.",
+    label: "Audita tu sitio",
+    detail: "Rastrea en busca de enlaces rotos, etiquetas ausentes y problemas de indexación.",
     icon: ClipboardTextIcon,
-    skipLabel: "Skip for now",
+    skipLabel: "Omitir por ahora",
   },
   {
     id: "mcp",
-    label: "Connect your AI agent",
-    detail: "Use OpenSEO inside Claude or your favorite agent.",
+    label: "Conecta tu agente de IA",
+    detail: "Usa OpenSEO dentro de Claude o de tu agente favorito.",
     icon: TerminalWindowIcon,
-    skipLabel: "Skip for now",
+    skipLabel: "Omitir por ahora",
   },
   {
     id: "skills",
-    label: "Try OpenSEO skills",
-    detail: "Give your agent repeatable SEO workflows.",
+    label: "Prueba las skills de OpenSEO",
+    detail: "Dale a tu agente flujos de SEO repetibles.",
     icon: SparkleIcon,
-    skipLabel: "Dismiss",
+    skipLabel: "Descartar",
   },
   {
     id: "team",
-    label: "Invite a teammate",
-    detail: "Share the work, or keep things solo for now.",
+    label: "Invitar a un compañero",
+    detail: "Comparte el trabajo o sigue por tu cuenta de momento.",
     icon: UsersIcon,
-    skipLabel: "Skip",
+    skipLabel: "Omitir",
   },
   {
     id: "project",
-    label: "Working on multiple websites?",
+    label: "¿Trabajas con varios sitios web?",
     detail:
-      "Create another project, or let your AI agent set up a list of sites.",
+      "Crea otro proyecto o deja que tu agente de IA configure una lista de sitios.",
     icon: FolderPlusIcon,
-    skipLabel: "I only need one project",
+    skipLabel: "Solo necesito un proyecto",
   },
 ];
 
@@ -105,7 +105,7 @@ export function getStepStatus(
   return completeWhenSkipped.has(step) ? "done" : "skipped";
 }
 
-// Skipping these marks them complete, so they never wait in "saved for later".
+// Skipping these marks them complete, so they never wait in "guardados para más tarde".
 const completeWhenSkipped = new Set<DashboardSetupStep>([
   "skills",
   "team",

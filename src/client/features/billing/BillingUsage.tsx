@@ -49,7 +49,7 @@ function UsageReport({ usage }: { usage: BillingUsageData }) {
   // Every section would be empty, so one empty state stands for all three.
   if (totalUsd === 0) {
     return (
-      <SectionMessage compact icon={ChartBarIcon} title="No usage recorded yet">
+      <SectionMessage compact icon={ChartBarIcon} title="Aún no hay uso registrado">
         Paid research shows up here by day, feature and project.
       </SectionMessage>
     );
@@ -59,7 +59,7 @@ function UsageReport({ usage }: { usage: BillingUsageData }) {
     <div className="o-ws-usage">
       <div className="o-ws-usage-top">
         <div>
-          <p className="o-ws-sum-label">Spent in the last 30 days</p>
+          <p className="o-ws-sum-label">Gastado en los últimos 30 días</p>
           <p className="o-ws-usage-total o-tnum">${totalUsd.toFixed(2)}</p>
         </div>
         <UsageChart days={usage.days} />
@@ -67,7 +67,7 @@ function UsageReport({ usage }: { usage: BillingUsageData }) {
 
       {Date.now() < PROJECT_USAGE_COMPLETE_AT ? (
         <Note>
-          Project tracking started Nov 1, so earlier usage shows as Workspace.
+          El desglose por proyecto empezó el 1 de noviembre, así que el uso anterior aparece como Workspace.
         </Note>
       ) : null}
 
@@ -191,7 +191,7 @@ function UsageSkeleton() {
 }
 
 function formatShortDate(timestamp: number) {
-  return new Date(timestamp).toLocaleDateString("en-US", {
+  return new Date(timestamp).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
   });

@@ -15,19 +15,19 @@ import { sendTeamInvitation } from "@/serverFunctions/organization";
 import { copyText } from "@/client/lib/clipboard";
 
 const inviteSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address."),
+  email: z.string().trim().email("Introduce un email válido."),
   projectIds: projectAccessSchema,
 });
 
 export function inviteErrorMessage(error: Error) {
   const code = getErrorCode(error);
   if (code === "RATE_LIMITED") {
-    return "Invitation limit reached for today. Try again tomorrow.";
+    return "Has alcanzado el límite de invitaciones de hoy. Vuelve a intentarlo mañana.";
   }
   if (code === "UPSTREAM_UNAVAILABLE") {
-    return "The invitation was saved but the email couldn't be sent. Use Resend in a moment to retry.";
+    return "La invitación se ha guardado, pero no se ha podido enviar el email. Usa Reenviar dentro de un momento para reintentarlo.";
   }
-  return "We couldn't send that invitation.";
+  return "No hemos podido enviar esa invitación.";
 }
 
 // Without an email transport (the standalone Docker edition) the server hands
@@ -42,9 +42,9 @@ export function announceInvitation(
   }
   const inviteUrl = result.inviteUrl;
   void copyText(inviteUrl).then(
-    () => toast.success("Invitation link copied"),
+    () => toast.success("Enlace de invitación copiado"),
     () =>
-      toast.success("Invitation link", {
+      toast.success("Enlace de invitación", {
         description: inviteUrl,
         duration: 20000,
       }),
@@ -65,14 +65,14 @@ export function InviteTeammateModal({
       sendTeamInvitation({ data }),
     onSuccess: (result) => {
       captureClientEvent("team:invitation_send");
-      announceInvitation(result, "Invitation sent");
+      announceInvitation(result, "Invitación enviada");
       onInvited();
       onClose();
     },
     onError: (error: Error) => {
       if (getErrorCode(error) === "CONFLICT") {
         form.setErrorMap({
-          onSubmit: { fields: { email: "This person is already a member." } },
+          onSubmit: { fields: { email: "Esta persona ya es miembro." } },
         });
       } else {
         toast.error(inviteErrorMessage(error));
@@ -97,7 +97,7 @@ export function InviteTeammateModal({
 
   return (
     <GlassDialog
-      title="Invite a teammate"
+      title="Invitar a un compañero"
       description={
         sharesLink ? "You'll get a link to share with them." : undefined
       }
@@ -148,7 +148,7 @@ export function InviteTeammateModal({
                   disabled={noProjectsPicked}
                   pending={isSubmitting}
                 >
-                  Send invite
+                  Enviar invitación
                 </Btn>
               )}
             </form.Subscribe>

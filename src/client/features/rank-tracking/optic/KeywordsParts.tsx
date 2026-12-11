@@ -36,8 +36,8 @@ export function MoreMenu({
             <button
               type="button"
               className="o-btn o-btn-quiet o-sm o-icon-btn"
-              aria-label="More actions"
-              title="More actions"
+              aria-label="Más acciones"
+              title="Más acciones"
             />
           }
         >
@@ -62,7 +62,7 @@ export function MoreMenu({
               <span>
                 {refreshing
                   ? "Updating keyword stats…"
-                  : "Update keyword stats"}
+                  : "Actualizar métricas"}
               </span>
               <small>Volume, difficulty and CPC. Not positions.</small>
             </span>
@@ -140,7 +140,7 @@ export function RefetchErrorStrip({
         onClick={onRetry}
       >
         {retrying ? <Spinner size="xs" /> : null}
-        Try again
+        Reintentar
       </button>
     </div>
   );
@@ -185,7 +185,7 @@ export function KeywordDock({
         onClick={onRemove}
       >
         <TrashIcon aria-hidden />
-        <span className="o-t">Remove</span>
+        <span className="o-t">Quitar</span>
       </button>
     </SelectionDock>
   );

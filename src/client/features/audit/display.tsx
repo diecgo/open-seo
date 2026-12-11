@@ -33,8 +33,8 @@ export const SEVERITY_META: Record<
   IssueSeverity,
   { label: string; plural: string; color: string }
 > = {
-  critical: { label: "Critical", plural: "Critical", color: "var(--o-bad)" },
-  warning: { label: "Warning", plural: "Warnings", color: "var(--o-warn)" },
+  critical: { label: "Crítico", plural: "Crítico", color: "var(--o-bad)" },
+  warning: { label: "Aviso", plural: "Warnings", color: "var(--o-warn)" },
   info: { label: "Notice", plural: "Notices", color: "var(--o-info)" },
 };
 
@@ -63,12 +63,12 @@ export function AuditStatusLabel({ status }: { status: AuditStatus }) {
   // a word with a dot like the other states.
   const [tone, label] =
     status === AuditStatus.Running
-      ? ["run", "Running"]
+      ? ["run", "En curso"]
       : status === AuditStatus.Completed
-        ? ["ok", "Done"]
+        ? ["ok", "Hecho"]
         : status === AuditStatus.Refused
-          ? ["warn", "Blocked"]
-          : ["bad", "Failed"];
+          ? ["warn", "Bloqueada"]
+          : ["bad", "Fallida"];
   return (
     <span className="o-status" data-tone={tone}>
       <i className="o-dot" aria-hidden />
@@ -91,7 +91,7 @@ export function HttpCode({
       <span
         className="o-code"
         data-tone="bad"
-        title="Fetching or rendering failed, so this page was not checked for content issues."
+        title="La descarga o el renderizado ha fallado, así que no se han comprobado los problemas de contenido de esta página."
       >
         Failed
       </span>
@@ -236,10 +236,10 @@ const ACTIONS: Record<
   { label: string; icon: typeof DownloadSimpleIcon }
 > = {
   sheets: { label: "Open in Google Sheets", icon: TableIcon },
-  csv: { label: "Download CSV", icon: DownloadSimpleIcon },
+  csv: { label: "Descargar CSV", icon: DownloadSimpleIcon },
   excel: { label: "Download for Excel", icon: FileXlsIcon },
-  json: { label: "Download JSON", icon: BracketsCurlyIcon },
-  "copy-json": { label: "Copy JSON", icon: CopyIcon },
+  json: { label: "Descargar JSON", icon: BracketsCurlyIcon },
+  "copy-json": { label: "Copiar JSON", icon: CopyIcon },
 };
 
 /**
@@ -264,7 +264,7 @@ export function AuditExportMenu<A extends ExportAction>({
         render={<button type="button" className="o-btn o-btn-secondary o-sm" />}
       >
         {busy ? <Spinner size="xs" /> : <DownloadSimpleIcon aria-hidden />}
-        <span className="o-export-label">Export</span>
+        <span className="o-export-label">Exportar</span>
         <CaretDownIcon aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-64 p-1.5">

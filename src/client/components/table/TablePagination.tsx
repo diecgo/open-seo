@@ -21,7 +21,7 @@ export type PageButtonProps = {
 type Props<TSize extends number> = {
   page: number;
   pageSize: number;
-  /** Omit for a fixed page size: the footer hides the "Rows per page" select. */
+  /** Omit for a fixed page size: the footer hides the "Filas por página" select. */
   pageSizes?: readonly TSize[];
   totalCount: number | null;
   /** Used only when `totalCount` is unknown. */
@@ -80,7 +80,7 @@ export function TablePagination<TSize extends number>({
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         {pageSizes && onPageSizeChange ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span className="whitespace-nowrap">Rows per page</span>
+            <span className="whitespace-nowrap">Filas por página</span>
             <Select
               value={pageSize}
               onValueChange={(value) => {
@@ -91,7 +91,7 @@ export function TablePagination<TSize extends number>({
               <SelectTrigger
                 size="sm"
                 className="w-20"
-                aria-label="Rows per page"
+                aria-label="Filas por página"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -115,7 +115,7 @@ export function TablePagination<TSize extends number>({
             {renderPageButton({
               page: currentPage - 1,
               disabled: !canGoPrev || isLoading,
-              label: "Previous page",
+              label: "Página anterior",
               children: <CaretLeftIcon />,
               onPageChange,
             })}
@@ -133,7 +133,7 @@ export function TablePagination<TSize extends number>({
               renderPageButton({
                 page: currentPage + 1,
                 disabled: !canGoNext || isLoading,
-                label: "Next page",
+                label: "Página siguiente",
                 children: <CaretRightIcon />,
                 onPageChange,
               })
@@ -178,5 +178,5 @@ function formatRange(
     return `${start.toLocaleString()}–${pageEnd.toLocaleString()}`;
   }
   const end = Math.min(totalCount, pageEnd);
-  return `${start.toLocaleString()}–${end.toLocaleString()} of ${totalCount.toLocaleString()}`;
+  return `${start.toLocaleString()}–${end.toLocaleString()} de ${totalCount.toLocaleString()}`;
 }

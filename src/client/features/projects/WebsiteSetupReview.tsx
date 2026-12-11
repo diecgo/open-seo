@@ -68,20 +68,20 @@ export function WebsiteSetupReview({
         <div>
           <h1 className="o-setup-title">
             {research.preserveCompetitors
-              ? "Complete project setup"
-              : "Edit your brand and competitors"}
+              ? "Completa la configuración del proyecto"
+              : "Edita tu marca y tus competidores"}
           </h1>
           <p className="o-setup-lede">
             You can edit your{" "}
             <Link to="/p/$projectId/context" params={{ projectId }}>
-              project context
+              contexto del proyecto
             </Link>{" "}
-            at any time.
+            cuando quieras.
           </p>
         </div>
         <fieldset disabled={saving} className="min-w-0 space-y-5">
           <Field>
-            <FieldLabel htmlFor="setup-brand-name">Brand name</FieldLabel>
+            <FieldLabel htmlFor="setup-brand-name">Nombre de marca</FieldLabel>
             <Input
               id="setup-brand-name"
               value={brandName}
@@ -90,22 +90,22 @@ export function WebsiteSetupReview({
               required
             />
             <FieldDescription>
-              We look for this name in AI answers.
+              Buscamos este nombre en las respuestas de IA.
             </FieldDescription>
           </Field>
           {research.preserveCompetitors ? (
             <p className="o-setup-lede">
-              We’ll use the competitors already saved in your project context.
+              Usaremos los competidores que ya tienes guardados en el contexto del proyecto.
             </p>
           ) : (
             <div className="o-setup-table">
               <table>
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Website</th>
+                    <th>Nombre</th>
+                    <th>Web</th>
                     <th>
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">Acciones</span>
                     </th>
                   </tr>
                 </thead>
@@ -151,7 +151,7 @@ export function WebsiteSetupReview({
                           setEditing(id);
                         }}
                       >
-                        Add competitor
+                        Añadir competidor
                       </Btn>
                     </td>
                   </tr>
@@ -161,12 +161,12 @@ export function WebsiteSetupReview({
           )}
           {error && (
             <Note tone="bad">
-              We couldn’t save your project. Check the competitor names and
-              websites, then try again.
+              No hemos podido guardar tu proyecto. Revisa los nombres y las
+              webs de los competidores y vuelve a intentarlo.
             </Note>
           )}
           <div className="flex items-center justify-between gap-3">
-            {onBack ? <Btn onClick={onBack}>Back</Btn> : <span />}
+            {onBack ? <Btn onClick={onBack}>Volver</Btn> : <span />}
             <Btn
               type="submit"
               variant="primary"

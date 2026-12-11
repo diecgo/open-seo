@@ -11,7 +11,7 @@ export function BrandLookupLoadingState({ query }: { query: string }) {
       <section
         className="o-panel bl-overview o-thick o-cast"
         aria-busy
-        aria-label="Overview"
+        aria-label="Resumen"
       >
         <div className="bl-ov-main">
           <div className="o-ov-top">
@@ -64,7 +64,7 @@ export function BrandLookupLoadingState({ query }: { query: string }) {
       <section
         className="o-panel o-results o-thick o-cast"
         aria-busy
-        aria-label="Citations"
+        aria-label="Citas"
       >
         <header className="o-res-head">
           <h2 className="o-panel-title">Prompts</h2>

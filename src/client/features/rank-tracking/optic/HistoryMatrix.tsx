@@ -63,7 +63,7 @@ export function HistoryMatrix({
   const columns: GridColumn<RankTrackingRow>[] = [
     {
       id: "keyword",
-      header: "Keyword",
+      header: "Palabra clave",
       width: `minmax(${KEYWORD_MIN - 40}px, 1fr)`,
       cell: (row) => (
         <span className="rt-kw">
@@ -95,7 +95,7 @@ export function HistoryMatrix({
     }),
     {
       id: "change",
-      header: "Change",
+      header: "Cambio",
       width: `${CHANGE_COL}px`,
       align: "end",
       help: first
@@ -186,7 +186,7 @@ function MatrixCell({
   if (!cell.checked) {
     return (
       <span className="rt-mx-icon" title="No result from Google on this check">
-        <ProhibitIcon aria-label="Not checked" />
+        <ProhibitIcon aria-label="Sin comprobar" />
       </span>
     );
   }

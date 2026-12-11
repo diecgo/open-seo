@@ -29,7 +29,7 @@ const WHAT_YOU_GET = [
   },
   {
     icon: KeyIcon,
-    title: "Top keywords",
+    title: "Mejores palabras clave",
     note: "Each keyword's rank, traffic, volume and ranking page",
   },
   {
@@ -62,10 +62,10 @@ function useSuggestedSites(projectId: string) {
     (project) => project.id === projectId,
   )?.domain;
   return [
-    ...(ownDomain ? [{ domain: ownDomain, note: "Your website" }] : []),
+    ...(ownDomain ? [{ domain: ownDomain, note: "Tu web" }] : []),
     ...(contextQuery.data?.competitors ?? [])
       .slice(0, MAX_COMPETITORS)
-      .map((competitor) => ({ domain: competitor.domain, note: "Competitor" })),
+      .map((competitor) => ({ domain: competitor.domain, note: "Competidor" })),
   ];
 }
 
@@ -106,7 +106,7 @@ export function StartPanels({
             ) : (
               <MagnifyingGlassIcon aria-hidden />
             )}
-            {hasHistory ? "Recent searches" : "What a lookup shows"}
+            {hasHistory ? "Búsquedas recientes" : "What a lookup shows"}
           </h2>
         </div>
         {hasHistory ? (

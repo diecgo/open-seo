@@ -8,7 +8,7 @@ import {
 } from "@/client/features/settings/optic/layout";
 
 export const Route = createFileRoute("/_app/settings")({
-  head: () => pageHead("Settings"),
+  head: () => pageHead("Ajustes"),
   component: SettingsLayout,
 });
 
@@ -22,10 +22,10 @@ function SettingsLayout() {
 
   return (
     <WorkspacePage
-      title="Settings"
+      title="Ajustes"
       nav={
         hasOrganization ? (
-          <NavSeg label="Settings sections">
+          <NavSeg label="Secciones de ajustes">
             <Link
               to="/settings"
               activeOptions={{ exact: true }}

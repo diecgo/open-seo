@@ -62,7 +62,7 @@ export function SavedKeywordsTagRail({
         onClick={onManage}
       >
         <SlidersHorizontalIcon aria-hidden />
-        <span className="o-t">Manage tags</span>
+        <span className="o-t">Gestionar etiquetas</span>
       </button>
     </div>
   );

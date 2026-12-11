@@ -211,7 +211,7 @@ export function KeywordsTab({
       <FailedMessage
         error={query.error}
         title="Couldn't load keywords"
-        fallback="Failed to load keywords."
+        fallback="No se han podido cargar las palabras clave."
         onRetry={() => void query.refetch()}
         retrying={query.isFetching}
       />
@@ -227,7 +227,7 @@ export function KeywordsTab({
         <span className="o-ic">
           <MagnifyingGlassMinusIcon aria-hidden />
         </span>
-        <h3>No keywords match these filters</h3>
+        <h3>Ninguna palabra clave coincide con estos filtros</h3>
         <p>Try a wider range, or fewer words to include.</p>
         <div className="o-actions">
           <button
@@ -235,7 +235,7 @@ export function KeywordsTab({
             className="o-btn o-btn-secondary o-sm"
             onClick={resetFilters}
           >
-            Clear filters
+            Borrar filtros
           </button>
         </div>
       </div>
@@ -256,7 +256,7 @@ export function KeywordsTab({
             inline
             error={query.error}
             title="Couldn't load keywords"
-            fallback="Failed to load keywords."
+            fallback="No se han podido cargar las palabras clave."
             onRetry={() => void query.refetch()}
             retrying={query.isFetching}
           />
@@ -324,7 +324,7 @@ export function KeywordsTab({
   return (
     <section
       className="o-panel o-results o-thick o-cast"
-      aria-label="Top keywords"
+      aria-label="Mejores palabras clave"
       aria-busy={query.isFetching || undefined}
     >
       {head}

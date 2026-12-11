@@ -96,7 +96,7 @@ export function ReportsListPage({ projectId }: { projectId: string }) {
       <PageFrame
         head={
           <PageHead
-            title="Reports"
+            title="Informes"
             description="What your agents found, written up as reports you can read, share and print."
             actions={
               <Link
@@ -183,7 +183,7 @@ function ReportsPanel({
   const columns: GridColumn<ReportListItem>[] = [
     {
       id: "title",
-      header: "Title",
+      header: "Título",
       // Narrow enough that Title, Updated and the actions fit a phone.
       width: "minmax(120px, 1fr)",
       sortable: true,
@@ -215,7 +215,7 @@ function ReportsPanel({
     },
     {
       id: "kind",
-      header: "Type",
+      header: "Tipo",
       width: "minmax(150px, 240px)",
       sortable: true,
       hideBelow: 560,
@@ -235,7 +235,7 @@ function ReportsPanel({
     },
     {
       id: "by",
-      header: "Created by",
+      header: "Creado por",
       width: "minmax(130px, 220px)",
       hideBelow: 820,
       cell: (report) => (
@@ -244,7 +244,7 @@ function ReportsPanel({
     },
     {
       id: "updated",
-      header: "Updated",
+      header: "Actualizada",
       width: "112px",
       align: "end",
       sortable: true,
@@ -302,7 +302,7 @@ function ReportsPanel({
         />
       ) : (
         <DataGrid
-          label="Reports"
+          label="Informes"
           columns={columns}
           rows={rows}
           getRowId={(report) => report.id}
@@ -331,7 +331,7 @@ function ReportsPanel({
                 type="button"
                 className="o-btn o-btn-quiet o-sm o-icon-btn"
                 aria-label={`Delete ${report.title}`}
-                title="Delete"
+                title="Eliminar"
                 onClick={() => onDelete(report)}
               >
                 <TrashIcon aria-hidden />

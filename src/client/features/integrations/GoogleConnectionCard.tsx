@@ -119,7 +119,7 @@ export function GoogleConnectionCard({
         (current: GoogleConnection | undefined) =>
           current ? { ...current, ...saved } : current,
       );
-      toast.success(`${config.name} connected`);
+      toast.success(`${config.name} conectado`);
       afterChange();
     },
   });
@@ -127,7 +127,7 @@ export function GoogleConnectionCard({
     meta: { errorToast: false },
     mutationFn: () => config.disconnect(projectId),
     onSuccess: () => {
-      toast.success(`${config.name} disconnected from this project`);
+      toast.success(`${config.name} desconectado de este proyecto`);
       queryClient.setQueryData(
         connectionKey,
         (current: GoogleConnection | undefined) =>
@@ -197,7 +197,7 @@ export function GoogleConnectionCard({
             <span className="o-ws-note-text">
               {getStandardErrorMessage(
                 connectionQuery.error,
-                "Couldn't check this project's connection.",
+                "No se ha podido comprobar la conexión de este proyecto.",
               )}
             </span>
             <span className="o-ws-note-action">
@@ -295,7 +295,7 @@ export function GoogleConnectionCard({
       {confirmingDisconnect ? (
         <ConfirmAction
           title={`Disconnect ${config.name}?`}
-          confirmLabel="Disconnect"
+          confirmLabel="Desconectar"
           pending={disconnectMutation.isPending}
           onClose={() => setConfirmingDisconnect(false)}
           onConfirm={() => disconnectMutation.mutate()}
@@ -357,10 +357,10 @@ function ConnectionStatus({
       data-tone={connected ? "ok" : setupRequired ? "warn" : undefined}
     >
       {connected
-        ? "Connected"
+        ? "Conectado"
         : setupRequired
-          ? "Setup required"
-          : "Not connected"}
+          ? "Configuración pendiente"
+          : "No conectado"}
     </span>
   );
 }

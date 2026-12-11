@@ -52,7 +52,7 @@ export function LocalTrackerList({
     <PageFrame
       head={
         <PageHead
-          title="Local SEO"
+          title="SEO local"
           description={DESCRIPTION}
           actions={
             firstVisit ? null : (
@@ -62,7 +62,7 @@ export function LocalTrackerList({
                 onClick={onAdd}
               >
                 <PlusIcon aria-hidden />
-                Add business
+                Añadir negocio
               </button>
             )
           }
@@ -78,7 +78,7 @@ export function LocalTrackerList({
         >
           <header className="o-res-head">
             <h2 className="o-panel-title" id="ls-list-title">
-              Tracked businesses
+              Negocios seguidos
               {query.data ? (
                 <span className="o-count">{query.data.length}</span>
               ) : null}
@@ -100,7 +100,7 @@ export function LocalTrackerList({
                   onClick={() => void query.refetch()}
                 >
                   {query.isFetching ? <Spinner size="xs" /> : null}
-                  Try again
+                  Reintentar
                 </button>
               }
             >
@@ -149,14 +149,14 @@ function TrackerRow({
         params={{ projectId, trackerId: tracker.id }}
         search={{}}
         className="o-ls-biz-link"
-        aria-label={`Open ${tracker.title}`}
+        aria-label={`Abrir ${tracker.title}`}
       >
         <span className="o-ls-biz-art">
           <GridGlyph size={tracker.gridSize} />
         </span>
         <span className="o-ls-biz-main">
           <b title={tracker.title}>{tracker.title}</b>
-          <small>{tracker.address ?? "No public address"}</small>
+          <small>{tracker.address ?? "Sin dirección pública"}</small>
         </span>
         <span className="o-ls-biz-area">
           {area ? <b>{LOCAL_AREAS[area].name}</b> : null}
@@ -169,8 +169,8 @@ function TrackerRow({
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn o-ls-biz-del"
-        aria-label={`Delete ${tracker.title}`}
-        title="Delete business"
+        aria-label={`Eliminar ${tracker.title}`}
+        title="Eliminar negocio"
         onClick={onDelete}
       >
         <TrashIcon aria-hidden />
@@ -214,7 +214,7 @@ function StartPanel({ onAdd }: { onAdd: () => void }) {
         actions={
           <button type="button" className="o-btn o-btn-primary" onClick={onAdd}>
             <PlusIcon aria-hidden />
-            Add business
+            Añadir negocio
           </button>
         }
       />
@@ -229,7 +229,7 @@ function StartPanel({ onAdd }: { onAdd: () => void }) {
             body: "From a neighborhood to a whole metro area.",
           },
           {
-            title: "Check rankings",
+            title: "Comprobar ahora",
             body: "Each check runs one search per keyword at every point.",
           },
         ]}
@@ -254,7 +254,7 @@ function DeleteDialog({
     onSuccess: async ({ deleted }) => {
       if (!deleted) {
         toast.error(
-          "Wait for the current check to finish, then delete this business.",
+          "Espera a que termine la comprobación actual y luego elimina este negocio.",
         );
         return;
       }
@@ -267,13 +267,13 @@ function DeleteDialog({
         queryKey: ["localSeo", projectId, "trackers"],
       });
       onClose();
-      toast.success("Business deleted");
+      toast.success("Negocio eliminado");
     },
   });
   return (
     <ConfirmAction
       title={`Delete ${tracker.title}?`}
-      confirmLabel="Delete business"
+      confirmLabel="Eliminar negocio"
       pending={remove.isPending}
       onClose={onClose}
       onConfirm={() => remove.mutate()}

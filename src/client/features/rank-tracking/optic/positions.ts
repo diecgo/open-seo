@@ -165,7 +165,7 @@ export function biggestMoves(
 
 /** "Nov 30" */
 export function shortDate(value: string) {
-  return parseDbTimestamp(value).toLocaleDateString("en-US", {
+  return parseDbTimestamp(value).toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
   });
@@ -175,7 +175,7 @@ export function shortDate(value: string) {
 export function longDate(value: string | number | Date) {
   const date =
     typeof value === "string" ? parseDbTimestamp(value) : new Date(value);
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString("es-ES", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -194,7 +194,7 @@ export function plural(count: number, one: string, many = `${one}s`) {
 }
 
 export function deviceLabel(device: Device) {
-  return device === "desktop" ? "Desktop" : "Mobile";
+  return device === "desktop" ? "Escritorio" : "Móvil";
 }
 
 /** "United States", or the tracked city and region: "Austin, Texas". */

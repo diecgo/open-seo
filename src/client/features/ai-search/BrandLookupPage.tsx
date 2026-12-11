@@ -52,23 +52,23 @@ type Props = {
   ) => void;
 };
 
-const KEYWORD_SCOPE_REASON = "Scopes apply to domain lookups";
+const KEYWORD_SCOPE_REASON = "Los ámbitos se aplican a búsquedas de dominio";
 
 const GATE_FEATURES = [
   {
     icon: TrendUpIcon,
-    title: "Track AI visibility",
+    title: "Sigue tu visibilidad en IA",
     body: "See estimated counts for ChatGPT and Google AI Overview answers that cite your brand, and the search demand behind them.",
   },
   {
     icon: QuotesIcon,
-    title: "See the prompts",
-    body: "View sample user questions where LLMs reference your brand or domain.",
+    title: "Mira los prompts",
+    body: "Consulta ejemplos de preguntas de usuarios en las que los LLM mencionan tu marca o dominio.",
   },
   {
     icon: ChartBarIcon,
-    title: "Map the competition",
-    body: "Spot the pages LLMs cite alongside you so you know who's competing for attention in AI answers.",
+    title: "Mapea la competencia",
+    body: "Detecta las páginas que los LLM citan junto a ti para saber quién compite por la atención en las respuestas de IA.",
   },
 ];
 
@@ -81,7 +81,7 @@ export function BrandLookupPage(props: Props) {
   return (
     <PlanGate
       projectId={props.projectId}
-      feature="Brand Lookup"
+      feature="Búsqueda de marca"
       description="See how ChatGPT and Google AI Overview cite any brand or domain: total mentions, sample prompts where it appears, and the pages cited alongside it."
       features={GATE_FEATURES}
     >
@@ -179,7 +179,7 @@ function BrandLookup({
       : null;
   const suggestions = [
     ...(ownDomain
-      ? [{ query: ownDomain, competitors: [], note: "Your website" }]
+      ? [{ query: ownDomain, competitors: [], note: "Tu web" }]
       : []),
     ...(ownDomain && trackedCompetitors.length > 0
       ? [
@@ -313,7 +313,7 @@ function BrandLookup({
       head={
         hasActiveQuery ? (
           <header className="o-head">
-            <h1>Brand Lookup</h1>
+            <h1>Búsqueda de marca</h1>
             <span className="bl-grow" />
             <button
               type="button"
@@ -326,7 +326,7 @@ function BrandLookup({
           </header>
         ) : (
           <PageHead
-            title="Brand Lookup"
+            title="Búsqueda de marca"
             description="See how often AI answers cite a brand or domain, for which prompts, and next to whom."
           />
         )

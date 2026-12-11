@@ -82,7 +82,7 @@ export function BacklinksLayout({
         head={
           looking ? (
             <PageHead
-              title="Backlinks"
+              title="Enlaces entrantes"
               tabs={
                 <SearchTabs
                   projectId={projectId}
@@ -106,7 +106,7 @@ export function BacklinksLayout({
             />
           ) : (
             <PageHead
-              title="Backlinks"
+              title="Enlaces entrantes"
               description="See who links to a site, the links it won and lost, and which of its pages earn them."
             />
           )
@@ -132,7 +132,7 @@ export function BacklinksLayout({
         ) : !overview.data ? (
           <LookupError
             error={overview.error}
-            message={overview.errorMessage ?? "Please try again in a moment."}
+            message={overview.errorMessage ?? "Vuelve a intentarlo en un momento."}
             onRetry={overview.onRetry}
             retrying={overview.retrying}
           />

@@ -13,7 +13,7 @@ import { pageHead } from "@/client/lib/pageHead";
 
 export const Route = createFileRoute("/connect")({
   head: () => ({
-    ...pageHead("Connect"),
+    ...pageHead("Conectar"),
     links: wordmarkPreloadLinks,
   }),
   // Reads the authorize params from window.location, which only the browser
@@ -72,19 +72,19 @@ function ConnectPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Connecting OpenSEO"
-        helperText="This takes a few seconds. You'll go back to your AI app when it's done."
+        title="Conectando OpenSEO"
+        helperText="Tarda unos segundos. Cuando termine, volverás a tu app de IA."
         footer={
           <p>
             Already have an OpenSEO account?{" "}
             <a href={signInHref} className="o-auth-link">
-              Sign in
+              Inicia sesión
             </a>
           </p>
         }
       >
         <div className="flex flex-col items-center gap-4">
-          <Spinner label="Loading" />
+          <Spinner label="Cargando" />
           <TurnstileWidget
             onToken={(token) => {
               if (token) connect(token);

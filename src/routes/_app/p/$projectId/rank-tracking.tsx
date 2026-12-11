@@ -4,7 +4,7 @@ import { currencyQueryOptions } from "@/client/features/settings/currencyQueries
 import { queryClient } from "@/client/tanstack-db/queryClient";
 
 export const Route = createFileRoute("/_app/p/$projectId/rank-tracking")({
-  head: () => pageHead("Rank Tracking"),
+  head: () => pageHead("Seguimiento de posiciones"),
   // CPC shows in the user's currency (see useMoney).
   loader: () => queryClient.ensureQueryData(currencyQueryOptions()),
   component: RankTrackingLayout,

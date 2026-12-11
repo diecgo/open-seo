@@ -25,7 +25,7 @@ const relative = new Intl.RelativeTimeFormat("en", {
 export function ago(timestamp: number) {
   if (Number.isNaN(timestamp)) return "";
   const minutes = Math.round((timestamp - Date.now()) / 60_000);
-  if (Math.abs(minutes) < 1) return "just now";
+  if (Math.abs(minutes) < 1) return "ahora mismo";
   if (Math.abs(minutes) < 60) return relative.format(minutes, "minute");
   const hours = Math.round(minutes / 60);
   if (Math.abs(hours) < 24) return relative.format(hours, "hour");

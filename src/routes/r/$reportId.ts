@@ -18,7 +18,7 @@ import { reportDocumentResponse, textResponse } from "@/shared/report-sandbox";
 // organization gets its own message: the reader is already a member, so naming
 // it leaks nothing and "does not exist" would send them hunting.
 const NOT_FOUND_BODY =
-  "This report does not exist or you do not have access to it.";
+  "Este informe no existe o no tienes acceso a él.";
 
 const reportNotFound = () => textResponse(NOT_FOUND_BODY, 404);
 
@@ -83,7 +83,7 @@ async function handleReportRequest(
   const html = await ReportRepository.getReportHtml(projectId, reportId);
   if (html === null) return reportNotFound();
 
-  // Print mode. "Export" in the app opens `/r/<id>?print=1`, and the appended
+  // Print mode. "Exportar" in the app opens `/r/<id>?print=1`, and the appended
   // script is the only thing that makes that a one-click path: the tab opens
   // the browser's print dialog itself.
   const print = new URL(request.url).searchParams.get("print") === "1";

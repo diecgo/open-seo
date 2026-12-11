@@ -39,7 +39,7 @@ const UTM_PARAMS = [
 
 const signUpSchema = z
   .object({
-    email: z.string().trim().email("Enter a valid email address."),
+    email: z.string().trim().email("Introduce un email válido."),
     password: passwordSchema,
     confirmPassword: z.string(),
   })
@@ -263,7 +263,7 @@ function SignUpPage() {
                 search={getSignInSearch(redirectTo)}
                 className="o-auth-link"
               >
-                Sign in
+                Inicia sesión
               </Link>
             </p>
           )
@@ -287,7 +287,7 @@ function SignUpPage() {
                 search={getSignInSearch(redirectTo)}
                 className="o-auth-link"
               >
-                Sign in
+                Inicia sesión
               </Link>
             </p>
           )

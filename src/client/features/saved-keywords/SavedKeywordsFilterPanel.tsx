@@ -61,7 +61,7 @@ export function SavedKeywordsFilterPanel({
       <div className="o-filter-body">
         <div className="o-fgroup">
           <div className="o-fgroup-h">
-            <b>Words</b>
+            <b>Palabras</b>
             <span className="o-hint o-tnum">
               {words === 0 ? "Any" : words === 1 ? "1 word" : `${words} words`}
             </span>
@@ -76,7 +76,7 @@ export function SavedKeywordsFilterPanel({
           </div>
           <div className="o-terms">
             <label>
-              <span>Include</span>
+              <span>Incluir</span>
               <span className="o-field">
                 <MagnifyingGlassIcon aria-hidden />
                 <input
@@ -90,7 +90,7 @@ export function SavedKeywordsFilterPanel({
               </span>
             </label>
             <label>
-              <span>Exclude</span>
+              <span>Excluir</span>
               <span className="o-field">
                 <MinusIcon aria-hidden />
                 <input
@@ -106,7 +106,7 @@ export function SavedKeywordsFilterPanel({
           </div>
         </div>
         <RangeFilter
-          title="Search volume"
+          title="Volumen"
           stops={VOLUME_STOPS}
           openEnded
           data={loaded.map((row) => row.searchVolume)}
@@ -122,7 +122,7 @@ export function SavedKeywordsFilterPanel({
           ]}
         />
         <RangeFilter
-          title="Keyword difficulty"
+          title="Dificultad"
           stops={KD_STOPS}
           data={loaded.map((row) => row.keywordDifficulty)}
           min={values.minKd}
@@ -157,7 +157,7 @@ export function SavedKeywordsFilterPanel({
           disabled={!hasAny}
           onClick={() => onChange(EMPTY_SAVED_KEYWORDS_FILTERS)}
         >
-          Clear all
+          Borrar todo
         </button>
         <button
           type="button"

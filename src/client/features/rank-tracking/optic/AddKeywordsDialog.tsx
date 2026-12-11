@@ -108,7 +108,7 @@ function AddKeywordsForm({
       }}
     >
       <div className="rt-dialog-head">
-        <DialogTitle>Add keywords</DialogTitle>
+        <DialogTitle>Añadir palabras clave</DialogTitle>
         <DialogDescription className="o-dialog-body">
           To {config.domain}. They're checked on the next run.
         </DialogDescription>
@@ -153,12 +153,12 @@ function AddKeywordsForm({
         onClick={() => setMatchCase((current) => !current)}
       >
         <Checkbox
-          label="Match case"
+          label="Respetar mayúsculas"
           checked={matchCase}
           onChange={(next) => setMatchCase(next)}
         />
         <span>
-          <b>Match case</b>
+          <b>Respetar mayúsculas</b>
           <small>Track exactly as typed instead of lowercasing.</small>
         </span>
       </div>

@@ -243,7 +243,7 @@ function SubscribePage() {
 
   if (subscribeRouteState === "error") {
     return (
-      <StatusScreen logo title="Billing unavailable" size="sm">
+      <StatusScreen logo title="Facturación no disponible" size="sm">
         <LoadError
           fallback="We couldn't verify your billing status right now. Please try again."
           onRetry={() => void accountQuery.refetch()}
@@ -263,7 +263,7 @@ function SubscribePage() {
       setError(
         getStandardErrorMessage(
           err,
-          "We couldn't start the checkout. Please try again.",
+          "No hemos podido iniciar el pago. Inténtalo de nuevo.",
         ),
       );
       setAttachingPlan(null);
@@ -303,7 +303,7 @@ function SubscribePage() {
             {isChangingPlan
               ? "Change your plan"
               : isUpgradeFlow
-                ? "Upgrade your plan"
+                ? "Mejora tu plan"
                 : firstName
                   ? `Welcome to OpenSEO, ${firstName}!`
                   : "Welcome to OpenSEO!"}
@@ -314,11 +314,11 @@ function SubscribePage() {
         </div>
 
         <Seg
-          label="Billing period"
+          label="Periodo de facturación"
           value={yearly ? "yearly" : "monthly"}
           onChange={(period) => setYearly(period === "yearly")}
           options={[
-            { value: "monthly", label: "Monthly" },
+            { value: "monthly", label: "Mensuales" },
             {
               value: "yearly",
               label: (
@@ -403,7 +403,7 @@ function SubscribePage() {
           How far do usage credits go? <span aria-hidden="true">&#8599;</span>
         </a>
         <span aria-hidden="true">&middot;</span>
-        <span>30-day money-back guarantee</span>
+        <span>Garantía de devolución de 30 días</span>
         <span aria-hidden="true">&middot;</span>
         <span>Cancel anytime</span>
         <span aria-hidden="true">&middot;</span>

@@ -276,7 +276,7 @@ export function TrackerPage({
                   ) : (
                     <ArrowClockwiseIcon aria-hidden />
                   )}
-                  Try again
+                  Reintentar
                 </button>
               }
             >

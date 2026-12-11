@@ -16,7 +16,7 @@ export type OutlineItem = {
 
 const FIELD_STATE_LABEL = {
   filled: "Filled in",
-  empty: "Empty",
+  empty: "Vacío",
   unsaved: "Unsaved changes",
 };
 

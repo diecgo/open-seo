@@ -21,13 +21,13 @@ const BRAND_MAX_CHARS = 120;
 
 const SECTION_PLACEHOLDERS: Record<ProjectContextSectionKey, string> = {
   business_overview:
-    "e.g. Booking software for independent restaurants in the US and Canada. Buyers are owner-operators, not marketers.",
+    "p. ej., software de reservas para restaurantes independientes de España y Portugal. Los compradores son los propios dueños, no equipos de marketing.",
   current_goal:
-    "e.g. Double organic signups by Q4. Comparison pages are the current bet.",
+    "p. ej., duplicar los registros orgánicos antes del cuarto trimestre. La apuesta actual son las páginas comparativas.",
   positioning:
-    "e.g. The only booking tool that sets up in an afternoon. Cheaper than the incumbents, simpler than the DIY stack.",
+    "p. ej., la única herramienta de reservas que se configura en una tarde. Más barata que las de siempre y más sencilla que montártelo tú.",
   writing_preferences:
-    "e.g. Plain and direct, no hype. Never say 'seamless' or 'game-changing'. Don't write about competitor pricing.",
+    "p. ej., claro y directo, sin exagerar. Nunca digas 'revolucionario' ni 'sin fricciones'. No hables de los precios de la competencia.",
 };
 
 /** What is stored for each field, trimmed server-side. */
@@ -95,9 +95,9 @@ export function BusinessPanel({
         <div id="brand" className="o-cx-field">
           <Field
             id="context-brand-name"
-            label="Brand name"
+            label="Nombre de marca"
             meta={unsaved("brand") ? <Unsaved /> : null}
-            hint="We look for this name in AI answers."
+            hint="Buscamos este nombre en las respuestas de IA."
             count={{ value: brand.length, max: BRAND_MAX_CHARS }}
           >
             <TextInput

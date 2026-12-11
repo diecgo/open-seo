@@ -15,16 +15,16 @@ import {
 import { SiteTable, type TableColumn, type TableFilter } from "./SiteTable";
 
 const KINDS = [
-  { value: "new", label: "New this week" },
-  { value: "lost", label: "Lost links" },
-  { value: "all", label: "Active links" },
+  { value: "new", label: "Nuevos esta semana" },
+  { value: "lost", label: "Enlaces perdidos" },
+  { value: "all", label: "Enlaces activos" },
 ] as const;
 type Kind = (typeof KINDS)[number]["value"];
 
 const DESCRIPTIONS: Record<Kind, string> = {
-  new: "Links to your website found in the past week. A link may be older than the date it was found.",
-  lost: "Links that were found before but are no longer there. Last checked is when we last checked the link, not when it disappeared.",
-  all: "Recently found links that still point to your website.",
+  new: "Enlaces a tu sitio web encontrados en la última semana. Un enlace puede ser anterior a la fecha en que se encontró.",
+  lost: "Enlaces que se encontraron antes pero ya no están. La última comprobación indica cuándo revisamos el enlace por última vez, no cuándo desapareció.",
+  all: "Enlaces encontrados recientemente que siguen apuntando a tu sitio web.",
 };
 
 type Backlink = Awaited<
@@ -50,14 +50,14 @@ export function DashboardBacklinks({
     retry: false,
   });
   const outOfCredits = getErrorCode(query.error) === "INSUFFICIENT_CREDITS";
-  const dateLabel = kind === "lost" ? "Last checked" : "First found";
+  const dateLabel = kind === "lost" ? "Última comprobación" : "First found";
   const dateOf = (row: Backlink) =>
     (kind === "lost" ? row.lastSeen : row.firstSeen) ?? null;
 
   const columns: TableColumn<Backlink>[] = [
     {
       id: "urlFrom",
-      header: "Referring page",
+      header: "Página de referencia",
       width: "minmax(160px, 1.2fr)",
       cell: (row) => (
         <span className="o-kw">
@@ -69,7 +69,7 @@ export function DashboardBacklinks({
     },
     {
       id: "anchor",
-      header: "Anchor",
+      header: "Texto ancla",
       width: "minmax(120px, 1fr)",
       hideBelow: 640,
       cell: (row) =>
@@ -83,14 +83,14 @@ export function DashboardBacklinks({
     },
     {
       id: "urlTo",
-      header: "Target page",
+      header: "Página de destino",
       width: "minmax(140px, 1fr)",
       hideBelow: 820,
       cell: (row) => <ExternalPage url={row.urlTo} label={pathOf(row.urlTo)} />,
     },
     {
       id: "follow",
-      header: "Link type",
+      header: "Tipo de enlace",
       width: "96px",
       hideBelow: 960,
       cell: (row) =>
@@ -104,7 +104,7 @@ export function DashboardBacklinks({
     },
     {
       id: "domainFromRank",
-      header: "Domain rank",
+      header: "Rango del dominio",
       width: "112px",
       align: "end",
       hideBelow: 520,
@@ -114,7 +114,7 @@ export function DashboardBacklinks({
     },
     {
       id: "spamScore",
-      header: "Spam score",
+      header: "Puntuación de spam",
       width: "104px",
       align: "end",
       hideBelow: 760,
@@ -141,28 +141,28 @@ export function DashboardBacklinks({
   const filters: TableFilter<Backlink>[] = [
     {
       id: "urlFrom",
-      label: "Referring page",
+      label: "Página de referencia",
       kind: "text",
       get: (row) => `${row.domainFrom ?? ""} ${row.urlFrom ?? ""}`,
       placeholder: "blog, news",
     },
     {
       id: "anchor",
-      label: "Anchor text",
+      label: "Texto ancla",
       kind: "text",
       get: (row) => row.anchor ?? "",
       placeholder: "brand name",
     },
     {
       id: "urlTo",
-      label: "Target page",
+      label: "Página de destino",
       kind: "text",
       get: (row) => row.urlTo ?? "",
       placeholder: "/pricing",
     },
     {
       id: "domainFromRank",
-      label: "Domain rank",
+      label: "Rango del dominio",
       kind: "range",
       get: (row) => row.domainFromRank,
       stops: RANK_STOPS,
@@ -174,7 +174,7 @@ export function DashboardBacklinks({
     },
     {
       id: "spamScore",
-      label: "Spam score",
+      label: "Puntuación de spam",
       kind: "range",
       get: (row) => row.spamScore,
       stops: SPAM_STOPS,
@@ -186,7 +186,7 @@ export function DashboardBacklinks({
     },
     {
       id: "follow",
-      label: "Link type",
+      label: "Tipo de enlace",
       kind: "choice",
       get: (row) =>
         row.isDofollow == null ? "" : row.isDofollow ? "follow" : "nofollow",
@@ -199,7 +199,7 @@ export function DashboardBacklinks({
 
   return (
     <SiteTable
-      label="Backlinks"
+      label="Enlaces entrantes"
       noun={{ one: "link", many: "links" }}
       resetKey={kind}
       views={
@@ -252,10 +252,10 @@ export function DashboardBacklinks({
       empty={{
         title:
           kind === "new"
-            ? "No new backlinks this week"
+            ? "No hay enlaces entrantes nuevos esta semana"
             : kind === "lost"
-              ? "No lost backlinks found"
-              : "No active backlinks found yet",
+              ? "No se han encontrado enlaces entrantes perdidos"
+              : "Aún no se han encontrado enlaces entrantes activos",
       }}
     />
   );

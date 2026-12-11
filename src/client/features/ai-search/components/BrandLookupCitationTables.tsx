@@ -17,7 +17,7 @@ type Platform = TopPageRow["platform"];
 function platformColumn<T extends { platform: Platform }>(): GridColumn<T> {
   return {
     id: "platform",
-    header: "Platform",
+    header: "Plataforma",
     width: "112px",
     hideBelow: 640,
     cell: (row) => (
@@ -79,7 +79,7 @@ function PageCell({
       <span className="bl-page-top">
         <Favicon domain={domain} />
         <b>{domain || row.url}</b>
-        {own ? <span className="bl-you">You</span> : null}
+        {own ? <span className="bl-you">Tú</span> : null}
         {href ? <ArrowSquareOutIcon className="bl-ext" aria-hidden /> : null}
       </span>
       {path ? <span className="bl-page-path">{path}</span> : null}
@@ -173,17 +173,17 @@ export function pageColumns({
   return [
     {
       id: "url",
-      header: "Cited page",
+      header: "Página citada",
       width: "minmax(200px, 1.1fr)",
-      help: "A page cited as a source in AI answers where the searched brand or domain appears.",
+      help: "Una página citada como fuente en respuestas de IA en las que aparece la marca o el dominio buscado.",
       cell: (row) => <PageCell row={row} targetDomain={targetDomain} />,
     },
     ...(showPlatform ? [platformColumn<TopPageRow>()] : []),
     {
       id: "keywords",
-      header: "Cited for",
+      header: "Citada por",
       width: "minmax(200px, 1fr)",
-      help: "Example prompts from the fetched sample where this page was cited.",
+      help: "Ejemplos de prompts de la muestra obtenida en los que se citó esta página.",
       hideBelow: 720,
       cell: (row) => (
         <CitedForCell
@@ -195,7 +195,7 @@ export function pageColumns({
     },
     {
       id: "mentions",
-      header: "Mentions",
+      header: "Menciones",
       width: "100px",
       align: "end",
       sortable: true,
@@ -205,7 +205,7 @@ export function pageColumns({
     },
     {
       id: "capturedVolume",
-      header: "AI search volume",
+      header: "Volumen de búsqueda en IA",
       width: "144px",
       align: "end",
       sortable: true,
@@ -252,11 +252,11 @@ export function queryColumns({
     ...(showPlatform ? [platformColumn<TopQueryRow>()] : []),
     {
       id: "aiSearchVolume",
-      header: "AI search volume",
+      header: "Volumen de búsqueda en IA",
       width: "144px",
       align: "end",
       sortable: true,
-      help: "Estimated monthly search demand for this prompt's topic. This is prompt demand, not the number of brand mentions.",
+      help: "Demanda de búsqueda mensual estimada del tema de este prompt. Es demanda del prompt, no el número de menciones de la marca.",
       cell: (row) => count(row.aiSearchVolume),
     },
   ];

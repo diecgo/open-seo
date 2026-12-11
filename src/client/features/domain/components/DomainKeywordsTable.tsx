@@ -47,7 +47,7 @@ export function DomainKeywordsTable({
   const columns: GridColumn<KeywordRow>[] = [
     {
       id: "keyword",
-      header: "Keyword",
+      header: "Palabra clave",
       width: "minmax(180px, 1.5fr)",
       cell: (row) => (
         <span className="o-kw" title={row.keyword}>
@@ -57,7 +57,7 @@ export function DomainKeywordsTable({
     },
     {
       id: "rank",
-      header: "Rank",
+      header: "Rango",
       width: "72px",
       align: "end",
       sortable: true,
@@ -65,7 +65,7 @@ export function DomainKeywordsTable({
     },
     {
       id: "traffic",
-      header: "Traffic",
+      header: "Tráfico",
       width: "92px",
       align: "end",
       sortable: true,
@@ -74,7 +74,7 @@ export function DomainKeywordsTable({
     },
     {
       id: "volume",
-      header: "Volume",
+      header: "Volumen",
       width: "96px",
       align: "end",
       sortable: true,
@@ -84,7 +84,7 @@ export function DomainKeywordsTable({
     },
     {
       id: "score",
-      header: "Difficulty",
+      header: "Dificultad",
       width: "112px",
       align: "end",
       sortable: true,
@@ -119,7 +119,7 @@ export function DomainKeywordsTable({
 
   return (
     <DataGrid
-      label="Top keywords"
+      label="Mejores palabras clave"
       columns={columns}
       rows={rows}
       getRowId={(row) => row.keyword}

@@ -32,8 +32,8 @@ export function AgentSetupPanel({
             <PackageIcon aria-hidden />
           </span>
           <div>
-            <p className="o-ob-plugin-name">OpenSEO plugin</p>
-            <p className="o-ob-plugin-meta">MCP connection + SEO skills</p>
+            <p className="o-ob-plugin-name">Plugin de OpenSEO</p>
+            <p className="o-ob-plugin-meta">Conexión MCP + skills de SEO</p>
           </div>
         </div>
         <div className="flex flex-col gap-2">
@@ -42,8 +42,8 @@ export function AgentSetupPanel({
             size="lg"
             className="w-full"
             value={prompt}
-            label="Copy setup prompt"
-            successMessage="Setup prompt copied"
+            label="Copiar prompt de configuración"
+            successMessage="Prompt de configuración copiado"
             onCopy={onCopy}
           />
           {actions ? (

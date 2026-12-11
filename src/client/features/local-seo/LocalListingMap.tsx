@@ -36,7 +36,7 @@ export default function LocalListingMap({
       scrollWheelZoom={false}
       attributionControl={false}
       className="o-ls-leaflet"
-      aria-label="Matching listings on a Google Maps basemap"
+      aria-label="Fichas coincidentes sobre un mapa de Google Maps"
     >
       <GoogleMapsTiles projectId={projectId} />
       {listings.map(({ business }, index) => (

@@ -26,7 +26,7 @@ export function getSubscribeRouteState(args: {
   }
 
   // A failed poll while finalizing keeps polling: the error screen would stop
-  // the poll and park a just-paid user on "Billing unavailable". A failed
+  // the poll and park a just-paid user on "Facturación no disponible". A failed
   // refetch with the customer already loaded keeps the paywall, since every
   // Upgrade button in the app lands here.
   if (

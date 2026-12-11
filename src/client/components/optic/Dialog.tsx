@@ -88,7 +88,7 @@ export function GlassDialog({
         {closeButton ? (
           <DialogClose
             disabled={busy}
-            aria-label="Close"
+            aria-label="Cerrar"
             className={cn(btnClass("quiet", "sm"), "o-icon-btn o-dialog-x")}
           >
             <XIcon aria-hidden />

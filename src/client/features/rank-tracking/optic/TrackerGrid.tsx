@@ -74,7 +74,7 @@ export function TrackerGrid({
   const columns: GridColumn<ConfigSummary>[] = [
     {
       id: "domain",
-      header: "Domain",
+      header: "Dominio",
       width: "minmax(140px, 1.4fr)",
       ghost: (index) => (
         <span className="rt-domain">
@@ -120,7 +120,7 @@ export function TrackerGrid({
     },
     {
       id: "devices",
-      header: "Devices",
+      header: "Dispositivos",
       width: "136px",
       hideBelow: 980,
       ghost: () => <span className="o-ghost" style={{ width: 72 }} />,
@@ -130,7 +130,7 @@ export function TrackerGrid({
     },
     {
       id: "keywords",
-      header: "Keywords",
+      header: "Palabras clave",
       width: "92px",
       align: "end",
       cell: (summary) =>
@@ -142,7 +142,7 @@ export function TrackerGrid({
     },
     {
       id: "schedule",
-      header: "Schedule",
+      header: "Programación",
       width: "minmax(150px, 0.9fr)",
       hideBelow: 820,
       ghost: () => <span className="o-ghost" style={{ width: 88 }} />,
@@ -163,7 +163,7 @@ export function TrackerGrid({
     },
     {
       id: "last",
-      header: "Last checked",
+      header: "Última comprobación",
       width: "132px",
       hideBelow: 720,
       ghost: () => <span className="o-ghost" style={{ width: 72 }} />,
@@ -173,7 +173,7 @@ export function TrackerGrid({
 
   return (
     <DataGrid
-      label="Tracked domains"
+      label="Dominios seguidos"
       columns={columns}
       rows={rows}
       getRowId={(summary) => summary.id}
@@ -185,8 +185,8 @@ export function TrackerGrid({
           <button
             type="button"
             className="o-btn o-btn-quiet o-sm o-icon-btn rt-archive"
-            aria-label={`Archive ${summary.domain}`}
-            title="Archive domain"
+            aria-label={`Archivar ${summary.domain}`}
+            title="Archivar dominio"
             tabIndex={-1}
             onClick={() => onArchive(summary)}
           >
@@ -226,7 +226,7 @@ function LastCheck({ summary }: { summary: ConfigSummary }) {
         <span
           className="rt-incomplete"
           title="Some results from the last check are missing"
-          aria-label="Last check incomplete"
+          aria-label="Última comprobación incompleta"
         >
           <InfoIcon aria-hidden />
         </span>
@@ -267,11 +267,11 @@ export function ListFilters({
     return next;
   }, [all, search]);
   const deviceItems = [
-    { value: "all", label: "All devices" },
+    { value: "all", label: "Todos los dispositivos" },
     ...options.devices,
   ];
   const locationItems = [
-    { value: "all", label: "All countries" },
+    { value: "all", label: "Todos los países" },
     ...options.locations,
   ];
 
@@ -312,7 +312,7 @@ export function ListFilters({
           }
         }}
       >
-        <SelectTrigger size="sm" aria-label="Device" className="rt-select">
+        <SelectTrigger size="sm" aria-label="Dispositivo" className="rt-select">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -330,7 +330,7 @@ export function ListFilters({
           if (value) onChange({ ...filters, locationCode: value });
         }}
       >
-        <SelectTrigger size="sm" aria-label="Country" className="rt-select">
+        <SelectTrigger size="sm" aria-label="País" className="rt-select">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

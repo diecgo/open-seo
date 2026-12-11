@@ -51,7 +51,7 @@ export function LaunchBar({
                   inputMode="url"
                   autoComplete="url"
                   spellCheck={false}
-                  aria-label="Site URL"
+                  aria-label="URL del sitio"
                   aria-invalid={urlError ? true : undefined}
                   aria-describedby="launch-note"
                   placeholder="Website to audit, like example.com"
@@ -82,7 +82,7 @@ export function LaunchBar({
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? <Spinner size="xs" /> : null}
-                      {isSubmitting ? "Starting" : "Start audit"}
+                      {isSubmitting ? "Starting" : "Lanzar auditoría"}
                     </button>
                   )}
                 </launchForm.Subscribe>

@@ -78,7 +78,7 @@ function RankTrackingConfigRoute() {
                   ) : (
                     <ArrowClockwiseIcon aria-hidden />
                   )}
-                  Try again
+                  Reintentar
                 </button>
               }
             >

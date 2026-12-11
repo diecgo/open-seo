@@ -19,7 +19,7 @@ export function TrackingScheduleSummary({
 }) {
   return (
     <section className="space-y-3">
-      <h3 className="text-sm font-semibold">Schedule</h3>
+      <h3 className="text-sm font-semibold">Programación</h3>
       {tracker.enabled ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-(--o-r-ctl) bg-(--o-fill) px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--o-line)]">
           <p className="text-sm">
@@ -46,7 +46,7 @@ export function TrackingScheduleSummary({
               onClick={onSchedule}
             >
               <CalendarDotsIcon aria-hidden />
-              Change schedule
+              Cambiar programación
             </button>
           </div>
         </div>
@@ -62,7 +62,7 @@ export function TrackingScheduleSummary({
             onClick={onSchedule}
           >
             <CalendarDotsIcon aria-hidden />
-            Schedule tracking
+            Programar seguimiento
           </button>
         </div>
       )}

@@ -20,7 +20,7 @@ function SeoApiStatusBanners({
   const icon = <WarningIcon className="size-4 shrink-0" />;
   const helpLink = (
     <Link {...dataforseoHelpLinkOptions} className="o-ws-link">
-      help page
+      página de ayuda
     </Link>
   );
   return (
@@ -37,7 +37,7 @@ function SeoApiStatusBanners({
             </>
           ) : (
             <>
-              Setup needed: add your DataForSEO API key to use OpenSEO features.
+              Falta configurar: añade tu clave API de DataForSEO para usar las
               See the quick steps on the {helpLink}.
             </>
           )}
@@ -46,7 +46,7 @@ function SeoApiStatusBanners({
 
       {seoApiKeyStatusError ? (
         <AppBanner variant="info" icon={icon}>
-          We could not verify your DataForSEO setup. If features are not
+          No hemos podido verificar tu configuración de DataForSEO. Si algo no
           working, check the setup steps on the {helpLink}.
         </AppBanner>
       ) : null}
@@ -77,7 +77,7 @@ function LegacyDockerBanner() {
         rel="noreferrer"
         className="o-ws-link"
       >
-        How to move
+        Cómo migrar
       </a>{" "}
       ·{" "}
       <button
@@ -106,7 +106,7 @@ function MissingSeoSetupModal({ onClose }: { onClose: () => void }) {
           <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-warning/20 text-warning">
             <WarningIcon className="size-4" aria-hidden />
           </span>
-          {everyApp ? "DataForSEO isn't set up yet" : "One quick setup step"}
+          {everyApp ? "DataForSEO aún no está configurado" : "Un paso rápido de configuración"}
         </span>
       }
       description={
@@ -117,7 +117,7 @@ function MissingSeoSetupModal({ onClose }: { onClose: () => void }) {
             <code>TREG_API_TOKEN</code> to use treg instead.
           </>
         ) : (
-          "Add your DataForSEO API key to start using OpenSEO."
+          "Añade tu clave API de DataForSEO para empezar a usar OpenSEO."
         )
       }
       actions={
@@ -130,7 +130,7 @@ function MissingSeoSetupModal({ onClose }: { onClose: () => void }) {
             onClick={onClose}
             className={btnClass("primary")}
           >
-            Open setup guide
+            Abrir guía de configuración
             <ArrowSquareOutIcon aria-hidden />
           </Link>
         </>

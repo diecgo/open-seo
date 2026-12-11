@@ -198,13 +198,13 @@ export function Freshness({
   if (!stale && !refreshError) return null;
   return (
     <p role="status" className="o-dash-fresh">
-      Showing saved results
+      Mostrando resultados guardados
       {refreshError
         ? `. ${getStandardErrorMessage(new Error(refreshError), "Could not update.")}`
         : ""}
       {refreshError === "INSUFFICIENT_CREDITS" ? (
         <Link to="/billing" className="o-dash-inline-link">
-          Add credits
+          Añadir créditos
         </Link>
       ) : null}
     </p>
@@ -321,7 +321,7 @@ export function PanelError({
             disabled={retrying}
             onClick={onRetry}
           >
-            Try again
+            Reintentar
           </button>
         </div>
       ) : null}

@@ -65,7 +65,7 @@ export function WorkspacePage({
 
 /**
  * Section tabs that are routes: a recessed well with the glass lozenge under
- * the active link. Children are router `Link`s that set `data-lz-on` through
+ * the active link. Children are router `Enlace`s that set `data-lz-on` through
  * `activeProps`.
  */
 export function NavSeg({
@@ -87,7 +87,7 @@ export function NavSeg({
   );
 }
 
-/** Props for a `Link` inside `NavSeg`: marks the active one for the lozenge. */
+/** Props for a `Enlace` inside `NavSeg`: marks the active one for the lozenge. */
 export const navLinkActive = {
   "data-lz-on": "",
   "aria-current": "page",
@@ -274,7 +274,7 @@ export function LoadError({
  */
 export function GhostMessage({
   lines = 2,
-  label = "Loading",
+  label = "Cargando",
 }: {
   lines?: 1 | 2;
   label?: string;
@@ -299,7 +299,7 @@ export function GhostMessage({
 /** Ghost rows that keep a section's shape while it loads. */
 export function GhostRows({
   rows = 3,
-  label = "Loading",
+  label = "Cargando",
 }: {
   rows?: number;
   label?: string;

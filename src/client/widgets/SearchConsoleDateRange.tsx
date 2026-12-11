@@ -17,10 +17,10 @@ enum DateRange {
 }
 
 const LABELS: Record<DateRange, string> = {
-  [DateRange.Custom]: "Custom range",
-  [DateRange.Last7Days]: "Last 7 days",
-  [DateRange.Last28Days]: "Last 28 days",
-  [DateRange.Last3Months]: "Last 3 months",
+  [DateRange.Custom]: "Periodo personalizado",
+  [DateRange.Last7Days]: "Últimos 7 días",
+  [DateRange.Last28Days]: "Últimos 28 días",
+  [DateRange.Last3Months]: "Últimos 3 meses",
   [DateRange.Last6Months]: "Last 6 months",
   [DateRange.Last12Months]: "Last 12 months",
   [DateRange.Last16Months]: "Last 16 months",
@@ -50,7 +50,7 @@ export function SearchConsoleDateRange({
         if (value != null) onChange(value);
       }}
     >
-      <SelectTrigger aria-label="Date range" className="w-44 bg-card pr-3">
+      <SelectTrigger aria-label="Intervalo de fechas" className="w-44 bg-card pr-3">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

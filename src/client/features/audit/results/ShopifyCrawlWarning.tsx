@@ -114,7 +114,7 @@ export function ShopifyCrawlWarning({
           to="/p/$projectId/settings/integrations"
           params={{ projectId }}
         >
-          Project settings
+          Ajustes del proyecto
         </Link>
         . If it was, Shopify is still throttling this store: run the audit again
         later or with fewer pages.
@@ -194,7 +194,7 @@ export function ShopifyCrawlWarning({
               Pick the domain <code>{host}</code> and an expiry (up to 3
               months).
             </li>
-            <li>Paste the two values below.</li>
+            <li>Pega los dos valores abajo.</li>
           </ol>
           <div className="o-crawler-form">
             {/* Keyed by host: the report stays mounted when the audit changes. */}

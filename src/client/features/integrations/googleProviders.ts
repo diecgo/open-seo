@@ -191,7 +191,7 @@ export const googleProviders: Record<GoogleProvider, ProviderConfig> = {
     name: "Google Analytics",
     pitch: {
       icon: ChartLineIcon,
-      title: "See your organic traffic and conversions",
+      title: "Consulta tu tráfico orgánico y tus conversiones",
     },
     Logo: GoogleAnalyticsLogo,
     docsUrl: GA4_SELF_HOSTED_SETUP_DOCS_URL,

@@ -71,7 +71,7 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
   const empty = !answer.answerMarkdown && !answer.answerText;
   return (
     <div className="av-answer-grid" data-single={empty ? "" : undefined}>
-      <article className="av-answer" aria-label="AI answer">
+      <article className="av-answer" aria-label="Respuesta de IA">
         {observation.answerStatus === "no_answer" ? (
           <p className="o-notice av-notice av-notice-flat" role="status">
             <InfoIcon aria-hidden />
@@ -119,7 +119,7 @@ function AnswerEvidence({ answer }: { answer: AiAnswer }) {
         </div>
       </article>
       {empty ? null : (
-        <aside className="av-evidence" aria-label="Answer evidence">
+        <aside className="av-evidence" aria-label="Datos de la respuesta">
           <section aria-labelledby="av-ans-brands">
             <h3 className="av-ev-h" id="av-ans-brands">
               Brands in this answer
@@ -229,10 +229,10 @@ function BrandEvidence({
     : brand.mentioned && brand.cited
       ? "Mentioned and cited"
       : brand.mentioned
-        ? "Mentioned"
+        ? "Mencionada"
         : brand.cited
           ? "Cited, not mentioned"
-          : "Not mentioned";
+          : "No mencionada";
   return (
     <li
       className="av-ev-brand"
@@ -242,7 +242,7 @@ function BrandEvidence({
       <Favicon domain={brand.domain} />
       <span className="av-ev-name">
         {aiBrandLabel(brand)}
-        {brand.own ? <span className="av-pill av-pill-you">You</span> : null}
+        {brand.own ? <span className="av-pill av-pill-you">Tú</span> : null}
       </span>
       <span className="av-ev-status">
         {position ? <b title="Position in this answer">#{position}</b> : null}
@@ -374,6 +374,6 @@ const ANSWER_COMPONENTS = {
     );
   },
   img: ({ alt }: { alt?: string }) => (
-    <span className="av-img">{alt ? `[Image: ${alt}]` : "[Image]"}</span>
+    <span className="av-img">{alt ? `[Imagen: ${alt}]` : "[Imagen]"}</span>
   ),
 };

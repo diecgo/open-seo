@@ -16,28 +16,28 @@ import { Seg, Switch } from "@/client/components/optic";
 const MODE_ITEMS: { value: KeywordMode; label: string; help: string }[] = [
   {
     value: "auto",
-    label: "Auto",
+    label: "Automático",
     help: "Phrase matches and category ideas, blended",
   },
   {
     value: "suggestions",
-    label: "Phrase match",
+    label: "Concordancia de frase",
     help: "Keywords that contain your words",
   },
   {
     value: "ideas",
-    label: "Category ideas",
+    label: "Ideas por categoría",
     help: "Keywords from the same topic category",
   },
   {
     value: "related",
-    label: "People also search for",
+    label: "Búsquedas relacionadas",
     help: "Searches Google shows as related",
   },
 ];
 
 const GOOGLE_ADS_ONLY_NOTE =
-  "Not available for countries served from Google Ads data.";
+  "No disponible en países con datos de Google Ads.";
 
 /** The settings most people leave at their defaults. They apply to the next search. */
 export function SearchOptions({
@@ -83,7 +83,7 @@ export function SearchOptions({
               }
             >
               <SlidersHorizontalIcon aria-hidden />
-              <span className="o-lbl">Options</span>
+              <span className="o-lbl">Opciones</span>
               {changedCount > 0 ? (
                 <span className="o-badge">{changedCount}</span>
               ) : null}
@@ -155,7 +155,7 @@ export function SearchOptions({
                 {(field) => (
                   <ToggleRow
                     id={clickstreamId}
-                    label="Clickstream-refined volumes"
+                    label="Volúmenes refinados con clickstream"
                     help={
                       !labs
                         ? GOOGLE_ADS_ONLY_NOTE

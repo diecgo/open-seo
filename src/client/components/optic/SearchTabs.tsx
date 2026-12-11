@@ -34,7 +34,7 @@ export function SearchTabs({
       ref={box}
       className="o-tabs"
       role="tablist"
-      aria-label="Search tabs"
+      aria-label="Pestañas de búsqueda"
       onKeyDown={(event) => {
         const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
         if (!step) return;
@@ -88,7 +88,7 @@ export function SearchTabs({
               type="button"
               className="o-x"
               data-search-tab-id={tab.id}
-              aria-label={`Close ${tab.label} tab`}
+              aria-label={`Cerrar la pestaña ${tab.label}`}
               onClick={() => onClose(tab.id)}
             >
               <XIcon aria-hidden />

@@ -13,7 +13,7 @@ const authErrorSearchSchema = z.object({
 
 export const Route = createFileRoute("/auth-error")({
   head: () => ({
-    ...pageHead("Connection error"),
+    ...pageHead("Error de conexión"),
     links: wordmarkPreloadLinks,
   }),
   validateSearch: authErrorSearchSchema,
@@ -41,7 +41,7 @@ function AuthErrorPage() {
         }
       >
         <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-          Back to OpenSEO
+          Volver a OpenSEO
         </Link>
       </AuthPageCard>
     </AuthPageShell>

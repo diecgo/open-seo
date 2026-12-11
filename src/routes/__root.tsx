@@ -121,7 +121,7 @@ function RootNotFound() {
     <AuthPageShell>
       <AuthPageCard
         title="404"
-        helperText="The page you are looking for does not exist."
+        helperText="La página que buscas no existe."
       >
         <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
           Home

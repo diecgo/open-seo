@@ -13,7 +13,7 @@ import { updateAiResearchKeywords } from "@/serverFunctions/ai-visibility";
 import { MAX_AI_RESEARCH_KEYWORDS } from "@/types/schemas/aiPromptResearch";
 import { aiResearchKeywordsQueryOptions } from "./shared";
 
-/** "Edit" button and dialog for the Relevant keywords list. */
+/** "Editar" button and dialog for the Relevant keywords list. */
 export function EditResearchKeywordsButton({
   projectId,
   saved,
@@ -31,7 +31,7 @@ export function EditResearchKeywordsButton({
         onClick={() => setOpen(true)}
       >
         <PencilSimpleIcon aria-hidden />
-        Edit keywords
+        Editar palabras clave
       </button>
       {open ? (
         <EditResearchKeywordsDialog
@@ -80,7 +80,7 @@ function EditResearchKeywordsDialog({
   });
   return (
     <GlassDialog
-      title="Edit keywords"
+      title="Editar palabras clave"
       closeButton
       onClose={onClose}
       actions={
@@ -94,7 +94,7 @@ function EditResearchKeywordsDialog({
             variant="primary"
             pending={save.isPending}
           >
-            Save keywords
+            Guardar palabras clave
           </Btn>
         </>
       }
@@ -106,9 +106,9 @@ function EditResearchKeywordsDialog({
               <KeywordFields
                 value={field.state.value}
                 onChange={field.handleChange}
-                label="Keywords"
-                description="Topics from your tracker are always listed and aren't edited here."
-                placeholder="e.g. running shoes"
+                label="Palabras clave"
+                description="Los temas de tu rastreador siempre aparecen y no se editan aquí."
+                placeholder="p. ej., zapatillas de running"
                 max={MAX_AI_RESEARCH_KEYWORDS}
                 maxLength={100}
               />
@@ -119,7 +119,7 @@ function EditResearchKeywordsDialog({
       {save.isError && (
         <QueryError
           error={save.error}
-          fallback="Could not save these keywords."
+          fallback="No se pudieron guardar estas palabras clave."
         />
       )}
     </GlassDialog>

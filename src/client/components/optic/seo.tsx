@@ -42,11 +42,11 @@ export function competitionLabel(value: number | null | undefined) {
 }
 
 export const INTENT_LABEL: Record<KeywordIntent, string> = {
-  informational: "Informational",
-  commercial: "Commercial",
-  transactional: "Transactional",
-  navigational: "Navigational",
-  unknown: "Unknown",
+  informational: "Informativa",
+  commercial: "Comercial",
+  transactional: "Transaccional",
+  navigational: "Navegacional",
+  unknown: "Desconocida",
 };
 
 export function intentColor(intent: KeywordIntent) {

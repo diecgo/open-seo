@@ -104,7 +104,7 @@ export function SamChat({
       <SamError
         title="Couldn't check AI setup"
         error={access.error}
-        fallback="Could not load AI agent setup status."
+        fallback="No se pudo cargar el estado de configuración del agente de IA."
         onRetry={access.onRetry}
         retrying={access.isRetrying}
       />
@@ -131,7 +131,7 @@ export function SamChat({
         <SamError
           title="Couldn't load your chats"
           error={sessionsQuery.error}
-          fallback="Failed to load your chats."
+          fallback="No se pudieron cargar tus chats."
           onRetry={() => void sessionsQuery.refetch()}
           retrying={sessionsQuery.isFetching}
         />
@@ -142,7 +142,7 @@ export function SamChat({
         <SamError
           title="Couldn't start a new chat"
           error={createError}
-          fallback="Failed to start a new chat."
+          fallback="No se pudo iniciar un chat nuevo."
           onRetry={startChat}
         />
       );
@@ -164,7 +164,7 @@ export function SamChat({
         <SamError
           title="Couldn't load your chats"
           error={sessionsQuery.error}
-          fallback="Failed to load your chats."
+          fallback="No se pudieron cargar tus chats."
           onRetry={() => void refetchSessions()}
         />
       );
@@ -181,7 +181,7 @@ export function SamChat({
                 className="o-btn o-btn-secondary o-sm"
                 onClick={() => goToSession()}
               >
-                Go to your latest chat
+                Ir a tu último chat
               </button>
             }
           >
@@ -210,7 +210,7 @@ export function SamChat({
             params={{ projectId }}
           >
             <BrainIcon aria-hidden />
-            Project memory
+            Memoria del proyecto
           </Link>
         </header>
         {/* useAgentChat suspends while it fetches the session's history; this

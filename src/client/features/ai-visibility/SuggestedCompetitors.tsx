@@ -39,7 +39,7 @@ export function SuggestedCompetitors({
       });
     },
     onSuccess: (_, domain) => {
-      toast.success(`${domain} added as a competitor`);
+      toast.success(`${domain} añadido como competidor`);
       void Promise.all([
         queryClient.invalidateQueries({ queryKey: aiVisibilityKey(projectId) }),
         queryClient.invalidateQueries({
@@ -62,7 +62,7 @@ export function SuggestedCompetitors({
     <section className="av-suggest" aria-labelledby="av-suggest-title">
       <div className="av-suggest-head">
         <h3 className="o-sub-title" id="av-suggest-title">
-          Suggested competitors
+          Competidores sugeridos
         </h3>
         <span className="o-hint">
           Other sites AI answers cite most for your prompts

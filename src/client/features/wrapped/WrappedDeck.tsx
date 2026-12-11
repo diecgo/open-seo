@@ -57,7 +57,7 @@ export function WrappedDeck({
 }: {
   deck: WrappedDeckData;
   slides: WrappedSlideKind[];
-  /** Shown as "Done" on the last slide (the popup closes); without it the
+  /** Shown as "Hecho" on the last slide (the popup closes); without it the
    *  last slide's next button is disabled. */
   onFinish?: () => void;
   /** Adds a close button beside the progress bars. */
@@ -142,7 +142,7 @@ export function WrappedDeck({
           <button
             type="button"
             className={cn(btnClass("quiet", "sm"), "o-icon-btn")}
-            aria-label="Close"
+            aria-label="Cerrar"
             onClick={onClose}
           >
             <XIcon aria-hidden />

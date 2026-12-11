@@ -20,8 +20,8 @@ import {
 import { AUTHORITY_HELP } from "./shared";
 
 const GROWTH_LABEL: Record<GrowthMetric, string> = {
-  referringDomains: "Referring domains",
-  backlinks: "Backlinks",
+  referringDomains: "Dominios de referencia",
+  backlinks: "Enlaces entrantes",
   rank: "Authority",
 };
 
@@ -73,10 +73,10 @@ export function OverviewPanel({
             </span>
           </div>
           <dl className="o-metrics">
-            <Metric label="Referring domains">
+            <Metric label="Dominios de referencia">
               <span className="o-v">{fmtInt(summary.referringDomains)}</span>
             </Metric>
-            <Metric label="Backlinks">
+            <Metric label="Enlaces entrantes">
               <span className="o-v">{fmtInt(summary.backlinks)}</span>
             </Metric>
             <Metric
@@ -185,7 +185,7 @@ export function OverviewPanel({
                 onChange={setGrain}
                 options={[
                   { value: "links", label: "Links" },
-                  { value: "domains", label: "Domains" },
+                  { value: "domains", label: "Dominios" },
                 ]}
               />
             ) : null}

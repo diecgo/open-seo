@@ -21,7 +21,7 @@ const FORMATS: Record<
   Format,
   { label: string; icon: typeof DownloadSimpleIcon }
 > = {
-  csv: { label: "Download CSV", icon: DownloadSimpleIcon },
+  csv: { label: "Descargar CSV", icon: DownloadSimpleIcon },
   excel: { label: "Download for Excel", icon: FileXlsIcon },
   sheets: { label: "Open in Google Sheets", icon: TableIcon },
 };
@@ -36,7 +36,7 @@ export function ExportMenu({
   onExport,
   formats = ["csv", "excel", "sheets"],
   onCopy,
-  copyLabel = "Copy",
+  copyLabel = "Copiar",
   trigger = "button",
   disabled = false,
 }: {

@@ -116,7 +116,7 @@ export function CompetitorsView({
     body = (
       <div className="o-msg o-msg-divider o-compact">
         <h3>
-          {collecting ? "Collecting answers" : "No answers match this filter"}
+          {collecting ? "Recopilando respuestas" : "No answers match this filter"}
         </h3>
         <p>
           {collecting
@@ -134,7 +134,7 @@ export function CompetitorsView({
         style={cssVars({ "--cols": tracks })}
       >
         <div className="o-thead" role="row">
-          <Th>Brand</Th>
+          <Th>Marca</Th>
           <Th help="This brand's share of every tracked brand's mentions">
             Share of voice
           </Th>
@@ -150,7 +150,7 @@ export function CompetitorsView({
                 end
                 help="Where answers name the brand, on average (1 = first)"
               >
-                Avg. position
+                Posición media
               </Th>
             </>
           ) : null}
@@ -194,7 +194,7 @@ export function CompetitorsView({
           params={{ projectId }}
           className="o-btn o-btn-secondary o-sm"
         >
-          Manage competitors
+          Gestionar competidores
         </Link>
       </header>
       {runId && state.engines.length > 1 ? (
@@ -268,7 +268,7 @@ function BrandRow({
         <span className="av-brand">
           <Favicon domain={brand.domain} />
           <span className="av-brand-name">{aiBrandLabel(brand)}</span>
-          {brand.own ? <span className="av-pill av-pill-you">You</span> : null}
+          {brand.own ? <span className="av-pill av-pill-you">Tú</span> : null}
         </span>
       </span>
       <span className="o-cell" role="cell">
@@ -282,7 +282,7 @@ function BrandRow({
       <span
         className="o-cell o-num"
         role="cell"
-        title={`${brand.mentions} of ${brand.answers} answers`}
+        title={`${brand.mentions} de ${brand.answers} respuestas`}
       >
         {pct(brand.mentions, brand.answers) ?? "–"}
         {brand.answers ? "%" : ""}
@@ -292,7 +292,7 @@ function BrandRow({
           <span
             className="o-cell o-num"
             role="cell"
-            title={`${brand.citations} of ${brand.answers} answers`}
+            title={`${brand.citations} de ${brand.answers} respuestas`}
           >
             {pct(brand.citations, brand.answers) ?? "–"}
             {brand.answers ? "%" : ""}

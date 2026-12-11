@@ -83,9 +83,9 @@ function MessageActions({
       <button
         type="button"
         className="o-btn o-btn-quiet o-sm o-icon-btn"
-        aria-label="Copy message"
-        title="Copy"
-        onClick={() => void copy(messageText(message), "Message copied")}
+        aria-label="Copiar mensaje"
+        title="Copiar"
+        onClick={() => void copy(messageText(message), "Mensaje copiado")}
       >
         {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
       </button>
@@ -93,8 +93,8 @@ function MessageActions({
         <button
           type="button"
           className="o-btn o-btn-quiet o-sm o-icon-btn"
-          aria-label="Edit message"
-          title="Edit and resend"
+          aria-label="Editar mensaje"
+          title="Editar y reenviar"
           onClick={onStartEdit}
         >
           <PencilSimpleIcon aria-hidden />
@@ -104,7 +104,7 @@ function MessageActions({
         <button
           type="button"
           className="o-btn o-btn-quiet o-sm o-icon-btn"
-          aria-label="Undo from this message"
+          aria-label="Deshacer desde este mensaje"
           title="Undo: remove this message and everything after it"
           onClick={onUndo}
         >
@@ -117,7 +117,7 @@ function MessageActions({
 
 // Collapsible "thinking" block for the model's reasoning stream. Collapsed by
 // default so the chain-of-thought doesn't bury the answer; while it's still
-// streaming it doubles as the progress indicator ("Thinking…" + spinner).
+// streaming it doubles as the progress indicator ("Pensando…" + spinner).
 function ReasoningBlock({
   part,
   live,
@@ -133,7 +133,7 @@ function ReasoningBlock({
     <Collapsible className="o-sam-think">
       <CollapsibleTrigger className="o-sam-think-trigger">
         {isStreaming ? <Spinner size="xs" /> : <CaretRightIcon aria-hidden />}
-        <span>{isStreaming ? "Thinking…" : "Thought process"}</span>
+        <span>{isStreaming ? "Pensando…" : "Razonamiento"}</span>
       </CollapsibleTrigger>
       <CollapsibleContent className="o-sam-think-body">
         {part.text}
@@ -153,8 +153,8 @@ function ToolBadge({
 }) {
   const label = humanizeToolLabel(part.type);
   const skillName = skillNameFromPart(part);
-  const runningText = skillName ? `Activating ${skillName}` : label;
-  const doneText = skillName ? `Skill: ${skillName}` : label;
+  const runningText = skillName ? `Activando ${skillName}` : label;
+  const doneText = skillName ? `Habilidad: ${skillName}` : label;
   const state = "state" in part ? part.state : undefined;
   const isDone = state === "output-available";
   // A "running" part in a message that is no longer being generated never
@@ -215,7 +215,7 @@ export function ChatMessage({
         <div className="o-sam-msg o-user o-sam-editing">
           <textarea
             className="o-textarea"
-            aria-label="Edit message"
+            aria-label="Editar mensaje"
             value={draft}
             autoFocus
             onChange={(event) => setDraft(event.target.value)}

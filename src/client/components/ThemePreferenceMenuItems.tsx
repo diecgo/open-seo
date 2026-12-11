@@ -14,9 +14,9 @@ const THEME_OPTIONS: {
   label: string;
   icon: ReactNode;
 }[] = [
-  { value: "system", label: "System", icon: <MonitorIcon /> },
-  { value: "light", label: "Light", icon: <SunIcon /> },
-  { value: "dark", label: "Dark", icon: <MoonIcon /> },
+  { value: "system", label: "Sistema", icon: <MonitorIcon /> },
+  { value: "light", label: "Claro", icon: <SunIcon /> },
+  { value: "dark", label: "Oscuro", icon: <MoonIcon /> },
 ];
 
 /** System / Light / Dark segmented radio for the account menu. */
@@ -26,7 +26,7 @@ export function ThemePreferenceRadio() {
   return (
     <Seg
       size="sm"
-      label="Theme"
+      label="Tema"
       value={themePreference}
       onChange={setThemePreference}
       options={THEME_OPTIONS.map(({ value, label, icon }) => ({
@@ -47,7 +47,7 @@ export function ThemePreferenceDropdownItems() {
 
   return (
     <DropdownMenuGroup>
-      <DropdownMenuLabel>Theme</DropdownMenuLabel>
+      <DropdownMenuLabel>Tema</DropdownMenuLabel>
       <DropdownMenuRadioGroup
         value={themePreference}
         onValueChange={(value) => {

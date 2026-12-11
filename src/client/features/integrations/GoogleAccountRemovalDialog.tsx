@@ -54,7 +54,7 @@ export function GoogleAccountRemovalDialog({
       await Promise.all(
         keys.map((key) => queryClient.invalidateQueries({ queryKey: [key] })),
       );
-      toast.success("Google account removed");
+      toast.success("Cuenta de Google quitada");
       onRemoved();
     },
   });
@@ -62,11 +62,11 @@ export function GoogleAccountRemovalDialog({
   return (
     <GlassDialog
       size="sm"
-      title="Remove Google account?"
+      title="¿Quitar la cuenta de Google?"
       description={
         <>
           This removes the account’s {name} connection from OpenSEO. You can
-          reconnect it anytime.
+          volver a conectarla cuando quieras.
         </>
       }
       busy={removal.isPending}
@@ -83,7 +83,7 @@ export function GoogleAccountRemovalDialog({
             }
             onClick={() => removal.mutate()}
           >
-            {removal.isPending ? "Removing…" : "Remove account"}
+            {removal.isPending ? "Quitando…" : "Quitar cuenta"}
           </Btn>
         </>
       }
@@ -92,7 +92,7 @@ export function GoogleAccountRemovalDialog({
         <p className="break-all font-medium">{label}</p>
         {impact.isPending ? (
           <p role="status" className="text-muted-foreground">
-            Checking connected projects…
+            Comprobando los proyectos conectados…
           </p>
         ) : impact.isError ? (
           <div role="alert" className="flex flex-wrap items-center gap-2">
@@ -104,7 +104,7 @@ export function GoogleAccountRemovalDialog({
               size="sm"
               onClick={() => void impact.refetch()}
             >
-              Try again
+              Reintentar
             </Btn>
           </div>
         ) : impact.data.projectCount > 0 ? (
@@ -113,7 +113,7 @@ export function GoogleAccountRemovalDialog({
             project{impact.data.projectCount === 1 ? "" : "s"}.
           </p>
         ) : (
-          <p className="text-muted-foreground">No projects will be affected.</p>
+          <p className="text-muted-foreground">No afectará a ningún proyecto.</p>
         )}
         {removal.isError ? (
           <p role="alert" className="text-destructive">

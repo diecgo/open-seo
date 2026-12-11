@@ -65,28 +65,28 @@ function appliedChips(search: SearchPerformanceSearch): Chip[] {
   if (type !== "web")
     chips.push({
       id: "type",
-      name: "Search type",
+      name: "Tipo de búsqueda",
       value: TYPE_LABELS[type],
       clear: { type: undefined, tab: undefined },
     });
   if (search.device && searchSupportsDevice(type))
     chips.push({
       id: "device",
-      name: "Device",
+      name: "Dispositivo",
       value: DEVICE_LABELS[search.device],
       clear: { device: undefined },
     });
   if (search.country)
     chips.push({
       id: "country",
-      name: "Country",
+      name: "País",
       value: countryName(search.country),
       clear: { country: undefined },
     });
   if (search.brand && hasQueries && !search.queryText)
     chips.push({
       id: "brand",
-      name: "Queries",
+      name: "Consultas",
       value: BRAND_LABELS[search.brand],
       clear: { brand: undefined },
     });
@@ -173,7 +173,7 @@ export function ScopeBar({
       />
       <span className="o-vsep" aria-hidden />
       <Seg
-        label="Date range"
+        label="Intervalo de fechas"
         value={search.range ?? "last_28_days"}
         onChange={(range) => onSearchChange({ range, page: undefined })}
         options={SEARCH_PERFORMANCE_RANGES.map((range) => ({

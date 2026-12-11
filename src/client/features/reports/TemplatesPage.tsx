@@ -82,7 +82,7 @@ export function TemplatesPage({
         project_id: projectId,
         template_id: templateId,
       });
-      toast.success("Template deleted");
+      toast.success("Plantilla eliminada");
       setPendingDelete(null);
       setDirty(false);
       await invalidate();
@@ -130,7 +130,7 @@ export function TemplatesPage({
               ) : (
                 <ArrowClockwiseIcon aria-hidden />
               )}
-              Try again
+              Reintentar
             </button>
           }
         >
@@ -147,7 +147,7 @@ export function TemplatesPage({
         <Panel className="o-tp-list" labelledBy="tp-list-title">
           <PanelHead
             id="tp-list-title"
-            title="Templates"
+            title="Plantillas"
             count={
               templates.length > 0
                 ? `${templates.length} of ${REPORT_TEMPLATE_MAX_PER_PROJECT}`
@@ -159,7 +159,7 @@ export function TemplatesPage({
               <span className="o-tp-intro-ic">
                 <LayoutIcon aria-hidden />
               </span>
-              <h3>No templates yet</h3>
+              <h3>Aún no hay plantillas</h3>
               <p>
                 A template is a brief for a kind of report you send often: who
                 it is for, which sections it has and how it sounds. Write your
@@ -167,7 +167,7 @@ export function TemplatesPage({
               </p>
             </div>
           ) : (
-            <ul className="o-tp-items" aria-label="Templates">
+            <ul className="o-tp-items" aria-label="Plantillas">
               {templates.map((template) => (
                 <li key={template.id}>
                   <button
@@ -189,7 +189,7 @@ export function TemplatesPage({
                 <li>
                   <span className="o-tp-item o-tp-draft" aria-current="true">
                     <i className="o-row-lens" aria-hidden />
-                    <b>New template</b>
+                    <b>Nueva plantilla</b>
                     <span>Not saved yet</span>
                   </span>
                 </li>
@@ -232,7 +232,7 @@ export function TemplatesPage({
         head={
           <PageHead
             parent={<ReportsCrumb projectId={projectId} />}
-            title="Report templates"
+            title="Plantillas de informe"
             actions={
               <div className="o-rd-actions">
                 <button
@@ -247,7 +247,7 @@ export function TemplatesPage({
                   onClick={() => pick("new")}
                 >
                   <PlusIcon aria-hidden />
-                  New template
+                  Nueva plantilla
                 </button>
               </div>
             }
@@ -273,7 +273,7 @@ export function TemplatesPage({
       {pendingDelete ? (
         <ConfirmAction
           title={`Delete “${pendingDelete.name}”?`}
-          confirmLabel="Delete template"
+          confirmLabel="Eliminar plantilla"
           pending={deleteMutation.isPending}
           onClose={() => setPendingDelete(null)}
           onConfirm={() => deleteMutation.mutate(pendingDelete.id)}
@@ -290,7 +290,7 @@ function TemplatesLoading() {
   return (
     <div className="o-tp" aria-busy>
       <Panel className="o-tp-list">
-        <PanelHead title="Templates" />
+        <PanelHead title="Plantillas" />
         <div className="o-tp-items" aria-hidden>
           {[64, 48].map((width, index) => (
             <div key={index} className={cn("o-tp-item", "o-tp-ghost")}>

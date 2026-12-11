@@ -27,9 +27,9 @@ const issueTitles: Record<string, string | undefined> = Object.fromEntries(
 );
 
 const SEVERITY = {
-  critical: { label: "Critical", color: "var(--o-bad)" },
-  warning: { label: "Warning", color: "var(--o-warn)" },
-  info: { label: "Info", color: "var(--o-info)" },
+  critical: { label: "Crítico", color: "var(--o-bad)" },
+  warning: { label: "Aviso", color: "var(--o-warn)" },
+  info: { label: "Información", color: "var(--o-info)" },
 } as const;
 
 const icon = <GlobeIcon className="o-dash-src-ic" aria-hidden />;
@@ -74,7 +74,7 @@ export function SiteHealthPanel({
 
   if (error && !audit)
     return (
-      <DashPanel id="health" title="Site health" icon={icon}>
+      <DashPanel id="health" title="Salud del sitio" icon={icon}>
         <PanelError
           title="Couldn't load site health"
           error={error}
@@ -87,12 +87,12 @@ export function SiteHealthPanel({
 
   if (!audit)
     return (
-      <DashPanel id="health" title="Site health" icon={icon}>
+      <DashPanel id="health" title="Salud del sitio" icon={icon}>
         <div className="o-msg o-dash-fill">
           <span className="o-ic">
             <ScanIcon aria-hidden />
           </span>
-          <h3>Find what's holding your website back</h3>
+          <h3>Descubre qué está frenando tu sitio web</h3>
           <p>
             Scan up to 50 pages for broken links, missing titles and pages
             Google can't index.
@@ -114,7 +114,7 @@ export function SiteHealthPanel({
                 onClick={() => scan.mutate()}
               >
                 {scan.isPending ? <Spinner size="xs" /> : null}
-                {scan.isPending ? "Starting scan" : "Scan my website"}
+                {scan.isPending ? "Starting scan" : "Analizar mi sitio web"}
               </button>
             ) : (
               <Link
@@ -122,7 +122,7 @@ export function SiteHealthPanel({
                 params={{ projectId }}
                 className="o-btn o-btn-secondary o-sm"
               >
-                Add your website
+                Añade tu sitio web
               </Link>
             )}
           </div>
@@ -142,7 +142,7 @@ export function SiteHealthPanel({
     return (
       <DashPanel
         id="health"
-        title="Site health"
+        title="Salud del sitio"
         icon={icon}
         meta={`Started ${formatDay(audit.startedAt)}`}
         action={
@@ -151,7 +151,7 @@ export function SiteHealthPanel({
             params={{ projectId }}
             search={{ auditId: audit.id }}
           >
-            View progress
+            Ver progreso
           </PanelLink>
         }
       >
@@ -160,19 +160,19 @@ export function SiteHealthPanel({
             <Spinner />
             <b>
               {isLighthouse
-                ? "Running Lighthouse checks"
+                ? "Ejecutando comprobaciones de Lighthouse"
                 : isFinalizing
-                  ? "Preparing your results"
+                  ? "Preparando tus resultados"
                   : audit.currentPhase === "discovery"
-                    ? "Finding pages to scan"
-                    : "Scanning your website"}
+                    ? "Buscando páginas para analizar"
+                    : "Analizando tu sitio web"}
             </b>
           </div>
           {!isFinalizing ? (
             <div
               className="o-dash-bar"
               role="progressbar"
-              aria-label={isLighthouse ? "Lighthouse checks" : "Pages crawled"}
+              aria-label={isLighthouse ? "Lighthouse checks" : "Páginas rastreadas"}
               aria-valuemin={0}
               aria-valuemax={total || 1}
               aria-valuenow={checked}
@@ -202,7 +202,7 @@ export function SiteHealthPanel({
   return (
     <DashPanel
       id="health"
-      title="Site health"
+      title="Salud del sitio"
       icon={icon}
       meta={
         <MetaParts
@@ -218,7 +218,7 @@ export function SiteHealthPanel({
           params={{ projectId }}
           search={{ auditId: audit.id, tab: "issues" }}
         >
-          Review issues
+          Revisar problemas
         </PanelLink>
       }
     >
@@ -240,13 +240,13 @@ export function SiteHealthPanel({
               No issues found. Your site looks healthy.
             </p>
           ) : (
-            <p className="o-dash-quiet">Run the audit again to see issues.</p>
+            <p className="o-dash-quiet">Vuelve a lanzar la auditoría para ver los problemas.</p>
           )
         ) : (
           <>
             <div className="o-dash-chart-head">
               <h3 className="o-sub-title">Top issues</h3>
-              <span className="o-hint">Pages affected</span>
+              <span className="o-hint">Páginas afectadas</span>
             </div>
             <ul className="o-dash-list o-dash-issues">
               {audit.topIssues.map((issue) => (

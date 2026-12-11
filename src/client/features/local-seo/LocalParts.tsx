@@ -14,7 +14,7 @@ export const RANK_BANDS: { band: RankBand; label: string }[] = [
   { band: "top", label: "1–3" },
   { band: "mid", label: "4–10" },
   { band: "low", label: "11–20" },
-  { band: "none", label: "Not in top 20" },
+  { band: "none", label: "Fuera del top 20" },
 ];
 
 export function plural(count: number, one: string, many = `${one}s`) {

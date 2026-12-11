@@ -20,7 +20,7 @@ export function PrivacySettings() {
     // The session is served from a signed cookie cache, so bypass it to pick
     // up the saved choice.
     onSuccess: () => refetch({ query: { disableCookieCache: true } }),
-    onError: () => toast.error("We couldn't save your email choice."),
+    onError: () => toast.error("No hemos podido guardar tu preferencia de emails."),
   });
   // The choices wait on a region lookup: hold the section's place with a
   // ghost where each switch goes, so it doesn't push the page when it lands.
@@ -33,11 +33,11 @@ export function PrivacySettings() {
   );
 
   return (
-    <Section title="Privacy and emails">
+    <Section title="Privacidad y emails">
       <Row
-        label="Usage analytics"
+        label="Analítica de uso"
         htmlFor={choices ? analyticsId : undefined}
-        description="Share usage analytics and session replays to help improve OpenSEO."
+        description="Comparte la analítica de uso y las grabaciones de sesión para ayudar a mejorar OpenSEO."
       >
         {choices ? (
           <Switch
@@ -52,9 +52,9 @@ export function PrivacySettings() {
         )}
       </Row>
       <Row
-        label="Product updates"
+        label="Novedades del producto"
         htmlFor={session ? updatesId : undefined}
-        description="Occasional emails about new features and tips. Unsubscribe anytime."
+        description="Emails ocasionales sobre funciones nuevas y consejos. Puedes darte de baja cuando quieras."
       >
         {session ? (
           <Switch

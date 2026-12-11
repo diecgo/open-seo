@@ -69,7 +69,7 @@ export function RunningView({
   let detail: ReactNode;
   let progress: number | null;
   if (phase === "lighthouse") {
-    title = "Running Lighthouse checks";
+    title = "Ejecutando comprobaciones de Lighthouse";
     progress =
       status.lighthouseTotal > 0
         ? lighthouseDone / status.lighthouseTotal
@@ -98,7 +98,7 @@ export function RunningView({
       </>
     );
   } else if (phase === "crawling") {
-    title = "Crawling pages";
+    title = "Rastreando páginas";
     progress =
       status.pagesTotal > 0 ? status.pagesCrawled / status.pagesTotal : null;
     detail = (
@@ -150,7 +150,7 @@ export function RunningView({
           {detail}
         </p>
         <ProgressBar value={progress} label={title} />
-        <ol className="o-steps" aria-label="Steps">
+        <ol className="o-steps" aria-label="Pasos">
           {steps.map((step) => {
             const index = order.indexOf(step.id);
             const state = index < at ? "done" : index === at ? "now" : "next";
@@ -189,7 +189,7 @@ export function RunningView({
             feed[0] ? (
               <span className="o-hint o-tnum">
                 Updated{" "}
-                {new Date(feed[0].crawledAt).toLocaleTimeString("en-US", {
+                {new Date(feed[0].crawledAt).toLocaleTimeString("es-ES", {
                   hour: "numeric",
                   minute: "2-digit",
                   second: "2-digit",

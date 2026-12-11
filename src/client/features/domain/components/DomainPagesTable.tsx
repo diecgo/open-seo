@@ -33,7 +33,7 @@ export function DomainPagesTable({
   const columns: GridColumn<PageRow>[] = [
     {
       id: "page",
-      header: "Page",
+      header: "Página",
       // The path stops growing, so wide screens leave no gap before Traffic.
       width: "minmax(140px, 640px)",
       cell: (row) => (
@@ -46,7 +46,7 @@ export function DomainPagesTable({
     },
     {
       id: "traffic",
-      header: "Traffic",
+      header: "Tráfico",
       width: "88px",
       align: "end",
       sortable: true,
@@ -62,7 +62,7 @@ export function DomainPagesTable({
       ? [
           {
             id: "share",
-            header: "Share",
+            header: "Compartir",
             width: "80px",
             align: "end" as const,
             help: "The page's share of the site's estimated organic traffic",
@@ -77,7 +77,7 @@ export function DomainPagesTable({
       : []),
     {
       id: "keywords",
-      header: "Keywords",
+      header: "Palabras clave",
       width: "96px",
       align: "end",
       sortable: true,

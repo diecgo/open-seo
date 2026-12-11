@@ -580,7 +580,7 @@ export function DomainOverviewPage({
           divider={false}
           error={overviewQuery.error}
           title="This lookup didn't go through"
-          fallback="Lookup failed."
+          fallback="No se ha podido completar la búsqueda."
           onRetry={() => void overviewQuery.refetch()}
           retrying={overviewQuery.isFetching}
         />
@@ -607,7 +607,7 @@ export function DomainOverviewPage({
               inline
               error={overviewQuery.error}
               title="This lookup didn't go through"
-              fallback="Lookup failed."
+              fallback="No se ha podido completar la búsqueda."
               onRetry={() => void overviewQuery.refetch()}
               retrying={overviewQuery.isFetching}
             />
@@ -640,7 +640,7 @@ export function DomainOverviewPage({
         head={
           hasLookup ? (
             <PageHead
-              title="Domain Overview"
+              title="Análisis de dominio"
               tabs={
                 <SearchTabs
                   projectId={projectId}
@@ -661,14 +661,14 @@ export function DomainOverviewPage({
                   }}
                 >
                   <ClockCounterClockwiseIcon aria-hidden />
-                  Recent searches
+                  Búsquedas recientes
                 </button>
               }
             />
           ) : (
             <PageHead
-              title="Domain Overview"
-              description="See what brings a site its search traffic."
+              title="Análisis de dominio"
+              description="Descubre qué le trae a una web su tráfico de búsqueda."
             />
           )
         }

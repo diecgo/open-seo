@@ -129,7 +129,7 @@ export function SerpWidget({
                 <TableRow>
                   <TableHead className="w-8" />
                   <TableHead className="w-20 text-center">Organic #</TableHead>
-                  <TableHead>Page</TableHead>
+                  <TableHead>Página</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

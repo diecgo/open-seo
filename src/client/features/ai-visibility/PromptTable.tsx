@@ -68,8 +68,8 @@ export function PromptFilters({
       <label className="o-field av-search">
         <MagnifyingGlassIcon aria-hidden />
         <input
-          aria-label="Search tracked prompts"
-          placeholder="Search prompts"
+          aria-label="Buscar prompts seguidos"
+          placeholder="Buscar prompts"
           value={search}
           onChange={(event) => onSearch(event.target.value)}
         />
@@ -89,9 +89,9 @@ export function PromptFilters({
         value={branded}
         onChange={onBranded}
         options={[
-          { value: BrandedFilter.All, label: "All" },
-          { value: BrandedFilter.NonBranded, label: "Non-branded" },
-          { value: BrandedFilter.Branded, label: "Branded" },
+          { value: BrandedFilter.All, label: "Todas" },
+          { value: BrandedFilter.NonBranded, label: "Sin marca" },
+          { value: BrandedFilter.Branded, label: "De marca" },
         ]}
       />
     </>
@@ -227,7 +227,7 @@ export function PromptTable({
             className="o-btn o-btn-secondary o-sm"
             onClick={onClearFilters}
           >
-            Clear filters
+            Borrar filtros
           </button>
         </div>
       </div>
@@ -284,25 +284,25 @@ export function PromptTable({
           ))}
           {header(
             "mentioned",
-            width >= 560 ? "Mentioned" : "Named",
+            width >= 560 ? "Mencionada" : "Named",
             "Share of answers in the latest run that name your brand",
           )}
           {columns.cited
             ? header(
                 "cited",
-                "Cited",
+                "Citada",
                 "Share of answers in the latest run that cite your site",
               )
             : null}
           {columns.competitors
             ? header(
                 "competitors",
-                "Competitors",
+                "Competidores",
                 "Competitors the latest answers name",
               )
             : null}
           <span role="columnheader">
-            <span className="o-sr">Actions</span>
+            <span className="o-sr">Acciones</span>
           </span>
         </div>
         {topics.map((topic) => {
@@ -381,8 +381,8 @@ export function PromptTable({
       )}
       {archiving && (
         <ConfirmAction
-          title={`Archive ${archiving.kind}?`}
-          confirmLabel="Archive"
+          title={`¿Archivar ${archiving.kind === "topic" ? "tema" : "prompt"}?`}
+          confirmLabel="Archivar"
           onConfirm={() => {
             onReduce({ archivePromptIds: archiving.promptIds });
             setArchiving(null);
@@ -390,10 +390,10 @@ export function PromptTable({
           onClose={() => setArchiving(null)}
         >
           {archiving.kind === "topic"
-            ? `This stops tracking every prompt in "${archiving.name}".`
-            : `This stops tracking "${archiving.name}".`}{" "}
+            ? `Se dejará de seguir todos los prompts de "${archiving.name}".`
+            : `Se dejará de seguir "${archiving.name}".`}{" "}
           You can't view archived prompts yet. Their answer history is kept and
-          returns if you add the same prompt again.
+          se conserva y vuelve si añades el mismo prompt de nuevo.
         </ConfirmAction>
       )}
     </>

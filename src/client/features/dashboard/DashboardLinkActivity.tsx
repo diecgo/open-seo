@@ -42,14 +42,14 @@ export function DashboardLinkActivity({
   return (
     <DashPanel
       id="links"
-      title="New backlinks"
+      title="Enlaces entrantes nuevos"
       icon={<LinkIcon className="o-dash-src-ic" aria-hidden />}
       meta={
         <>
           Found in the past week
-          <InfoTip label="About new links">
+          <InfoTip label="Sobre los enlaces nuevos">
             <p>We show new linking sites first.</p>
-            <p>A link may be older than the date it was found.</p>
+            <p>Un enlace puede ser anterior a la fecha en que se encontró.</p>
           </InfoTip>
         </>
       }
@@ -58,7 +58,7 @@ export function DashboardLinkActivity({
           to="/p/$projectId"
           params={{ projectId }}
           search={{ tab: "backlinks" }}
-          aria-label="View all new backlinks"
+          aria-label="Ver todos los enlaces entrantes nuevos"
         >
           All backlinks
         </PanelLink>
@@ -93,14 +93,14 @@ export function DashboardLinkActivity({
                 disabled={query.isFetching}
                 onClick={() => void query.refetch()}
               >
-                Try again
+                Reintentar
               </button>
               <Link
                 to="/p/$projectId/settings"
                 params={{ projectId }}
                 className="o-btn o-btn-quiet o-sm"
               >
-                Project settings
+                Ajustes del proyecto
               </Link>
             </div>
           </div>
@@ -127,8 +127,8 @@ export function DashboardLinkActivity({
       ) : data.value.length ? (
         <div className="o-dash-body">
           <div className="o-dash-list-head" aria-hidden>
-            <span>Referring domain</span>
-            <span>Backlinks</span>
+            <span>Dominio de referencia</span>
+            <span>Enlaces entrantes</span>
           </div>
           <ul className="o-dash-list">
             {data.value.slice(0, 5).map((row, index) => (
@@ -150,8 +150,8 @@ export function DashboardLinkActivity({
       ) : data.links.length ? (
         <div className="o-dash-body">
           <div className="o-dash-list-head" aria-hidden>
-            <span>Referring page</span>
-            <span>Anchor</span>
+            <span>Página de referencia</span>
+            <span>Texto ancla</span>
           </div>
           <ul className="o-dash-list o-dash-pairs">
             {data.links.slice(0, 5).map((row, index) => (
@@ -172,8 +172,8 @@ export function DashboardLinkActivity({
           <span className="o-ic">
             <LinkIcon aria-hidden />
           </span>
-          <h3>No new links this week</h3>
-          <p>Explore the sites already linking to you.</p>
+          <h3>No hay enlaces nuevos esta semana</h3>
+          <p>Explora los sitios que ya te enlazan.</p>
           <div className="o-actions">
             <Link
               to="/p/$projectId"
@@ -181,7 +181,7 @@ export function DashboardLinkActivity({
               search={{ tab: "backlinks" }}
               className="o-btn o-btn-secondary o-sm"
             >
-              View backlinks
+              Ver enlaces entrantes
             </Link>
           </div>
           <Freshness {...data} />

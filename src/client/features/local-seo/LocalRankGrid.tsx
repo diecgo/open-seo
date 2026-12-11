@@ -37,7 +37,7 @@ export function RankLegend({ points }: { points: LocalGridDisplayPoint[] }) {
       {failed ? (
         <li>
           <i className="o-ls-swatch" data-state="failed" aria-hidden />
-          Search failed
+          Búsqueda fallida
         </li>
       ) : null}
     </ul>

@@ -121,7 +121,7 @@ export function LocalKeywordMap({
                   onSearchChange({ view: search.view, keyword: keyword.id })
                 }
               >
-                Back to latest
+                Volver a la última
               </button>
             ) : null}
           </div>
@@ -159,7 +159,7 @@ export function LocalKeywordMap({
                 onClick={() => void query.refetch()}
               >
                 <ArrowClockwiseIcon aria-hidden />
-                Try again
+                Reintentar
               </button>
             </p>
           ) : null}
@@ -214,7 +214,7 @@ export function LocalKeywordMap({
                   className="o-btn o-btn-secondary o-sm"
                   onClick={onManageKeywords}
                 >
-                  Add keywords
+                  Añadir palabras clave
                 </button>
               ) : null
             }
@@ -233,7 +233,7 @@ export function LocalKeywordMap({
                   className="o-btn o-btn-secondary o-sm"
                   onClick={onCheck}
                 >
-                  Check rankings
+                  Comprobar ahora
                 </button>
               ) : null
             }
@@ -280,7 +280,7 @@ function CheckTag({
   historical: boolean;
 }) {
   if (areaLabel) return <span className="o-tag">{areaLabel}</span>;
-  if (!scan) return <span className="o-tag">Not checked yet</span>;
+  if (!scan) return <span className="o-tag">Aún sin comprobar</span>;
   // The head's meter is the check's one progress sign; this only says why
   // the numbers aren't final yet.
   if (isLocalScanActive(scan.status))

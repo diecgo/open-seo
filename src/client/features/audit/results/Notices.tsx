@@ -110,7 +110,7 @@ export function Notices({
           target="_blank"
           rel="noreferrer"
         >
-          OpenSEO-Audit crawler
+          rastreador web OpenSEO-Audit
         </a>
         .
       </Notice>,
@@ -124,8 +124,8 @@ export function Notices({
         title="Some pages may need JavaScript to show their content"
       >
         {rendered
-          ? "They were still loading after rendering, so we couldn't check them."
-          : "Turn on Render JavaScript and run the audit again to check them."}
+          ? "Seguían cargando después del renderizado, así que no hemos podido comprobarlas."
+          : "Activa Renderizar JavaScript y vuelve a lanzar la auditoría para comprobarlas."}
       </Notice>,
     );
   }
@@ -136,7 +136,7 @@ export function Notices({
         icon={<FileCodeIcon />}
         title={`We couldn't read ${fmtInt(unreadCount)} ${unreadCount === 1 ? "page" : "pages"}`}
       >
-        To see them, open Pages and filter Crawl result by Failed.
+        Para verlas, abre Páginas y filtra Resultado del rastreo por Fallida.
       </Notice>,
     );
   }

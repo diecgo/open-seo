@@ -30,10 +30,10 @@ const STATUS_CHOICES = [
 
 const FETCH_CHOICES = [
   { value: "all", label: "Any" },
-  { value: "ok", label: "Read" },
-  { value: "error", label: "Failed" },
-  { value: "blocked", label: "Blocked" },
-  { value: "rate_limited", label: "Rate limited" },
+  { value: "ok", label: "Leída" },
+  { value: "error", label: "Fallida" },
+  { value: "blocked", label: "Bloqueada" },
+  { value: "rate_limited", label: "Limitada por frecuencia" },
 ] as const;
 
 const ALT_CHOICES = [
@@ -63,7 +63,7 @@ export function chipsFor(
   if (filters.status !== "all")
     chips.push({
       id: "status",
-      name: "Status",
+      name: "Estado",
       value: labelOf(STATUS_CHOICES, filters.status),
       clear: () => set({ status: "all" }),
     });
@@ -84,7 +84,7 @@ export function chipsFor(
   if (filters.minWords || filters.maxWords)
     chips.push({
       id: "words",
-      name: "Words",
+      name: "Palabras",
       value: rangeLabel(filters.minWords, filters.maxWords, ""),
       clear: () => set({ minWords: "", maxWords: "" }),
     });
@@ -167,13 +167,13 @@ export function PagesFilterSheet({
         </div>
         <div className="o-sheet-body">
           <ChoiceGroup
-            title="Status"
+            title="Estado"
             choices={STATUS_CHOICES}
             value={draft.status}
             onChange={(status) => set({ status })}
           />
           <ChoiceGroup
-            title="Crawl result"
+            title="Resultado del rastreo"
             choices={FETCH_CHOICES}
             value={draft.fetchClass}
             onChange={(fetchClass) => set({ fetchClass })}
@@ -185,7 +185,7 @@ export function PagesFilterSheet({
             onChange={(missingAlt) => set({ missingAlt })}
           />
           <NumberRange
-            title="Words"
+            title="Palabras"
             min={draft.minWords}
             max={draft.maxWords}
             onChange={(minWords, maxWords) => set({ minWords, maxWords })}
@@ -209,7 +209,7 @@ export function PagesFilterSheet({
               setDraft({ ...EMPTY_PAGES_FILTERS, query: draft.query })
             }
           >
-            Clear all
+            Borrar todo
           </button>
           <button
             type="button"

@@ -100,7 +100,7 @@ export function introSeries(deck: WrappedDeckData): {
   };
 }
 
-const countFormat = new Intl.NumberFormat("en-US");
+const countFormat = new Intl.NumberFormat("es-ES");
 
 /** Which way a number moved and by how much: "82%", or "10,400×" from ten
  *  times up, where a percentage stops reading as a number. Null when there
@@ -118,13 +118,13 @@ export function describeChange(current: number, previous: number) {
   } as const;
 }
 
-const dayFormat = new Intl.DateTimeFormat("en-US", {
+const dayFormat = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
   year: "numeric",
   timeZone: "UTC",
 });
-const shortDayFormat = new Intl.DateTimeFormat("en-US", {
+const shortDayFormat = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
   timeZone: "UTC",

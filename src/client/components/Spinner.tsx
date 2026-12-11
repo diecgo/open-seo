@@ -9,7 +9,7 @@ export function PageLoading() {
   return (
     <div className="flex min-h-dvh items-center justify-center">
       <OpticFinish />
-      <Spinner label="Loading" />
+      <Spinner label="Cargando" />
     </div>
   );
 }

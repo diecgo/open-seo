@@ -54,7 +54,7 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
           queryKey: ["aiVisibility", projectId],
         }),
       ]);
-      toast.success("Project context saved");
+      toast.success("Contexto del proyecto guardado");
     },
   });
   if (research)
@@ -94,13 +94,13 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
         <span className="o-ic">
           <SparkleIcon aria-hidden />
         </span>
-        <h3 id="website-setup-title">Set up AI visibility</h3>
+        <h3 id="website-setup-title">Configura la visibilidad en IA</h3>
         <p>
-          We’ll research your brand and find the most relevant topics to
+          Investigaremos tu marca y encontraremos los temas más relevantes
           monitor.
         </p>
         <Field className="mt-4 max-w-[400px]">
-          <FieldLabel htmlFor="project-website">Website URL</FieldLabel>
+          <FieldLabel htmlFor="project-website">URL de la web</FieldLabel>
           <Input
             id="project-website"
             inputMode="url"
@@ -116,14 +116,14 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
         </Field>
         {getErrorCode(researchMutation.error) === "INSUFFICIENT_CREDITS" ? (
           <div className="mt-4">
-            <InsufficientCreditsError title="We couldn’t research this website" />
+            <InsufficientCreditsError title="No hemos podido investigar esta web" />
           </div>
         ) : (
           researchMutation.isError && (
             <div className="mt-4">
               <Note tone="bad">
-                We couldn’t research this website. Check the URL and provider
-                settings, then try again.
+                No hemos podido investigar esta web. Revisa la URL y los
+                ajustes del proveedor y vuelve a intentarlo.
               </Note>
             </div>
           )
@@ -131,11 +131,11 @@ export function ProjectWebsiteSetup({ projectId }: { projectId: string }) {
         <div className="o-actions">
           {/* Enabled while empty: the required field says what's missing. */}
           <button type="submit" className="o-btn o-btn-primary">
-            Start research
+            Empezar investigación
           </button>
           <span className="o-setup-note">
             {isEveryAppClientAuthMode()
-              ? "Research and a first run of your prompts use the DataForSEO and OpenRouter keys on your Every App gateway."
+              ? "La investigación y la primera ejecución de tus prompts usan las claves de DataForSEO y OpenRouter de tu gateway de Every App."
               : "Research and a first run of your prompts use usage credits."}
           </span>
         </div>

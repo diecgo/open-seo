@@ -31,10 +31,10 @@ export function CreditsCard() {
         <p className="o-ws-sum-alert" data-tone="bad">
           <WarningCircleIcon aria-hidden />
           {isFreePlan
-            ? "You’ve used your free credits. Upgrade your plan to continue."
+            ? "Has gastado tus créditos gratuitos. Mejora tu plan para continuar."
             : `You’ve used this month’s credits. Buy more below to keep going${
                 refillDate
-                  ? `, or wait for them to refill on ${refillDate}`
+                  ? `o espera a que se recarguen el ${refillDate}`
                   : ""
               }.`}
         </p>
@@ -44,8 +44,8 @@ export function CreditsCard() {
           <span>
             You&rsquo;re running low on credits.{" "}
             {isFreePlan
-              ? `Upgrade to get $${BASE_PLAN_OFFER.monthlyCreditsUsd}/month.`
-              : "Buy more credits below."}
+              ? `Mejora tu plan para tener $${BASE_PLAN_OFFER.monthlyCreditsUsd} al mes.`
+              : "Compra más créditos abajo."}
           </span>
         </p>
       ) : isFreePlan ? (
@@ -55,7 +55,7 @@ export function CreditsCard() {
       {isFreePlan ? null : (
         <dl className="o-ws-balances">
           <div>
-            <dt>Monthly</dt>
+            <dt>Mensuales</dt>
             <dd className="o-tnum">
               ${monthlyRemaining.toFixed(2)}
               {monthlyCreditsUsd > 0 ? (
@@ -67,7 +67,7 @@ export function CreditsCard() {
             <div
               className="o-ws-meter"
               role="meter"
-              aria-label="Monthly credits left"
+              aria-label="Créditos mensuales restantes"
               aria-valuemin={0}
               aria-valuemax={100}
               // Credits carried over from an upgrade can top the allowance.
@@ -86,7 +86,7 @@ export function CreditsCard() {
             <p className="o-ws-sum-note">Refills {refillDate}</p>
           ) : null}
           <div>
-            <dt>Top-ups</dt>
+            <dt>Recargas</dt>
             <dd className="o-tnum">${topUpRemaining.toFixed(2)}</dd>
           </div>
         </dl>

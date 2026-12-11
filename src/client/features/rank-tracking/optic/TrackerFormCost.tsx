@@ -97,7 +97,7 @@ export function LockedMarketRow({
     >
       <dl className="rt-cost rt-locked-market">
         <div>
-          <dt>Country</dt>
+          <dt>País</dt>
           <dd className="rt-locked-country">
             <CountryFlag
               locationCode={config.locationCode}
@@ -107,7 +107,7 @@ export function LockedMarketRow({
           </dd>
         </div>
         <div>
-          <dt>Language</dt>
+          <dt>Idioma</dt>
           <dd>{language}</dd>
         </div>
         <div>

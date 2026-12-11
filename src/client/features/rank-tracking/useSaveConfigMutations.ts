@@ -67,7 +67,7 @@ export function useSaveConfigMutations(input: {
       } else if (isAddLocation) {
         toast.success("Location added");
       } else {
-        toast.success("Domain added for rank tracking");
+        toast.success("Dominio añadido al seguimiento de posiciones");
       }
       if (result.overLimit) {
         const { notAdded, limit } = result.overLimit;
@@ -97,7 +97,7 @@ export function useSaveConfigMutations(input: {
       }),
     onSuccess: () => {
       captureClientEvent("rank_tracking:config_update");
-      toast.success("Configuration updated");
+      toast.success("Configuración actualizada");
       onUpdated();
     },
   });

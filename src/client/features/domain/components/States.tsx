@@ -43,7 +43,7 @@ export function LoadingPanels({
       <section
         className="o-panel o-results o-thick o-cast"
         aria-busy
-        aria-label="Top keywords"
+        aria-label="Mejores palabras clave"
       >
         <header className="o-res-head">{tabs}</header>
         <TableLoading message={`Looking up “${target}”`} variant="keywords" />
@@ -143,7 +143,7 @@ export function FailedMessage({
       disabled={retrying}
     >
       {retrying ? <Spinner size="xs" /> : <ArrowClockwiseIcon aria-hidden />}
-      Try again
+      Reintentar
     </button>
   );
 

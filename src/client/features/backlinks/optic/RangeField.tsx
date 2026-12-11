@@ -101,7 +101,7 @@ export function RangeField({
             inputMode="decimal"
             value={min}
             step={step}
-            placeholder="Min"
+            placeholder="Mín."
             aria-label={`Minimum ${name}`}
             onChange={(event) =>
               onChange(event.target.value.replace(/[^\d.]/g, ""), max)
@@ -114,7 +114,7 @@ export function RangeField({
             inputMode="decimal"
             value={max}
             step={step}
-            placeholder="Max"
+            placeholder="Máx."
             aria-label={`Maximum ${name}`}
             onChange={(event) =>
               onChange(min, event.target.value.replace(/[^\d.]/g, ""))

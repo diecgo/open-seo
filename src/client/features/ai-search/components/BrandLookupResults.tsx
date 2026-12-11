@@ -73,7 +73,7 @@ export function BrandLookupResults({
                 ) : (
                   <ArrowClockwiseIcon aria-hidden />
                 )}
-                Try again
+                Reintentar
               </button>
             }
           >
@@ -142,7 +142,7 @@ function Overview({
               {result.resolvedTarget}
             </h2>
             <span className="o-tag">
-              {result.detectedTargetType === "domain" ? "Domain" : "Brand name"}
+              {result.detectedTargetType === "domain" ? "Dominio" : "Nombre de marca"}
               {result.scope ? (
                 <>
                   <span className="bl-tag-sep" aria-hidden>
@@ -171,7 +171,7 @@ function Overview({
               }))}
             />
             <Metric
-              label="AI search volume"
+              label="Volumen de búsqueda en IA"
               help="Estimated monthly searches for prompts where the brand appears in AI answers."
               value={result.totalAiSearchVolume}
               split={result.perPlatform.map((p) => ({
@@ -260,7 +260,7 @@ function Metric({
             key={platform.platform}
             title={
               platform.platform === "chat_gpt"
-                ? "ChatGPT data covers US English only."
+                ? "Los datos de ChatGPT solo cubren inglés de EE. UU."
                 : undefined
             }
           >

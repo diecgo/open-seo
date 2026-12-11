@@ -188,7 +188,7 @@ function MobileTopBar() {
     <div className="flex shrink-0 items-center gap-1 border-b border-border bg-card px-2 pt-[calc(env(safe-area-inset-top)+--spacing(1.5))] pb-1.5 md:hidden">
       <button
         type="button"
-        aria-label="Toggle sidebar"
+        aria-label="Mostrar u ocultar la barra lateral"
         className={cn(btnClass("quiet", "sm"), "o-icon-btn")}
         onClick={toggleSidebar}
       >

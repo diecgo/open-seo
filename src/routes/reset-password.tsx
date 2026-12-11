@@ -170,7 +170,7 @@ function ResetPasswordPage() {
                       search={getSignInSearch(redirectTo)}
                       className="o-auth-link o-auth-link-quiet"
                     >
-                      Sign in
+                      Inicia sesión
                     </Link>
                   </p>
                 )

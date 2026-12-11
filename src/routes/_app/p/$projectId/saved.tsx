@@ -56,7 +56,7 @@ import { currencyQueryOptions } from "@/client/features/settings/currencyQueries
 import { queryClient as appQueryClient } from "@/client/tanstack-db/queryClient";
 
 export const Route = createFileRoute("/_app/p/$projectId/saved")({
-  head: () => pageHead("Saved Keywords"),
+  head: () => pageHead("Palabras guardadas"),
   validateSearch: savedKeywordsSearchSchema,
   // The project switcher keeps this page; selections and dialogs must not
   // follow.
@@ -240,7 +240,7 @@ function SavedKeywordsPage() {
       setDialog(null);
       void invalidateSavedKeywords();
       toast.success(
-        `Updated tags for ${result.taggedCount} keyword${result.taggedCount !== 1 ? "s" : ""}`,
+        `Etiquetas actualizadas en ${result.taggedCount} ${result.taggedCount !== 1 ? "palabras clave" : "palabra clave"}`,
       );
     },
   });
@@ -250,7 +250,7 @@ function SavedKeywordsPage() {
     onSuccess: (result) => {
       void invalidateSavedKeywords();
       toast.success(
-        `Updated stats for ${result.updated} keyword${result.updated !== 1 ? "s" : ""}`,
+        `Datos actualizados de ${result.updated} ${result.updated !== 1 ? "palabras clave" : "palabra clave"}`,
       );
     },
   });
@@ -276,7 +276,7 @@ function SavedKeywordsPage() {
       <PageFrame
         head={
           <PageHead
-            title="Saved Keywords"
+            title="Palabras guardadas"
             description="Keywords you saved from research or imported. Tag them into lists, then export the ones you’ll work on."
             actions={
               // Shown while the count loads, so phones don't push the panel

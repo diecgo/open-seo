@@ -43,7 +43,7 @@ export function TagManagerDialog({
         showCloseButton={false}
       >
         <div className="o-sk-dialog-head">
-          <DialogTitle className="o-sk-dialog-title">Manage tags</DialogTitle>
+          <DialogTitle className="o-sk-dialog-title">Gestionar etiquetas</DialogTitle>
         </div>
         <ul className="o-sk-list o-sk-manage-list">
           {tags.map((tag) => {
@@ -61,7 +61,7 @@ export function TagManagerDialog({
                   <button
                     type="button"
                     className="o-btn o-btn-quiet o-sm o-icon-btn"
-                    aria-label={`Edit ${tag.name}`}
+                    aria-label={`Editar ${tag.name}`}
                     aria-expanded={editing}
                     onClick={() => setEditingId(editing ? null : tag.id)}
                   >
