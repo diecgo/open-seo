@@ -15,8 +15,22 @@ export function fmtCompact(value: number | null | undefined) {
   return value == null ? "–" : compactFormat.format(value);
 }
 
+const decimalFormat = new Intl.NumberFormat("es-ES", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const positionFormat = new Intl.NumberFormat("es-ES", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
 export function fmtDecimal(value: number | null | undefined) {
-  return value == null ? "–" : value.toFixed(2);
+  return value == null ? "–" : decimalFormat.format(value);
+}
+
+/** An average position, with one decimal: 7,7. */
+export function fmtPosition(value: number | null | undefined) {
+  return value == null ? "–" : positionFormat.format(value);
 }
 
 /** Inline custom properties, typed so React accepts them. */

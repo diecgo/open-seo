@@ -1,3 +1,4 @@
+import { fmtPosition } from "@/client/components/optic";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -44,7 +45,7 @@ export function WeeklyReviewDraft({
       "Consultas seleccionadas",
       ...rows.map(
         (row) =>
-          `• ${row.query} · ${row.impressions} impresiones · ${row.clicks} clics · posición ${row.position.toFixed(1)}\n  ${row.page}`,
+          `• ${row.query} · ${row.impressions} impresiones · ${row.clicks} clics · posición ${fmtPosition(row.position)}\n  ${row.page}`,
       ),
       "",
       "Acciones y seguimiento",

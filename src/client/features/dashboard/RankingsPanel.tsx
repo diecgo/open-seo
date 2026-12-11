@@ -7,7 +7,7 @@ import {
   TrendUpIcon,
 } from "@phosphor-icons/react";
 import { cn } from "cn";
-import { fmtInt } from "@/client/components/optic";
+import { fmtInt, fmtPosition } from "@/client/components/optic";
 import {
   getLatestRankResults,
   getRankTrackingConfigSummaries,
@@ -240,7 +240,7 @@ export function RankingsPanel({
             </Stat>
             <Stat
               label="Posición media"
-              value={summary.avg == null ? "–" : summary.avg.toFixed(1)}
+              value={fmtPosition(summary.avg)}
               nil={summary.avg == null}
             >
               <Delta

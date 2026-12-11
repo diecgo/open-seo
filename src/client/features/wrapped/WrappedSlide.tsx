@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { fmtCompact, fmtInt } from "@/client/components/optic";
+import { fmtCompact, fmtInt, fmtPosition } from "@/client/components/optic";
 import { WORDMARK_SRC } from "@/client/components/Wordmark";
 import {
   ActivityCalendar,
@@ -196,9 +196,9 @@ function SlideBody({
               <span className="wr-axis">
                 <span>#1</span>
                 <span>
-                  {position.from.toFixed(1)}
+                  {fmtPosition(position.from)}
                   <ArrowRightIcon aria-hidden />
-                  <b>{position.to.toFixed(1)}</b>
+                  <b>{fmtPosition(position.to)}</b>
                 </span>
                 <span>#20+</span>
               </span>

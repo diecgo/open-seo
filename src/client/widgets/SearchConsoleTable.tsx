@@ -1,3 +1,4 @@
+import { fmtPosition } from "@/client/components/optic";
 import type { Dispatch, SetStateAction } from "react";
 import { Checkbox } from "@/client/components/ui/checkbox";
 import {
@@ -97,7 +98,7 @@ export function SearchConsoleTable({
               {(row.ctr * 100).toFixed(1).replace(".", ",")} %
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              {row.position?.toFixed(1) ?? "—"}
+              {row.position == null ? "—" : fmtPosition(row.position)}
             </TableCell>
           </TableRow>
         ))}

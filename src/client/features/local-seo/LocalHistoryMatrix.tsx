@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { sort } from "remeda";
 import { cn } from "cn";
-import { cssVars } from "@/client/components/optic";
+import { cssVars, fmtPosition } from "@/client/components/optic";
 import { isLocalScanActive, LocalScanStatus } from "@/shared/local-seo";
 import type { getLocalTracker } from "@/serverFunctions/local-seo";
 import { checkDay, checkTime, rankBand } from "./LocalParts";
@@ -124,7 +124,7 @@ export function HistoryMatrix({
                         data-band={rankBand(rank)}
                         aria-hidden
                       />
-                      {rank.toFixed(1)}
+                      {fmtPosition(rank)}
                     </>
                   )}
                 </button>

@@ -10,7 +10,7 @@ import {
   type getLocalTracker,
 } from "@/serverFunctions/local-seo";
 import { getStandardErrorMessage } from "@/client/lib/error-messages";
-import { fmtInt } from "@/client/components/optic";
+import { fmtInt, fmtPosition } from "@/client/components/optic";
 import {
   buildLocalGrid,
   isLocalScanActive,
@@ -316,7 +316,11 @@ function ScanMetrics({
     <dl className="o-metrics">
       <Metric
         label="Posición media"
-        value={summary?.averageRank?.toFixed(1)}
+        value={
+          summary?.averageRank == null
+            ? undefined
+            : fmtPosition(summary.averageRank)
+        }
         unit={summary?.averageRank == null ? null : "donde aparece"}
       />
       <Metric

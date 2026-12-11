@@ -2,7 +2,12 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { CaretRightIcon } from "@phosphor-icons/react";
-import { fmtCompact, fmtInt, Seg } from "@/client/components/optic";
+import {
+  fmtCompact,
+  fmtInt,
+  Seg,
+  fmtPosition,
+} from "@/client/components/optic";
 import { GoogleConnectionCard } from "@/client/features/integrations/GoogleConnectionCard";
 import { getSearchPerformanceReport } from "@/serverFunctions/searchPerformance";
 import {
@@ -153,7 +158,7 @@ export function DashboardKeywords({
       width: "120px",
       align: "end",
       hideBelow: narrow("position"),
-      cell: (row) => row.position.toFixed(1),
+      cell: (row) => fmtPosition(row.position),
       sortValue: (row) => row.position,
     },
   ];

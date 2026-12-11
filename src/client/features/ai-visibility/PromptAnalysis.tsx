@@ -4,7 +4,7 @@ import {
   ChatCenteredTextIcon,
 } from "@phosphor-icons/react";
 import { sort, uniqueBy } from "remeda";
-import { Favicon, Panel } from "@/client/components/optic";
+import { Favicon, Panel, fmtPosition } from "@/client/components/optic";
 import { aiBrandLabel, type AiPrompt } from "@/shared/ai-visibility";
 import { summarizeAiBrands } from "@/shared/ai-visibility-results";
 import type { getAiVisibilityResults } from "@/serverFunctions/ai-visibility";
@@ -159,7 +159,7 @@ export function PromptAnalysis({
                   {own?.positionCount ? (
                     <>
                       <span className="o-v">
-                        {(own.positionTotal / own.positionCount).toFixed(1)}
+                        {fmtPosition(own.positionTotal / own.positionCount)}
                       </span>
                       <span className="o-u">cuando se menciona</span>
                     </>

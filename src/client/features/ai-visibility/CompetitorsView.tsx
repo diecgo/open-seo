@@ -2,7 +2,12 @@ import { useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { UsersIcon } from "@phosphor-icons/react";
 import { sort } from "remeda";
-import { cssVars, Panel, Favicon } from "@/client/components/optic";
+import {
+  cssVars,
+  Panel,
+  Favicon,
+  fmtPosition,
+} from "@/client/components/optic";
 import {
   AI_ENGINE_LABELS,
   aiBrandLabel,
@@ -301,7 +306,7 @@ function BrandRow({
           </span>
           <span className="o-cell o-num" role="cell">
             {brand.positionCount ? (
-              (brand.positionTotal / brand.positionCount).toFixed(1)
+              fmtPosition(brand.positionTotal / brand.positionCount)
             ) : (
               <span className="o-nil">–</span>
             )}

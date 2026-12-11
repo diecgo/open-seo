@@ -6,6 +6,7 @@ import {
   Seg,
   type GridColumn,
   type GridSort,
+  fmtPosition,
 } from "@/client/components/optic";
 import { LocalScanStatus } from "@/shared/local-seo";
 import type { getLocalTracker } from "@/serverFunctions/local-seo";
@@ -269,7 +270,7 @@ function RankValue({ value }: { value: number | null | undefined }) {
   return (
     <span className="o-ls-rank">
       <i className="o-ls-swatch" data-band={rankBand(value)} aria-hidden />
-      {value.toFixed(1)}
+      {fmtPosition(value)}
     </span>
   );
 }
