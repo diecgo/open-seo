@@ -1,3 +1,4 @@
+import { env } from "cloudflare:workers";
 import { createServerFn } from "@tanstack/react-start";
 import { WrappedRepository } from "@/server/features/wrapped/WrappedRepository";
 import { WrappedService } from "@/server/features/wrapped/WrappedService";
@@ -6,14 +7,19 @@ import { FeatureFlag, isFeatureFlagOn } from "@/server/lib/featureFlags";
 import { requireProjectContext } from "@/serverFunctions/middleware";
 import { dashboardProjectInputSchema } from "@/types/schemas/dashboard";
 
+// Only hosted production binds Flagship. Our install has no flags, so SEO
+// Wrapped is always on here, as Sign in with ChatGPT is for local builds.
+async function isWrappedOn() {
+  return !env.FLAGS || isFeatureFlagOn(FeatureFlag.SeoWrapped);
+}
+
 // The project's SEO Wrapped deck, whatever its numbers. Opening it counts as
 // seeing it, so the one-time popup never follows.
 export const getSeoWrapped = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
   .validator(dashboardProjectInputSchema)
   .handler(async ({ context }) => {
-    if (!(await isFeatureFlagOn(FeatureFlag.SeoWrapped)))
-      throw new AppError("NOT_FOUND");
+    if (!(await isWrappedOn())) throw new AppError("NOT_FOUND");
     const [deck] = await Promise.all([
       WrappedService.getDeck(context.project),
       WrappedRepository.markSeen(context.userId, context.organizationId),
@@ -27,7 +33,7 @@ export const getSeoWrappedPopup = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
   .validator(dashboardProjectInputSchema)
   .handler(async ({ context }) => {
-    if (!(await isFeatureFlagOn(FeatureFlag.SeoWrapped))) return null;
+    if (!(await isWrappedOn())) return null;
     if (await WrappedRepository.hasSeen(context.userId)) return null;
     return WrappedService.getPositiveDeck(context.project);
   });
