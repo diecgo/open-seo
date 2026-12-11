@@ -29,10 +29,10 @@ function SeoApiStatusBanners({
         <AppBanner variant="warning" icon={icon}>
           {isEveryAppClientAuthMode() ? (
             <>
-              DataForSEO isn&apos;t set up on your Every App gateway yet. An
-              owner or admin sets it with{" "}
-              <code>pnpm everyapp secret set DATAFORSEO_API_KEY</code>, or{" "}
-              <code>TREG_API_TOKEN</code> to use treg instead. Steps on the{" "}
+              DataForSEO aún no está configurado en tu gateway de Every App. Un
+              propietario o administrador lo configura con{" "}
+              <code>pnpm everyapp secret set DATAFORSEO_API_KEY</code>, o con{" "}
+              <code>TREG_API_TOKEN</code> para usar treg. Los pasos están en la{" "}
               {helpLink}.
             </>
           ) : (
@@ -69,8 +69,9 @@ function LegacyDockerBanner() {
   }
   return (
     <AppBanner variant="info" icon={<InfoIcon className="size-4 shrink-0" />}>
-      A new OpenSEO Docker setup starts in seconds and supports accounts. This
-      image keeps getting updates, and moving keeps your data.{" "}
+      La nueva instalación de OpenSEO con Docker arranca en segundos y admite
+      cuentas. Esta imagen sigue recibiendo actualizaciones y al migrar
+      conservas tus datos.{" "}
       <a
         href={DOCKER_MOVE_URL}
         target="_blank"
@@ -88,7 +89,7 @@ function LegacyDockerBanner() {
           setDismissed(true);
         }}
       >
-        Dismiss
+        Descartar
       </button>
     </AppBanner>
   );
@@ -106,15 +107,17 @@ function MissingSeoSetupModal({ onClose }: { onClose: () => void }) {
           <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-warning/20 text-warning">
             <WarningIcon className="size-4" aria-hidden />
           </span>
-          {everyApp ? "DataForSEO aún no está configurado" : "Un paso rápido de configuración"}
+          {everyApp
+            ? "DataForSEO aún no está configurado"
+            : "Un paso rápido de configuración"}
         </span>
       }
       description={
         everyApp ? (
           <>
-            An owner or admin sets it on your Every App gateway with{" "}
-            <code>pnpm everyapp secret set DATAFORSEO_API_KEY</code>, or{" "}
-            <code>TREG_API_TOKEN</code> to use treg instead.
+            Un propietario o administrador lo configura en tu gateway de Every
+            App con <code>pnpm everyapp secret set DATAFORSEO_API_KEY</code>, o
+            con <code>TREG_API_TOKEN</code> para usar treg.
           </>
         ) : (
           "Añade tu clave API de DataForSEO para empezar a usar OpenSEO."
@@ -123,7 +126,7 @@ function MissingSeoSetupModal({ onClose }: { onClose: () => void }) {
       actions={
         <>
           <Btn variant="quiet" onClick={onClose}>
-            Dismiss
+            Descartar
           </Btn>
           <Link
             {...dataforseoHelpLinkOptions}
