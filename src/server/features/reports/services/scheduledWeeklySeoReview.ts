@@ -1,10 +1,14 @@
-import { GscService } from "@/server/features/gsc/services/GscService";
+import {
+  GscNotConnectedError,
+  GscService,
+} from "@/server/features/gsc/services/GscService";
 import {
   buildStrikingDistanceRows,
   previousPeriod,
   sumSearchTotals,
 } from "@/server/features/gsc/searchPerformanceReport";
 import { reportTextDocument } from "@/server/features/reports/reportTextDocument";
+import { ReportRepository } from "@/server/features/reports/repositories/ReportRepository";
 import { WeeklySeoReviewRepository } from "@/server/features/reports/repositories/WeeklySeoReviewRepository";
 import { groupPageOpportunities } from "@/shared/groupPageOpportunities";
 import { ReportService } from "./ReportService";
@@ -58,7 +62,18 @@ export async function runScheduledWeeklySeoReviews(tick: Date) {
       const opportunities = groupPageOpportunities(
         buildStrikingDistanceRows(queries.rows),
       ).slice(0, 3);
-      const title = `Revisión SEO semanal · ${startDate} – ${endDate}`;
+      const scheduledReportId = `weekly-seo-${projectId}-${endDate}`;
+      const baseTitle = `Revisión SEO semanal · ${startDate} – ${endDate}`;
+      // Titles are unique per project: if someone already saved a report under
+      // this title, save the automatic one beside it instead of failing.
+      const taken = await ReportRepository.findReportByTitle(
+        projectId,
+        baseTitle,
+      );
+      const title =
+        taken && taken.id !== scheduledReportId
+          ? `${baseTitle} (automática)`
+          : baseTitle;
       const summary = `${counts.format(now.clicks)} clics, ${counts.format(now.impressions)} impresiones y ${opportunities.length} páginas candidatas en Search Console.`;
       const body = [
         `Periodo de Search Console: ${startDate} – ${endDate}.`,
@@ -90,7 +105,7 @@ export async function runScheduledWeeklySeoReviews(tick: Date) {
       await ReportService.saveReport({
         projectId,
         organizationId,
-        scheduledReportId: `weekly-seo-${projectId}-${endDate}`,
+        scheduledReportId,
         title,
         summary,
         html: reportTextDocument(title, body),
@@ -102,6 +117,20 @@ export async function runScheduledWeeklySeoReviews(tick: Date) {
         endDate,
       );
     } catch (error) {
+      // Without Search Console every retry would fail; pause so the Reports
+      // page stops showing the review as active.
+      if (error instanceof GscNotConnectedError) {
+        await WeeklySeoReviewRepository.set(
+          projectId,
+          organizationId,
+          null,
+        ).catch((pauseError: unknown) =>
+          console.error("[cron] Weekly SEO review pause failed", {
+            projectId,
+            pauseError,
+          }),
+        );
+      }
       console.error("[cron] Weekly SEO review failed", {
         projectId,
         endDate,
