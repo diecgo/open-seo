@@ -100,7 +100,7 @@ beforeAll(async () => {
   await client.executeMultiple(`
     PRAGMA foreign_keys = ON;
     CREATE TABLE projects (id TEXT PRIMARY KEY, organization_id TEXT NOT NULL, archived_at TEXT);
-    ${readFileSync("drizzle/sqlite/0060_reflective_wrecker.sql", "utf8")}
+    ${readFileSync("drizzle/sqlite/0060_reflective_wrecker.sql", "utf8")};${readFileSync("drizzle/sqlite/0083_local_weekly_checks.sql", "utf8")}
   `);
 });
 afterAll(() => client.close());

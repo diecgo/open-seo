@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { LocalSeoService } from "@/server/features/local-seo/services/LocalSeoService";
+import { setWeeklyLocalChecks } from "@/server/features/local-seo/services/scheduledLocalChecks";
 import { requireProjectContext } from "./middleware";
 import {
   createLocalTrackerSchema,
@@ -7,6 +8,7 @@ import {
   localProjectSchema,
   localScanIdSchema,
   localTrackerIdSchema,
+  setLocalWeeklyChecksSchema,
   startLocalCheckSchema,
   updateLocalAreaSchema,
   updateLocalKeywordsSchema,
@@ -64,6 +66,12 @@ export const deleteLocalTracker = createServerFn({ method: "POST" })
       data.trackerId,
     ),
   }));
+export const setLocalWeeklyChecks = createServerFn({ method: "POST" })
+  .middleware(requireProjectContext)
+  .validator(setLocalWeeklyChecksSchema)
+  .handler(({ data, context }) =>
+    setWeeklyLocalChecks({ ...data, projectId: context.projectId }),
+  );
 export const startLocalCheck = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
   .validator(startLocalCheckSchema)

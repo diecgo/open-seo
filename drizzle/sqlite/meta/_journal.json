@@ -582,6 +582,13 @@
       "when": 1796978170598,
       "tag": "0075_weekly_seo_review",
       "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "6",
+      "when": 1797014148156,
+      "tag": "0083_local_weekly_checks",
+      "breakpoints": true
     }
   ]
 }

@@ -21,6 +21,9 @@ vi.mock(
     },
   }),
 );
+vi.mock("./weeklyTrackingSections", () => ({
+  weeklyTrackingLines: async () => [],
+}));
 vi.mock("@/server/features/reports/repositories/ReportRepository", () => ({
   ReportRepository: { findReportByTitle: mocks.findReportByTitle },
 }));

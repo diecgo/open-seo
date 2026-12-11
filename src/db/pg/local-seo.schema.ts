@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   doublePrecision,
   index,
   integer,
@@ -28,6 +29,9 @@ export const localRankTrackers = pgTable(
     spacingKm: doublePrecision("spacing_km").notNull(),
     languageCode: text("language_code").notNull(),
     createdAt: text("created_at").notNull(),
+    // Checked every week by the cron unless someone turns it off.
+    weeklyChecks: boolean("weekly_checks").notNull().default(true),
+    nextCheckAt: text("next_check_at"),
   },
   (t) => [index("local_rank_trackers_project_idx").on(t.projectId)],
 );

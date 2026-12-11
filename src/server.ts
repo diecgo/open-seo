@@ -380,6 +380,11 @@ export default {
         await enqueueWeeklyReportWorkflow(env);
       }),
       withPgClient(async () => {
+        const { runScheduledLocalChecks } =
+          await import("@/server/features/local-seo/services/scheduledLocalChecks");
+        await runScheduledLocalChecks();
+      }),
+      withPgClient(async () => {
         const { runScheduledWeeklySeoReviews } =
           await import("@/server/features/reports/services/scheduledWeeklySeoReview");
         await runScheduledWeeklySeoReviews(new Date(controller.scheduledTime));

@@ -39,7 +39,8 @@ export function WeeklySeoReviewSchedule({ projectId }: { projectId: string }) {
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Los jueves a las 09:00 (hora peninsular española). Guarda aquí un
-          informe de Search Console de la semana anterior.
+          informe de la semana con Search Console, posiciones, visibilidad en IA
+          y Google Maps.
         </p>
         {lastEnd ? (
           <p className="mt-1 text-xs text-muted-foreground">

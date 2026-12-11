@@ -28,6 +28,11 @@ export const localRankTrackers = sqliteTable(
     spacingKm: real("spacing_km").notNull(),
     languageCode: text("language_code").notNull(),
     createdAt: text("created_at").notNull(),
+    // Checked every week by the cron unless someone turns it off.
+    weeklyChecks: integer("weekly_checks", { mode: "boolean" })
+      .notNull()
+      .default(true),
+    nextCheckAt: text("next_check_at"),
   },
   (t) => [index("local_rank_trackers_project_idx").on(t.projectId)],
 );

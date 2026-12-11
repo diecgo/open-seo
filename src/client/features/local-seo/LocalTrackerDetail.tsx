@@ -30,6 +30,7 @@ import { LocalKeywordsTable, latestKeywordScan } from "./LocalKeywordsTable";
 import { CheckDialog, CheckMeter } from "./LocalCheck";
 import { DetailHead, DetailLoading } from "./LocalDetailHead";
 import { useDistanceUnit } from "./useDistanceUnit";
+import { LocalWeeklyToggle } from "./LocalWeeklyToggle";
 import type { LocalSeoSearch } from "@/types/schemas/local-seo-search";
 
 type TrackerData = Awaited<ReturnType<typeof getLocalTracker>>;
@@ -180,6 +181,11 @@ function TrackerContent({
           }
           actions={
             <>
+              <LocalWeeklyToggle
+                projectId={projectId}
+                trackerId={tracker.id}
+                weeklyChecks={tracker.weeklyChecks}
+              />
               <button
                 type="button"
                 className="o-btn o-btn-secondary"

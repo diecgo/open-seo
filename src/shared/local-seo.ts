@@ -16,6 +16,19 @@ export enum LocalPointStatus {
 
 export const LOCAL_RANK_DEPTH = 20;
 
+/** Weekly grid checks run on Wednesday at 05:00 UTC, the day before the
+ * Thursday weekly report, so its Maps section reads that week's check. */
+export function nextWeeklyLocalCheck(from = Date.now()) {
+  const day = new Date(from);
+  const next = Date.UTC(
+    day.getUTCFullYear(),
+    day.getUTCMonth(),
+    day.getUTCDate() + ((3 - day.getUTCDay() + 7) % 7),
+    5,
+  );
+  return new Date(next > from ? next : next + 7 * 86_400_000).toISOString();
+}
+
 export function isLocalScanActive(status: LocalScanStatus) {
   return (
     status === LocalScanStatus.Queued || status === LocalScanStatus.Running

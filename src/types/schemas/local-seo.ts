@@ -51,6 +51,9 @@ export const updateLocalAreaSchema = localTrackerIdSchema.extend({
   latitude: z.number().min(-85).max(85),
   longitude: z.number().min(-180).max(180),
 });
+export const setLocalWeeklyChecksSchema = localTrackerIdSchema.extend({
+  weeklyChecks: z.boolean(),
+});
 export const startLocalCheckSchema = localTrackerIdSchema.extend({
   requestId: z.uuid(),
   maxCostCredits: z.number().int().nonnegative(),

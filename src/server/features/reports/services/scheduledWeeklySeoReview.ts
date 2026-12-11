@@ -13,6 +13,7 @@ import { WeeklySeoReviewRepository } from "@/server/features/reports/repositorie
 import { groupPageOpportunities } from "@/shared/groupPageOpportunities";
 import { ReportService } from "./ReportService";
 import { weeklySeoReviewPeriod } from "./weeklySeoReviewPeriod";
+import { weeklyTrackingLines } from "./weeklyTrackingSections";
 
 const counts = new Intl.NumberFormat("es-ES");
 const decimal = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
@@ -100,6 +101,7 @@ export async function runScheduledWeeklySeoReviews(tick: Date) {
               "No se encontraron consultas candidatas entre las posiciones 5 y 20.",
             ]),
         "Las métricas de cada página corresponden a sus consultas candidatas.",
+        ...(await weeklyTrackingLines(projectId)),
       ].join("\n");
 
       await ReportService.saveReport({

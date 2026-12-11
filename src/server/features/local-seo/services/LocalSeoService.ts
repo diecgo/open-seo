@@ -18,6 +18,7 @@ import {
   isLocalScanActive,
   LocalPointStatus,
   LocalScanStatus,
+  nextWeeklyLocalCheck,
 } from "@/shared/local-seo";
 import {
   localBusinessSchema,
@@ -160,6 +161,7 @@ async function createTracker(
     spacingKm: input.spacingKm,
     languageCode,
     createdAt: new Date().toISOString(),
+    nextCheckAt: nextWeeklyLocalCheck(),
   };
   requireGridOnMap(tracker, tracker.gridSize, tracker.spacingKm);
   await repo.createTracker(
