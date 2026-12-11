@@ -123,7 +123,7 @@ export function TrackingOverview({
                     <span className="o-ghost av-ghost-v" />
                   ) : share ? (
                     <>
-                      <span className="o-v">{share.share}%</span>
+                      <span className="o-v">{share.share}&nbsp;%</span>
                       <span className="o-u">
                         #{share.rank} de {share.brands} · última ejecución
                       </span>
@@ -290,7 +290,7 @@ function Metric({
           <span className="o-v o-nil">–</span>
         ) : (
           <>
-            <span className="o-v">{value}%</span>
+            <span className="o-v">{value}&nbsp;%</span>
             {compared ? (
               <Delta change={change?.change ?? null} />
             ) : (

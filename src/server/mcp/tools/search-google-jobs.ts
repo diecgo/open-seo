@@ -16,7 +16,7 @@ import {
   projectIdSchema,
 } from "@/server/mcp/schemas";
 import { formatMcpTable, type McpTableColumn } from "@/server/mcp/table";
-import { LOCATION_OPTIONS, resolveMarket } from "@/shared/keyword-locations";
+import { englishCountryLabel, resolveMarket } from "@/shared/keyword-locations";
 
 const DEFAULT_DEPTH = 10;
 
@@ -161,8 +161,7 @@ export const searchGoogleJobsTool = {
       ) {
         const place =
           args.locationName ??
-          LOCATION_OPTIONS.find((option) => option.code === market.locationCode)
-            ?.label ??
+          englishCountryLabel(market.locationCode) ??
           String(market.locationCode);
         throw new AppError(
           "VALIDATION_ERROR",

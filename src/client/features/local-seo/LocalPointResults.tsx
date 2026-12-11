@@ -197,7 +197,7 @@ function Rating({
       title={`Valoración de ${rating} con ${fmtInt(reviews ?? 0)} reseñas`}
     >
       <StarIcon aria-hidden />
-      <b className="o-tnum">{rating.toFixed(1)}</b>
+      <b className="o-tnum">{rating.toFixed(1).replace(".", ",")}</b>
       <small className="o-tnum">{fmtInt(reviews ?? 0)}</small>
     </span>
   );

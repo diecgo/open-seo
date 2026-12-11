@@ -1,3 +1,4 @@
+import { fmtUsd } from "@/client/lib/money";
 import { ConfirmAction, fmtInt } from "@/client/components/optic";
 import { devicesCount, RANK_CHECK_DURATION_COPY } from "@/shared/rank-tracking";
 import type { RankTrackingConfig } from "@/types/schemas/rank-tracking";
@@ -77,7 +78,7 @@ export function CheckDialog({
           {costUsd != null ? (
             <div>
               <dt>Coste máximo</dt>
-              <dd>${costUsd.toFixed(2)}</dd>
+              <dd>{fmtUsd(costUsd)}</dd>
             </div>
           ) : null}
         </dl>

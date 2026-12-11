@@ -216,7 +216,7 @@ export function ProgressBar({
 
 export function fmtMs(ms: number | null | undefined) {
   if (ms == null) return "–";
-  if (ms >= 1000) return `${(ms / 1000).toFixed(1)} s`;
+  if (ms >= 1000) return `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
   return `${Math.round(ms)} ms`;
 }
 

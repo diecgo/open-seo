@@ -184,7 +184,7 @@ export function PerformanceTable({
       hideBelow: 880,
       cell: (row) =>
         row.lcpMs ? (
-          `${(row.lcpMs / 1000).toFixed(1)} s`
+          `${(row.lcpMs / 1000).toFixed(1).replace(".", ",")} s`
         ) : (
           <span className="o-nil">–</span>
         ),
@@ -198,7 +198,11 @@ export function PerformanceTable({
       sortable: true,
       hideBelow: 960,
       cell: (row) =>
-        row.cls != null ? row.cls.toFixed(3) : <span className="o-nil">–</span>,
+        row.cls != null ? (
+          row.cls.toFixed(3).replace(".", ",")
+        ) : (
+          <span className="o-nil">–</span>
+        ),
     },
     {
       id: "inpMs",

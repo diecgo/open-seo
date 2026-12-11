@@ -49,12 +49,12 @@ export function localGridZoom(spacingKm: number, latitude: number) {
   );
 }
 
-/** The grid as a customer reads it, e.g. "9 points across 4 km". */
+/** The grid as a customer reads it, e.g. "9 puntos en 4 km". */
 export function localAreaLabel(
   grid: { gridSize: number; spacingKm: number },
   unit: DistanceUnit,
 ) {
-  return `${grid.gridSize * grid.gridSize} points across ${formatDistance((grid.gridSize - 1) * grid.spacingKm, unit)}`;
+  return `${grid.gridSize * grid.gridSize} puntos en ${formatDistance((grid.gridSize - 1) * grid.spacingKm, unit)}`;
 }
 
 const KM_PER_LATITUDE_DEGREE = 110.574;
@@ -116,6 +116,6 @@ export function localPointLabel(point: RankedPoint) {
   if (point.status === LocalPointStatus.Failed) return "Búsqueda fallida";
   if (point.rank != null) return `#${point.rank}`;
   return (point.resultsCount ?? 0) >= LOCAL_RANK_DEPTH
-    ? "Fuera del top 20 devuelto"
+    ? `Fuera del top ${LOCAL_RANK_DEPTH}`
     : `No encontrado · ${point.resultsCount ?? 0} fichas devueltas`;
 }

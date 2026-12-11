@@ -285,14 +285,14 @@ export function TemplateEditor({
                     }
                     hint={
                       <>
-                        Brand voice for the whole project lives in{" "}
+                        La voz de marca de todo el proyecto está en{" "}
                         <Link
                           className="o-tp-link"
                           to="/p/$projectId/context"
                           params={{ projectId }}
                           hash="writing_preferences"
                         >
-                          Context › Writing preferences
+                          Contexto › Preferencias de redacción
                         </Link>
                         .
                       </>

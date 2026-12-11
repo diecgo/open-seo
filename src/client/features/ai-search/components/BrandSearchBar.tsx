@@ -1,3 +1,4 @@
+import { fmtUsd } from "@/client/lib/money";
 import { useId, useState, type FormEvent, type RefObject } from "react";
 import {
   CheckIcon,
@@ -147,11 +148,11 @@ export function BrandSearchBar({
             className="bl-cost o-tnum"
             title={
               competitors.length > 0
-                ? `Coste estimado: $${LOOKUP_COST_USD.toFixed(2)} por la búsqueda, más unos $${COMPETITOR_COST_USD.toFixed(2)} por comparar competidores.`
-                : `Coste estimado de una búsqueda. Comparar competidores añade unos $${COMPETITOR_COST_USD.toFixed(2)}.`
+                ? `Coste estimado: ${fmtUsd(LOOKUP_COST_USD)} por la búsqueda, más unos ${fmtUsd(COMPETITOR_COST_USD)} por comparar competidores.`
+                : `Coste estimado de una búsqueda. Comparar competidores añade unos ${fmtUsd(COMPETITOR_COST_USD)}.`
             }
           >
-            Aprox. ${cost.toFixed(2)}
+            Aprox. {fmtUsd(cost)}
           </span>
           <button type="submit" className="o-btn o-btn-primary">
             Buscar
@@ -166,7 +167,7 @@ export function BrandSearchBar({
       ) : (
         // Phones have no room for the estimate in the bar.
         <p className="o-search-note bl-cost-note o-tnum">
-          Coste estimado ${cost.toFixed(2)}
+          Coste estimado {fmtUsd(cost)}
         </p>
       )}
     </form>
@@ -400,7 +401,7 @@ function CompetitorsField({
               />
             </label>
             <p className="pe-pop-hint">
-              Añade unos ${COMPETITOR_COST_USD.toFixed(2)} a la búsqueda.
+              Añade unos {fmtUsd(COMPETITOR_COST_USD)} a la búsqueda.
             </p>
           </div>
           {picks.length > 0 && !full ? (

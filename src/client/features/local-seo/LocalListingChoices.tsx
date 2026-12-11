@@ -51,7 +51,7 @@ export function LocalListingChoices({
                 {listing.rating != null ? (
                   <span className="o-ls-rating-inline">
                     <StarIcon aria-hidden />
-                    {listing.rating.toFixed(1)}
+                    {listing.rating.toFixed(1).replace(".", ",")}
                     <span>({fmtInt(listing.reviews ?? 0)})</span>
                   </span>
                 ) : null}

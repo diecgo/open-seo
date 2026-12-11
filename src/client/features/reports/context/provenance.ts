@@ -2,7 +2,7 @@ import { formatRelativeTime } from "@/client/lib/relative-time";
 import type { ContextAuthor } from "@/types/schemas/projectContext";
 
 const AUTHOR_LABELS: Record<ContextAuthor, string> = {
-  user: "you",
+  user: "ti",
   sam: "Sam",
   mcp: "tu cliente de IA",
 };

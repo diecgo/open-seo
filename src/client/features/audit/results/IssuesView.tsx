@@ -77,7 +77,7 @@ export function IssuesView({
           ) : (
             <span className="o-list-count o-tnum">
               {fmtInt(groups.length)}{" "}
-              {groups.length === 1 ? "issue type" : "issue types"}
+              {groups.length === 1 ? "tipo de problema" : "tipos de problema"}
             </span>
           )}
           <GroupByMenu
@@ -283,7 +283,9 @@ function IssueTypeList({
                   title={`${fmtInt(group.count)} de ${fmtInt(pageCount)} páginas`}
                 >
                   {fmtInt(group.count)}
-                  <span className="o-sr"> páginas</span>
+                  <span className="o-sr">
+                    {group.count === 1 ? " página" : " páginas"}
+                  </span>
                 </span>
               </button>
             );

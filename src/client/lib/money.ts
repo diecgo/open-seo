@@ -29,16 +29,26 @@ export function maxCpcInUsd(amount: number, money: Money) {
   return (amount + HALF_CENT) / money.perUsd;
 }
 
-/** A US dollar amount written in the user's currency, e.g. "€1.84". */
+/** A price written the Spanish way, symbol after: "0,08 $", "1,84 €". */
+function withSymbol(amount: string, symbol: string) {
+  return `${amount.replace(".", ",")}\u00A0${symbol}`;
+}
+
+/** A US dollar cost, e.g. a check's price in credits: "0,08 $". */
+export function fmtUsd(usd: number, digits = 2) {
+  return withSymbol(usd.toFixed(digits), "$");
+}
+
+/** A US dollar amount written in the user's currency, e.g. "1,84 €". */
 export function formatUsd(usd: number | null | undefined, money: Money) {
   return usd == null
     ? "–"
-    : `${moneySymbol(money)}${fromUsd(usd, money).toFixed(2)}`;
+    : withSymbol(fromUsd(usd, money).toFixed(2), moneySymbol(money));
 }
 
-/** An amount already in the user's currency, e.g. a filter bound: "€5". */
+/** An amount already in the user's currency, e.g. a filter bound: "5 €". */
 export function formatAmount(amount: number, money: Money) {
-  return `${moneySymbol(money)}${amount}`;
+  return withSymbol(String(amount), moneySymbol(money));
 }
 
 /** The CPC range filter's unit, labels and presets. Its bounds are amounts

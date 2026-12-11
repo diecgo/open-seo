@@ -1,3 +1,4 @@
+import { fmtUsd } from "@/client/lib/money";
 import { formatNextCheck } from "../scheduleTime";
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -205,7 +206,7 @@ function TrackerMeta({
   ];
   if (costUsd != null && costUsd > 0) {
     items.push(
-      <span key="cost">Hasta ${costUsd.toFixed(2)} por comprobación</span>,
+      <span key="cost">Hasta {fmtUsd(costUsd)} por comprobación</span>,
     );
   }
   return <p className="rt-meta">{items}</p>;

@@ -1,3 +1,4 @@
+import { fmtUsd } from "@/client/lib/money";
 import { Link } from "@tanstack/react-router";
 import {
   ChartBarIcon,
@@ -212,7 +213,7 @@ export function BrandStartPanels({
                       <small>{suggestion.note}</small>
                     </span>
                     <span className="o-note o-tnum" title="Coste estimado">
-                      ${cost.toFixed(2)}
+                      {fmtUsd(cost)}
                     </span>
                     <CaretRightIcon className="o-chev" aria-hidden />
                   </Link>

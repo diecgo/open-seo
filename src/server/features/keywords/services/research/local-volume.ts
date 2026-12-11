@@ -5,7 +5,7 @@ import { fetchAdsSearchVolumeForKeywords } from "@/server/lib/dataforseo/keyword
 import { fetchSerpLocationsForCountry } from "@/server/lib/dataforseo/serp-locations";
 import { AppError } from "@/server/lib/errors";
 import {
-  LOCATION_OPTIONS,
+  englishCountryLabel,
   formatLocationLabel,
   getIsoCountryCode,
 } from "@/shared/keyword-locations";
@@ -27,9 +27,7 @@ export async function assertLocalResearchLocation(
   if (locations.some((location) => location.locationName === locationName)) {
     return;
   }
-  const country =
-    LOCATION_OPTIONS.find((option) => option.code === locationCode)?.label ??
-    "this country";
+  const country = englishCountryLabel(locationCode) ?? "this country";
   // The app shows a fixed message for this code; MCP callers get this one.
   throw new AppError(
     "UNKNOWN_LOCATION",

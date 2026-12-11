@@ -1,11 +1,11 @@
 import {
   AI_ENGINE_LABELS,
-  aiCountryLabel,
   aiEnginesWithoutLocation,
   type AiEngine,
 } from "@/shared/ai-visibility";
 import {
   DEFAULT_LOCATION_CODE,
+  englishCountryLabel,
   getLanguageOptions,
   isSupportedLocationCode,
   resolveMarket,
@@ -46,7 +46,9 @@ function marketError(
 ): string | null {
   if (!isSupportedLocationCode(market.locationCode))
     return "Choose a locationCode from the project market country list, such as 2840 for the United States.";
-  const country = aiCountryLabel(market.locationCode);
+  const country =
+    englishCountryLabel(market.locationCode) ??
+    `Location ${market.locationCode}`;
   const languages = getLanguageOptions(market.locationCode);
   if (!languages.some((l) => l.code === market.languageCode))
     return `${country} supports languageCode ${languages.map((l) => l.code).join(" or ")}. Omit languageCode to use the country's default language.`;

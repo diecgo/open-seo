@@ -1,3 +1,4 @@
+import { fmtUsd } from "@/client/lib/money";
 import { CountryFlag } from "@/client/components/CountryFlag";
 import { Checkbox } from "@/client/components/optic";
 import { parseDbTimestamp } from "@/client/lib/db-timestamp";
@@ -17,7 +18,7 @@ import { marketLabel, plural } from "./positions";
 import { FieldRow, type FormValues } from "./TrackerFormFields";
 
 function formatUsd(amount: number) {
-  return amount < 0.01 ? amount.toFixed(4) : amount.toFixed(2);
+  return fmtUsd(amount, amount < 0.01 ? 4 : 2);
 }
 
 export function buildTrackerFormDefaults({
@@ -174,12 +175,12 @@ export function CostEstimate({
             {plural(keywordCount, "palabra clave", "palabras clave")}, por
             comprobación
           </dt>
-          <dd>hasta ${formatUsd(copiedCost)}</dd>
+          <dd>hasta {formatUsd(copiedCost)}</dd>
         </div>
       ) : (
         <div>
           <dt>Por palabra clave y comprobación</dt>
-          <dd>hasta ${perKeyword.toFixed(4)}</dd>
+          <dd>hasta {fmtUsd(perKeyword, 4)}</dd>
         </div>
       )}
       {schedule !== "manual" ? (
@@ -190,7 +191,7 @@ export function CostEstimate({
               : "50 palabras clave, al mes"}
           </dt>
           <dd>
-            hasta ${formatUsd((copiedCost ?? perKeyword * 50) * checksPerMonth)}
+            hasta {formatUsd((copiedCost ?? perKeyword * 50) * checksPerMonth)}
           </dd>
         </div>
       ) : null}

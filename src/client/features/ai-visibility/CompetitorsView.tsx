@@ -328,7 +328,11 @@ function BrandRow({
                 : `${AI_ENGINE_LABELS[engine]}: sin respuestas`
             }
           >
-            {value == null ? <span className="o-nil">–</span> : `${value}%`}
+            {value == null ? (
+              <span className="o-nil">–</span>
+            ) : (
+              `${value}\u00A0%`
+            )}
           </span>
         );
       })}

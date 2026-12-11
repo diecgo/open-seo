@@ -286,7 +286,7 @@ function Share({ percent }: { percent: number }) {
           }}
         />
       </span>
-      <span className="o-n o-tnum o-ls-pct">{percent}%</span>
+      <span className="o-n o-tnum o-ls-pct">{percent}&nbsp;%</span>
     </span>
   );
 }

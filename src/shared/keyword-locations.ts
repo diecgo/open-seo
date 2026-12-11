@@ -65,7 +65,7 @@ type LocationOption = {
   googleAdsOnly?: true;
 };
 
-export const LOCATION_OPTIONS: readonly LocationOption[] = [
+const ENGLISH_LOCATION_OPTIONS: readonly LocationOption[] = [
   {
     code: 2004,
     label: "Afghanistan",
@@ -1024,7 +1024,7 @@ export const LOCATION_OPTIONS: readonly LocationOption[] = [
  * country; the Labs-backed project picker shows a per-country subset via
  * getLanguageOptions() below.
  */
-export const SERP_LANGUAGE_OPTIONS = [
+const ENGLISH_SERP_LANGUAGE_OPTIONS = [
   { code: "af", label: "Afrikaans" },
   { code: "ak", label: "Akan" },
   { code: "sq", label: "Albanian" },
@@ -1154,6 +1154,60 @@ export const SERP_LANGUAGE_OPTIONS = [
   { code: "yo", label: "Yoruba" },
   { code: "zu", label: "Zulu" },
 ] as const;
+// Labels are shown in the app, so they read in Spanish. Codes, not labels,
+// go to DataForSEO.
+const REGION_NAMES = new Intl.DisplayNames(["es-ES"], { type: "region" });
+const LANGUAGE_NAMES = new Intl.DisplayNames(["es-ES"], { type: "language" });
+
+function spanishName(names: Intl.DisplayNames, code: string, fallback: string) {
+  try {
+    const name = names.of(code);
+    if (!name || name === code) return fallback;
+    return name.charAt(0).toLocaleUpperCase("es-ES") + name.slice(1);
+  } catch {
+    return fallback;
+  }
+}
+
+function bySpanishLabel(a: { label: string }, b: { label: string }) {
+  return a.label.localeCompare(b.label, "es-ES");
+}
+
+const spanishLocations: LocationOption[] = ENGLISH_LOCATION_OPTIONS.map(
+  (option) => ({
+    ...option,
+    label: spanishName(
+      REGION_NAMES,
+      ISO_COUNTRY_OVERRIDES[option.shortLabel] ?? option.shortLabel,
+      option.label,
+    ),
+  }),
+);
+// Sorts the fresh copy above in place; the English list stays as it is.
+// oxlint-disable-next-line unicorn/no-array-sort
+spanishLocations.sort(bySpanishLabel);
+export const LOCATION_OPTIONS: readonly LocationOption[] = spanishLocations;
+
+type SerpLanguageOption = {
+  code: (typeof ENGLISH_SERP_LANGUAGE_OPTIONS)[number]["code"];
+  label: string;
+};
+const spanishLanguages: SerpLanguageOption[] =
+  ENGLISH_SERP_LANGUAGE_OPTIONS.map((language) => ({
+    code: language.code,
+    label: spanishName(LANGUAGE_NAMES, language.code, language.label),
+  }));
+// oxlint-disable-next-line unicorn/no-array-sort
+spanishLanguages.sort(bySpanishLabel);
+export const SERP_LANGUAGE_OPTIONS: readonly SerpLanguageOption[] =
+  spanishLanguages;
+
+/** A country's English name, for messages an AI agent reads. */
+export function englishCountryLabel(locationCode: number): string | undefined {
+  return ENGLISH_LOCATION_OPTIONS.find((option) => option.code === locationCode)
+    ?.label;
+}
+
 /** Countries usable by DataForSEO Labs features (domain overview etc.). */
 export const LABS_LOCATION_OPTIONS = LOCATION_OPTIONS.filter(
   (option) => !option.googleAdsOnly,
@@ -1334,7 +1388,8 @@ export function getKeywordDataCountryCode(location: {
 }): number {
   if (LOCATION_CODES.has(location.locationCode)) return location.locationCode;
   const countryName = location.locationName?.split(",").at(-1)?.trim();
-  const country = LOCATION_OPTIONS.find(
+  // DataForSEO names countries in English.
+  const country = ENGLISH_LOCATION_OPTIONS.find(
     (option) => option.label === countryName,
   );
   return country?.code ?? location.locationCode;
