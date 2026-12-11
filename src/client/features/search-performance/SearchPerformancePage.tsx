@@ -301,8 +301,7 @@ export function SearchPerformancePage({
           tab === "striking" && opportunities.length > 0 ? (
             <OpportunityDock
               projectId={projectId}
-              opportunities={opportunities}
-              range={connected?.range}
+              report={connected}
               picked={picked}
               onPickedChange={setPicked}
             />

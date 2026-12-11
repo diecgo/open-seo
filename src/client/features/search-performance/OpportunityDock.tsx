@@ -2,24 +2,25 @@ import { useState } from "react";
 import { CopyIcon, FileTextIcon, FloppyDiskIcon } from "@phosphor-icons/react";
 import { SelectionDock, Spinner } from "@/client/components/optic";
 import { copyQueries, useSaveQueriesAsKeywords } from "./actions";
-import type { OpportunityRow, Report } from "./SearchPerformanceColumns";
+import type { Report } from "./SearchPerformanceColumns";
 import { TrackRankingsMenu } from "./TrackRankingsMenu";
 import { WeeklyReviewDraft } from "./WeeklyReviewDraft";
 
 /** What to do with the opportunities you picked: copy, save, or track them. */
 export function OpportunityDock({
   projectId,
-  opportunities,
-  range,
+  report,
   picked,
   onPickedChange,
 }: {
   projectId: string;
-  opportunities: OpportunityRow[];
-  range: Report["range"] | undefined;
+  /** The connected report: its opportunities and the period they cover. */
+  report: Report | undefined;
   picked: Set<string>;
   onPickedChange: (next: Set<string>) => void;
 }) {
+  const opportunities = report?.strikingDistance ?? [];
+  const range = report?.range;
   const queries = [...picked];
   const clear = () => onPickedChange(new Set());
   const save = useSaveQueriesAsKeywords(projectId, clear);

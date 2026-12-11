@@ -61,18 +61,12 @@ interface RankCheckParams {
   maxCostCredits?: number;
 }
 
-async function prepareRankCheckKeywords(input: {
-  runId: string;
-  configId: string;
-  projectId: string;
-  domain: string;
-  billingCustomer: BillingCustomerContext;
-  devices: RankCheckParams["devices"];
-  serpDepth: number;
-  trigger: RankCheckParams["trigger"];
-  keywordIds?: string[];
-  maxCostCredits?: number;
-}) {
+async function prepareRankCheckKeywords(
+  input: Omit<
+    RankCheckParams,
+    "locationCode" | "languageCode" | "locationName"
+  >,
+) {
   // If stale-cleanup marked our run failed before we got here, bail out
   // rather than resurrecting a superseded run.
   const started = await RankTrackingRepository.updateRun(input.runId, {
